@@ -1,0 +1,192 @@
+# Archive Dial — Product & Engineering Roadmap
+
+**Vision:** Build a serverless, free, 24/7 retro internet radio network powered by the Internet Archive—doing for forgotten audio, live concert tapes, 80s/90s hip-hop mixshows, public radio vaults, global shortwave, Old Time Radio, rescued vinyl, and cultural ephemera what `spelunkr.tv` does for archival video.
+
+**Core Architectural Principles:**
+- **$0 Serverless Operations:** Separate **offline curation/scheduling** (Python manifest builder + scheduled GitHub Actions) from **deterministic client-side broadcast sync** (wall-clock modulo math + Web Audio API synthesis/processing on GitHub Pages).
+- **Single-Page Uninterrupted Audio Shell:** Keep the entire listening experience (Dial, Program Guide, 7-Day Broadcast Log, About) inside a **single-page app (SPA) shell** using in-page drawers/tabs and URL hashes (`#station_id`, `#broadcast-log`, `#about`) rather than multi-page HTML reloads, so browsing schedules or past setlists never destroys the `<audio>` element or triggers autoplay blocks.
+- **Mobile & Background-Safe Media Pipeline:** Reuse pre-unlocked `<audio>` elements blessed on the initial `"Tune In"` tap (satisfying iOS Safari / Android Chrome background autoplay rules), stream large archival files incrementally via HTTP `Range` offsets (`preload="none"` until pre-buffer window), and treat Web Audio API effects as progressive enhancements that never block or mute background playback.
+
+---
+
+## Product Decisions Log
+
+### Locked-In Decisions
+1. **Launch Lineup Scale:** Launch with the full **22-station lineup** across all 5 Broadcast Bands below.
+2. **Sequential vs. Shuffled Programming:** Use **sequential playback** (`playback_mode: "sequential"`) on channels where album/concert order matters (e.g., *Front Row Live*, *Backroom Acoustic*, multi-part radio serials) and deterministic track shuffling (`"shuffled"`) on variety/crate channels.
+3. **Interstitials Timing:** Hold off on vintage commercials, PSAs, and station ID bumpers until **Phase 2**.
+4. **Station Promo Copy Placement:** Show **both** a short **preview subtitle (`tagline`)** directly on each station row in the dial and the **fuller radio-ad promo (`description`)** inside the Program Guide when tuned in.
+5. **Strict Live Broadcast Sync:** Always snap straight to live wall-clock broadcast time on tune-in, unmute, power-on, or device wake (no time-shifted pause/scrubbing; listeners use `[Archive]` links or history logs for on-demand listening).
+6. **Single-Page Architecture & Seamless Dual-Deck Playback:** Stay single-page for uninterrupted audio, and use dual `<audio>` decks (`deckA` / `deckB`) in Phase 2 to pre-buffer upcoming tracks ~15–20s early—eliminating white-noise gaps on same-channel transitions while keeping tactile static for manual channel surfing and stalls.
+7. **7-Day Rolling Broadcast Log (Past Setlist Archive):** Retain `[previous_week_manifest, current_week_manifest]` with `effectiveFrom` timestamps (auto-pruned after **7 days** on Sunday deploys) so an in-page drawer can mathematically reconstruct any station's setlist from the past week with zero backend database.
+8. **Declarative Station Config (`stations.json`):** Move station definitions out of Python code into a standalone declarative `stations.json` config with fast pre-build schema validation.
+9. **Historical Blocklist Governance:** Keep build-time item/keyword filtering minimal (broken/unplayable items only by default) in a transparent `blocklist.json`, with **mandatory owner review before adding any content filter rules** to avoid over-censorship.
+10. **Rights Filtering & Attribution:** Enforce `-collection:samples_only` and `-access-restricted-item:true` (excluding 30-second DRM previews and `401/403` lending-locked files), stay 100% non-commercial/ad-free, and include a **"Support the Internet Archive"** footer link.
+11. **Visual Direction (Extended Minimal Monospace UI — Dark & Light):** Clean, zero-asset 100% monospace 2-column broadcast interface extending the existing prototype's token system (reference mockups: `current-UI-dark.jpeg` and `current-UI-light.jpeg`), with Concept C's Archival Folio aesthetic available as a potential future CSS theme.
+12. **Phase 1 Transport & Header Scope:** Replace `"Power / Tune In"` terminology with universal **`▶ Play` / `■ Stop`** controls (plus mute, volume bar, and Dark/Light theme toggle) in Phase 1; defer **`Scan Dial`** and the **stateful status lamp (`OFF AIR` → `TUNING…` → `● ON AIR`)** to Phase 2+.
+13. **Approved Phase 1 UI Specification (`P1-10`):** Locked in [UI_ANNOTATIONS.md](UI_ANNOTATIONS.md) (stretched heading-button cards, `popover="auto"` Dark/Light/System theme picker, static `Mute` + `aria-pressed`, dynamic `Play`/`Stop`, visible `<h2>` section headings, and `ariaNotify()` with progressive `aria-live` fallback).
+
+### Open Decisions to Finalize (Later Phases)
+1. **Weekly Rotation Strategy (Phase 4):** Finalize per-station rotation profiles so stations keep their signature identity without repeating fixed tracks week after week.
+
+---
+
+## Broadcast Bands & Launch Station Lineup (22 Stations)
+
+Every station includes its target Internet Archive sources, a short **Dial Tagline** (button subtitle), and a full **On-Air Promo** (Program Guide banner copy written in a radio announcer voice).
+
+### Band 1: Live Stages, Mixshow Tapes & Rescued Vinyl
+*Highlighting the **Live Music Archive (`etree`)**, **Hip-Hop Radio Archive (`hiphopradioarchive`)**, and **Unlocked Recordings (`unlockedrecordings`)**.*
+
+* **Front Row Live (Live Music Archive)** · `sequential`
+  * *Sources:* `collection:etree` (artist-sanctioned taper mics & soundboard concerts: rock, jam, funk, brass, jazz-fusion)
+  * *Dial Tagline:* Raw soundboard concerts & crowd-roaring encores, 24/7.
+  * *On-Air Promo:* *"Skip the box-office line and step right up to the taper's stand! Twenty-four hours of raw soundboard electricity, crowd-roaring encores, and lightning-in-a-bottle concerts straight from the Live Music Archive—no wristbands required!"*
+* **Backroom Acoustic & Club Tapes** · `sequential`
+  * *Sources:* `collection:etree` (folk, bluegrass, acoustic songwriter & small-club sets) + `collection:fmradioarchive` live studio sessions
+  * *Dial Tagline:* Intimate club sets, wooden stages, and two-mic tapers.
+  * *On-Air Promo:* *"Pull up a wooden chair in the back booth, folks. Clinking glasses, creaking stages, and intimate live performances captured on two microphones and a prayer."*
+* **Boombox & Cipher: 80s/90s Hip-Hop Radio Archive**
+  * *Sources:* `collection:hiphopradioarchive` (1980s–90s college, pirate, community, and late-night FM hip-hop mixshows from NYC, London, Toronto & beyond—Stretch & Bobbito on WKCR, Mr. Magic's *Rap Attack*, Capital Rap Show, live freestyles & 90-minute cassette dubs)
+  * *Dial Tagline:* Uncut 80s/90s FM mixshows, dubs, and 2 AM freestyles.
+  * *On-Air Promo:* *"Press record on your dual-deck boombox before the tape flips! Uncut 80s and 90s mixshows, legendary 2 AM studio freestyles, and white-label promos recorded straight off college, pirate, and city FM airwaves!"*
+* **The Unlocked Vault (Orphaned Pre-1972 LPs & 45s)**
+  * *Sources:* `collection:unlockedrecordings AND -access-restricted-item:true` (out-of-print vinyl digitized under the Music Modernization Act: forgotten lounge, space-age exotica, private-press soul, garage, and regional singles)
+  * *Dial Tagline:* Out-of-print pre-1972 45s and private-press vinyl gems.
+  * *On-Air Promo:* *"Locked in dusty record-store basements for half a century and rescued from oblivion! Out-of-print 45s, private-press curiosities, and forgotten vinyl treasures you won't find on any algorithm—spinning free once again!"*
+
+### Band 2: World Band & Global Shortwave
+*International shellac, regional vinyl, traditional field recordings, and off-air global broadcasts.*
+
+* **Trópico Shellac: Havana to Buenos Aires**
+  * *Sources:* `collection:78rpm`, `collection:georgeblood`, `collection:unlockedrecordings` (Cuban son, bolero, mambo, Argentine tango, Brazilian samba/choro, early cumbia)
+  * *Dial Tagline:* Vintage son, mambo, tango, and samba on warm shellac.
+  * *On-Air Promo:* *"Warm tropical nights, crackling shellac, and brass that cuts right through the humidity! From old Havana dancehalls to midnight cafés in Buenos Aires and Rio—keep your dial locked to Trópico!"*
+* **Radio Sans Frontières: Highlife, Rumba & Sahara**
+  * *Sources:* `collection:folksoundomy`, `collection:unlockedrecordings`, `collection:78rpm` (West African highlife, Congolese rumba/soukous, East & North African archival recordings)
+  * *Dial Tagline:* Golden-era African highlife, Congolese rumba, and desert strings.
+  * *On-Air Promo:* *"Broadcasting across continents at maximum wattage! Shimmering guitars from Kinshasa and Accra, desert strings, and unstoppable grooves from the golden era of African vinyl and reel-to-reel."*
+* **Gramophone East: Raga, Kayō & Silk Road**
+  * *Sources:* `collection:78rpm`, `collection:unlockedrecordings`, `collection:folksoundomy` (early Hindustani & Carnatic 78s, Shōwa-era Japanese jazz/kayōkyoku & min'yō, Middle Eastern & Southeast Asian transfers)
+  * *Dial Tagline:* Classical ragas, Shōwa Tokyo swing, and Asian 78s.
+  * *On-Air Promo:* *"From morning ragas pressed on vintage Calcutta shellac to neon-lit Shōwa Tokyo swing—journey across Asia's richest recorded heritage without leaving your armchair."*
+* **World Shortwave DX & Global Airwaves**
+  * *Sources:* `collection:shortwaveradioaudioarchive`, `collection:fmradioarchive`, `collection:radiohaiti` (off-air shortwave captures from BBC World Service, NHK Radio Japan, Radio Nederland, Radio Haiti, European FM sessions, and interval chimes)
+  * *Dial Tagline:* Transoceanic shortwave captures, chimes, and global dispatches.
+  * *On-Air Promo:* *"Bouncing off the ionosphere straight to your receiver! Catch real transoceanic dispatches, haunting station chimes, and international music broadcasts plucked live from the global ether."*
+
+### Band 3: Public Radio, Old Time Drama & Spoken Airwaves
+
+* **Public Radio Chronicles: Voices, Arts & Documentaries**
+  * *Sources:* `collection:pacificaradioarchives`, `collection:studsterkel` (Studs Terkel WFMT conversations), `collection:radioprograms`, and archival public broadcasting interviews/documentaries (WNYC, CBC, KBOO, California Revealed reels)
+  * *Dial Tagline:* Classic public radio interviews, arts, and audio documentaries.
+  * *On-Air Promo:* *"Made possible by listeners like you—without a single tote-bag pledge break! Settle in for unhurried author interviews, street-level audio documentaries, and historic civic voices rescued from decades of public radio tape vaults."*
+* **Left of the Dial: Community & Freeform Public FM**
+  * *Sources:* Independent listener-sponsored & college/community radio archives (KPFA/WBAI/KPFK arts & countercultural specials, KBOO community features, `collection:radioprograms` cultural discussions)
+  * *Dial Tagline:* Independent community radio, arts specials, and civic dispatch.
+  * *On-Air Promo:* *"Spin your tuner below ninety-two megahertz where the corporate towers fade out! Fearless neighborhood reporting, midnight arts features, and volunteer-powered community radio broadcasting from the basement to the block."*
+* **Late Night Noir & Mystery** *(Prototype CH 01)*
+  * *Sources:* `collection:oldtimeradio` (Dragnet, Yours Truly Johnny Dollar, Philip Marlowe, Inner Sanctum, CBS Radio Mystery Theater)
+  * *Dial Tagline:* Hardboiled gumshoes, alibis, and murder after midnight.
+  * *On-Air Promo:* *"Wet pavement, a shadow in the frosted glass, and a .38 in the desk drawer. Pour yourself something strong and check the deadbolt—it's non-stop gumshoes, alibis, and murder after midnight!"*
+* **Atomic Age Sci-Fi**
+  * *Sources:* `collection:oldtimeradio` (X Minus One, Dimension X, 2000 Plus, Exploring Tomorrow)
+  * *Dial Tagline:* Silver rockets, Martian colonies, and golden-age sci-fi drama.
+  * *On-Air Promo:* *"Ten... nine... ignition! Thrill to silver rockets, Martian outposts, and tomorrow's strangest frontiers—adapted from the masters of golden-age science fiction!"*
+* **Midnight Horror & The Unexplained**
+  * *Sources:* `collection:oldtimeradio` (Lights Out, Suspense, Quiet Please) + archival UFO/paranormal lectures & late-night phenomena talk
+  * *Dial Tagline:* Spine-chilling radio horror and late-night UFO reports.
+  * *On-Air Promo:* *"Turn down the lamps—if you dare! Spine-chilling radio macabre paired with dead-of-night flying-saucer reports from witnesses who swear they saw lights over the highway."*
+* **Golden Age Comedy & Variety**
+  * *Sources:* `collection:oldtimeradio` (Jack Benny, Fibber McGee & Molly, Burns & Allen, Fred Allen)
+  * *Dial Tagline:* Network radio gag writers, orchestra breaks, and studio laughs.
+  * *On-Air Promo:* *"Recorded live before studio audience B! Fast-talking Vaudeville pros, big-band curtain calls, and classic living-room laughs from network radio's brightest stars."*
+
+### Band 4: Archival & Underground Music
+
+* **1920s–40s Jazz, Swing & Ballroom Shellac** *(Prototype CH 03)*
+  * *Sources:* `collection:78rpm` / `collection:georgeblood` & early jazz archives
+  * *Dial Tagline:* Red-hot 78rpm horns, smoky vocals, and ballroom swing.
+  * *On-Air Promo:* *"Dropped onto a fresh steel needle at seventy-eight revolutions per minute! Red-hot horns, velvet vocals, and Harlem ballroom swing just the way it leaped out of a walnut console."*
+* **Wax Cylinder & Ragtime Parlor (1895–1925)**
+  * *Sources:* `collection:cylinder` & acoustic-era `collection:78rpm` (ragtime, Tin Pan Alley, brass bands, early opera & vaudeville)
+  * *Dial Tagline:* Edison cylinders, ragtime pianos, and acoustic-horn pioneers.
+  * *On-Air Promo:* *"Wind up the mainspring and travel back over a century to the dawn of recorded sound! Ragtime pianos, marching brass, and voices captured through an acoustic horn before microphones existed."*
+* **Backporch Folk, Blues & Field Tapes**
+  * *Sources:* `collection:folksoundomy`, `collection:78rpm` country/blues, Lomax & regional field recordings
+  * *Dial Tagline:* Delta slide guitars, mountain fiddles, and open-reel folk.
+  * *On-Air Promo:* *"No studio polish, no second takes—just delta slide guitars, mountain fiddles, work songs, and front-porch harmonies preserved on open-reel tape."*
+* **Underground Ambient & Netlabel Drift** *(Prototype CH 02)*
+  * *Sources:* `collection:netlabels` (ambient, drone, dub techno, downtempo, experimental)
+  * *Dial Tagline:* Deep-space synth washes, dub chords, and early-web netlabels.
+  * *On-Air Promo:* *"Turn down the noise of modern life. Deep-space synth washes, hypnotic dub chords, and subterranean netlabel transmissions from the independent corners of the early web."*
+* **Tracker.MOD // Demoscene & Chiptune FM**
+  * *Sources:* `collection:netlabels` + Amiga/DOS tracker, keygen, and chiptune MP3 archives
+  * *Dial Tagline:* Amiga trackers, demoscene anthems, and 8-bit silicon soul.
+  * *On-Air Promo:* *"Sixteen channels of pure silicon soul! Demoscene anthems, crispy chiptunes, and late-night bedroom electronica engineered in sixty-four kilobytes or less."*
+
+### Band 5: Ephemera, Oddities & Soundscapes *(Pure `spelunkr.tv` DNA)*
+
+* **Attention Shoppers! (Retail & Mall Muzak)**
+  * *Sources:* Kmart In-Store Tapes collection + vintage easy-listening/library music LPs (`collection:unlockedrecordings`)
+  * *Dial Tagline:* Authentic 1980s store cassettes, organ lounge, and blue-light specials.
+  * *On-Air Promo:* *"Cleanup on aisle seven! Float away on velvet department-store instrumentals, breezy electric organ, and authentic cassette loops rescued from 1989's finest fluorescent-lit shopping centers—blue-light specials included!"*
+* **Mission Control, Numbers & The Ether**
+  * *Sources:* NASA Apollo/Gemini mission comms loops, The Conet Project (shortwave numbers stations), marine weather & time-signal broadcasts
+  * *Dial Tagline:* Cold War spy numbers stations and Apollo mission loops.
+  * *On-Air Promo:* *"Cold War spy ciphers counting in the static and live telemetry from Tranquility Base. Tune into the mysterious utility frequencies you were never meant to overhear."*
+* **Mid-Century Classroom, Industrial & Self-Help Vinyl**
+  * *Sources:* Educational & dictation records, industrial musicals, corporate training LPs, vintage PSAs (`collection:unlockedrecordings` + `opensource_audio`)
+  * *Dial Tagline:* Atomic-age classroom LPs, industrial pep songs, and vintage PSAs.
+  * *On-Air Promo:* *"Posture check, class! Earnest narrators, atomic-age safety drills, corporate pep songs, and instructional vinyl guaranteed to build a brighter, more productive you!"*
+* **Disembodied Poetics, Pulp & Night Trains**
+  * *Sources:* `collection:naropa` (Beat poetry readings & lectures), `collection:librivoxaudio` weird/ghost short fiction, and archival transit/rain/National Park soundscapes
+  * *Dial Tagline:* Beatnik poetry tapes, candlelight pulp tales, and night trains.
+  * *On-Air Promo:* *"Beatnik poets at the microphone, pulp tales read by candlelight, and the lonesome clatter of a midnight sleeper train—steady company for night owls, writers, and insomniacs everywhere."*
+
+---
+
+## Phased Milestones
+
+### Phase 0 — Pipeline Repair, Security & Playback Reliability (✅ Completed)
+- Aligned manifest builder output (`public/channels.json`) and SHA-pinned GitHub Actions workflow.
+- Added MP3 derivative deduplication, `-collection:samples_only` filtering, atomic file writes, strict CSP, HTTPS Archive.org URL validation, semantic landmarks/ARIA fixes, and end-of-track duration-mismatch gap bridging.
+
+---
+
+### Phase 1 — Declarative Config, 22-Station Launch & Selected Visual Design
+*Goal: Launch all 22 stations across the 5 bands with fast builds, sequential concert support, dual promo copy, and the chosen visual design.*
+
+- **Declarative `stations.json` & Owner-Reviewed `blocklist.json`:** Separate station definitions (`id`, `name`, `category`, `tagline`, `description`, `playback_mode`, `query`, `identifiers`, `min_sec`, `max_sec`) from Python builder logic, backed by fast pre-build schema validation.
+- **Fast, Polite Parallel Manifest Builder:** Use bounded concurrency (e.g., 4 workers + polite request pacing) and metadata caching (`actions/cache`) so building all 22 stations completes in under a minute without straining Archive.org.
+- **Unrestricted Full-Stream Filtering:** Enforce `-access-restricted-item:true` alongside `-collection:samples_only` across all queries.
+- **Sequential Playback Mode:** Preserve multi-track performance order for live concert channels (`etree`) and serialized shows while shuffling variety channels.
+- **Visual Redesign + Dual Promo Copy + Attribution Footer:** Following owner sign-off on [UI_ANNOTATIONS.md](UI_ANNOTATIONS.md), implement the 2-column Minimal Monospace Dark/Light UI (`current-UI-dark.jpeg` / `current-UI-light.jpeg`) with **`▶ Play` / `■ Stop`**, Mute + Volume controls, Theme toggle, short `tagline` subtitles + live progress previews on dial cards, full `description` radio-ad promos in the sticky Program Guide, and a "Support the Internet Archive" footer link.
+
+---
+
+### Phase 2 — Seamless Dual-Deck Playback, Live EPG, 7-Day Broadcast Log & Interstitials
+*Goal: Eliminate inter-track static on continuous listening, light up the multi-channel guide, and let listeners look up past setlists without leaving the live stream.*
+
+- **Dual-Deck Gapless Track Transitions:** Unlock two reusable `<audio>` decks (`deckA` / `deckB`) on the initial `"Tune In"` user gesture (preserving iOS/Android background autoplay permissions) and keep `preload="none"` until ~15–20s before `ended` (protecting cellular data on 80–150 MB archival MP3s). Pre-resolve Archive.org redirects and buffer the upcoming track on the standby deck, swapping instantaneously with **no white-noise static on same-channel transitions** (reserving tuning static strictly for manual channel changes and unexpected network stalls).
+- **Multi-Channel Live EPG, Status Lamp & "Scan Dial" Mode:** Display what is *currently airing right now* with a live progress bar on every station row simultaneously, add the stateful receiver status indicator (`OFF AIR` → `TUNING…` → `● ON AIR`), and add a car-stereo **`SCAN`** button that previews stations across the dial until stopped.
+- **7-Day Rolling "Broadcast Log" (Past Setlist Drawer):** Retain `[previous_manifest, current_manifest]` with `effectiveFrom` timestamps (auto-pruning entries older than **7 days** on each weekly deploy) so an in-page SPA drawer can deterministically reconstruct and search any station's timestamped setlist over the past week with `[Archive]` links—zero database required.
+- **Interstitials, Bumpers & Vintage Commercials:** Interleave 15–60s public-domain vintage radio ads, PSAs, and shortwave chimes between programs where appropriate.
+
+---
+
+### Phase 3 — Audio Consistency, Mobile Wake Sync & Listener QoL
+*Goal: Make Archive Dial effortless to leave running all day on desktop, mobile lock screens, or living-room speakers.*
+
+- **Sleep/Wake & Background Tab Wall-Clock Re-Sync:** Listen for `visibilitychange`, `pageshow`, and `online` events to detect drift (>5s) after a phone/laptop sleeps and snap cleanly back to live broadcast time.
+- **Media Session API, AirPlay/Bluetooth & Social Cards:** Populate OS/lock-screen metadata and hardware Next/Previous station surfing, enable seamless AirPlay/Remote Playback (`x-webkit-airplay="allow"`), and add OpenGraph meta tags for rich link sharing (`/#boombox_cipher`).
+- **Controls & Unattended Resilience:** Volume slider + mute toggle, keyboard shortcuts, session "Recently Aired" / local Bookmarks list, and unattended dead-node recovery (bridging smoothly to the next scheduled track if an Archive.org storage server drops offline mid-day).
+- **Broadcast Audio Processor & Optional "AM Warmth" Mode:** Gentle Web Audio `DynamicsCompressorNode` loudness leveling + optional vintage receiver EQ toggle—implemented with automatic fallback to direct `<audio>` playback if `AudioContext` is suspended in background/iOS silent-switch states or blocked by missing CORS headers on a storage node redirect.
+
+---
+
+### Phase 4 — Non-Stale Weekly Rotation, Dayparting & Build Fallback
+*Goal: Keep weekly programming fresh every Sunday while preserving each station's signature identity without track fatigue.*
+
+- **Non-Stale Weekly Rotation ("Evergreen Sources, Rotating Tracks"):** Support per-station rotation profiles seeded by ISO week (`YYYY-WW`)—anchoring quality via curated *series/collections* (so different episodes/concerts air each week) and multi-week cooldown sampling from any pinned "Hall of Fame" crate rather than repeating the same fixed 30% tracks every week.
+- **Last-Known-Good Station Fallback & 24-Hour Cycle Fitting:** Preserve a station's previous healthy manifest entry if an Archive.org search query temporarily errors during a Sunday build, and explore optional 24-hour / dayparted schedule alignment.

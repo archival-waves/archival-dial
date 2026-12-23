@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; media-src https://archive.org https://*.archive.org; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+  />
+  <title>Archive Dial</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>ARCHIVE DIAL</h1>
+
+    <div class="controls">
+      <button id="power-btn" type="button" aria-pressed="false">Tune In (Audio Off)</button>
+    </div>
+
+    <div class="category-bar" id="category-bar" role="group" aria-label="Filter stations by category"></div>
+    <div id="channel-list" role="region" aria-label="Radio Channels"></div>
+
+    <section class="screen" aria-label="Program Guide">
+      <div class="now-playing" id="now-playing">
+        Press "Tune In" to sync with the broadcast.
+      </div>
+      <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+      <div class="up-next">
+        <h3>Up Next</h3>
+        <ol id="schedule-list">
+          <li>Select a station to view the schedule.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <audio id="player" preload="none"></audio>
+</body>
+</html>

@@ -1,0 +1,579 @@
+[
+  {
+    "id": "noir_mystery",
+    "name": "CH 01 \u2014 Late Night Noir & Mystery",
+    "category": "Old Time Radio & Drama",
+    "totalDuration": 48487.93,
+    "tracks": [
+      {
+        "title": "Strands of Death",
+        "creator": "Inner Sanctum",
+        "source": "https://archive.org/details/OTRR_Inner_Sanctum_Mysteries_Singles",
+        "url": "https://archive.org/download/OTRR_Inner_Sanctum_Mysteries_Singles/Inner%20Sanctum%20%2046-03-12%20Strands%20of%20Death.mp3",
+        "duration": 1720.83
+      },
+      {
+        "title": "CBSRMT 78-07-27 (871) The Cabinet of the Unsolved",
+        "creator": "CBS Radio Mystery Theater",
+        "source": "https://archive.org/details/cbsrmt-74-02-08-33-conspiracy-to-defraud",
+        "url": "https://archive.org/download/cbsrmt-74-02-08-33-conspiracy-to-defraud/CBSRMT%2078-07-27%20%28871%29%20The%20Cabinet%20of%20the%20Unsolved.mp3",
+        "duration": 2392.88
+      },
+      {
+        "title": "Boston Blackie 45-06-18 (024) Sam Bellows Is Dead",
+        "creator": "Boston Blackie",
+        "source": "https://archive.org/details/OTRR_Boston_Blackie_Singles",
+        "url": "https://archive.org/download/OTRR_Boston_Blackie_Singles/BostonBlackie45-06-18024SamBellowsIsDead.mp3",
+        "duration": 1605.14
+      },
+      {
+        "title": "Mr. Walker's Problem",
+        "creator": "Richard Diamond",
+        "source": "https://archive.org/details/OTRR_Richard_Diamond_Private_Detective_Singles",
+        "url": "https://archive.org/download/OTRR_Richard_Diamond_Private_Detective_Singles/Richard%20Diamond%2052-03-28%20%28128%29%20Mr.%20Walker%27s%20Problem.mp3",
+        "duration": 1770.63
+      },
+      {
+        "title": "Deadly Sell-Out",
+        "creator": "Nero Wolfe, The New Adventures Of",
+        "source": "https://archive.org/details/OTRR_New_Adventures_of_Nero_Wolfe_Singles",
+        "url": "https://archive.org/download/OTRR_New_Adventures_of_Nero_Wolfe_Singles/nanw_51-01-05_ep12_Deadly_Sell-Out.mp3",
+        "duration": 1751.01
+      },
+      {
+        "title": "CBS-Radio-Mystery-Theater 0001 1975-09-18 0346 The-Coffin-with-the-Golden-Nails",
+        "creator": "Unknown",
+        "source": "https://archive.org/details/APPBLY_radioMysteryTheater_0001",
+        "url": "https://archive.org/download/APPBLY_radioMysteryTheater_0001/CBS-Radio-Mystery-Theater_0001_1975-09-18_0346_The-Coffin-with-the-Golden-Nails.mp3",
+        "duration": 2382.63
+      },
+      {
+        "title": "CBS-Radio-Mystery-Theater 0001 1977-08-31 0702 The-Reunion",
+        "creator": "Unknown",
+        "source": "https://archive.org/details/APPBLY_radioMysteryTheater_0001",
+        "url": "https://archive.org/download/APPBLY_radioMysteryTheater_0001/CBS-Radio-Mystery-Theater_0001_1977-08-31_0702_The-Reunion.mp3",
+        "duration": 2380.64
+      },
+      {
+        "title": "551221 288 The Nick Shurn Matter - Ep 3",
+        "creator": "Bob Bailey",
+        "source": "https://archive.org/details/OTRR_YoursTrulyJohnnyDollar_Singles",
+        "url": "https://archive.org/download/OTRR_YoursTrulyJohnnyDollar_Singles/YTJD%201955-12-21%20288%20The%20Nick%20Shurn%20Matter%20-%20Ep%203.mp3",
+        "duration": 873.97
+      },
+      {
+        "title": "Dragnet 49-06-10 ep002 Homicide",
+        "creator": "Dragnet",
+        "source": "https://archive.org/details/Dragnet_OTR",
+        "url": "https://archive.org/download/Dragnet_OTR/Dragnet_49-06-10_ep002_Homicide.mp3",
+        "duration": 1722.23
+      },
+      {
+        "title": "Boston Blackie 48-01-14 (157) Invention Worth Killing For",
+        "creator": "Boston Blackie",
+        "source": "https://archive.org/details/OTRR_Boston_Blackie_Singles",
+        "url": "https://archive.org/download/OTRR_Boston_Blackie_Singles/BostonBlackie48-01-14157InventionWorthKillingFor.mp3",
+        "duration": 1327.28
+      },
+      {
+        "title": "The Hope Anderson Murder Case",
+        "creator": "Broadway Is My Beat",
+        "source": "https://archive.org/details/OTRR_Broadway_Is_My_Beat_Singles",
+        "url": "https://archive.org/download/OTRR_Broadway_Is_My_Beat_Singles/BIMB%2050-03-31%20%28028%29%20The%20Hope%20Anderson%20Murder%20Case.mp3",
+        "duration": 1773.4
+      },
+      {
+        "title": "The Big Token",
+        "creator": "Dragnet",
+        "source": "https://archive.org/details/OTRR_Dragnet_Singles",
+        "url": "https://archive.org/download/OTRR_Dragnet_Singles/Dragnet_55-01-18_283_The_Big_Token.mp3",
+        "duration": 1532.26
+      },
+      {
+        "title": "571124 562 The Hope to Die Matter",
+        "creator": "Bob Bailey",
+        "source": "https://archive.org/details/OTRR_YoursTrulyJohnnyDollar_Singles",
+        "url": "https://archive.org/download/OTRR_YoursTrulyJohnnyDollar_Singles/YTJD%201957-11-24%20562%20The%20Hope%20to%20Die%20Matter.mp3",
+        "duration": 1216.95
+      },
+      {
+        "title": "Dragnet 51-09-13 ep118 Big Waiter",
+        "creator": "Dragnet",
+        "source": "https://archive.org/details/Dragnet_OTR",
+        "url": "https://archive.org/download/Dragnet_OTR/Dragnet_51-09-13_ep118_Big_Waiter.mp3",
+        "duration": 1793.08
+      },
+      {
+        "title": "The Lie That Came True",
+        "creator": "Let George Do It",
+        "source": "https://archive.org/details/OTRR_Let_George_Do_It_Singles",
+        "url": "https://archive.org/download/OTRR_Let_George_Do_It_Singles/Let%20George%20Do%20It%201948-07-26%20%28098%29%20The%20Lie%20That%20Came%20True.mp3",
+        "duration": 1778.31
+      },
+      {
+        "title": "Malevolent Medic",
+        "creator": "Nero Wolfe, The New Adventures Of",
+        "source": "https://archive.org/details/OTRR_New_Adventures_of_Nero_Wolfe_Singles",
+        "url": "https://archive.org/download/OTRR_New_Adventures_of_Nero_Wolfe_Singles/nanw_51-02-23_ep18_Malevolent_Medic.mp3",
+        "duration": 1788.16
+      },
+      {
+        "title": "CBSRMT 76-09-13 (517) The Tell Tale Corpse",
+        "creator": "CBS Radio Mystery Theater",
+        "source": "https://archive.org/details/cbsrmt-74-02-08-33-conspiracy-to-defraud",
+        "url": "https://archive.org/download/cbsrmt-74-02-08-33-conspiracy-to-defraud/CBSRMT%2076-09-13%20%28517%29%20The%20Tell%20Tale%20Corpse.mp3",
+        "duration": 2395.27
+      },
+      {
+        "title": "The Dion Hartley Murder Case",
+        "creator": "Broadway Is My Beat",
+        "source": "https://archive.org/details/OTRR_Broadway_Is_My_Beat_Singles",
+        "url": "https://archive.org/download/OTRR_Broadway_Is_My_Beat_Singles/BIMB%2050-02-17%20%28022%29%20The%20Dion%20Hartley%20Murder%20Case.mp3",
+        "duration": 1770.68
+      },
+      {
+        "title": "The Big Bid",
+        "creator": "Dragnet",
+        "source": "https://archive.org/details/OTRR_Dragnet_Singles",
+        "url": "https://archive.org/download/OTRR_Dragnet_Singles/Dragnet_54-01-26_232_The_Big_Bid.mp3",
+        "duration": 1752.11
+      },
+      {
+        "title": "Murder - It's a Gift",
+        "creator": "Let George Do It",
+        "source": "https://archive.org/details/OTRR_Let_George_Do_It_Singles",
+        "url": "https://archive.org/download/OTRR_Let_George_Do_It_Singles/LGDI%2048-11-08%20%28113%29%20Murder%20-%20It%27s%20a%20Gift.mp3",
+        "duration": 1776.57
+      },
+      {
+        "title": "Borrowed Byline",
+        "creator": "The Whistler",
+        "source": "https://archive.org/details/OTRR_Whistler_Singles",
+        "url": "https://archive.org/download/OTRR_Whistler_Singles/Whistler_52-01-27_ep504_Borrowed_Byline.mp3",
+        "duration": 1767.18
+      },
+      {
+        "title": "The Ruby Idol Case",
+        "creator": "Richard Diamond",
+        "source": "https://archive.org/details/OTRR_Richard_Diamond_Private_Detective_Singles",
+        "url": "https://archive.org/download/OTRR_Richard_Diamond_Private_Detective_Singles/Richard%20Diamond%2049-12-03%20%28032%29%20The%20Ruby%20Idol%20Case.mp3",
+        "duration": 1772.22
+      },
+      {
+        "title": "590517 637 The Twin Trouble Matter",
+        "creator": "Bob Bailey",
+        "source": "https://archive.org/details/OTRR_YoursTrulyJohnnyDollar_Singles_Bob_Bailey_2",
+        "url": "https://archive.org/download/OTRR_YoursTrulyJohnnyDollar_Singles_Bob_Bailey_2/YTJD%201959-05-17%20637%20The%20Twin%20Trouble%20Matter.mp3",
+        "duration": 1124.89
+      },
+      {
+        "title": "The Panama Hat",
+        "creator": "The Adventures of Philip Marlowe",
+        "source": "https://archive.org/details/OTRR_Philip_Marlowe_Singles",
+        "url": "https://archive.org/download/OTRR_Philip_Marlowe_Singles/Philip_Marlowe_48-10-10_003_The_Panama_Hat.mp3",
+        "duration": 1732.09
+      },
+      {
+        "title": "Don't Dance on My Grave",
+        "creator": "Inner Sanctum",
+        "source": "https://archive.org/details/OTRR_Inner_Sanctum_Mysteries_Singles",
+        "url": "https://archive.org/download/OTRR_Inner_Sanctum_Mysteries_Singles/Inner%20Sanctum%20%2047-05-05%20Don%27t%20Dance%20on%20My%20Grave.mp3",
+        "duration": 1558.06
+      },
+      {
+        "title": "Strange Meeting",
+        "creator": "The Whistler",
+        "source": "https://archive.org/details/OTRR_Whistler_Singles",
+        "url": "https://archive.org/download/OTRR_Whistler_Singles/Whistler_50-03-12_ep406_Strange_Meeting.mp3",
+        "duration": 1767.31
+      },
+      {
+        "title": "Feminine Touch",
+        "creator": "The Adventures of Philip Marlowe",
+        "source": "https://archive.org/details/OTRR_Philip_Marlowe_Singles",
+        "url": "https://archive.org/download/OTRR_Philip_Marlowe_Singles/Philip_Marlowe_49-05-07_ep032_The_Feminine_Touch.mp3",
+        "duration": 1802.75
+      },
+      {
+        "title": "600515 688 The Mystery Gal Matter",
+        "creator": "Bob Bailey",
+        "source": "https://archive.org/details/OTRR_YoursTrulyJohnnyDollar_Singles_Bob_Bailey_2",
+        "url": "https://archive.org/download/OTRR_YoursTrulyJohnnyDollar_Singles_Bob_Bailey_2/YTJD%201960-05-15%20688%20The%20Mystery%20Gal%20Matter.mp3",
+        "duration": 1459.4
+      }
+    ]
+  },
+  {
+    "id": "ambient_netlabels",
+    "name": "CH 02 \u2014 Underground Ambient (Netlabels)",
+    "category": "Archival & Underground Music",
+    "totalDuration": 7325.53,
+    "tracks": [
+      {
+        "title": "Unreleased Theme for a Film",
+        "creator": "Celer",
+        "source": "https://archive.org/details/LostChildren041",
+        "url": "https://archive.org/download/LostChildren041/13_Celer_-_Unreleased_Theme_For_A_Film.mp3",
+        "duration": 395.19
+      },
+      {
+        "title": "Illum Tangendo (Produced by Trent Reznor)",
+        "creator": "Sister Soleil",
+        "source": "https://archive.org/details/siro463SisterSoleil-HauntedEp",
+        "url": "https://archive.org/download/siro463SisterSoleil-HauntedEp/02-SisterSoleil-IllumTangendoproducedByTrentReznor.mp3",
+        "duration": 194.0
+      },
+      {
+        "title": "Chocobrain",
+        "creator": "Turner Of Wheels",
+        "source": "https://archive.org/details/pan026",
+        "url": "https://archive.org/download/pan026/pan026-turner_of_wheels-7-chocobrain.mp3",
+        "duration": 397.16
+      },
+      {
+        "title": "Love Breaks",
+        "creator": "Candlegravity",
+        "source": "https://archive.org/details/Vkrsnl037CandlegravityAMomentForMyself",
+        "url": "https://archive.org/download/Vkrsnl037CandlegravityAMomentForMyself/Candlegravity-AMomentForMyself-02-LoveBreaks.mp3",
+        "duration": 301.0
+      },
+      {
+        "title": "Sketch No.1",
+        "creator": "Emil Davydov",
+        "source": "https://archive.org/details/pcr089EmilDavydov-Sketches",
+        "url": "https://archive.org/download/pcr089EmilDavydov-Sketches/pcr089_01_emil_davydov_sketch_no1.mp3",
+        "duration": 158.37
+      },
+      {
+        "title": "Eyes (Feat. Dolphin)",
+        "creator": "Sister Soleil",
+        "source": "https://archive.org/details/siro463SisterSoleil-HauntedEp",
+        "url": "https://archive.org/download/siro463SisterSoleil-HauntedEp/01-SisterSoleil-Eyesfeat.Dolphin.mp3",
+        "duration": 260.0
+      },
+      {
+        "title": "306. Bloom K Trio - Nerys & Leo",
+        "creator": "Bloom K Trio",
+        "source": "https://archive.org/details/ca200_cjazz",
+        "url": "https://archive.org/download/ca200_cjazz/306_Bloom_K_Trio__Nerys_and_Leo.mp3",
+        "duration": 837.07
+      },
+      {
+        "title": "04 - Monochromatic - Song For You-",
+        "creator": "MonoChromatic",
+        "source": "https://archive.org/details/WkBw0034",
+        "url": "https://archive.org/download/WkBw0034/04-Monochromatic-SongForYou-.mp3",
+        "duration": 263.71
+      },
+      {
+        "title": "06 - Lechones Sangrientos & Vulgar Disease - Frijoles Fart Smoking Caliente",
+        "creator": "Lechones Sangrientos & Vulgar Disease",
+        "source": "https://archive.org/details/TFR55-LechonesSangrientosAndVulgarDisease-VidaYonqui-LiveAtPaultoolMadrigueras",
+        "url": "https://archive.org/download/TFR55-LechonesSangrientosAndVulgarDisease-VidaYonqui-LiveAtPaultoolMadrigueras/06-LechonesSangrientosVulgarDisease-FrijolesFartSmokingCaliente.mp3",
+        "duration": 259.32
+      },
+      {
+        "title": "Twenty Squares Of Light",
+        "creator": "Poodleplay Arkestra",
+        "source": "https://archive.org/details/PoodleplayArkestra-TheoryOfColour",
+        "url": "https://archive.org/download/PoodleplayArkestra-TheoryOfColour/2-Twenty_Squares_Of_Light.mp3",
+        "duration": 251.1
+      },
+      {
+        "title": "01 - Lechones Sangrientos & Vulgar Disease - Etiop\u00eda Meat Torta Loca With Chipotle",
+        "creator": "Lechones Sangrientos & Vulgar Disease",
+        "source": "https://archive.org/details/TFR55-LechonesSangrientosAndVulgarDisease-VidaYonqui-LiveAtPaultoolMadrigueras",
+        "url": "https://archive.org/download/TFR55-LechonesSangrientosAndVulgarDisease-VidaYonqui-LiveAtPaultoolMadrigueras/01-LechonesSangrientosVulgarDisease-EtiopaMeatTortaLocaWithChipotle.mp3",
+        "duration": 602.28
+      },
+      {
+        "title": "Telling Time",
+        "creator": "Redhooker",
+        "source": "https://archive.org/details/LostChildren051",
+        "url": "https://archive.org/download/LostChildren051/10_-_Redhooker_-_Telling_Time.mp3",
+        "duration": 714.15
+      },
+      {
+        "title": "A Sister For Clare",
+        "creator": "Poodleplay Arkestra",
+        "source": "https://archive.org/details/PoodleplayArkestra-TheoryOfColour",
+        "url": "https://archive.org/download/PoodleplayArkestra-TheoryOfColour/6-A_Sister_For_Clare.mp3",
+        "duration": 185.9
+      },
+      {
+        "title": "Les Artefacts du Futur",
+        "creator": "Millimetrik featuring Port-Royal",
+        "source": "https://archive.org/details/LostChildren041",
+        "url": "https://archive.org/download/LostChildren041/01_Millimetrik_featuring_Port-Royal_-_Les_Artefacts_du_futur.mp3",
+        "duration": 288.46
+      },
+      {
+        "title": "Band.Montreal.Noise",
+        "creator": "Turner Of Wheels",
+        "source": "https://archive.org/details/pan026",
+        "url": "https://archive.org/download/pan026/pan026-turner_of_wheels-3-band_montreal_noise.mp3",
+        "duration": 327.26
+      },
+      {
+        "title": "Nulla Desiderata",
+        "creator": "The Dead Sea",
+        "source": "https://archive.org/details/LostChildren051",
+        "url": "https://archive.org/download/LostChildren051/01_-_The_Dead_Sea_-_Nulla_Desiderata.mp3",
+        "duration": 169.91
+      },
+      {
+        "title": "02 - Monochromatic - Dip In Sweat-",
+        "creator": "MonoChromatic",
+        "source": "https://archive.org/details/WkBw0034",
+        "url": "https://archive.org/download/WkBw0034/02-Monochromatic-DipInSweat-.mp3",
+        "duration": 229.07
+      },
+      {
+        "title": "902. Joan Silver Pin - Tango Argentino",
+        "creator": "Joan Silver Pin",
+        "source": "https://archive.org/details/ca200_cjazz",
+        "url": "https://archive.org/download/ca200_cjazz/902_Joan_Silver_Pin__Tango_Argentino.mp3",
+        "duration": 177.35
+      },
+      {
+        "title": "Don't Say Goodbye",
+        "creator": "Candlegravity",
+        "source": "https://archive.org/details/Vkrsnl037CandlegravityAMomentForMyself",
+        "url": "https://archive.org/download/Vkrsnl037CandlegravityAMomentForMyself/Candlegravity-AMomentForMyself-05-DontSayGoodbye.mp3",
+        "duration": 329.0
+      },
+      {
+        "title": "Sketch No.3",
+        "creator": "Emil Davydov",
+        "source": "https://archive.org/details/pcr089EmilDavydov-Sketches",
+        "url": "https://archive.org/download/pcr089EmilDavydov-Sketches/pcr089_03_emil_davydov_sketch_no3.mp3",
+        "duration": 187.32
+      },
+      {
+        "title": "104.L.A.M.P._Procedure238",
+        "creator": "L.A.M.P",
+        "source": "https://archive.org/details/ca015_va_cs",
+        "url": "https://archive.org/download/ca015_va_cs/104.L.A.M.P._Procedure238.mp3",
+        "duration": 302.67
+      },
+      {
+        "title": "402.Kuxaan_Sum_Blizzarine_Sundry",
+        "creator": "Kuxaan-sum",
+        "source": "https://archive.org/details/ca015_va_cs",
+        "url": "https://archive.org/download/ca015_va_cs/402.Kuxaan_Sum_Blizzarine_Sundry.mp3",
+        "duration": 495.24
+      }
+    ]
+  },
+  {
+    "id": "1930s_jazz",
+    "name": "CH 03 \u2014 1930s Jazz & Swing",
+    "category": "Archival & Underground Music",
+    "totalDuration": 5202.7,
+    "tracks": [
+      {
+        "title": "I Ain't Got Nobody",
+        "creator": "\"Fats\" Waller;Graham;Williams",
+        "source": "https://archive.org/details/78_i-aint-got-nobody_fats-waller-graham-williams_gbia0100475b",
+        "url": "https://archive.org/download/78_i-aint-got-nobody_fats-waller-graham-williams_gbia0100475b/I%20Ain%27t%20Got%20Nobody%20-%20%22Fats%22%20Waller%20-%20Graham.mp3",
+        "duration": 196.0
+      },
+      {
+        "title": "The Rabbit's Jump",
+        "creator": "Johnny Hodges Orchestra",
+        "source": "https://archive.org/details/JohnnyHodgesOrchestra-TheRabbitsJump",
+        "url": "https://archive.org/download/JohnnyHodgesOrchestra-TheRabbitsJump/Johnny_Hodges_Orchestra-The_Rabbits_Jump-1939.mp3",
+        "duration": 161.0
+      },
+      {
+        "title": "Billie HOLIDAY Philips 429 117 BE Side B - Foolin' myself",
+        "creator": "Billie HOLIDAY - vocals, Teddy WILSON and his Orchestra",
+        "source": "https://archive.org/details/billie-holiday-philips-429-117-be",
+        "url": "https://archive.org/download/billie-holiday-philips-429-117-be/03%20-%20Billie%20HOLIDAY%20Philips%20429%20117%20BE%20Side%20B%20-%20Foolin%27%20myself.mp3",
+        "duration": 182.73
+      },
+      {
+        "title": "Go Harlem",
+        "creator": "Chick Webb Orchestra",
+        "source": "https://archive.org/details/ChickWebbOrchestra-GoHarlem",
+        "url": "https://archive.org/download/ChickWebbOrchestra-GoHarlem/Chick_Webb_Orchestra-Go_Harlem-1936.mp3",
+        "duration": 144.0
+      },
+      {
+        "title": "Bud Freeman Trio-Exactly Like You-1938",
+        "creator": "Bud Freeman Trio",
+        "source": "https://archive.org/details/BudFreemanTrio-ExactlyLikeYou",
+        "url": "https://archive.org/download/BudFreemanTrio-ExactlyLikeYou/Bud_Freeman_Trio-Exactly_Like_You-1938.mp3",
+        "duration": 171.0
+      },
+      {
+        "title": "Jolly Coburn Orchestra-Organ Grinders Swing-1936",
+        "creator": "Jolly Coburn Orchestra",
+        "source": "https://archive.org/details/JollyCoburnOrchestra-OrganGrindersSwing",
+        "url": "https://archive.org/download/JollyCoburnOrchestra-OrganGrindersSwing/Jolly_Coburn_Orchestra-Organ_Grinders_Swing-1936.mp3",
+        "duration": 173.0
+      },
+      {
+        "title": "Andy Iona and His Islanders-Minnehaha-1934",
+        "creator": "Andy Iona and His Islanders",
+        "source": "https://archive.org/details/AndyIonaAndHisIslanders-TwoSidesOfHawaiianSwing",
+        "url": "https://archive.org/download/AndyIonaAndHisIslanders-TwoSidesOfHawaiianSwing/Andy_Iona_and_His_Islanders-Minnehaha-1934.mp3",
+        "duration": 184.0
+      },
+      {
+        "title": "Prelude in c sharp minor (Rachmaninoff)",
+        "creator": "Duke Ellington a.h. Orch.",
+        "source": "https://archive.org/details/05-duke-ellington-cotton-club-1938-vol-2-musidisc-ja-5169_202106",
+        "url": "https://archive.org/download/05-duke-ellington-cotton-club-1938-vol-2-musidisc-ja-5169_202106/02-Duke%20Ellington%20-%20Cotton%20Club%201938%20vol%202%20-%20Musidisc%20JA%205169.mp3",
+        "duration": 181.0
+      },
+      {
+        "title": "Swing Mr. Charlie",
+        "creator": "Judy Garland",
+        "source": "https://archive.org/details/judy-garland-swing-mr.-charlie",
+        "url": "https://archive.org/download/judy-garland-swing-mr.-charlie/Judy%20Garland%20-%20Swing%20Mr.%20Charlie.mp3",
+        "duration": 186.28
+      },
+      {
+        "title": "\"Fat Stuff\" Serenade",
+        "creator": "Rex Stewart and his Orchestra",
+        "source": "https://archive.org/details/RexStewartAndHisOrchestra-TwoSwingSidesFrom1939",
+        "url": "https://archive.org/download/RexStewartAndHisOrchestra-TwoSwingSidesFrom1939/Rex_Stewart_and_his_Orchestra-Fat_Stuff_Serenade-1939.mp3",
+        "duration": 160.0
+      },
+      {
+        "title": "Lionel Hampton EJB 1000-1 - Side B - Confessin'",
+        "creator": "Lionel HAMPTON",
+        "source": "https://archive.org/details/lionel-hampton-ejb-1000-1",
+        "url": "https://archive.org/download/lionel-hampton-ejb-1000-1/04%20-%20Lionel%20Hampton%20EJB%201000-1%20-%20Side%20B%20-%20Confessin%27.mp3",
+        "duration": 209.74
+      },
+      {
+        "title": "Big John's special",
+        "creator": "Chick Webb a.h. Orch.",
+        "source": "https://archive.org/details/07-chick-webb-a-h-orch-1936-musidisc-ja-5199_20210626_0642",
+        "url": "https://archive.org/download/07-chick-webb-a-h-orch-1936-musidisc-ja-5199_20210626_0642/07%20Chick%20Webb%20a%20h%20Orch%20-%201936%20Musidisc%20JA%205199.mp3",
+        "duration": 216.76
+      },
+      {
+        "title": "The Dipsy Doodle",
+        "creator": "Chick Webb Orchestra",
+        "source": "https://archive.org/details/ChickWebbOrchestra-SpinninTheWebb",
+        "url": "https://archive.org/download/ChickWebbOrchestra-SpinninTheWebb/Chick_Webb_Orchestra-Spinnin_The_Webb-1938.mp3",
+        "duration": 187.0
+      },
+      {
+        "title": "Ich Bin die Fesche Lola",
+        "creator": "Marlene Dietrich;Fr. Hollander u. seine Jazz-Symphoniker;Hollander",
+        "source": "https://archive.org/details/78_ich-bin-die-fesche-lola_marlene-dietrich-fr-hollander-u-seine-jazz-symphoniker-ho_gbia0047768a",
+        "url": "https://archive.org/download/78_ich-bin-die-fesche-lola_marlene-dietrich-fr-hollander-u-seine-jazz-symphoniker-ho_gbia0047768a/Ich%20Bin%20die%20Fesche%20Lola%20-%20Marlene%20Dietrich.mp3",
+        "duration": 161.0
+      },
+      {
+        "title": "Billie HOLIDAY - Don't explain - AFE B1050 - LP 1 - Side A - Lover, come back to me (30.VI.1937)",
+        "creator": "Billie HOLIDAY - Vocals",
+        "source": "https://archive.org/details/billie-holiday-dont-explain-afe-b-1050-lp-1-side-a",
+        "url": "https://archive.org/download/billie-holiday-dont-explain-afe-b-1050-lp-1-side-a/03%20-%20Billie%20HOLIDAY%20-%20Don%27t%20explain%20-%20AFE%20B1050%20-%20LP%201%20-%20Side%20A%20-%20Lover%2C%20come%20back%20to%20me%20%2830.VI.1937%29.mp3",
+        "duration": 142.0
+      },
+      {
+        "title": "Savoy Hotel Orpheans - When We're Alone - vocal Al Bowlley - E Columbia CB 459 3.5 mil ET flat F EQ",
+        "creator": "Unknown",
+        "source": "https://archive.org/details/jack-harris-and-his-orchestra-bei-mir-bist-du-schoen-vocal-sam-browne-hmv-bd-532",
+        "url": "https://archive.org/download/jack-harris-and-his-orchestra-bei-mir-bist-du-schoen-vocal-sam-browne-hmv-bd-532/Savoy%20Hotel%20Orpheans%20-%20When%20We%27re%20Alone%20%20-%20vocal%20Al%20Bowlley%20-%20E%20Columbia%20CB%20459%20%203.5%20mil%20ET%20flat%20F%20EQ.mp3",
+        "duration": 170.0
+      },
+      {
+        "title": "Lost in meditation",
+        "creator": "Duke Ellington a.n. Orch.",
+        "source": "https://archive.org/details/03-duke-ellington-cotton-club-1938-vol-1-musidisc-ja-5168",
+        "url": "https://archive.org/download/03-duke-ellington-cotton-club-1938-vol-1-musidisc-ja-5168/03-Duke%20Ellington%20-%20Cotton%20Club%201938%20vol%201%20-%20Musidisc%20JA%205168.mp3",
+        "duration": 241.5
+      },
+      {
+        "title": "The Very Thought Of You - Ray Noble - Al Bowlly",
+        "creator": "Ray Noble - Al Bowlly",
+        "source": "https://archive.org/details/TheVeryThoughtOfYouRayNobleAlBowlly",
+        "url": "https://archive.org/download/TheVeryThoughtOfYouRayNobleAlBowlly/The%20Very%20Thought%20Of%20You%20-%20Ray%20Noble%20-%20Al%20Bowlly.mp3",
+        "duration": 211.0
+      },
+      {
+        "title": "Les Brown Orchestra-Gravediggers Holiday-1939",
+        "creator": "Les Brown Orchestra",
+        "source": "https://archive.org/details/LesBrownOrchestraGravediggersHoliday1939",
+        "url": "https://archive.org/download/LesBrownOrchestraGravediggersHoliday1939/Les_Brown_Orchestra-Gravediggers_Holiday-1939.mp3",
+        "duration": 187.0
+      },
+      {
+        "title": "tmp",
+        "creator": "Jan Savitt and his Top Hatters",
+        "source": "https://archive.org/details/JanSavittAndHisTopHatters-SugarFootStomp",
+        "url": "https://archive.org/download/JanSavittAndHisTopHatters-SugarFootStomp/Jan_Savitt_and_his_Top_Hatters-Sugar_Foot_Stomp-1938.mp3",
+        "duration": 164.0
+      },
+      {
+        "title": "tmp",
+        "creator": "Johnny Hodges Orchestra",
+        "source": "https://archive.org/details/JohnnyHodgesOrchestra-SwinginOnTheCampus",
+        "url": "https://archive.org/download/JohnnyHodgesOrchestra-SwinginOnTheCampus/Johnny_Hodges_Orchestra-Swingin_On_The_Campus-1939.mp3",
+        "duration": 163.0
+      },
+      {
+        "title": "Van Alexander Orchestra-The Jumpin Jive-1939",
+        "creator": "Van Alexander Orchestra",
+        "source": "https://archive.org/details/VanAlexanderOrchestraTheJumpinJive1939",
+        "url": "https://archive.org/download/VanAlexanderOrchestraTheJumpinJive1939/Van_Alexander_Orchestra-The_Jumpin_Jive-1939.mp3",
+        "duration": 143.0
+      },
+      {
+        "title": "Larry Brennan & The Winter Gardens Dance Band - By The Old Wishing Well - Regal Zonophone G 22162 F EQ",
+        "creator": "Unknown",
+        "source": "https://archive.org/details/lew-stone-his-band-my-old-dog-regal-zonophone-g-22423-f-eq",
+        "url": "https://archive.org/download/lew-stone-his-band-my-old-dog-regal-zonophone-g-22423-f-eq/Larry%20Brennan%20%26%20The%20Winter%20Gardens%20Dance%20Band%20-%20By%20The%20Old%20Wishing%20Well%20-%20Regal%20Zonophone%20G%2022162%20F%20EQ.mp3",
+        "duration": 193.0
+      },
+      {
+        "title": "Coon Sanders Orchestra - Round My Heart - Victor 22972 F EQ",
+        "creator": "Unknown",
+        "source": "https://archive.org/details/george-hall-and-his-hotel-taft-orchestra-my-very-good-friends-the-milkman-vocal-",
+        "url": "https://archive.org/download/george-hall-and-his-hotel-taft-orchestra-my-very-good-friends-the-milkman-vocal-/Coon%20Sanders%20Orchestra%20-%20Round%20My%20Heart%20-%20Victor%2022972%20F%20EQ.mp3",
+        "duration": 157.0
+      },
+      {
+        "title": "Mama stayed out all night",
+        "creator": "Clarence Williams a.h. Washboard Band",
+        "source": "https://archive.org/details/01-clarence-williams-a-h-washboard-band-vol-1-cjm-14_202106",
+        "url": "https://archive.org/download/01-clarence-williams-a-h-washboard-band-vol-1-cjm-14_202106/03-Clarence%20Williams%20a%20h%20Washboard%20Band%20vol%201%20CJM%2014.mp3",
+        "duration": 166.4
+      },
+      {
+        "title": "Red Norvo Swing Octet-Blues In E Flat-1935",
+        "creator": "Red Norvo Swing Octet",
+        "source": "https://archive.org/details/RedNorvoSwingOctet-BluesInEFlat",
+        "url": "https://archive.org/download/RedNorvoSwingOctet-BluesInEFlat/Red_Norvo_Swing_Octet-Blues_In_E_Flat-1935.mp3",
+        "duration": 180.0
+      },
+      {
+        "title": "You don't know what you're doin'",
+        "creator": "Gus Arnheim a.h. Orch.",
+        "source": "https://archive.org/details/12-gus-arnheim-cocoanut-grove-la-1932-sunbeam-hb-304",
+        "url": "https://archive.org/download/12-gus-arnheim-cocoanut-grove-la-1932-sunbeam-hb-304/05-Gus%20Arnheim%20Cocoanut%20Grove%20LA%201932%20Sunbeam%20HB-304.mp3",
+        "duration": 190.22
+      },
+      {
+        "title": "Alexander Ragtime Band",
+        "creator": "Glen Gray and the Casa Loma Orch.",
+        "source": "https://archive.org/details/05-glen-gray-casa-loma-orch-1931-jazum-32_202108",
+        "url": "https://archive.org/download/05-glen-gray-casa-loma-orch-1931-jazum-32_202108/05-Glen%20Gray%20Casa%20Loma%20Orch%201931%20Jazum%2032.mp3",
+        "duration": 197.07
+      },
+      {
+        "title": "Josephine Baker - Paris",
+        "creator": "BERTUS",
+        "source": "https://archive.org/details/josephinebakerparis",
+        "url": "https://archive.org/download/josephinebakerparis/Josephine%20Baker%20-%20Paris.mp3",
+        "duration": 184.0
+      }
+    ]
+  }
+]

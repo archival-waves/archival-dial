@@ -1,0 +1,18 @@
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# macOS / OS metadata
+.DS_Store
+Thumbs.db
+
+# Local environment & secrets
+.env
+.env.*
+
+# Local UI design reference mockups
+/*.jpeg
+
