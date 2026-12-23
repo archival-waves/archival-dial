@@ -1,30 +1,242 @@
 const player = document.getElementById("player");
-const powerBtn = document.getElementById("power-btn");
+const playStopBtn = document.getElementById("play-stop-btn");
+const playStopIcon = document.getElementById("play-stop-icon");
+const playStopLabel = document.getElementById("play-stop-label");
+const muteBtn = document.getElementById("mute-btn");
+const volumeBox = document.getElementById("volume-box");
+const volumeSlider = document.getElementById("volume-slider");
+const volumeReadout = document.getElementById("volume-readout");
+const volSegments = Array.from(document.querySelectorAll("#vol-segments .vol-seg"));
+
+const themeBtn = document.getElementById("theme-btn");
+const themeCurrentLabel = document.getElementById("theme-current-label");
+const themeMenu = document.getElementById("theme-menu");
+const themeRadios = Array.from(document.querySelectorAll('input[name="theme-mode"]'));
+
 const categoryBar = document.getElementById("category-bar");
-const channelList = document.getElementById("channel-list");
-const nowPlaying = document.getElementById("now-playing");
-const srAnnouncer = document.getElementById("sr-announcer");
+const channelGroups = document.getElementById("channel-groups");
+
+const guideStationTitle = document.getElementById("guide-station-title");
+const guideStationPromo = document.getElementById("guide-station-promo");
+const playbackStateLabel = document.getElementById("playback-state-label");
+const activeTrackTitle = document.getElementById("active-track-title");
+const activeTrackMeta = document.getElementById("active-track-meta");
+const upNextDetails = document.getElementById("up-next-details");
 const scheduleList = document.getElementById("schedule-list");
+const srAnnouncer = document.getElementById("sr-announcer");
+
+const STORAGE_KEYS = {
+    theme: "archiveDial.theme",
+    volume: "archiveDial.volume",
+    muted: "archiveDial.muted",
+};
+
+const MAX_RETRIES = 3;
+const MIN_REMAINING_PLAY_SEC = 0.5;
+const MIN_GAIN_FLOOR = 0.0001;
+const UP_NEXT_MAX_ROWS = 6;
+const BASE_STATIC_GAIN = 0.08;
+const BRIDGE_STATIC_GAIN = 0.035;
 
 let channels = [];
 let currentChannel = null;
 let activeTrackIndex = -1;
-let activeCategory = "All";
-let isPoweredOn = false;
+let displayedGuideTrackIndex = -1;
+let activeBandFilter = "All";
+let isPlaying = false;
+let isTuningOrBridging = false;
 let clockOffsetMs = 0;
 let consecutiveErrors = 0;
+
+let volumePercent = 80;
+let isMuted = false;
+let themePreference = "dark";
 
 let tuneAbortController = null;
 let staticStopTimerId = null;
 let retryTimerId = null;
 let gapBridgeTimerId = null;
 let announceTimerId = null;
+let liveTickerId = null;
+let userToggledUpNext = false;
 
-const MAX_RETRIES = 3;
-const MIN_REMAINING_PLAY_SEC = 0.5;
-const MIN_GAIN_FLOOR = 0.0001;
+const cardRefsById = new Map();
 
-// --- Security & Normalization Helpers ---
+// --- Local Storage Helpers ---
+
+function readStorage(key) {
+    try {
+        return window.localStorage.getItem(key);
+    } catch {
+        return null;
+    }
+}
+
+function writeStorage(key, value) {
+    try {
+        window.localStorage.setItem(key, value);
+    } catch {
+        // Ignore private-browsing quota restrictions
+    }
+}
+
+// --- Theme Management (Dark / Light / System) ---
+
+const systemLightQuery = window.matchMedia("(prefers-color-scheme: light)");
+
+function formatThemeLabel(mode) {
+    if (mode === "light") return "Light";
+    if (mode === "system") return "System";
+    return "Dark";
+}
+
+function resolveEffectiveTheme(mode) {
+    if (mode === "system") {
+        return systemLightQuery.matches ? "light" : "dark";
+    }
+    return mode === "light" ? "light" : "dark";
+}
+
+function applyTheme(mode, persist = true) {
+    const normalized = mode === "light" || mode === "system" ? mode : "dark";
+    themePreference = normalized;
+
+    const effective = resolveEffectiveTheme(normalized);
+    document.documentElement.dataset.theme = effective;
+    themeCurrentLabel.textContent = formatThemeLabel(normalized);
+
+    themeRadios.forEach(radio => {
+        radio.checked = radio.value === normalized;
+    });
+
+    if (persist) {
+        writeStorage(STORAGE_KEYS.theme, normalized);
+    }
+}
+
+function initTheme() {
+    const saved = readStorage(STORAGE_KEYS.theme);
+    applyTheme(saved || "dark", false);
+
+    systemLightQuery.addEventListener("change", () => {
+        if (themePreference === "system") {
+            applyTheme("system", false);
+        }
+    });
+
+    themeRadios.forEach(radio => {
+        radio.addEventListener("change", () => {
+            if (radio.checked) {
+                applyTheme(radio.value, true);
+            }
+        });
+        radio.addEventListener("click", e => {
+            // Close popover cleanly on pointer click while preserving arrow-key browsing
+            if (e.detail > 0 && typeof themeMenu.hidePopover === "function") {
+                try {
+                    themeMenu.hidePopover();
+                } catch {
+                    // Already closed
+                }
+            }
+        });
+    });
+
+    // Fallback for browsers without native Popover API
+    if (typeof HTMLElement.prototype.showPopover !== "function") {
+        themeMenu.hidden = true;
+        themeBtn.addEventListener("click", () => {
+            themeMenu.hidden = !themeMenu.hidden;
+        });
+    }
+}
+
+// --- Volume & Mute Management ---
+
+function applyVolumeState(persist = true) {
+    const clamped = Math.max(0, Math.min(100, Math.round(volumePercent / 5) * 5));
+    volumePercent = clamped;
+    volumeSlider.value = String(clamped);
+    volumeReadout.textContent = `${clamped}%`;
+
+    const filledCount = Math.round(clamped / 10);
+    volSegments.forEach((seg, idx) => {
+        seg.dataset.filled = idx < filledCount ? "true" : "false";
+    });
+
+    muteBtn.setAttribute("aria-pressed", String(isMuted));
+    if (isMuted) {
+        volumeBox.dataset.muted = "true";
+    } else {
+        delete volumeBox.dataset.muted;
+    }
+
+    player.muted = isMuted;
+    player.volume = isMuted ? 0 : clamped / 100;
+    syncActiveStaticGain();
+
+    if (persist) {
+        writeStorage(STORAGE_KEYS.volume, String(clamped));
+        writeStorage(STORAGE_KEYS.muted, String(isMuted));
+    }
+}
+
+function initVolumeControls() {
+    const savedVol = Number(readStorage(STORAGE_KEYS.volume));
+    if (Number.isFinite(savedVol) && savedVol >= 0 && savedVol <= 100) {
+        volumePercent = savedVol;
+    }
+    isMuted = readStorage(STORAGE_KEYS.muted) === "true";
+    applyVolumeState(false);
+
+    volumeSlider.addEventListener("input", () => {
+        const nextVol = Number(volumeSlider.value);
+        if (Number.isFinite(nextVol)) {
+            volumePercent = nextVol;
+            if (volumePercent > 0 && isMuted) {
+                isMuted = false;
+            }
+            applyVolumeState(true);
+        }
+    });
+
+    muteBtn.addEventListener("click", () => {
+        isMuted = !isMuted;
+        if (!isMuted && volumePercent === 0) {
+            volumePercent = 20;
+        }
+        applyVolumeState(true);
+        notifyScreenReader(isMuted ? "Audio muted" : `Audio unmuted, volume ${volumePercent}%`, 80);
+    });
+}
+
+// --- Responsive Up Next Drawer Sync ---
+
+const mobileLayoutQuery = window.matchMedia("(max-width: 899px)");
+
+function syncResponsiveUpNext() {
+    if (userToggledUpNext) return;
+    upNextDetails.open = !mobileLayoutQuery.matches;
+}
+
+function initResponsiveDrawer() {
+    syncResponsiveUpNext();
+    upNextDetails.addEventListener("toggle", () => {
+        // Track manual user interaction only after initial layout sync
+    });
+    upNextDetails.querySelector("summary")?.addEventListener("click", () => {
+        userToggledUpNext = true;
+    });
+    mobileLayoutQuery.addEventListener("change", () => {
+        if (!mobileLayoutQuery.matches) {
+            upNextDetails.open = true;
+        } else if (!userToggledUpNext) {
+            upNextDetails.open = false;
+        }
+    });
+}
+
+// --- Security & Manifest Normalization ---
 
 function isSafeArchiveUrl(rawUrl) {
     if (typeof rawUrl !== "string" || !rawUrl) return false;
@@ -39,15 +251,42 @@ function isSafeArchiveUrl(rawUrl) {
     }
 }
 
+function extractIdentifierFromSource(sourceUrl) {
+    if (!isSafeArchiveUrl(sourceUrl)) return "";
+    try {
+        const parts = new URL(sourceUrl).pathname.split("/").filter(Boolean);
+        const detailsIdx = parts.indexOf("details");
+        return detailsIdx >= 0 && parts[detailsIdx + 1]
+            ? decodeURIComponent(parts[detailsIdx + 1])
+            : "";
+    } catch {
+        return "";
+    }
+}
+
+function stripLeadingChannelCode(name) {
+    return name.replace(/^CH\s+\d+\s*[—–-]\s*/i, "").trim();
+}
+
 function normalizeManifest(rawChannels) {
     if (!Array.isArray(rawChannels)) return [];
 
     const normalized = [];
-    for (const rawCh of rawChannels) {
+    for (let idx = 0; idx < rawChannels.length; idx++) {
+        const rawCh = rawChannels[idx];
         if (!rawCh || typeof rawCh !== "object") continue;
+
         const id = String(rawCh.id || "").trim();
-        const name = String(rawCh.name || "").trim();
-        if (!id || !name || !Array.isArray(rawCh.tracks)) continue;
+        const rawName = String(rawCh.name || "").trim();
+        if (!id || !rawName || !Array.isArray(rawCh.tracks)) continue;
+
+        const code = String(rawCh.code || `CH ${String(idx + 1).padStart(2, "0")}`).trim();
+        const name = stripLeadingChannelCode(rawName) || rawName;
+        const category = String(rawCh.category || "General").trim() || "General";
+        const shortCategory = String(rawCh.shortCategory || category).trim() || category;
+        const tagline = String(rawCh.tagline || "").trim();
+        const description = String(rawCh.description || tagline || "").trim();
+        const playbackMode = rawCh.playbackMode === "sequential" ? "sequential" : "shuffled";
 
         const validTracks = rawCh.tracks
             .filter(t => (
@@ -57,21 +296,31 @@ function normalizeManifest(rawChannels) {
                 Number(t.duration) > 0 &&
                 isSafeArchiveUrl(t.url)
             ))
-            .map(t => ({
-                title: String(t.title || "Untitled").trim() || "Untitled",
-                creator: String(t.creator || "Unknown").trim() || "Unknown",
-                url: t.url,
-                source: isSafeArchiveUrl(t.source) ? t.source : "",
-                duration: Number(t.duration),
-            }));
+            .map(t => {
+                const source = isSafeArchiveUrl(t.source) ? t.source : "";
+                const identifier = String(t.identifier || "").trim() || extractIdentifierFromSource(source);
+                return {
+                    title: String(t.title || "Untitled").trim() || "Untitled",
+                    creator: String(t.creator || "Unknown").trim() || "Unknown",
+                    identifier,
+                    url: t.url,
+                    source,
+                    duration: Number(t.duration),
+                };
+            });
 
         const totalDuration = validTracks.reduce((sum, t) => sum + t.duration, 0);
         if (!validTracks.length || totalDuration <= 0) continue;
 
         normalized.push({
             id,
+            code,
             name,
-            category: String(rawCh.category || "General").trim() || "General",
+            category,
+            shortCategory,
+            tagline,
+            description,
+            playbackMode,
             totalDuration,
             tracks: validTracks,
         });
@@ -79,22 +328,30 @@ function normalizeManifest(rawChannels) {
     return normalized;
 }
 
-// --- Screen-Reader Polite Announcements ---
+// --- Screen-Reader Announcements (ariaNotify + Progressive Fallback) ---
 
-function announcePolite(message, delayMs = 200) {
-    if (!srAnnouncer) return;
+function notifyScreenReader(message, delayMs = 200) {
+    if (!message) return;
     if (announceTimerId !== null) {
         clearTimeout(announceTimerId);
     }
     announceTimerId = setTimeout(() => {
         announceTimerId = null;
-        srAnnouncer.textContent = message;
+        if (typeof document.ariaNotify === "function") {
+            try {
+                document.ariaNotify(message, { priority: "normal" });
+                return;
+            } catch {
+                // Fall back to aria-live region below
+            }
+        }
+        if (srAnnouncer) {
+            srAnnouncer.textContent = "";
+            window.requestAnimationFrame(() => {
+                srAnnouncer.textContent = message;
+            });
+        }
     }, delayMs);
-}
-
-function setStatusMessage(message, announceDelayMs = 200) {
-    nowPlaying.replaceChildren(document.createTextNode(message));
-    announcePolite(message, announceDelayMs);
 }
 
 // --- Web Audio API Tuning Static ---
@@ -103,12 +360,19 @@ let audioCtx = null;
 let noiseBuffer = null;
 let activeStatic = null;
 
+function effectiveStaticGain(baseGain) {
+    if (isMuted || volumePercent <= 0) {
+        return MIN_GAIN_FLOOR;
+    }
+    return Math.max(baseGain * (volumePercent / 100), MIN_GAIN_FLOOR);
+}
+
 function initAudioContext() {
     if (!audioCtx) {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
         audioCtx = new AudioContextClass();
 
-        // Generate a 2-second loopable white-noise buffer once
         const bufferSize = audioCtx.sampleRate * 2;
         noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const data = noiseBuffer.getChannelData(0);
@@ -117,34 +381,43 @@ function initAudioContext() {
         }
     }
     if (audioCtx.state === "suspended") {
-        audioCtx.resume();
+        audioCtx.resume().catch(() => {});
     }
 }
 
-function startStatic(volume = 0.08) {
+function startStatic(baseGain = BASE_STATIC_GAIN) {
     initAudioContext();
-    stopStatic(0.02); // Clean up any existing burst
+    if (!audioCtx || !noiseBuffer) return;
+    stopStatic(0.02);
 
-    const safeVolume = Math.max(Number(volume) || 0, MIN_GAIN_FLOOR);
+    const targetGain = effectiveStaticGain(baseGain);
 
     const source = audioCtx.createBufferSource();
     source.buffer = noiseBuffer;
     source.loop = true;
 
-    // Bandpass filter shapes raw white noise into radio-band static
     const filter = audioCtx.createBiquadFilter();
     filter.type = "bandpass";
-    filter.frequency.value = 1400; // Center frequency (Hz)
+    filter.frequency.value = 1400;
     filter.Q.value = 0.7;
 
     const gain = audioCtx.createGain();
     gain.gain.setValueAtTime(MIN_GAIN_FLOOR, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(safeVolume, audioCtx.currentTime + 0.05);
+    gain.gain.exponentialRampToValueAtTime(targetGain, audioCtx.currentTime + 0.05);
 
     source.connect(filter).connect(gain).connect(audioCtx.destination);
     source.start();
 
-    activeStatic = { source, gain };
+    activeStatic = { source, gain, baseGain };
+}
+
+function syncActiveStaticGain() {
+    if (!activeStatic || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const targetGain = effectiveStaticGain(activeStatic.baseGain);
+    activeStatic.gain.gain.cancelScheduledValues(now);
+    activeStatic.gain.gain.setValueAtTime(Math.max(activeStatic.gain.gain.value, MIN_GAIN_FLOOR), now);
+    activeStatic.gain.gain.exponentialRampToValueAtTime(targetGain, now + 0.04);
 }
 
 function stopStatic(fadeSec = 0.15) {
@@ -156,49 +429,15 @@ function stopStatic(fadeSec = 0.15) {
     gain.gain.cancelScheduledValues(now);
     gain.gain.setValueAtTime(Math.max(gain.gain.value, MIN_GAIN_FLOOR), now);
     gain.gain.exponentialRampToValueAtTime(MIN_GAIN_FLOOR, now + fadeSec);
-    source.stop(now + fadeSec + 0.02);
-}
-
-// --- Playback Lifecycle & Sync Helpers ---
-
-function cancelPendingPlaybackWork() {
-    if (tuneAbortController) {
-        tuneAbortController.abort();
-        tuneAbortController = null;
-    }
-    if (staticStopTimerId !== null) {
-        clearTimeout(staticStopTimerId);
-        staticStopTimerId = null;
-    }
-    if (retryTimerId !== null) {
-        clearTimeout(retryTimerId);
-        retryTimerId = null;
-    }
-    if (gapBridgeTimerId !== null) {
-        clearTimeout(gapBridgeTimerId);
-        gapBridgeTimerId = null;
+    try {
+        source.stop(now + fadeSec + 0.02);
+    } catch {
+        // Ignore already-stopped nodes
     }
 }
 
-function clearMediaElement() {
-    player.pause();
-    if (player.hasAttribute("src")) {
-        player.removeAttribute("src");
-        player.load();
-    }
-}
+// --- Formatting Helpers ---
 
-function stopPlayback(statusMessage = null) {
-    cancelPendingPlaybackWork();
-    activeTrackIndex = -1;
-    stopStatic(0.05);
-    clearMediaElement();
-    if (statusMessage !== null) {
-        setStatusMessage(statusMessage);
-    }
-}
-
-// Deterministic sync using server-adjusted time
 function getSyncState(channel) {
     const nowMs = Date.now() + clockOffsetMs;
     if (!channel || !channel.tracks.length || !(channel.totalDuration > 0)) {
@@ -217,18 +456,38 @@ function getSyncState(channel) {
     return { index: 0, track: channel.tracks[0], offset: 0, nowMs };
 }
 
-function formatClock(ms) {
-    return new Date(ms).toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-    });
+function formatClock24(ms) {
+    const d = new Date(ms);
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mm = String(d.getMinutes()).padStart(2, "0");
+    const ss = String(d.getSeconds()).padStart(2, "0");
+    return `${hh}:${mm}:${ss}`;
+}
+
+function formatDuration(sec) {
+    const total = Math.max(0, Math.floor(Number(sec) || 0));
+    const hours = Math.floor(total / 3600);
+    const mins = Math.floor((total % 3600) / 60);
+    const secs = total % 60;
+
+    if (hours > 0) {
+        return `${hours}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
 
 function formatTrackLabel(track) {
     return track.creator && track.creator !== "Unknown"
         ? `${track.title} — ${track.creator}`
         : track.title;
+}
+
+function formatQuotedPromo(description) {
+    if (!description) return "";
+    if (description.startsWith('"') && description.endsWith('"')) {
+        return description;
+    }
+    return `"${description}"`;
 }
 
 function createSourceLink(track) {
@@ -246,33 +505,74 @@ function createSourceLink(track) {
     return link;
 }
 
-function renderNowPlayingTrack(channel, statusLabel, track, announceDelayMs = 200) {
-    const fullText = `[${channel.name}] ${statusLabel}: ${formatTrackLabel(track)}`;
-    const textEl = document.createElement("span");
-    textEl.textContent = fullText;
+// --- Transport Button UI ---
 
-    const nodes = [textEl];
-    const sourceLink = createSourceLink(track);
-    if (sourceLink) {
-        nodes.push(sourceLink);
+function updateTransportButton() {
+    if (isPlaying) {
+        playStopBtn.dataset.playing = "true";
+        playStopIcon.textContent = "\u25A0";
+        playStopLabel.textContent = "Stop";
+    } else {
+        delete playStopBtn.dataset.playing;
+        playStopIcon.textContent = "\u25B6";
+        playStopLabel.textContent = "Play";
     }
-
-    nowPlaying.replaceChildren(...nodes);
-    announcePolite(fullText, announceDelayMs);
 }
 
-// Calculate and render the next 3 tracks with exact local start times
+// --- Program Guide & Schedule Rendering ---
+
+function renderStationBanner(channel) {
+    if (!channel) return;
+    guideStationTitle.textContent = `${channel.code} — ${channel.name}`;
+    guideStationPromo.textContent = formatQuotedPromo(channel.description);
+}
+
+function renderActiveTrackDetails(track) {
+    if (!track) {
+        activeTrackTitle.textContent = "Schedule unavailable.";
+        activeTrackMeta.replaceChildren();
+        return;
+    }
+
+    activeTrackTitle.textContent = formatTrackLabel(track);
+
+    const metaNodes = [];
+    const idSpan = document.createElement("span");
+    idSpan.className = "active-track-id";
+    idSpan.textContent = track.identifier ? `ID: ${track.identifier}` : "Internet Archive Audio";
+    metaNodes.push(idSpan);
+
+    const sourceLink = createSourceLink(track);
+    if (sourceLink) {
+        metaNodes.push(sourceLink);
+    }
+
+    activeTrackMeta.replaceChildren(...metaNodes);
+}
+
+function setProgramGuideState(channel, stateLabelText, track, announceText = null, announceDelayMs = 200) {
+    renderStationBanner(channel);
+    playbackStateLabel.textContent = stateLabelText;
+    renderActiveTrackDetails(track);
+
+    if (announceText) {
+        notifyScreenReader(announceText, announceDelayMs);
+    }
+}
+
 function renderSchedule(channel) {
     scheduleList.replaceChildren();
     const sync = getSyncState(channel);
     if (!sync) return;
 
     const { index, track, offset, nowMs } = sync;
-    const count = Math.min(3, channel.tracks.length - 1);
+    displayedGuideTrackIndex = index;
+    const count = Math.min(UP_NEXT_MAX_ROWS, channel.tracks.length - 1);
 
     if (count <= 0) {
         const li = document.createElement("li");
-        li.textContent = "Continuous single-track loop.";
+        li.className = "schedule-empty";
+        li.textContent = "Continuous single-track broadcast loop.";
         scheduleList.appendChild(li);
         return;
     }
@@ -283,14 +583,26 @@ function renderSchedule(channel) {
         const nextTrack = channel.tracks[(index + step) % channel.tracks.length];
         const li = document.createElement("li");
 
+        const idxEl = document.createElement("span");
+        idxEl.className = "sched-idx";
+        idxEl.textContent = String(step).padStart(2, "0");
+
         const timeEl = document.createElement("time");
         timeEl.dateTime = new Date(nextStartMs).toISOString();
-        timeEl.textContent = formatClock(nextStartMs);
+        timeEl.textContent = formatClock24(nextStartMs);
 
-        const titleEl = document.createElement("span");
-        titleEl.textContent = formatTrackLabel(nextTrack);
+        const trackWrap = document.createElement("span");
+        trackWrap.className = "sched-track";
 
-        li.append(timeEl, titleEl);
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = `${formatTrackLabel(nextTrack)} `;
+
+        const durSpan = document.createElement("span");
+        durSpan.className = "sched-dur";
+        durSpan.textContent = `[${formatDuration(nextTrack.duration)}]`;
+
+        trackWrap.append(titleSpan, durSpan);
+        li.append(idxEl, timeEl, trackWrap);
 
         const sourceLink = createSourceLink(nextTrack);
         if (sourceLink) {
@@ -302,55 +614,133 @@ function renderSchedule(channel) {
     }
 }
 
-/**
- * Bridges any short gap when an MP3 finishes decoding slightly earlier than
- * Archive.org's metadata length, preventing 1-second replay/static loops.
- */
+// --- Playback Lifecycle & Sync ---
+
+function cancelPendingPlaybackWork() {
+    if (tuneAbortController) {
+        tuneAbortController.abort();
+        tuneAbortController = null;
+    }
+    if (staticStopTimerId !== null) {
+        clearTimeout(staticStopTimerId);
+        staticStopTimerId = null;
+    }
+    if (retryTimerId !== null) {
+        clearTimeout(retryTimerId);
+        retryTimerId = null;
+    }
+    if (gapBridgeTimerId !== null) {
+        clearTimeout(gapBridgeTimerId);
+        gapBridgeTimerId = null;
+    }
+    isTuningOrBridging = false;
+}
+
+function clearMediaElement() {
+    player.pause();
+    if (player.hasAttribute("src")) {
+        player.removeAttribute("src");
+        player.load();
+    }
+}
+
+function stopPlayback(announceMessage = null) {
+    cancelPendingPlaybackWork();
+    isPlaying = false;
+    activeTrackIndex = -1;
+    stopStatic(0.05);
+    clearMediaElement();
+    updateTransportButton();
+
+    if (currentChannel) {
+        const sync = getSyncState(currentChannel);
+        setProgramGuideState(
+            currentChannel,
+            "On Air Now (Audio Stopped)",
+            sync ? sync.track : null,
+            announceMessage
+        );
+        renderSchedule(currentChannel);
+    } else if (announceMessage) {
+        notifyScreenReader(announceMessage, 150);
+    }
+}
+
+function syncChannelUrlHash(channel) {
+    if (!channel) return;
+    const targetHash = `#${channel.id}`;
+    if (window.location.hash !== targetHash) {
+        window.history.replaceState(null, "", targetHash);
+    }
+}
+
 function bridgeUntilNextTrack(channel, sync) {
     cancelPendingPlaybackWork();
     clearMediaElement();
+    isTuningOrBridging = true;
 
     const remainingSec = Math.max(0, sync.track.duration - sync.offset);
     const waitMs = Math.ceil(remainingSec * 1000) + 60;
     const nextTrack = channel.tracks[(sync.index + 1) % channel.tracks.length];
 
-    startStatic(0.035);
-    setStatusMessage(
-        `[${channel.name}] Standing by for ${formatTrackLabel(nextTrack)}...`,
+    startStatic(BRIDGE_STATIC_GAIN);
+    setProgramGuideState(
+        channel,
+        "Standing By For Next Program...",
+        nextTrack,
+        `${channel.code} ${channel.name}. Standing by for ${formatTrackLabel(nextTrack)}.`,
         300
     );
 
     gapBridgeTimerId = setTimeout(() => {
         gapBridgeTimerId = null;
-        if (isPoweredOn && currentChannel?.id === channel.id) {
+        isTuningOrBridging = false;
+        if (isPlaying && currentChannel?.id === channel.id) {
             tuneTo(channel);
         }
     }, waitMs);
 }
 
-function tuneTo(channel) {
+function tuneTo(channel, { updateHash = true } = {}) {
     cancelPendingPlaybackWork();
     currentChannel = channel;
-    updateButtons();
-    renderSchedule(channel);
-
-    if (!isPoweredOn) {
-        setStatusMessage(`[${channel.name}] Ready — press "Tune In" to listen.`);
-        return;
+    if (updateHash) {
+        syncChannelUrlHash(channel);
     }
+    updateActiveStationCards();
+    renderSchedule(channel);
 
     const initialSync = getSyncState(channel);
     if (!initialSync) {
-        stopPlayback(`[${channel.name}] Schedule unavailable.`);
+        stopPlayback(`${channel.code} ${channel.name} schedule unavailable.`);
+        playbackStateLabel.textContent = "Schedule Unavailable";
         return;
     }
 
-    activeTrackIndex = initialSync.index;
-    // Delay screen-reader announcement slightly so fast loads only announce "Now Playing"
-    renderNowPlayingTrack(channel, "Loading", initialSync.track, 450);
+    if (!isPlaying) {
+        setProgramGuideState(
+            channel,
+            "On Air Now (Audio Stopped)",
+            initialSync.track,
+            `${channel.code} ${channel.name}. On air now: ${formatTrackLabel(initialSync.track)}. Press Play to listen.`,
+            150
+        );
+        return;
+    }
 
-    // Start tuning static while the new stream buffers
-    startStatic();
+    isTuningOrBridging = true;
+    activeTrackIndex = initialSync.index;
+    updateTransportButton();
+
+    setProgramGuideState(
+        channel,
+        "Tuning Stream...",
+        initialSync.track,
+        `${channel.code} ${channel.name}. Tuning stream: ${formatTrackLabel(initialSync.track)}.`,
+        450
+    );
+
+    startStatic(BASE_STATIC_GAIN);
 
     tuneAbortController = new AbortController();
     const { signal } = tuneAbortController;
@@ -361,19 +751,17 @@ function tuneTo(channel) {
     player.addEventListener(
         "loadedmetadata",
         () => {
-            if (signal.aborted || !isPoweredOn || currentChannel?.id !== channel.id) {
+            if (signal.aborted || !isPlaying || currentChannel?.id !== channel.id) {
                 return;
             }
             tuneAbortController = null;
             consecutiveErrors = 0;
 
-            // Recompute wall-clock sync after network/Range buffering completes
             const freshSync = getSyncState(channel);
             if (!freshSync) return;
 
-            // If the schedule crossed into the next track while buffering, retune cleanly
             if (freshSync.index !== initialSync.index) {
-                tuneTo(channel);
+                tuneTo(channel, { updateHash: false });
                 return;
             }
 
@@ -383,7 +771,6 @@ function tuneTo(channel) {
                 mediaDuration > 0 &&
                 freshSync.offset >= mediaDuration - MIN_REMAINING_PLAY_SEC
             ) {
-                // Decoded MP3 is shorter than metadata length at current wall-clock offset
                 bridgeUntilNextTrack(channel, freshSync);
                 return;
             }
@@ -393,28 +780,32 @@ function tuneTo(channel) {
 
             player.play()
                 .then(() => {
-                    if (signal.aborted || !isPoweredOn) return;
-                    // Keep static for ~180ms so fast-cached switches still feel tactile
+                    if (signal.aborted || !isPlaying) return;
+                    isTuningOrBridging = false;
                     staticStopTimerId = setTimeout(() => {
                         staticStopTimerId = null;
                         stopStatic(0.15);
                     }, 180);
-                    renderNowPlayingTrack(channel, "Now Playing", freshSync.track, 120);
+                    setProgramGuideState(
+                        channel,
+                        "Now Playing",
+                        freshSync.track,
+                        `${channel.code} ${channel.name}. Now playing: ${formatTrackLabel(freshSync.track)}.`,
+                        120
+                    );
                 })
                 .catch(err => {
                     if (signal.aborted) return;
-                    stopStatic(0.05);
                     console.warn("Playback blocked:", err);
-                    setStatusMessage("Playback blocked by browser — click Tune In again.");
+                    stopPlayback("Playback blocked by browser — press Play again.");
                 });
         },
         { once: true, signal }
     );
 }
 
-// Re-sync and refresh schedule when a track finishes
 player.addEventListener("ended", () => {
-    if (!currentChannel || !isPoweredOn) return;
+    if (!currentChannel || !isPlaying) return;
 
     const endedIndex = activeTrackIndex;
     const sync = getSyncState(currentChannel);
@@ -431,49 +822,58 @@ player.addEventListener("ended", () => {
         return;
     }
 
-    tuneTo(currentChannel);
+    tuneTo(currentChannel, { updateHash: false });
 });
 
-// Capped backoff on Archive.org stream errors
 player.addEventListener("error", () => {
-    if (!isPoweredOn || !currentChannel || !player.hasAttribute("src")) return;
+    if (!isPlaying || !currentChannel || !player.hasAttribute("src")) return;
 
     cancelPendingPlaybackWork();
     consecutiveErrors += 1;
 
     if (consecutiveErrors > MAX_RETRIES) {
-        stopPlayback(`[${currentChannel.name}] Stream unavailable. Try another channel.`);
+        const failedChannel = currentChannel;
+        stopPlayback(`${failedChannel.code} ${failedChannel.name} stream unavailable. Select another station.`);
+        playbackStateLabel.textContent = "Stream Unavailable — Try Another Station";
         return;
     }
 
     const retryChannel = currentChannel;
     const delayMs = consecutiveErrors * 3000;
-    setStatusMessage(
-        `[${retryChannel.name}] Signal lost — re-acquiring (${consecutiveErrors}/${MAX_RETRIES})...`
+    const sync = getSyncState(retryChannel);
+    isTuningOrBridging = true;
+    startStatic(BRIDGE_STATIC_GAIN);
+
+    setProgramGuideState(
+        retryChannel,
+        `Signal Lost — Re-Acquiring (${consecutiveErrors}/${MAX_RETRIES})...`,
+        sync ? sync.track : null,
+        `${retryChannel.code} signal lost. Re-acquiring attempt ${consecutiveErrors} of ${MAX_RETRIES}.`,
+        200
     );
 
     retryTimerId = setTimeout(() => {
         retryTimerId = null;
-        if (isPoweredOn && currentChannel?.id === retryChannel.id) {
-            tuneTo(retryChannel);
+        if (isPlaying && currentChannel?.id === retryChannel.id) {
+            tuneTo(retryChannel, { updateHash: false });
         }
     }, delayMs);
 });
 
-powerBtn.addEventListener("click", () => {
-    if (!channels.length) return;
+playStopBtn.addEventListener("click", () => {
+    if (!channels.length || !currentChannel) return;
 
-    isPoweredOn = !isPoweredOn;
-    powerBtn.setAttribute("aria-pressed", String(isPoweredOn));
-    powerBtn.textContent = isPoweredOn ? "Power Off (Live)" : "Tune In (Audio Off)";
-
-    if (isPoweredOn && currentChannel) {
-        consecutiveErrors = 0;
-        tuneTo(currentChannel);
+    if (isPlaying) {
+        stopPlayback("Playback stopped.");
     } else {
-        stopPlayback("Radio powered off.");
+        isPlaying = true;
+        consecutiveErrors = 0;
+        updateTransportButton();
+        tuneTo(currentChannel);
     }
 });
+
+// --- Dial Rendering & Multi-Channel Live Preview Updates ---
 
 function setSingleSelectCurrent(btn, isCurrent) {
     if (isCurrent) {
@@ -485,16 +885,25 @@ function setSingleSelectCurrent(btn, isCurrent) {
 
 function renderCategoryBar() {
     categoryBar.replaceChildren();
-    const categories = ["All", ...new Set(channels.map(ch => ch.category))];
+    const shortCategories = [];
+    const seen = new Set();
+    for (const ch of channels) {
+        if (!seen.has(ch.shortCategory)) {
+            seen.add(ch.shortCategory);
+            shortCategories.push(ch.shortCategory);
+        }
+    }
 
-    categories.forEach(cat => {
+    const filters = ["All", ...shortCategories];
+    filters.forEach(filterLabel => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.textContent = cat;
-        setSingleSelectCurrent(btn, cat === activeCategory);
+        btn.className = "bracket-btn";
+        btn.textContent = filterLabel;
+        setSingleSelectCurrent(btn, filterLabel === activeBandFilter);
         btn.addEventListener("click", () => {
-            if (activeCategory === cat) return;
-            activeCategory = cat;
+            if (activeBandFilter === filterLabel) return;
+            activeBandFilter = filterLabel;
             renderCategoryBar();
             renderChannelGroups();
         });
@@ -502,52 +911,216 @@ function renderCategoryBar() {
     });
 }
 
-function renderChannelGroups() {
-    channelList.replaceChildren();
-    const grouped = new Map();
+function createStationCard(channel) {
+    const article = document.createElement("article");
+    article.className = "station-card";
+    article.dataset.id = channel.id;
 
+    const heading = document.createElement("h4");
+    heading.className = "station-heading";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "station-btn";
+    btn.dataset.id = channel.id;
+
+    const codeSpan = document.createElement("span");
+    codeSpan.className = "ch-code";
+    codeSpan.textContent = channel.code;
+
+    btn.append(codeSpan, document.createTextNode(` — ${channel.name}`));
+    btn.addEventListener("click", () => {
+        const alreadyActiveAndPlaying = isPlaying && currentChannel?.id === channel.id && !isTuningOrBridging;
+        if (alreadyActiveAndPlaying) {
+            return;
+        }
+        isPlaying = true;
+        consecutiveErrors = 0;
+        updateTransportButton();
+        tuneTo(channel);
+    });
+    heading.appendChild(btn);
+
+    const tagline = document.createElement("p");
+    tagline.className = "station-tagline";
+    tagline.textContent = channel.tagline;
+
+    const liveRow = document.createElement("div");
+    liveRow.className = "station-live-row";
+
+    const onAirWrap = document.createElement("span");
+    onAirWrap.className = "station-on-air";
+
+    const onAirPrefix = document.createElement("span");
+    onAirPrefix.className = "on-air-prefix";
+    onAirPrefix.textContent = "On Air: ";
+
+    const onAirTrack = document.createElement("span");
+    onAirTrack.className = "on-air-track";
+
+    onAirWrap.append(onAirPrefix, onAirTrack);
+
+    const timeSpan = document.createElement("span");
+    timeSpan.className = "station-time";
+
+    liveRow.append(onAirWrap, timeSpan);
+
+    const progressWrap = document.createElement("div");
+    progressWrap.className = "station-progress";
+    progressWrap.setAttribute("aria-hidden", "true");
+
+    const svgNs = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNs, "svg");
+    svg.setAttribute("class", "station-progress-svg");
+    svg.setAttribute("viewBox", "0 0 1000 3");
+    svg.setAttribute("preserveAspectRatio", "none");
+
+    const rect = document.createElementNS(svgNs, "rect");
+    rect.setAttribute("class", "station-progress-fill");
+    rect.setAttribute("x", "0");
+    rect.setAttribute("y", "0");
+    rect.setAttribute("width", "0");
+    rect.setAttribute("height", "3");
+
+    svg.appendChild(rect);
+    progressWrap.appendChild(svg);
+
+    article.append(heading, tagline, liveRow, progressWrap);
+
+    cardRefsById.set(channel.id, {
+        channel,
+        article,
+        btn,
+        onAirTrack,
+        timeSpan,
+        progressRect: rect,
+    });
+
+    updateSingleCardPreview(channel.id);
+    return article;
+}
+
+function updateSingleCardPreview(channelId) {
+    const ref = cardRefsById.get(channelId);
+    if (!ref) return;
+
+    const sync = getSyncState(ref.channel);
+    if (!sync) {
+        ref.onAirTrack.textContent = "Schedule unavailable";
+        ref.timeSpan.textContent = "--:-- / --:--";
+        ref.progressRect.setAttribute("width", "0");
+        return;
+    }
+
+    const trackLabel = formatTrackLabel(sync.track);
+    if (ref.onAirTrack.textContent !== trackLabel) {
+        ref.onAirTrack.textContent = trackLabel;
+    }
+
+    const timeLabel = `${formatDuration(sync.offset)} / ${formatDuration(sync.track.duration)}`;
+    if (ref.timeSpan.textContent !== timeLabel) {
+        ref.timeSpan.textContent = timeLabel;
+    }
+
+    const ratio = sync.track.duration > 0
+        ? Math.max(0, Math.min(1, sync.offset / sync.track.duration))
+        : 0;
+    const widthVal = String(Math.round(ratio * 1000));
+    if (ref.progressRect.getAttribute("width") !== widthVal) {
+        ref.progressRect.setAttribute("width", widthVal);
+    }
+}
+
+function refreshAllLivePreviews() {
+    cardRefsById.forEach((_, channelId) => {
+        updateSingleCardPreview(channelId);
+    });
+
+    if (!currentChannel) return;
+    const sync = getSyncState(currentChannel);
+    if (!sync) return;
+
+    // Keep Program Guide current when audio is stopped or a track boundary crosses
+    if (sync.index !== displayedGuideTrackIndex) {
+        renderSchedule(currentChannel);
+        if (!isPlaying) {
+            renderActiveTrackDetails(sync.track);
+        }
+    }
+}
+
+function renderChannelGroups() {
+    channelGroups.replaceChildren();
+    cardRefsById.clear();
+
+    const grouped = new Map();
     channels.forEach(ch => {
-        if (activeCategory !== "All" && ch.category !== activeCategory) return;
+        if (activeBandFilter !== "All" && ch.shortCategory !== activeBandFilter) return;
         if (!grouped.has(ch.category)) grouped.set(ch.category, []);
         grouped.get(ch.category).push(ch);
     });
 
     grouped.forEach((groupChannels, catName) => {
-        const section = document.createElement("section");
-        section.className = "category-group";
+        const groupDiv = document.createElement("div");
+        groupDiv.className = "category-group";
 
-        const heading = document.createElement("h2");
+        const heading = document.createElement("h3");
         heading.textContent = catName;
 
         const dial = document.createElement("div");
         dial.className = "dial";
 
         groupChannels.forEach(ch => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.textContent = ch.name;
-            btn.dataset.id = ch.id;
-            btn.addEventListener("click", () => {
-                consecutiveErrors = 0;
-                tuneTo(ch);
-            });
-            dial.appendChild(btn);
+            dial.appendChild(createStationCard(ch));
         });
 
-        section.append(heading, dial);
-        channelList.appendChild(section);
+        groupDiv.append(heading, dial);
+        channelGroups.appendChild(groupDiv);
     });
 
-    updateButtons();
+    updateActiveStationCards();
 }
 
-function updateButtons() {
-    document.querySelectorAll("#channel-list button").forEach(btn => {
-        setSingleSelectCurrent(btn, btn.dataset.id === currentChannel?.id);
+function updateActiveStationCards() {
+    cardRefsById.forEach(ref => {
+        const isActive = ref.channel.id === currentChannel?.id;
+        if (isActive) {
+            ref.article.dataset.active = "true";
+        } else {
+            delete ref.article.dataset.active;
+        }
+        setSingleSelectCurrent(ref.btn, isActive);
     });
 }
+
+function resolveChannelFromHash() {
+    const rawHash = window.location.hash.replace(/^#/, "").trim();
+    if (!rawHash) return null;
+    try {
+        const decoded = decodeURIComponent(rawHash);
+        return channels.find(ch => ch.id === decoded) || null;
+    } catch {
+        return null;
+    }
+}
+
+window.addEventListener("hashchange", () => {
+    if (!channels.length) return;
+    const target = resolveChannelFromHash();
+    if (target && target.id !== currentChannel?.id) {
+        consecutiveErrors = 0;
+        tuneTo(target, { updateHash: false });
+    }
+});
+
+// --- Initialization ---
 
 async function init() {
+    initTheme();
+    initVolumeControls();
+    initResponsiveDrawer();
+    updateTransportButton();
+
     try {
         const res = await fetch("channels.json", { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -565,14 +1138,33 @@ async function init() {
         }
 
         channels = validChannels;
-        currentChannel = channels[0];
+        currentChannel = resolveChannelFromHash() || channels[0];
+        syncChannelUrlHash(currentChannel);
+
         renderCategoryBar();
         renderChannelGroups();
+
+        const initialSync = getSyncState(currentChannel);
+        setProgramGuideState(
+            currentChannel,
+            "On Air Now (Audio Stopped)",
+            initialSync ? initialSync.track : null,
+            null
+        );
         renderSchedule(currentChannel);
+
+        if (liveTickerId !== null) {
+            clearInterval(liveTickerId);
+        }
+        liveTickerId = window.setInterval(refreshAllLivePreviews, 1000);
     } catch (err) {
         console.error("Failed to load channels.json:", err);
-        powerBtn.disabled = true;
-        setStatusMessage("Station guide unavailable — please refresh later.");
+        playStopBtn.disabled = true;
+        guideStationTitle.textContent = "Station Guide Unavailable";
+        guideStationPromo.textContent = "Unable to load broadcast manifest. Please refresh shortly.";
+        playbackStateLabel.textContent = "Offline";
+        activeTrackTitle.textContent = "Station guide unavailable — please refresh later.";
+        notifyScreenReader("Station guide unavailable — please refresh later.", 200);
     }
 }
 

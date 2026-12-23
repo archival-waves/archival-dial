@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,35 +7,173 @@
     http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self'; style-src 'self'; media-src https://archive.org https://*.archive.org; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
   />
-  <title>Archive Dial</title>
+  <title>Archive Dial — 24/7 Virtual Radio</title>
   <link rel="stylesheet" href="./styles.css" />
   <script src="./script.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>ARCHIVE DIAL</h1>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Archive Dial</h1>
+        <p class="brand-subtitle">24/7 Virtual Radio &bull; Internet Archive</p>
+      </div>
 
-    <div class="controls">
-      <button id="power-btn" type="button" aria-pressed="false">Tune In (Audio Off)</button>
+      <div class="controls">
+        <button
+          id="play-stop-btn"
+          class="bracket-btn transport-btn"
+          type="button"
+        ><span id="play-stop-icon" class="transport-icon" aria-hidden="true">&#9654;</span> <span id="play-stop-label">Play</span></button>
+
+        <button
+          id="mute-btn"
+          class="bracket-btn"
+          type="button"
+          aria-pressed="false"
+        >Mute</button>
+
+        <div id="volume-box" class="volume-box">
+          <label class="vol-label" for="volume-slider">Vol</label>
+          <div class="vol-meter-wrap">
+            <div class="vol-meter" aria-hidden="true">
+              <span class="vol-bracket">[</span>
+              <span class="vol-segments" id="vol-segments">
+                <span class="vol-seg" data-filled="true"></span>
+                <span class="vol-seg" data-filled="true"></span>
+                <span class="vol-seg" data-filled="true"></span>
+                <span class="vol-seg" data-filled="true"></span>
+                <span class="vol-seg" data-filled="true"></span>
+                <span class="vol-seg" data-filled="true"></span>
+                <span class="vol-seg" data-filled="true"></span>
+                <span class="vol-seg" data-filled="true"></span>
+                <span class="vol-seg" data-filled="false"></span>
+                <span class="vol-seg" data-filled="false"></span>
+              </span>
+              <span class="vol-bracket">]</span>
+            </div>
+            <input
+              type="range"
+              id="volume-slider"
+              class="vol-slider"
+              min="0"
+              max="100"
+              step="5"
+              value="80"
+              aria-label="Volume"
+            />
+          </div>
+          <output id="volume-readout" class="vol-readout" for="volume-slider">80%</output>
+        </div>
+
+        <div class="theme-picker-wrap">
+          <button
+            id="theme-btn"
+            class="bracket-btn theme-trigger-btn"
+            type="button"
+            popovertarget="theme-menu"
+          >Theme: <span id="theme-current-label">Dark</span> <span class="caret-glyph" aria-hidden="true">&#9662;</span></button>
+
+          <div
+            id="theme-menu"
+            class="theme-popover"
+            popover="auto"
+            role="dialog"
+            aria-label="Appearance theme"
+          >
+            <fieldset class="theme-fieldset">
+              <legend class="sr-only">Appearance theme</legend>
+              <label class="theme-option">
+                <input type="radio" name="theme-mode" value="dark" checked />
+                <span>Dark</span>
+              </label>
+              <label class="theme-option">
+                <input type="radio" name="theme-mode" value="light" />
+                <span>Light</span>
+              </label>
+              <label class="theme-option">
+                <input type="radio" name="theme-mode" value="system" />
+                <span>System</span>
+              </label>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="bands-region">
+      <div class="bands-inner">
+        <h2 id="bands-heading" class="eyebrow-heading">Broadcast Bands</h2>
+        <div
+          class="category-bar"
+          id="category-bar"
+          role="group"
+          aria-labelledby="bands-heading"
+        ></div>
+      </div>
     </div>
 
-    <div class="category-bar" id="category-bar" role="group" aria-label="Filter stations by category"></div>
-    <div id="channel-list" role="region" aria-label="Radio Channels"></div>
+    <section
+      id="channel-list"
+      class="dial-region"
+      aria-labelledby="stations-heading"
+    >
+      <h2 id="stations-heading" class="eyebrow-heading">Radio Stations</h2>
+      <div id="channel-groups"></div>
+    </section>
 
-    <section class="screen" aria-label="Program Guide">
-      <div class="now-playing" id="now-playing">
-        Press "Tune In" to sync with the broadcast.
-      </div>
-      <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-      <div class="up-next">
-        <h3>Up Next</h3>
-        <ol id="schedule-list">
-          <li>Select a station to view the schedule.</li>
-        </ol>
+    <section
+      id="program-guide"
+      class="screen"
+      aria-labelledby="guide-heading"
+    >
+      <h2 id="guide-heading" class="eyebrow-heading">Program Guide</h2>
+
+      <div class="guide-panel">
+        <div class="station-banner">
+          <h3 id="guide-station-title" class="guide-station-title">Loading Station Guide...</h3>
+          <p id="guide-station-promo" class="station-promo">
+            Synchronizing broadcast schedule from the Internet Archive.
+          </p>
+        </div>
+
+        <div class="now-playing-section">
+          <h4 id="playback-state-label" class="section-subhead">On Air Now (Audio Stopped)</h4>
+          <div id="now-playing" class="now-playing">
+            <div id="active-track-title" class="active-track-title">
+              Press Play or select any station card to tune in live.
+            </div>
+            <div id="active-track-meta" class="active-track-meta"></div>
+          </div>
+        </div>
+
+        <details id="up-next-details" class="up-next" open>
+          <summary class="up-next-summary">
+            <h4 class="section-subhead">Up Next</h4>
+          </summary>
+          <ol id="schedule-list" class="schedule-list">
+            <li class="schedule-empty">Loading broadcast schedule...</li>
+          </ol>
+        </details>
       </div>
     </section>
   </main>
 
+  <footer class="site-footer">
+    <p class="footer-copy">
+      100% non-commercial archival broadcast &bull; Audio courtesy of archive.org &bull;
+      <a
+        href="https://archive.org/donate"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-donate-link"
+      >[Support the Internet Archive]</a>
+    </p>
+  </footer>
+
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <audio id="player" preload="none"></audio>
 </body>
 </html>

@@ -1,84 +1,323 @@
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import fnmatch
+import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
 import random
 import re
 import tempfile
+import threading
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+STATIONS_PATH = REPO_ROOT / "stations.json"
+BLOCKLIST_PATH = REPO_ROOT / "blocklist.json"
 OUTPUT_PATH = REPO_ROOT / "public" / "channels.json"
+CACHE_DIR = Path(
+    os.environ.get(
+        "ARCHIVE_DIAL_CACHE_DIR",
+        str(REPO_ROOT / ".cache" / "archive_metadata"),
+    )
+)
+
 USER_AGENT = "ArchiveDial/1.0 (+https://archive.org)"
-REQUEST_TIMEOUT_SEC = 20
+REQUEST_TIMEOUT_SEC = 25
 MAX_RESPONSE_BYTES = 10 * 1024 * 1024  # 10 MB safety cap per API response
+MAX_WORKERS = 4
+MIN_REQUEST_INTERVAL_SEC = 0.12
+MAX_HTTP_RETRIES = 3
+CACHE_TTL_SEC = 7 * 24 * 3600  # 7 days
 
 DERIVATIVE_SUFFIX_RE = re.compile(r"_(?:vbr|\d+kb(?:ps)?)$", re.IGNORECASE)
 LEADING_TRACK_NUM_RE = re.compile(r"^\s*\d{1,3}\s*[-._)\]]+\s*(?=[A-Za-z])")
+STATION_ID_RE = re.compile(r"^[a-z0-9_]+$")
+STATION_CODE_RE = re.compile(r"^CH \d{2,}$")
+DISC_IN_NAME_RE = re.compile(r"(?:^|[._\-\s])(?:disc|cd|d)\s*(\d{1,2})(?=[t._\-\s]|\d)", re.IGNORECASE)
+TRACK_IN_NAME_RE = re.compile(r"(?:d\d{1,2}t|track\s*|^)(\d{1,3})(?=[._\-\s)]|$)", re.IGNORECASE)
+RETRYABLE_HTTP_CODES = {408, 429, 500, 502, 503, 504}
+VALID_PLAYBACK_MODES = {"sequential", "shuffled"}
+CACHED_FILE_KEYS = (
+    "name",
+    "original",
+    "format",
+    "source",
+    "length",
+    "title",
+    "creator",
+    "artist",
+    "track",
+    "disc",
+    "private",
+)
 
-STATIONS = [
-    {
-        "id": "noir_mystery",
-        "name": "CH 01 — Late Night Noir & Mystery",
-        "category": "Old Time Radio & Drama",
-        "query": 'collection:oldtimeradio AND (subject:"mystery" OR subject:"detective")',
-        "max_items": 15,
-        "max_tracks_per_item": 2,
-        "min_sec": 300,   # At least 5 mins (skip intros/promos)
-        "max_sec": 2400,  # Under 40 mins
-    },
-    {
-        "id": "ambient_netlabels",
-        "name": "CH 02 — Underground Ambient (Netlabels)",
-        "category": "Archival & Underground Music",
-        "query": 'collection:netlabels AND subject:"ambient"',
-        "max_items": 25,
-        "max_tracks_per_item": 2,
-        "min_sec": 120,
-        "max_sec": 900,
-    },
-    {
-        "id": "1930s_jazz",
-        "name": "CH 03 — 1930s Jazz & Swing",
-        "category": "Archival & Underground Music",
-        "query": 'mediatype:audio AND subject:"jazz" AND date:[1930 TO 1939]',
-        "max_items": 30,
-        "max_tracks_per_item": 1,
-        "min_sec": 90,
-        "max_sec": 480,
-    },
-]
+_rate_lock = threading.Lock()
+_last_request_ts = 0.0
+
+
+def _pace_request():
+    global _last_request_ts
+    with _rate_lock:
+        now = time.monotonic()
+        wait = MIN_REQUEST_INTERVAL_SEC - (now - _last_request_ts)
+        if wait > 0:
+            time.sleep(wait)
+        _last_request_ts = time.monotonic()
 
 
 def fetch_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_SEC) as resp:
-        raw = resp.read(MAX_RESPONSE_BYTES + 1)
-        if len(raw) > MAX_RESPONSE_BYTES:
-            raise ValueError(f"Response exceeded {MAX_RESPONSE_BYTES} bytes: {url}")
-        return json.loads(raw.decode("utf-8"))
+    last_exc = None
+    for attempt in range(1, MAX_HTTP_RETRIES + 1):
+        _pace_request()
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        try:
+            with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_SEC) as resp:
+                raw = resp.read(MAX_RESPONSE_BYTES + 1)
+                if len(raw) > MAX_RESPONSE_BYTES:
+                    raise ValueError(f"Response exceeded {MAX_RESPONSE_BYTES} bytes: {url}")
+                return json.loads(raw.decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code not in RETRYABLE_HTTP_CODES or attempt == MAX_HTTP_RETRIES:
+                raise
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            last_exc = exc
+            if attempt == MAX_HTTP_RETRIES:
+                raise
+
+        backoff_sec = 0.8 * (2 ** (attempt - 1))
+        time.sleep(backoff_sec)
+
+    raise RuntimeError(f"Failed to fetch {url}: {last_exc}")
+
+
+def load_and_validate_blocklist(path=BLOCKLIST_PATH):
+    if not path.exists():
+        raise FileNotFoundError(f"Missing required blocklist config: {path}")
+
+    with open(path, encoding="utf-8") as fh:
+        raw = json.load(fh)
+
+    if not isinstance(raw, dict):
+        raise ValueError("blocklist.json must be a JSON object")
+
+    validated = {}
+    for key in ("identifiers", "title_keywords", "file_patterns"):
+        val = raw.get(key, [])
+        if not isinstance(val, list) or not all(isinstance(x, str) and x.strip() for x in val):
+            raise ValueError(f"blocklist.json '{key}' must be a list of non-empty strings")
+        validated[key] = [x.strip() for x in val]
+
+    return {
+        "identifiers_lower": {x.lower() for x in validated["identifiers"]},
+        "title_keywords_lower": [x.lower() for x in validated["title_keywords"]],
+        "file_patterns_lower": [x.lower() for x in validated["file_patterns"]],
+    }
+
+
+def load_and_validate_stations(path=STATIONS_PATH):
+    if not path.exists():
+        raise FileNotFoundError(f"Missing required stations config: {path}")
+
+    with open(path, encoding="utf-8") as fh:
+        raw = json.load(fh)
+
+    if not isinstance(raw, list) or not raw:
+        raise ValueError("stations.json must be a non-empty JSON array")
+
+    seen_ids = set()
+    seen_codes = set()
+    validated = []
+
+    for idx, st in enumerate(raw, start=1):
+        if not isinstance(st, dict):
+            raise ValueError(f"Station entry #{idx} must be an object")
+
+        st_id = str(st.get("id", "")).strip()
+        if not STATION_ID_RE.match(st_id):
+            raise ValueError(f"Station #{idx} has invalid id '{st_id}' (expected ^[a-z0-9_]+$)")
+        if st_id in seen_ids:
+            raise ValueError(f"Duplicate station id '{st_id}' in stations.json")
+        seen_ids.add(st_id)
+
+        code = str(st.get("code") or f"CH {idx:02d}").strip()
+        if not STATION_CODE_RE.match(code):
+            raise ValueError(f"Station '{st_id}' has invalid code '{code}' (expected 'CH NN')")
+        if code in seen_codes:
+            raise ValueError(f"Duplicate station code '{code}' in stations.json")
+        seen_codes.add(code)
+
+        for field in ("name", "category", "short_category", "tagline", "description"):
+            val = st.get(field)
+            if not isinstance(val, str) or not val.strip():
+                raise ValueError(f"Station '{st_id}' missing non-empty string '{field}'")
+
+        mode = st.get("playback_mode", "shuffled")
+        if mode not in VALID_PLAYBACK_MODES:
+            raise ValueError(
+                f"Station '{st_id}' has invalid playback_mode '{mode}' "
+                f"(expected one of {sorted(VALID_PLAYBACK_MODES)})"
+            )
+
+        query = st.get("query", "")
+        if query is None:
+            query = ""
+        if not isinstance(query, str):
+            raise ValueError(f"Station '{st_id}' field 'query' must be a string")
+        query = query.strip()
+
+        identifiers = st.get("identifiers", [])
+        if identifiers is None:
+            identifiers = []
+        if not isinstance(identifiers, list) or not all(
+            isinstance(i, str) and i.strip() for i in identifiers
+        ):
+            raise ValueError(f"Station '{st_id}' field 'identifiers' must be a list of non-empty strings")
+        identifiers = [i.strip() for i in identifiers]
+
+        if not query and not identifiers:
+            raise ValueError(f"Station '{st_id}' must specify at least one of 'query' or 'identifiers'")
+
+        min_sec = st.get("min_sec")
+        max_sec = st.get("max_sec")
+        if (
+            not isinstance(min_sec, (int, float))
+            or not isinstance(max_sec, (int, float))
+            or min_sec <= 0
+            or max_sec < min_sec
+        ):
+            raise ValueError(f"Station '{st_id}' has invalid duration bounds min_sec={min_sec}, max_sec={max_sec}")
+
+        max_items = st.get("max_items", 20)
+        max_tracks_per_item = st.get("max_tracks_per_item", 2)
+        if not isinstance(max_items, int) or max_items < 1:
+            raise ValueError(f"Station '{st_id}' has invalid max_items={max_items}")
+        if not isinstance(max_tracks_per_item, int) or max_tracks_per_item < 1:
+            raise ValueError(f"Station '{st_id}' has invalid max_tracks_per_item={max_tracks_per_item}")
+
+        validated.append({
+            "id": st_id,
+            "code": code,
+            "name": st["name"].strip(),
+            "category": st["category"].strip(),
+            "short_category": st["short_category"].strip(),
+            "tagline": st["tagline"].strip(),
+            "description": st["description"].strip(),
+            "playback_mode": mode,
+            "query": query,
+            "identifiers": identifiers,
+            "max_items": max_items,
+            "max_tracks_per_item": max_tracks_per_item,
+            "min_sec": float(min_sec),
+            "max_sec": float(max_sec),
+        })
+
+    return validated
+
+
+def build_effective_query(query):
+    """Wraps a station query with audio format, sample exclusion, and DRM/lending exclusion."""
+    clauses = [f"({query.strip()})"]
+    if "mediatype:" not in query:
+        clauses.append("(mediatype:audio OR mediatype:etree)")
+    if "format:" not in query:
+        clauses.append('(format:"VBR MP3" OR format:"MP3")')
+    if "samples_only" not in query:
+        clauses.append("-collection:samples_only")
+    if "access-restricted-item" not in query:
+        clauses.append("-access-restricted-item:true")
+    return " AND ".join(clauses)
 
 
 def search_archive(query, rows=20):
     """Returns a list of Archive.org identifiers matching a Lucene query."""
-    effective_query = query
-    if "samples_only" not in effective_query:
-        effective_query = f"({effective_query}) AND -collection:samples_only"
-
+    effective_query = build_effective_query(query)
     params = urllib.parse.urlencode({
         "q": effective_query,
         "fl[]": "identifier",
-        "sort[]": "downloads desc",  # Prioritize well-seeded, popular items
+        "sort[]": "downloads desc",
         "rows": rows,
         "output": "json",
     })
     url = f"https://archive.org/advancedsearch.php?{params}"
     data = fetch_json(url)
     return [
-        doc["identifier"]
+        doc["identifier"].strip()
         for doc in data.get("response", {}).get("docs", [])
         if isinstance(doc.get("identifier"), str) and doc["identifier"].strip()
     ]
+
+
+def _cache_file_for_identifier(identifier, cache_dir):
+    digest = hashlib.sha256(identifier.encode("utf-8")).hexdigest()[:24]
+    safe_prefix = re.sub(r"[^A-Za-z0-9_.-]", "_", identifier)[:48]
+    return cache_dir / f"{safe_prefix}__{digest}.json"
+
+
+def _slim_item_payload(data):
+    raw_meta = data.get("metadata") if isinstance(data.get("metadata"), dict) else {}
+    slim_meta = {
+        "creator": raw_meta.get("creator"),
+        "title": raw_meta.get("title"),
+        "collection": raw_meta.get("collection"),
+        "access-restricted-item": raw_meta.get("access-restricted-item"),
+    }
+    slim_files = []
+    for f in data.get("files", []):
+        if not isinstance(f, dict) or not f.get("name"):
+            continue
+        slim_files.append({k: f[k] for k in CACHED_FILE_KEYS if k in f})
+
+    return {
+        "cached_at": time.time(),
+        "metadata": slim_meta,
+        "files": slim_files,
+    }
+
+
+def prune_expired_cache(cache_dir=CACHE_DIR):
+    if not cache_dir.exists():
+        return
+    cutoff = time.time() - CACHE_TTL_SEC
+    for entry in cache_dir.glob("*.json"):
+        try:
+            if entry.stat().st_mtime < cutoff:
+                entry.unlink()
+        except OSError:
+            pass
+
+
+def fetch_item_metadata(identifier, cache_dir=CACHE_DIR):
+    cache_path = _cache_file_for_identifier(identifier, cache_dir)
+    now = time.time()
+
+    if cache_path.exists():
+        try:
+            with open(cache_path, encoding="utf-8") as fh:
+                cached = json.load(fh)
+            if (
+                isinstance(cached, dict)
+                and now - float(cached.get("cached_at", 0)) < CACHE_TTL_SEC
+                and isinstance(cached.get("files"), list)
+            ):
+                return cached, True
+        except (OSError, ValueError, TypeError):
+            pass
+
+    safe_id = urllib.parse.quote(str(identifier).strip(), safe="")
+    meta_url = f"https://archive.org/metadata/{safe_id}"
+    raw_data = fetch_json(meta_url)
+    slim = _slim_item_payload(raw_data)
+
+    try:
+        write_json_atomic(cache_path, slim)
+    except OSError:
+        pass
+
+    return slim, False
 
 
 def parse_duration(length_str):
@@ -137,15 +376,91 @@ def clean_title_from_filename(filename):
     return stem or PurePosixPath(filename).stem
 
 
-def extract_item_tracks(identifier, data, min_sec, max_sec):
-    safe_id = urllib.parse.quote(str(identifier).strip(), safe="")
+def _parse_positive_int(raw_val):
+    if raw_val is None:
+        return None
+    match = re.match(r"^\s*(\d+)", str(raw_val))
+    return int(match.group(1)) if match else None
+
+
+def _natural_tokens(text):
+    return [int(tok) if tok.isdigit() else tok.lower() for tok in re.split(r"(\d+)", text)]
+
+
+def _sequential_sort_key(file_obj, orig_obj):
+    name = file_obj.get("name", "")
+    stem = DERIVATIVE_SUFFIX_RE.sub("", PurePosixPath(name).stem)
+
+    disc_num = _parse_positive_int(file_obj.get("disc") or orig_obj.get("disc"))
+    if disc_num is None:
+        disc_match = DISC_IN_NAME_RE.search(stem)
+        disc_num = int(disc_match.group(1)) if disc_match else 0
+
+    track_num = _parse_positive_int(file_obj.get("track") or orig_obj.get("track"))
+    if track_num is None:
+        track_match = TRACK_IN_NAME_RE.search(stem)
+        track_num = int(track_match.group(1)) if track_match else None
+
+    return (
+        disc_num,
+        0 if track_num is not None else 1,
+        track_num if track_num is not None else 0,
+        _natural_tokens(name),
+    )
+
+
+def _is_item_restricted_or_blocked(identifier, metadata, blocklist):
+    if identifier.lower() in blocklist["identifiers_lower"]:
+        return True
+
+    if str(metadata.get("access-restricted-item", "")).strip().lower() == "true":
+        return True
+
+    raw_collections = metadata.get("collection", [])
+    if isinstance(raw_collections, str):
+        collections = {raw_collections.strip().lower()}
+    elif isinstance(raw_collections, list):
+        collections = {str(c).strip().lower() for c in raw_collections}
+    else:
+        collections = set()
+
+    if "samples_only" in collections:
+        return True
+
+    return False
+
+
+def _is_track_blocked(filename, title, blocklist):
+    lower_name = filename.lower()
+    for pat in blocklist["file_patterns_lower"]:
+        if fnmatch.fnmatch(lower_name, pat) or pat in lower_name:
+            return True
+
+    lower_title = title.lower()
+    for kw in blocklist["title_keywords_lower"]:
+        if kw in lower_title:
+            return True
+
+    return False
+
+
+def extract_item_tracks(identifier, data, min_sec, max_sec, blocklist):
+    clean_id = str(identifier).strip()
+    safe_id = urllib.parse.quote(clean_id, safe="")
+    metadata = data.get("metadata") if isinstance(data.get("metadata"), dict) else {}
+
+    if _is_item_restricted_or_blocked(clean_id, metadata, blocklist):
+        return []
+
     files = data.get("files", [])
-    files_by_name = {f.get("name"): f for f in files if f.get("name")}
-    item_creator = normalize_creator(data.get("metadata", {}).get("creator"))
+    files_by_name = {f.get("name"): f for f in files if isinstance(f, dict) and f.get("name")}
+    item_creator = normalize_creator(metadata.get("creator"))
 
     # Group derivative/original MP3s so each underlying recording appears once
     best_mp3_by_key = {}
     for f in files:
+        if not isinstance(f, dict):
+            continue
         name = f.get("name", "")
         if not name.lower().endswith(".mp3"):
             continue
@@ -162,13 +477,24 @@ def extract_item_tracks(identifier, data, min_sec, max_sec):
         if existing is None or rank > existing[0]:
             best_mp3_by_key[key] = (rank, duration, f)
 
+    ordered_entries = sorted(
+        best_mp3_by_key.values(),
+        key=lambda entry: _sequential_sort_key(
+            entry[2],
+            files_by_name.get(entry[2].get("original", ""), {}),
+        ),
+    )
+
     item_tracks = []
-    for _, duration, f in best_mp3_by_key.values():
+    for _, duration, f in ordered_entries:
         name = f["name"].lstrip("/")
         orig = files_by_name.get(f.get("original", ""), {})
 
         raw_title = (f.get("title") or orig.get("title") or "").strip()
         title = raw_title if raw_title else clean_title_from_filename(name)
+
+        if _is_track_blocked(name, title, blocklist):
+            continue
 
         raw_creator = (
             f.get("creator")
@@ -181,6 +507,7 @@ def extract_item_tracks(identifier, data, min_sec, max_sec):
         item_tracks.append({
             "title": title,
             "creator": creator,
+            "identifier": clean_id,
             "source": f"https://archive.org/details/{safe_id}",
             "url": f"https://archive.org/download/{safe_id}/{urllib.parse.quote(name)}",
             "duration": round(duration, 2),
@@ -193,7 +520,7 @@ def write_json_atomic(output_path, payload):
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(
         dir=output_path.parent,
-        prefix=".channels.",
+        prefix=f".{output_path.name}.",
         suffix=".tmp",
     )
     try:
@@ -207,46 +534,155 @@ def write_json_atomic(output_path, payload):
         raise
 
 
-def build_manifest(output_path=OUTPUT_PATH):
-    channels = []
+def resolve_station_identifiers(station, blocklist):
+    seen = set()
+    ordered = []
 
-    for st in STATIONS:
-        identifiers = search_archive(st["query"], rows=st["max_items"])
-        tracks = []
+    for pinned_id in station["identifiers"]:
+        low = pinned_id.lower()
+        if low not in seen and low not in blocklist["identifiers_lower"]:
+            seen.add(low)
+            ordered.append(pinned_id)
 
-        for identifier in identifiers:
-            safe_id = urllib.parse.quote(str(identifier).strip(), safe="")
-            meta_url = f"https://archive.org/metadata/{safe_id}"
+    if station["query"]:
+        searched = search_archive(station["query"], rows=station["max_items"])
+        for found_id in searched:
+            low = found_id.lower()
+            if low not in seen and low not in blocklist["identifiers_lower"]:
+                seen.add(low)
+                ordered.append(found_id)
+                if len(ordered) >= len(station["identifiers"]) + station["max_items"]:
+                    break
+
+    return ordered
+
+
+def build_manifest(
+    stations_path=STATIONS_PATH,
+    blocklist_path=BLOCKLIST_PATH,
+    output_path=OUTPUT_PATH,
+    cache_dir=CACHE_DIR,
+):
+    started_at = time.monotonic()
+    blocklist = load_and_validate_blocklist(blocklist_path)
+    stations = load_and_validate_stations(stations_path)
+    prune_expired_cache(cache_dir)
+
+    # Phase 1: Resolve Archive.org item identifiers for each station in parallel
+    station_identifiers = {}
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        future_to_station = {
+            pool.submit(resolve_station_identifiers, st, blocklist): st["id"]
+            for st in stations
+        }
+        for future in as_completed(future_to_station):
+            st_id = future_to_station[future]
             try:
-                data = fetch_json(meta_url)
+                station_identifiers[st_id] = future.result()
             except Exception as exc:
-                print(f"Skipping {identifier}: {exc}")
-                continue
+                print(f"Search failed for station {st_id}: {exc}")
+                station_identifiers[st_id] = []
 
-            item_tracks = extract_item_tracks(
-                identifier,
-                data,
-                min_sec=st["min_sec"],
-                max_sec=st["max_sec"],
-            )
+    # Phase 2: Fetch deduplicated item metadata with bounded concurrency + disk cache
+    unique_identifiers = sorted({
+        identifier
+        for ids in station_identifiers.values()
+        for identifier in ids
+    })
 
-            # Cap tracks per item so one massive album doesn't dominate the station
-            random.Random(identifier).shuffle(item_tracks)
-            tracks.extend(item_tracks[: st["max_tracks_per_item"]])
+    metadata_by_id = {}
+    cache_hits = 0
+    network_fetches = 0
 
-        if tracks:
-            # Deterministic shuffle so every rebuild with the same items stays in sync
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        future_to_id = {
+            pool.submit(fetch_item_metadata, identifier, cache_dir): identifier
+            for identifier in unique_identifiers
+        }
+        for future in as_completed(future_to_id):
+            identifier = future_to_id[future]
+            try:
+                payload, from_cache = future.result()
+                metadata_by_id[identifier] = payload
+                if from_cache:
+                    cache_hits += 1
+                else:
+                    network_fetches += 1
+            except Exception as exc:
+                print(f"Skipping metadata for {identifier}: {exc}")
+
+    # Phase 3: Assemble deterministic station schedules in configured order
+    channels = []
+    for st in stations:
+        ids = station_identifiers.get(st["id"], [])
+        mode = st["playback_mode"]
+
+        if mode == "sequential":
+            item_blocks = []
+            for identifier in ids:
+                data = metadata_by_id.get(identifier)
+                if not data:
+                    continue
+                item_tracks = extract_item_tracks(
+                    identifier,
+                    data,
+                    min_sec=st["min_sec"],
+                    max_sec=st["max_sec"],
+                    blocklist=blocklist,
+                )
+                if item_tracks:
+                    # Preserve sequential concert/album track ordering within each item block
+                    item_blocks.append(item_tracks[: st["max_tracks_per_item"]])
+
+            # Deterministically order concert blocks while keeping tracks inside each block sequential
+            random.Random(st["id"]).shuffle(item_blocks)
+            tracks = [track for block in item_blocks for track in block]
+        else:
+            tracks = []
+            for identifier in ids:
+                data = metadata_by_id.get(identifier)
+                if not data:
+                    continue
+                item_tracks = extract_item_tracks(
+                    identifier,
+                    data,
+                    min_sec=st["min_sec"],
+                    max_sec=st["max_sec"],
+                    blocklist=blocklist,
+                )
+                if item_tracks:
+                    random.Random(identifier).shuffle(item_tracks)
+                    tracks.extend(item_tracks[: st["max_tracks_per_item"]])
+
             random.Random(st["id"]).shuffle(tracks)
-            channels.append({
-                "id": st["id"],
-                "name": st["name"],
-                "category": st.get("category", "General"),
-                "totalDuration": round(sum(t["duration"] for t in tracks), 2),
-                "tracks": tracks,
-            })
+
+        if not tracks:
+            print(f"Warning: station {st['code']} ({st['id']}) produced 0 playable tracks")
+            continue
+
+        total_duration = round(sum(t["duration"] for t in tracks), 2)
+        channels.append({
+            "id": st["id"],
+            "code": st["code"],
+            "name": st["name"],
+            "category": st["category"],
+            "shortCategory": st["short_category"],
+            "tagline": st["tagline"],
+            "description": st["description"],
+            "playbackMode": mode,
+            "totalDuration": total_duration,
+            "tracks": tracks,
+        })
+
+    if not channels:
+        raise RuntimeError("No stations produced playable tracks; refusing to overwrite manifest.")
 
     write_json_atomic(output_path, channels)
-    print(f"Built {len(channels)} stations -> {output_path}")
+    elapsed = time.monotonic() - started_at
+    print(
+        f"Built {len(channels)}/{len(stations)} stations -> {output_path} "
+        f"in {elapsed:.1f}s (metadata: {cache_hits} cached, {network_fetches} fetched)"
+    )
 
 
 if __name__ == "__main__":

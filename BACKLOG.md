@@ -62,20 +62,20 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
 
 ## P1: Channel Lineup, Live Guide & Core Player UX (Phases 1 & 2)
 
-- [ ] **P1-01 · Declarative `stations.json`, sequential mode, parallel/cached builds & dual promo copy** (`Pipeline / Frontend`)
+- [x] **P1-01 · Declarative `stations.json`, sequential mode, parallel/cached builds & dual promo copy** (`Pipeline / Frontend`)
   - **Context:** With 22 launch stations, editorial definitions belong in a declarative `stations.json` (plus an owner-reviewed `blocklist.json`). Concert channels (`etree`) need sequential track ordering; `unlockedrecordings` needs `-access-restricted-item:true`; and the UI will show both a short dial `tagline` and a full Program Guide radio-ad `description` plus a "Support the Internet Archive" footer link.
   - **Acceptance Criteria:**
     - Move station configs to `stations.json` supporting `query`, `identifiers`, `playback_mode` (`"sequential"` | `"shuffled"`), `tagline`, `description`, `min_sec`, and `max_sec`, plus an owner-reviewed `blocklist.json`.
     - Enforce `-access-restricted-item:true` alongside `-collection:samples_only`, and add bounded parallel metadata fetching + CI caching so 22 stations build fast and politely.
     - Render `tagline` under each station button, `description` in the Program Guide banner, and a "Support the Internet Archive" footer link inside the single-page shell.
 
-- [ ] **P1-02 · Curate & launch all 22 signature stations across the 5 bands** (`Curation`)
+- [x] **P1-02 · Curate & launch all 22 signature stations across the 5 bands** (`Curation`)
   - **Context:** Expand from the 3 prototype stations to all 22 roadmap stations across `Live Stages, Mixshow Tapes & Rescued Vinyl` (`etree`, `hiphopradioarchive`, `unlockedrecordings`), `World Band & Global Shortwave`, `Public Radio, Old Time Drama & Spoken Airwaves` (`pacificaradioarchives`, `studsterkel`, `oldtimeradio`), `Archival & Underground Music`, and `Ephemera, Oddities & Soundscapes`.
   - **Acceptance Criteria:**
     - All 22 stations defined in `stations.json` with short dial `tagline`, full radio-ad `description`, appropriate `playback_mode`, and tuned `min_sec` / `max_sec` bounds (including 60–120m ceilings for uncut `hiphopradioarchive` cassette airchecks and long-form public radio interviews).
     - Every station builds multi-hour unrestricted schedules with verified playable streams.
 
-- [ ] **P1-03 · Multi-channel "On Air Now" live preview across the dial** (`Frontend / UX`)
+- [x] **P1-03 · Multi-channel "On Air Now" live preview across the dial** (`Frontend / UX`)
   - **Context:** Currently listeners must click a channel to discover what is airing on it.
   - **Acceptance Criteria:**
     - Each channel button/card renders the title of the track airing *right now* and a subtle elapsed progress bar or remaining time indicator.
@@ -87,7 +87,7 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Recompute `getSyncState(channel)` inside the `loadedmetadata` / `canplay` handler right before setting `player.currentTime` and calling `player.play()`.
     - Handle track boundary rollover gracefully if the track ended while buffering.
 
-- [ ] **P1-05 · Replace Power toggle with `▶ Play / ■ Stop`, volume/mute control & shareable channel URLs** (`Frontend / UX`)
+- [x] **P1-05 · Replace Power toggle with `▶ Play / ■ Stop`, volume/mute control & shareable channel URLs** (`Frontend / UX`)
   - **Acceptance Criteria:**
     - Use explicit `▶ Play` / `■ Stop` transport controls (avoiding `Pause` ambiguity on a live-synced stream) alongside a volume slider + mute button persisted in `localStorage`.
     - Selecting a channel updates URL hash/query (e.g., `#noir_mystery`) via `history.replaceState`, and loading a URL with a valid hash selects that channel automatically.

@@ -4,6 +4,7 @@ __pycache__/
 *$py.class
 .venv/
 venv/
+.cache/
 
 # macOS / OS metadata
 .DS_Store

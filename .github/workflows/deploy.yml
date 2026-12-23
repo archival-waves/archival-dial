@@ -38,6 +38,15 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Cache Archive.org item metadata
+        uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57 # v4.2.0
+        with:
+          path: .cache/archive_metadata
+          key: archive-metadata-v1-${{ hashFiles('stations.json', 'blocklist.json', '.github/build_channels.py') }}-${{ github.run_id }}
+          restore-keys: |
+            archive-metadata-v1-${{ hashFiles('stations.json', 'blocklist.json', '.github/build_channels.py') }}-
+            archive-metadata-v1-
+
       - name: Build channels.json
         run: python .github/build_channels.py
 
@@ -46,14 +55,19 @@ jobs:
           test -s public/channels.json
           python -c '
           import json
+          stations = json.load(open("stations.json", encoding="utf-8"))
           data = json.load(open("public/channels.json", encoding="utf-8"))
-          assert isinstance(data, list) and len(data) > 0, "No stations built"
+          assert isinstance(data, list) and len(data) == len(stations), f"Expected {len(stations)} stations, got {len(data)}"
           for ch in data:
-              assert ch.get("totalDuration", 0) > 0, f"Invalid duration in {ch.get(\"id\")}"
-              assert len(ch.get("tracks", [])) > 0, f"No tracks in {ch.get(\"id\")}"
+              for key in ("id", "code", "name", "category", "shortCategory", "tagline", "description", "playbackMode"):
+                  assert isinstance(ch.get(key), str) and ch[key].strip(), f"Missing {key} in {ch.get(key)}"
+              assert ch["playbackMode"] in ("sequential", "shuffled"), f"Invalid playbackMode in {ch}"
+              assert ch.get("totalDuration", 0) > 0, f"Invalid duration in {ch}"
+              assert len(ch.get("tracks", [])) > 0, f"No tracks in {ch}"
               for t in ch["tracks"]:
-                  assert t["url"].startswith("https://archive.org/download/"), f"Unexpected media URL: {t[\"url\"]}"
-                  assert t["source"].startswith("https://archive.org/details/"), f"Unexpected source URL: {t[\"source\"]}"
+                  assert isinstance(t.get("identifier"), str) and t["identifier"].strip(), f"Missing identifier in {t}"
+                  assert t["url"].startswith("https://archive.org/download/"), f"Unexpected media URL: {t}"
+                  assert t["source"].startswith("https://archive.org/details/"), f"Unexpected source URL: {t}"
           '
 
       - name: Setup Pages
