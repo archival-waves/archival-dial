@@ -13,8 +13,11 @@ const themeCurrentLabel = document.getElementById("theme-current-label");
 const themeMenu = document.getElementById("theme-menu");
 const themeRadios = Array.from(document.querySelectorAll('input[name="theme-mode"]'));
 
+const mainContent = document.getElementById("main-content");
+const bandsRegion = document.getElementById("bands-region");
 const categoryBar = document.getElementById("category-bar");
 const channelGroups = document.getElementById("channel-groups");
+const programGuide = document.getElementById("program-guide");
 
 const guideStationTitle = document.getElementById("guide-station-title");
 const guideStationPromo = document.getElementById("guide-station-promo");
@@ -114,6 +117,13 @@ function applyTheme(mode, persist = true) {
     }
 }
 
+function focusCheckedThemeRadio() {
+    const target = themeRadios.find(radio => radio.checked) || themeRadios[0];
+    if (target) {
+        target.focus();
+    }
+}
+
 function initTheme() {
     const saved = readStorage(STORAGE_KEYS.theme);
     applyTheme(saved || "dark", false);
@@ -121,6 +131,14 @@ function initTheme() {
     systemLightQuery.addEventListener("change", () => {
         if (themePreference === "system") {
             applyTheme("system", false);
+        }
+    });
+
+    themeMenu.addEventListener("toggle", e => {
+        if (e.newState === "open") {
+            window.requestAnimationFrame(() => {
+                focusCheckedThemeRadio();
+            });
         }
     });
 
@@ -132,11 +150,15 @@ function initTheme() {
         });
         radio.addEventListener("click", e => {
             // Close popover cleanly on pointer click while preserving arrow-key browsing
-            if (e.detail > 0 && typeof themeMenu.hidePopover === "function") {
-                try {
-                    themeMenu.hidePopover();
-                } catch {
-                    // Already closed
+            if (e.detail > 0) {
+                if (typeof themeMenu.hidePopover === "function") {
+                    try {
+                        themeMenu.hidePopover();
+                    } catch {
+                        // Already closed
+                    }
+                } else {
+                    themeMenu.hidden = true;
                 }
             }
         });
@@ -147,6 +169,16 @@ function initTheme() {
         themeMenu.hidden = true;
         themeBtn.addEventListener("click", () => {
             themeMenu.hidden = !themeMenu.hidden;
+            if (!themeMenu.hidden) {
+                focusCheckedThemeRadio();
+            }
+        });
+        themeMenu.addEventListener("keydown", e => {
+            if (e.key === "Escape" && !themeMenu.hidden) {
+                e.preventDefault();
+                themeMenu.hidden = true;
+                themeBtn.focus();
+            }
         });
     }
 }
@@ -209,13 +241,32 @@ function initVolumeControls() {
             volumePercent = 20;
         }
         applyVolumeState(true);
-        notifyScreenReader(isMuted ? "Audio muted" : `Audio unmuted, volume ${volumePercent}%`, 80);
     });
 }
 
-// --- Responsive Up Next Drawer Sync ---
+// --- Responsive Layout & Up Next Drawer Sync ---
 
 const mobileLayoutQuery = window.matchMedia("(max-width: 899px)");
+
+function syncMainRegionOrder() {
+    if (!mainContent || !programGuide || !bandsRegion) return;
+    const activeEl = document.activeElement;
+    const preserveFocus = Boolean(activeEl && programGuide.contains(activeEl));
+
+    if (mobileLayoutQuery.matches) {
+        if (mainContent.firstElementChild !== programGuide) {
+            mainContent.insertBefore(programGuide, bandsRegion);
+            if (preserveFocus && typeof activeEl.focus === "function") {
+                activeEl.focus({ preventScroll: true });
+            }
+        }
+    } else if (mainContent.lastElementChild !== programGuide) {
+        mainContent.appendChild(programGuide);
+        if (preserveFocus && typeof activeEl.focus === "function") {
+            activeEl.focus({ preventScroll: true });
+        }
+    }
+}
 
 function syncResponsiveUpNext() {
     if (userToggledUpNext) return;
@@ -223,32 +274,45 @@ function syncResponsiveUpNext() {
 }
 
 function initResponsiveDrawer() {
+    syncMainRegionOrder();
     syncResponsiveUpNext();
     upNextDetails.querySelector("summary")?.addEventListener("click", () => {
         userToggledUpNext = true;
     });
     mobileLayoutQuery.addEventListener("change", () => {
+        syncMainRegionOrder();
         syncResponsiveUpNext();
     });
 }
 
 // --- Security & Manifest Normalization ---
 
-function isSafeArchiveUrl(rawUrl) {
+function isSafeArchiveUrl(rawUrl, requiredPathPrefix = "") {
     if (typeof rawUrl !== "string" || !rawUrl) return false;
     try {
         const parsed = new URL(rawUrl);
-        return (
-            parsed.protocol === "https:" &&
-            (parsed.hostname === "archive.org" || parsed.hostname.endsWith(".archive.org"))
-        );
+        if (parsed.protocol !== "https:") return false;
+        if (parsed.username !== "" || parsed.password !== "") return false;
+        if (parsed.hostname !== "archive.org" && !parsed.hostname.endsWith(".archive.org")) {
+            return false;
+        }
+        if (parsed.pathname.split("/").includes("..")) return false;
+        if (requiredPathPrefix) {
+            if (
+                !parsed.pathname.startsWith(requiredPathPrefix) ||
+                parsed.pathname.length <= requiredPathPrefix.length
+            ) {
+                return false;
+            }
+        }
+        return true;
     } catch {
         return false;
     }
 }
 
 function extractIdentifierFromSource(sourceUrl) {
-    if (!isSafeArchiveUrl(sourceUrl)) return "";
+    if (!isSafeArchiveUrl(sourceUrl, "/details/")) return "";
     try {
         const parts = new URL(sourceUrl).pathname.split("/").filter(Boolean);
         const detailsIdx = parts.indexOf("details");
@@ -290,10 +354,10 @@ function normalizeManifest(rawChannels) {
                 typeof t === "object" &&
                 Number.isFinite(Number(t.duration)) &&
                 Number(t.duration) > 0 &&
-                isSafeArchiveUrl(t.url)
+                isSafeArchiveUrl(t.url, "/download/")
             ))
             .map(t => {
-                const source = isSafeArchiveUrl(t.source) ? t.source : "";
+                const source = isSafeArchiveUrl(t.source, "/details/") ? t.source : "";
                 const identifier = String(t.identifier || "").trim() || extractIdentifierFromSource(source);
                 return {
                     title: String(t.title || "Untitled").trim() || "Untitled",
@@ -1116,6 +1180,29 @@ window.addEventListener("hashchange", () => {
     }
 });
 
+function stopLivePreviewTicker() {
+    if (liveTickerId !== null) {
+        clearInterval(liveTickerId);
+        liveTickerId = null;
+    }
+}
+
+function startLivePreviewTicker() {
+    if (!channels.length || document.hidden || liveTickerId !== null) {
+        return;
+    }
+    liveTickerId = window.setInterval(refreshAllLivePreviews, 1000);
+}
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        stopLivePreviewTicker();
+    } else if (channels.length > 0) {
+        refreshAllLivePreviews();
+        startLivePreviewTicker();
+    }
+});
+
 // --- Initialization ---
 
 async function init() {
@@ -1125,7 +1212,11 @@ async function init() {
     updateTransportButton();
 
     try {
-        const res = await fetch("channels.json", { cache: "no-store" });
+        const fetchOptions = { cache: "no-cache" };
+        if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+            fetchOptions.signal = AbortSignal.timeout(15000);
+        }
+        const res = await fetch("channels.json", fetchOptions);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
         const serverDate = res.headers.get("Date");
@@ -1156,10 +1247,8 @@ async function init() {
         );
         renderSchedule(currentChannel);
 
-        if (liveTickerId !== null) {
-            clearInterval(liveTickerId);
-        }
-        liveTickerId = window.setInterval(refreshAllLivePreviews, 1000);
+        stopLivePreviewTicker();
+        startLivePreviewTicker();
     } catch (err) {
         console.error("Failed to load channels.json:", err);
         playStopBtn.disabled = true;

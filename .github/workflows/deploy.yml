@@ -32,43 +32,53 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+          fetch-depth: 20
 
       - name: Set up Python
         uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
         with:
           python-version: "3.12"
 
+      - name: Run builder unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Determine whether station manifest rebuild is needed
+        id: check_rebuild
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          CURRENT_SHA: ${{ github.sha }}
+        run: |
+          echo "year_week=$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+          rebuild="true"
+          if [ "$EVENT_NAME" = "push" ] && [ -s public/channels.json ]; then
+            if [ -n "$BEFORE_SHA" ] \
+              && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] \
+              && git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+              changed="$(git diff --name-only "$BEFORE_SHA" "$CURRENT_SHA" -- stations.json blocklist.json .github/build_channels.py)"
+              if [ -z "$changed" ]; then
+                rebuild="false"
+              fi
+            fi
+          fi
+          echo "rebuild=$rebuild" >> "$GITHUB_OUTPUT"
+
       - name: Cache Archive.org item metadata
+        if: steps.check_rebuild.outputs.rebuild == 'true'
         uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57 # v4.2.0
         with:
           path: .cache/archive_metadata
-          key: archive-metadata-v1-${{ hashFiles('stations.json', 'blocklist.json', '.github/build_channels.py') }}-${{ github.run_id }}
+          key: archive-metadata-v1-${{ hashFiles('stations.json', 'blocklist.json', '.github/build_channels.py') }}-${{ steps.check_rebuild.outputs.year_week }}
           restore-keys: |
             archive-metadata-v1-${{ hashFiles('stations.json', 'blocklist.json', '.github/build_channels.py') }}-
             archive-metadata-v1-
 
       - name: Build channels.json
+        if: steps.check_rebuild.outputs.rebuild == 'true'
         run: python .github/build_channels.py
 
       - name: Verify manifest schema and URLs
-        run: |
-          test -s public/channels.json
-          python -c '
-          import json
-          stations = json.load(open("stations.json", encoding="utf-8"))
-          data = json.load(open("public/channels.json", encoding="utf-8"))
-          assert isinstance(data, list) and len(data) == len(stations), f"Expected {len(stations)} stations, got {len(data)}"
-          for ch in data:
-              for key in ("id", "code", "name", "category", "shortCategory", "tagline", "description", "playbackMode"):
-                  assert isinstance(ch.get(key), str) and ch[key].strip(), f"Missing {key} in {ch.get(key)}"
-              assert ch["playbackMode"] in ("sequential", "shuffled"), f"Invalid playbackMode in {ch}"
-              assert ch.get("totalDuration", 0) > 0, f"Invalid duration in {ch}"
-              assert len(ch.get("tracks", [])) > 0, f"No tracks in {ch}"
-              for t in ch["tracks"]:
-                  assert isinstance(t.get("identifier"), str) and t["identifier"].strip(), f"Missing identifier in {t}"
-                  assert t["url"].startswith("https://archive.org/download/"), f"Unexpected media URL: {t}"
-                  assert t["source"].startswith("https://archive.org/details/"), f"Unexpected source URL: {t}"
-          '
+        run: python .github/build_channels.py --verify
 
       - name: Setup Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0

@@ -1,3 +1,4 @@
+import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import fnmatch
 import hashlib
@@ -68,13 +69,57 @@ def _pace_request():
         _last_request_ts = time.monotonic()
 
 
+def is_allowed_archive_url(raw_url, required_prefix=""):
+    if not isinstance(raw_url, str) or not raw_url.strip():
+        return False
+    try:
+        parsed = urllib.parse.urlsplit(raw_url)
+    except ValueError:
+        return False
+
+    if parsed.scheme != "https":
+        return False
+    if parsed.username is not None or parsed.password is not None:
+        return False
+
+    host = (parsed.hostname or "").lower()
+    if host != "archive.org" and not host.endswith(".archive.org"):
+        return False
+
+    segments = [seg for seg in parsed.path.split("/") if seg]
+    if ".." in segments:
+        return False
+
+    if required_prefix:
+        if not parsed.path.startswith(required_prefix) or len(parsed.path) <= len(required_prefix):
+            return False
+
+    return True
+
+
+class ArchiveHttpsRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        resolved_url = urllib.parse.urljoin(req.full_url, newurl)
+        if not is_allowed_archive_url(resolved_url):
+            raise urllib.error.URLError(f"Blocked redirect to untrusted URL: {resolved_url}")
+        return super().redirect_request(req, fp, code, msg, headers, resolved_url)
+
+
+_ARCHIVE_OPENER = urllib.request.build_opener(ArchiveHttpsRedirectHandler)
+
+
 def fetch_json(url):
+    if not is_allowed_archive_url(url):
+        raise ValueError(f"Blocked request to untrusted URL: {url}")
+
     last_exc = None
     for attempt in range(1, MAX_HTTP_RETRIES + 1):
         _pace_request()
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
-            with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_SEC) as resp:
+            with _ARCHIVE_OPENER.open(req, timeout=REQUEST_TIMEOUT_SEC) as resp:
+                if not is_allowed_archive_url(resp.geturl()):
+                    raise urllib.error.URLError(f"Blocked response from untrusted URL: {resp.geturl()}")
                 raw = resp.read(MAX_RESPONSE_BYTES + 1)
                 if len(raw) > MAX_RESPONSE_BYTES:
                     raise ValueError(f"Response exceeded {MAX_RESPONSE_BYTES} bytes: {url}")
@@ -85,6 +130,8 @@ def fetch_json(url):
                 raise
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
             last_exc = exc
+            if isinstance(exc, urllib.error.URLError) and "Blocked " in str(exc.reason):
+                raise
             if attempt == MAX_HTTP_RETRIES:
                 raise
 
@@ -290,6 +337,34 @@ def prune_expired_cache(cache_dir=CACHE_DIR):
             pass
 
 
+def is_valid_cached_item(cached, now=None):
+    if now is None:
+        now = time.time()
+    if not isinstance(cached, dict):
+        return False
+
+    cached_at = cached.get("cached_at")
+    if isinstance(cached_at, bool) or not isinstance(cached_at, (int, float)):
+        return False
+    if cached_at <= 0 or cached_at > now or (now - cached_at) >= CACHE_TTL_SEC:
+        return False
+
+    if not isinstance(cached.get("metadata"), dict):
+        return False
+
+    files = cached.get("files")
+    if not isinstance(files, list):
+        return False
+    for entry in files:
+        if not isinstance(entry, dict):
+            return False
+        name = entry.get("name")
+        if not isinstance(name, str) or not name.strip():
+            return False
+
+    return True
+
+
 def fetch_item_metadata(identifier, cache_dir=CACHE_DIR):
     cache_path = _cache_file_for_identifier(identifier, cache_dir)
     now = time.time()
@@ -298,11 +373,7 @@ def fetch_item_metadata(identifier, cache_dir=CACHE_DIR):
         try:
             with open(cache_path, encoding="utf-8") as fh:
                 cached = json.load(fh)
-            if (
-                isinstance(cached, dict)
-                and now - float(cached.get("cached_at", 0)) < CACHE_TTL_SEC
-                and isinstance(cached.get("files"), list)
-            ):
+            if is_valid_cached_item(cached, now=now):
                 return cached, True
         except (OSError, ValueError, TypeError):
             pass
@@ -557,6 +628,115 @@ def resolve_station_identifiers(station, blocklist):
     return ordered
 
 
+def assemble_station_tracks(station, ids, metadata_by_id, blocklist):
+    mode = station["playback_mode"]
+    item_blocks = []
+
+    for identifier in ids:
+        data = metadata_by_id.get(identifier)
+        if not data:
+            continue
+        item_tracks = extract_item_tracks(
+            identifier,
+            data,
+            min_sec=station["min_sec"],
+            max_sec=station["max_sec"],
+            blocklist=blocklist,
+        )
+        if not item_tracks:
+            continue
+
+        if mode == "shuffled":
+            random.Random(identifier).shuffle(item_tracks)
+
+        item_blocks.append(item_tracks[: station["max_tracks_per_item"]])
+
+    if mode == "sequential":
+        # Deterministically order concert/show blocks while keeping tracks inside each block sequential
+        random.Random(station["id"]).shuffle(item_blocks)
+        return [track for block in item_blocks for track in block]
+
+    tracks = [track for block in item_blocks for track in block]
+    random.Random(station["id"]).shuffle(tracks)
+    return tracks
+
+
+def verify_manifest(manifest_path=OUTPUT_PATH, stations_path=STATIONS_PATH):
+    stations = load_and_validate_stations(stations_path)
+    manifest_path = Path(manifest_path)
+    if not manifest_path.exists() or manifest_path.stat().st_size == 0:
+        raise ValueError(f"Manifest file is missing or empty: {manifest_path}")
+
+    with open(manifest_path, encoding="utf-8") as fh:
+        data = json.load(fh)
+
+    if not isinstance(data, list) or len(data) != len(stations):
+        expected_count = len(stations)
+        actual_count = len(data) if isinstance(data, list) else type(data).__name__
+        raise ValueError(f"Expected {expected_count} stations in manifest, got {actual_count}")
+
+    expected_ids = [st["id"] for st in stations]
+    actual_ids = [ch.get("id") if isinstance(ch, dict) else None for ch in data]
+    if actual_ids != expected_ids:
+        raise ValueError(f"Manifest station IDs {actual_ids} do not match stations.json {expected_ids}")
+
+    required_str_keys = (
+        "id",
+        "code",
+        "name",
+        "category",
+        "shortCategory",
+        "tagline",
+        "description",
+        "playbackMode",
+    )
+
+    for ch in data:
+        if not isinstance(ch, dict):
+            raise ValueError("Manifest channel entry must be an object")
+        for key in required_str_keys:
+            val = ch.get(key)
+            if not isinstance(val, str) or not val.strip():
+                raise ValueError(f"Station '{ch.get('id')}' missing non-empty string '{key}'")
+
+        if ch["playbackMode"] not in VALID_PLAYBACK_MODES:
+            raise ValueError(f"Station '{ch['id']}' has invalid playbackMode '{ch['playbackMode']}'")
+
+        total_duration = ch.get("totalDuration")
+        if isinstance(total_duration, bool) or not isinstance(total_duration, (int, float)) or total_duration <= 0:
+            raise ValueError(f"Station '{ch['id']}' has invalid totalDuration={total_duration}")
+
+        tracks = ch.get("tracks")
+        if not isinstance(tracks, list) or not tracks:
+            raise ValueError(f"Station '{ch['id']}' has no tracks")
+
+        computed_total = 0.0
+        for idx, track in enumerate(tracks, start=1):
+            if not isinstance(track, dict):
+                raise ValueError(f"Station '{ch['id']}' track #{idx} must be an object")
+            for tkey in ("title", "creator", "identifier"):
+                tval = track.get(tkey)
+                if not isinstance(tval, str) or not tval.strip():
+                    raise ValueError(f"Station '{ch['id']}' track #{idx} missing '{tkey}'")
+
+            dur = track.get("duration")
+            if isinstance(dur, bool) or not isinstance(dur, (int, float)) or dur <= 0:
+                raise ValueError(f"Station '{ch['id']}' track #{idx} has invalid duration={dur}")
+            computed_total += float(dur)
+
+            if not is_allowed_archive_url(track.get("url"), required_prefix="/download/"):
+                raise ValueError(f"Station '{ch['id']}' track #{idx} has invalid media URL: {track.get('url')}")
+            if not is_allowed_archive_url(track.get("source"), required_prefix="/details/"):
+                raise ValueError(f"Station '{ch['id']}' track #{idx} has invalid source URL: {track.get('source')}")
+
+        if abs(computed_total - float(total_duration)) > 0.5:
+            raise ValueError(
+                f"Station '{ch['id']}' totalDuration ({total_duration}) does not match track sum ({computed_total:.2f})"
+            )
+
+    return data
+
+
 def build_manifest(
     stations_path=STATIONS_PATH,
     blocklist_path=BLOCKLIST_PATH,
@@ -615,46 +795,7 @@ def build_manifest(
     channels = []
     for st in stations:
         ids = station_identifiers.get(st["id"], [])
-        mode = st["playback_mode"]
-
-        if mode == "sequential":
-            item_blocks = []
-            for identifier in ids:
-                data = metadata_by_id.get(identifier)
-                if not data:
-                    continue
-                item_tracks = extract_item_tracks(
-                    identifier,
-                    data,
-                    min_sec=st["min_sec"],
-                    max_sec=st["max_sec"],
-                    blocklist=blocklist,
-                )
-                if item_tracks:
-                    # Preserve sequential concert/album track ordering within each item block
-                    item_blocks.append(item_tracks[: st["max_tracks_per_item"]])
-
-            # Deterministically order concert blocks while keeping tracks inside each block sequential
-            random.Random(st["id"]).shuffle(item_blocks)
-            tracks = [track for block in item_blocks for track in block]
-        else:
-            tracks = []
-            for identifier in ids:
-                data = metadata_by_id.get(identifier)
-                if not data:
-                    continue
-                item_tracks = extract_item_tracks(
-                    identifier,
-                    data,
-                    min_sec=st["min_sec"],
-                    max_sec=st["max_sec"],
-                    blocklist=blocklist,
-                )
-                if item_tracks:
-                    random.Random(identifier).shuffle(item_tracks)
-                    tracks.extend(item_tracks[: st["max_tracks_per_item"]])
-
-            random.Random(st["id"]).shuffle(tracks)
+        tracks = assemble_station_tracks(st, ids, metadata_by_id, blocklist)
 
         if not tracks:
             print(f"Warning: station {st['code']} ({st['id']}) produced 0 playable tracks")
@@ -669,7 +810,7 @@ def build_manifest(
             "shortCategory": st["short_category"],
             "tagline": st["tagline"],
             "description": st["description"],
-            "playbackMode": mode,
+            "playbackMode": st["playback_mode"],
             "totalDuration": total_duration,
             "tracks": tracks,
         })
@@ -685,5 +826,45 @@ def build_manifest(
     )
 
 
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Build or verify Archive Dial station manifest.")
+    parser.add_argument(
+        "--verify",
+        action="store_true",
+        help="Verify existing manifest schema and Archive.org URLs without crawling.",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=OUTPUT_PATH,
+        help="Path to channels.json manifest.",
+    )
+    parser.add_argument(
+        "--stations",
+        type=Path,
+        default=STATIONS_PATH,
+        help="Path to declarative stations.json.",
+    )
+    parser.add_argument(
+        "--blocklist",
+        type=Path,
+        default=BLOCKLIST_PATH,
+        help="Path to owner-reviewed blocklist.json.",
+    )
+    args = parser.parse_args(argv)
+
+    if args.verify:
+        data = verify_manifest(manifest_path=args.output, stations_path=args.stations)
+        total_tracks = sum(len(ch["tracks"]) for ch in data)
+        print(f"Verified {len(data)} stations ({total_tracks} tracks) in {args.output}")
+        return
+
+    build_manifest(
+        stations_path=args.stations,
+        blocklist_path=args.blocklist,
+        output_path=args.output,
+    )
+
+
 if __name__ == "__main__":
-    build_manifest()
+    main()

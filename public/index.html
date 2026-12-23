@@ -5,13 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self'; media-src https://archive.org https://*.archive.org; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; media-src https://archive.org https://*.archive.org; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;"
   />
   <title>Archive Dial — 24/7 Virtual Radio</title>
   <link rel="stylesheet" href="./styles.css" />
   <script src="./script.js" defer></script>
 </head>
 <body>
+  <div class="skip-links">
+    <a class="skip-link" href="#program-guide">Skip to Program Guide</a>
+    <a class="skip-link" href="#channel-list">Skip to Radio Stations</a>
+  </div>
+
   <header class="site-header">
     <div class="header-inner">
       <div class="brand">
@@ -60,7 +65,6 @@
               max="100"
               step="5"
               value="75"
-              aria-label="Volume"
             />
           </div>
           <output id="volume-readout" class="vol-readout" for="volume-slider">75%</output>
@@ -103,7 +107,7 @@
   </header>
 
   <main id="main-content">
-    <div class="bands-region">
+    <div id="bands-region" class="bands-region">
       <div class="bands-inner">
         <h2 id="bands-heading" class="eyebrow-heading">Broadcast Bands</h2>
         <div

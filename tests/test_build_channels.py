@@ -1,0 +1,352 @@
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import time
+import unittest
+from unittest import mock
+import urllib.error
+import urllib.request
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+BUILDER_PATH = REPO_ROOT / ".github" / "build_channels.py"
+
+_spec = importlib.util.spec_from_file_location("build_channels", BUILDER_PATH)
+bc = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(bc)
+
+EMPTY_BLOCKLIST = {
+    "identifiers_lower": set(),
+    "title_keywords_lower": [],
+    "file_patterns_lower": [],
+}
+
+
+def compute_sync_state(tracks, total_duration, now_ms):
+    """Reference wall-clock modulo sync matching public/script.js getSyncState()."""
+    if not tracks or total_duration <= 0:
+        return None
+    cursor = ((now_ms / 1000.0) % total_duration + total_duration) % total_duration
+    for idx, track in enumerate(tracks):
+        if cursor < track["duration"]:
+            return idx, track, cursor
+        cursor -= track["duration"]
+    return 0, tracks[0], 0.0
+
+
+class TestArchiveUrlAndRedirectSecurity(unittest.TestCase):
+    def test_allowed_archive_urls(self):
+        self.assertTrue(bc.is_allowed_archive_url("https://archive.org/metadata/item1"))
+        self.assertTrue(
+            bc.is_allowed_archive_url(
+                "https://ia800500.us.archive.org/12/items/item1/track.mp3"
+            )
+        )
+        self.assertTrue(
+            bc.is_allowed_archive_url(
+                "https://archive.org/download/item1/track.mp3",
+                required_prefix="/download/",
+            )
+        )
+        self.assertTrue(
+            bc.is_allowed_archive_url(
+                "https://archive.org/details/item1",
+                required_prefix="/details/",
+            )
+        )
+
+    def test_rejects_insecure_credentialed_offdomain_or_wrong_prefix_urls(self):
+        invalid_urls = [
+            "http://archive.org/download/item1/track.mp3",
+            "https://evil.example.com/download/item1/track.mp3",
+            "https://archive.org.evil.example.com/download/item1/track.mp3",
+            "https://user:pass@archive.org/download/item1/track.mp3",
+            "https://user@archive.org/download/item1/track.mp3",
+            "https://archive.org/download/../details/item1",
+            "javascript:alert(1)",
+            "",
+        ]
+        for bad in invalid_urls:
+            with self.subTest(url=bad):
+                self.assertFalse(bc.is_allowed_archive_url(bad))
+
+        self.assertFalse(
+            bc.is_allowed_archive_url(
+                "https://archive.org/details/item1",
+                required_prefix="/download/",
+            )
+        )
+        self.assertFalse(
+            bc.is_allowed_archive_url(
+                "https://archive.org/download/",
+                required_prefix="/download/",
+            )
+        )
+
+    def test_redirect_handler_permits_archive_subdomains_and_blocks_downgrades(self):
+        handler = bc.ArchiveHttpsRedirectHandler()
+        req = urllib.request.Request("https://archive.org/download/item1/track.mp3")
+
+        redirected = handler.redirect_request(
+            req,
+            fp=None,
+            code=302,
+            msg="Found",
+            headers={},
+            newurl="https://ia601509.us.archive.org/10/items/item1/track.mp3",
+        )
+        self.assertIsNotNone(redirected)
+        self.assertEqual(
+            redirected.full_url,
+            "https://ia601509.us.archive.org/10/items/item1/track.mp3",
+        )
+
+        for unsafe_target in (
+            "http://ia601509.us.archive.org/10/items/item1/track.mp3",
+            "https://attacker.invalid/track.mp3",
+            "https://user:secret@archive.org/download/item1/track.mp3",
+        ):
+            with self.subTest(target=unsafe_target):
+                with self.assertRaises(urllib.error.URLError):
+                    handler.redirect_request(
+                        req,
+                        fp=None,
+                        code=302,
+                        msg="Found",
+                        headers={},
+                        newurl=unsafe_target,
+                    )
+
+
+class TestCacheValidation(unittest.TestCase):
+    def test_valid_and_invalid_cached_payloads(self):
+        now = 1_800_000_000.0
+        valid = {
+            "cached_at": now - 120,
+            "metadata": {"creator": "Artist", "title": "Show"},
+            "files": [{"name": "01_intro.mp3", "length": "120"}],
+        }
+        self.assertTrue(bc.is_valid_cached_item(valid, now=now))
+
+        future_ts = {**valid, "cached_at": now + 60}
+        expired_ts = {**valid, "cached_at": now - bc.CACHE_TTL_SEC - 1}
+        bool_ts = {**valid, "cached_at": True}
+        bad_meta = {**valid, "metadata": ["not-a-dict"]}
+        bad_files = {**valid, "files": [{"name": ""}]}
+
+        for bad in (future_ts, expired_ts, bool_ts, bad_meta, bad_files):
+            self.assertFalse(bc.is_valid_cached_item(bad, now=now))
+
+    def test_fetch_item_metadata_rejects_future_cache_and_refetches(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_dir = Path(tmp)
+            cache_path = bc._cache_file_for_identifier("sample_item", cache_dir)
+            bc.write_json_atomic(
+                cache_path,
+                {
+                    "cached_at": time.time() + 86400,
+                    "metadata": {"creator": "Tampered"},
+                    "files": [{"name": "track.mp3"}],
+                },
+            )
+            fresh_api_payload = {
+                "metadata": {"creator": "Verified Archive Artist", "title": "Concert"},
+                "files": [{"name": "01_opening.mp3", "length": "180"}],
+            }
+            with mock.patch.object(bc, "fetch_json", return_value=fresh_api_payload) as mocked_fetch:
+                result, from_cache = bc.fetch_item_metadata("sample_item", cache_dir=cache_dir)
+                self.assertFalse(from_cache)
+                mocked_fetch.assert_called_once()
+                self.assertEqual(result["metadata"]["creator"], "Verified Archive Artist")
+
+
+class TestTrackExtractionAndOrdering(unittest.TestCase):
+    def test_deduplicates_mp3_derivatives_and_cleans_fallback_titles(self):
+        data = {
+            "metadata": {"creator": ["Grateful Dead", "Live Archive"]},
+            "files": [
+                {"name": "01_Dark_Star.flac", "format": "Flac", "source": "original", "length": "600"},
+                {
+                    "name": "01_Dark_Star_64kb.mp3",
+                    "original": "01_Dark_Star.flac",
+                    "format": "64Kbps MP3",
+                    "source": "derivative",
+                    "length": "600",
+                },
+                {
+                    "name": "01_Dark_Star_vbr.mp3",
+                    "original": "01_Dark_Star.flac",
+                    "format": "VBR MP3",
+                    "source": "derivative",
+                    "length": "10:00",
+                },
+                {
+                    "name": "02_Private_Bonus.mp3",
+                    "format": "VBR MP3",
+                    "source": "original",
+                    "length": "300",
+                    "private": "true",
+                },
+                {
+                    "name": "03_Short_Tuning.mp3",
+                    "format": "VBR MP3",
+                    "source": "original",
+                    "length": "15",
+                },
+            ],
+        }
+        tracks = bc.extract_item_tracks("gd1972-test", data, 60, 1800, EMPTY_BLOCKLIST)
+        self.assertEqual(len(tracks), 1)
+        self.assertEqual(tracks[0]["title"], "Dark Star")
+        self.assertEqual(tracks[0]["creator"], "Grateful Dead, Live Archive")
+        self.assertEqual(tracks[0]["duration"], 600.0)
+        self.assertTrue(tracks[0]["url"].endswith("/01_Dark_Star_vbr.mp3"))
+
+    def test_multidisc_natural_sequential_ordering_and_station_assembly(self):
+        concert_a = {
+            "metadata": {"creator": "Band A"},
+            "files": [
+                {"name": "showA_d2t01.mp3", "format": "VBR MP3", "length": "200", "title": "A-D2T1"},
+                {"name": "showA_d1t10.mp3", "format": "VBR MP3", "length": "200", "title": "A-D1T10"},
+                {"name": "showA_d1t02.mp3", "format": "VBR MP3", "length": "200", "title": "A-D1T2"},
+            ],
+        }
+        concert_b = {
+            "metadata": {"creator": "Band B"},
+            "files": [
+                {"name": "showB_02.mp3", "format": "VBR MP3", "length": "180", "title": "B-2", "track": "2"},
+                {"name": "showB_01.mp3", "format": "VBR MP3", "length": "180", "title": "B-1", "track": "1"},
+            ],
+        }
+        metadata_by_id = {"concert_a": concert_a, "concert_b": concert_b}
+        seq_station = {
+            "id": "front_row_live",
+            "playback_mode": "sequential",
+            "min_sec": 60.0,
+            "max_sec": 1200.0,
+            "max_tracks_per_item": 5,
+        }
+        assembled = bc.assemble_station_tracks(
+            seq_station,
+            ["concert_a", "concert_b"],
+            metadata_by_id,
+            EMPTY_BLOCKLIST,
+        )
+        titles = [t["title"] for t in assembled]
+        self.assertEqual(len(titles), 5)
+
+        a_positions = [titles.index(t) for t in ("A-D1T2", "A-D1T10", "A-D2T1")]
+        b_positions = [titles.index(t) for t in ("B-1", "B-2")]
+        self.assertEqual(a_positions, [a_positions[0], a_positions[0] + 1, a_positions[0] + 2])
+        self.assertEqual(b_positions, [b_positions[0], b_positions[0] + 1])
+
+    def test_blocklist_and_restriction_filters(self):
+        blocklist = {
+            "identifiers_lower": {"blocked_item"},
+            "title_keywords_lower": ["commercial promo"],
+            "file_patterns_lower": ["*sample*"],
+        }
+        restricted_data = {
+            "metadata": {"access-restricted-item": "true"},
+            "files": [{"name": "01.mp3", "length": "180"}],
+        }
+        samples_collection_data = {
+            "metadata": {"collection": ["etree", "samples_only"]},
+            "files": [{"name": "01.mp3", "length": "180"}],
+        }
+        mixed_data = {
+            "metadata": {"creator": "Host"},
+            "files": [
+                {"name": "01_sample_clip.mp3", "length": "180", "title": "Clip"},
+                {"name": "02_ad.mp3", "length": "180", "title": "Commercial Promo Spot"},
+                {"name": "03_feature.mp3", "length": "180", "title": "Evening Broadcast"},
+            ],
+        }
+        self.assertEqual(bc.extract_item_tracks("blocked_item", mixed_data, 60, 600, blocklist), [])
+        self.assertEqual(bc.extract_item_tracks("ok_id", restricted_data, 60, 600, blocklist), [])
+        self.assertEqual(bc.extract_item_tracks("ok_id", samples_collection_data, 60, 600, blocklist), [])
+
+        kept = bc.extract_item_tracks("ok_id", mixed_data, 60, 600, blocklist)
+        self.assertEqual([t["title"] for t in kept], ["Evening Broadcast"])
+
+
+class TestManifestVerificationAndSync(unittest.TestCase):
+    def test_production_manifest_passes_verify(self):
+        verified = bc.verify_manifest()
+        self.assertGreaterEqual(len(verified), 22)
+
+    def test_verify_manifest_catches_tampered_url_or_duration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            stations_path = tmp_dir / "stations.json"
+            manifest_path = tmp_dir / "channels.json"
+
+            stations_payload = [
+                {
+                    "id": "test_ch",
+                    "code": "CH 01",
+                    "name": "Test Station",
+                    "category": "Test Band",
+                    "short_category": "Test",
+                    "tagline": "Short tagline.",
+                    "description": "Full station promo description.",
+                    "playback_mode": "shuffled",
+                    "query": "collection:oldtimeradio",
+                    "min_sec": 30,
+                    "max_sec": 600,
+                }
+            ]
+            valid_manifest = [
+                {
+                    "id": "test_ch",
+                    "code": "CH 01",
+                    "name": "Test Station",
+                    "category": "Test Band",
+                    "shortCategory": "Test",
+                    "tagline": "Short tagline.",
+                    "description": "Full station promo description.",
+                    "playbackMode": "shuffled",
+                    "totalDuration": 120.0,
+                    "tracks": [
+                        {
+                            "title": "Episode 1",
+                            "creator": "OTR",
+                            "identifier": "otr_ep1",
+                            "source": "https://archive.org/details/otr_ep1",
+                            "url": "https://archive.org/download/otr_ep1/ep1.mp3",
+                            "duration": 120.0,
+                        }
+                    ],
+                }
+            ]
+            bc.write_json_atomic(stations_path, stations_payload)
+            bc.write_json_atomic(manifest_path, valid_manifest)
+            self.assertEqual(len(bc.verify_manifest(manifest_path, stations_path)), 1)
+
+            bad_url_manifest = json.loads(json.dumps(valid_manifest))
+            bad_url_manifest[0]["tracks"][0]["url"] = "https://evil.invalid/download/otr_ep1/ep1.mp3"
+            bc.write_json_atomic(manifest_path, bad_url_manifest)
+            with self.assertRaises(ValueError):
+                bc.verify_manifest(manifest_path, stations_path)
+
+            bad_dur_manifest = json.loads(json.dumps(valid_manifest))
+            bad_dur_manifest[0]["totalDuration"] = 999.0
+            bc.write_json_atomic(manifest_path, bad_dur_manifest)
+            with self.assertRaises(ValueError):
+                bc.verify_manifest(manifest_path, stations_path)
+
+    def test_wall_clock_modulo_sync_wraps_deterministically(self):
+        tracks = [
+            {"title": "T1", "duration": 100.0},
+            {"title": "T2", "duration": 250.0},
+            {"title": "T3", "duration": 150.0},
+        ]
+        total = 500.0
+        idx, track, offset = compute_sync_state(tracks, total, now_ms=625_000)
+        self.assertEqual(idx, 1)
+        self.assertEqual(track["title"], "T2")
+        self.assertAlmostEqual(offset, 25.0)
+
+
+if __name__ == "__main__":
+    unittest.main()

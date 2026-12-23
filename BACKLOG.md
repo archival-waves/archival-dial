@@ -127,6 +127,52 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
   - **Acceptance Criteria:**
     - `UI_ANNOTATIONS.md` drafted, reviewed, and approved by owner before Phase 1 CSS/HTML/JS layout work begins.
 
+- [x] **P1-11 · Fix mobile visual/DOM focus order mismatch, add skip links & manage theme popover focus** (`Accessibility`)
+  - **Context:**
+    - With 23 station cards plus header controls and band filters (33 tab stops before the Program Guide), keyboard users lack a `"Skip to Program Guide"` / `"Skip to Radio Stations"` bypass link (WCAG 2.4.1).
+    - On `< 900px` viewports, `#main-content` sets `grid-template-areas: "guide" "bands" "dial"` in `public/styles.css`, visually placing the Program Guide first at the top of the screen while keeping it last in DOM/Tab order after all 23 station cards (WCAG 1.3.2 / 2.4.3 focus-order mismatch).
+    - Opening `#theme-menu` (`popover="auto" role="dialog"`) via keyboard does not move focus onto the checked `<input type="radio">`, so pressing arrow keys scrolls the page instead of cycling themes; `#volume-slider` overrides its visible `<label>Vol</label>` with `aria-label="Volume"` (WCAG 2.5.3 Label in Name); and `#mute-btn` fires a redundant `notifyScreenReader()` message on top of its native `aria-pressed` state announcement.
+  - **Acceptance Criteria:**
+    - Add visible-on-focus skip link(s) at the top of `<body>` and align visual reading order with DOM focus order across desktop and mobile breakpoints.
+    - Move focus to the currently checked theme radio input when `#theme-menu` opens (`toggle` event with `newState === "open"`) and verify `Escape` returns focus cleanly to `#theme-btn`.
+    - Align `#volume-slider`'s accessible name with its visible label and remove duplicate screen-reader announcements on `#mute-btn`.
+
+- [x] **P1-12 · Support Windows High-Contrast (`forced-colors`) mode, 24×24px link hit areas & remove dead CSS** (`Accessibility / CSS`)
+  - **Context:**
+    - `.vol-seg` volume segments and `.station-progress` rely solely on background/SVG fills while hiding `#volume-slider` via `opacity: 0`. In `@media (forced-colors: active)`, forced system palettes strip background fills, making volume level and track progress invisible while the underlying `<input type="range">` stays transparent, and active station/button states lose distinction when border colors flatten.
+    - `.source-link` (`[Archive]`) and `.footer-donate-link` have ~`20px` vertical hit height (`padding: 0.15rem 0.25rem`), below WCAG 2.2 AA 2.5.8 Target Size (`24×24 CSS px`), and `public/styles.css` contains an orphaned `.vol-slider:focus-visible + .vol-focus-ring` selector.
+  - **Acceptance Criteria:**
+    - Add `@media (forced-colors: active)` rules revealing the native `#volume-slider` (`opacity: 1`), hiding decorative `.vol-meter`, applying `Highlight` / `CanvasText` fills to SVG progress bars, and distinguishing `[data-active="true"]`, `[aria-current="true"]`, and `[aria-pressed="true"]` with `2px` outlines.
+    - Ensure `.source-link` and `.footer-donate-link` meet `min-height: 24px; min-width: 24px` (`inline-flex` centered) and remove dead CSS selectors.
+
+- [x] **P1-13 · Harden HTTP redirect handling, Archive.org URL path/credential checks & CSP directives** (`Security`)
+  - **Context:**
+    - `urllib.request.urlopen()` in `.github/build_channels.py` uses Python's default redirect handler, which follows `30x` redirects without verifying that redirect targets remain on `https://` and `archive.org` / `*.archive.org`.
+    - `isSafeArchiveUrl()` in `public/script.js` checks `https:` and `archive.org` / `*.archive.org` hostnames, but does not reject embedded URL credentials (`username` / `password`) or enforce `/download/` path prefixes on `track.url` and `/details/` on `track.source`.
+    - `fetch_item_metadata()` trusts restored `.cache/archive_metadata/*.json` entries without verifying `cached_at <= now` or `metadata` dict types, and the CSP `<meta>` tag in `public/index.html` permits unused `data:` image URIs while omitting `upgrade-insecure-requests`.
+  - **Acceptance Criteria:**
+    - Install a custom `urllib.request.HTTPRedirectHandler` in `build_channels.py` restricting redirects to `https://` on `archive.org` / `*.archive.org`, and validate cached JSON schema + non-future `cached_at` timestamps.
+    - Reject embedded URL credentials in `public/script.js` and enforce `/download/` for stream URLs and `/details/` for source attribution links.
+    - Tighten CSP in `public/index.html` to `img-src 'self'; upgrade-insecure-requests;`.
+
+- [x] **P1-14 · Decouple static UI/docs deploys from live Archive.org crawls & stop CI cache churn** (`Security / CI / Best Practices`)
+  - **Context:**
+    - `.github/workflows/deploy.yml` runs `python .github/build_channels.py` on every push to `main`—even for `README.md`, `BACKLOG.md`, or CSS-only commits—sending unnecessary live search traffic to Archive.org and coupling urgent frontend deploys to external API availability.
+    - Keying `actions/cache` with `${{ github.run_id }}` uploads a new cache archive on every push to `main`, churning the repository's GitHub Actions cache quota.
+  - **Acceptance Criteria:**
+    - Only rebuild `public/channels.json` in CI on `schedule`, `workflow_dispatch`, or when `stations.json`, `blocklist.json`, or `.github/build_channels.py` change; otherwise verify and deploy the committed `public/channels.json`.
+    - Key `actions/cache` by config hash + ISO year-week (`YYYY-WW`) rather than `github.run_id`.
+
+- [x] **P1-15 · DRY manifest builder loops, unify `--verify` CLI check & add unit tests** (`DRY / Best Practices`)
+  - **Context:**
+    - `build_manifest()` in `.github/build_channels.py` duplicates the item metadata lookup and `extract_item_tracks()` loop across the `"sequential"` and `"shuffled"` branches.
+    - Manifest schema verification is duplicated across an inline `python -c '...'` block in `.github/workflows/deploy.yml` (prone to YAML/shell quoting pitfalls), `build_channels.py`, and `normalizeManifest()` in `public/script.js`.
+    - Core pure functions (MP3 derivative deduplication, multi-disc natural track sorting, blocklist matching, and wall-clock modulo sync) lack automated unit tests.
+  - **Acceptance Criteria:**
+    - Consolidate per-item track extraction in `build_manifest()` into a single loop that branches only on track/block ordering.
+    - Extract manifest verification into a reusable `verify_manifest()` function invoked via `python .github/build_channels.py --verify` in `deploy.yml`, removing inline YAML Python.
+    - Add a standard-library `unittest` suite (`tests/test_build_channels.py`) executed in CI prior to Pages artifact upload.
+
 ---
 
 ## P2: Broadcast Immersion, Audio Processing & OS Integration (Phases 2 & 3)
@@ -170,6 +216,14 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
   - **Acceptance Criteria:**
     - Re-check wall-clock sync on `visibilitychange`, `pageshow`, and `online` so waking devices snap back to live broadcast time automatically if drifted >5s.
     - Add OpenGraph social preview tags, `x-webkit-airplay="allow"`, and graceful unattended recovery (advancing/waiting for the next scheduled slot instead of permanently halting if one Archive.org storage node times out).
+
+- [x] **P2-08 · Pause 1 Hz visual preview ticker in hidden tabs & optimize `channels.json` conditional caching** (`Performance / Best Practices`)
+  - **Context:**
+    - `window.setInterval(refreshAllLivePreviews, 1000)` in `public/script.js` recalculates and updates 23 station cards every second even when `document.visibilityState === "hidden"`, wasting CPU and battery on background tabs while audio streams.
+    - `fetch("channels.json", { cache: "no-store" })` bypasses conditional `ETag` / `304 Not Modified` revalidation (re-downloading the ~350 KB manifest on every page load) and lacks an `AbortSignal.timeout()` guard for stalled mobile connections.
+  - **Acceptance Criteria:**
+    - Suspend the 1-second visual DOM preview ticker while `document.hidden` is `true` and refresh immediately when returning to `visibilityState === "visible"` (coordinating cleanly with `P2-07`).
+    - Switch `fetch("channels.json")` to `{ cache: "no-cache", signal: AbortSignal.timeout(15000) }` so browsers revalidate via `304 Not Modified` with fresh `Date` headers while failing cleanly on hung requests.
 
 ---
 
