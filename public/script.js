@@ -48,7 +48,7 @@ let isTuningOrBridging = false;
 let clockOffsetMs = 0;
 let consecutiveErrors = 0;
 
-let volumePercent = 80;
+let volumePercent = 75;
 let isMuted = false;
 let themePreference = "dark";
 
@@ -182,9 +182,12 @@ function applyVolumeState(persist = true) {
 }
 
 function initVolumeControls() {
-    const savedVol = Number(readStorage(STORAGE_KEYS.volume));
-    if (Number.isFinite(savedVol) && savedVol >= 0 && savedVol <= 100) {
-        volumePercent = savedVol;
+    const rawSavedVol = readStorage(STORAGE_KEYS.volume);
+    if (rawSavedVol !== null && rawSavedVol.trim() !== "") {
+        const savedVol = Number(rawSavedVol);
+        if (Number.isFinite(savedVol) && savedVol >= 0 && savedVol <= 100) {
+            volumePercent = savedVol;
+        }
     }
     isMuted = readStorage(STORAGE_KEYS.muted) === "true";
     applyVolumeState(false);
@@ -221,18 +224,11 @@ function syncResponsiveUpNext() {
 
 function initResponsiveDrawer() {
     syncResponsiveUpNext();
-    upNextDetails.addEventListener("toggle", () => {
-        // Track manual user interaction only after initial layout sync
-    });
     upNextDetails.querySelector("summary")?.addEventListener("click", () => {
         userToggledUpNext = true;
     });
     mobileLayoutQuery.addEventListener("change", () => {
-        if (!mobileLayoutQuery.matches) {
-            upNextDetails.open = true;
-        } else if (!userToggledUpNext) {
-            upNextDetails.open = false;
-        }
+        syncResponsiveUpNext();
     });
 }
 
@@ -883,6 +879,12 @@ function setSingleSelectCurrent(btn, isCurrent) {
     }
 }
 
+function updateCategoryBarButtons() {
+    categoryBar.querySelectorAll("button").forEach(btn => {
+        setSingleSelectCurrent(btn, btn.dataset.filter === activeBandFilter);
+    });
+}
+
 function renderCategoryBar() {
     categoryBar.replaceChildren();
     const shortCategories = [];
@@ -899,12 +901,13 @@ function renderCategoryBar() {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "bracket-btn";
+        btn.dataset.filter = filterLabel;
         btn.textContent = filterLabel;
         setSingleSelectCurrent(btn, filterLabel === activeBandFilter);
         btn.addEventListener("click", () => {
             if (activeBandFilter === filterLabel) return;
             activeBandFilter = filterLabel;
-            renderCategoryBar();
+            updateCategoryBarButtons();
             renderChannelGroups();
         });
         categoryBar.appendChild(btn);

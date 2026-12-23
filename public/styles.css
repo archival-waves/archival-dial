@@ -164,7 +164,15 @@ button[aria-current="true"],
 }
 
 .transport-icon {
-  font-size: 0.78em;
+  display: inline-block;
+  font-size: 1.15em;
+  line-height: 0;
+  vertical-align: -0.05em;
+}
+
+.transport-btn[data-playing="true"] .transport-icon {
+  font-size: 1.25em;
+  vertical-align: -0.07em;
 }
 
 /* Volume Box & 10-Segment Meter */
@@ -574,31 +582,17 @@ button[aria-current="true"],
 /* Up Next Schedule */
 
 .up-next-summary {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: list-item;
   padding-bottom: 0.4rem;
   margin-bottom: 0.35rem;
   border-bottom: 1px solid var(--divider);
-  cursor: pointer;
-}
-
-.up-next-summary::-webkit-details-marker {
-  display: none;
-}
-
-.up-next-summary::after {
-  content: "▾";
-  content: "▾" / "";
-  font-size: 0.8rem;
   color: var(--muted);
-  display: none;
+  cursor: pointer;
+  user-select: none;
 }
 
-.up-next:not([open]) .up-next-summary::after {
-  content: "▸";
-  content: "▸" / "";
+.up-next-summary .section-subhead {
+  display: inline;
 }
 
 .schedule-list {
@@ -715,10 +709,6 @@ button[aria-current="true"],
 
   .guide-panel {
     padding: 1rem;
-  }
-
-  .up-next-summary::after {
-    display: inline;
   }
 
   .bands-region {
