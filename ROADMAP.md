@@ -28,6 +28,7 @@
 
 ### Open Decisions to Finalize (Later Phases)
 1. **Weekly Rotation Strategy (Phase 4):** Finalize per-station rotation profiles so stations keep their signature identity without repeating fixed tracks week after week.
+2. **Offline Open-Weight DJ Personas & Station Opt-In (Phase 5):** Audition `Kokoro-82M` voice personas, `ffmpeg` vintage broadcast EQ warmth, break frequency (`every_n_tracks`), and per-station opt-in rules before enabling synthesized DJ hosts across the dial.
 
 ---
 
@@ -218,3 +219,14 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
 
 - **Non-Stale Weekly Rotation ("Evergreen Sources, Rotating Tracks"):** Support per-station rotation profiles seeded by ISO week (`YYYY-WW`)—anchoring quality via curated *series/collections* (so different episodes/concerts air each week) and multi-week cooldown sampling from any pinned "Hall of Fame" crate rather than repeating the same fixed 30% tracks every week.
 - **Last-Known-Good Station Fallback & 24-Hour Cycle Fitting:** Preserve a station's previous healthy manifest entry if an Archive.org search query temporarily errors during a Sunday build, and explore optional 24-hour / dayparted schedule alignment.
+
+---
+
+### Phase 5 — Offline Open-Weight Radio DJ Hosts (`Kokoro-82M`)
+*Goal: Add optional, period-warm radio DJ back-announcements and Internet Archive support reminders at $0 serverless cost without breaking wall-clock sync or bloating git history.*
+
+- **Offline Sunday CPU Synthesis (`Kokoro-82M` / `kokoro-onnx`):** During the weekly GitHub Actions build, synthesize ~10–15s mono MP3 DJ breaks (`"type": "dj_break"`, exact decoded duration measured at build time) that identify the station, recap the last 3–4 tracks and artists, introduce the upcoming program, and periodically (~every 3rd break) remind listeners to support the Internet Archive (`archive.org/donate`). Seamless Song → DJ → Song handoffs ride directly on Phase 2's dual-deck preloader (`P2-05`) and interstitial schema (`P2-01`).
+- **Broadcast Copy Sanitizer:** Clean raw Archive.org metadata before synthesis—stripping taper/format tags (`[SBD]`, `[FLAC]`, `24bit`), disc/track codes (`d2t03`), date prefixes, `->` segue arrows, and `"Unknown"` creators, and falling back automatically to a short station ID + Archive support bumper whenever adjacent track titles look noisy or unpronounceable.
+- **Per-Band Voice Personas & Vintage `ffmpeg` Mastering:** Assign distinct Kokoro voices per Broadcast Band (e.g., late-night FM baritone for Jazz/Noir/Ambient, mid-century announcer for OTR/Shortwave, laid-back college-FM host for Live/Freeform) and pass generated clips through an offline `ffmpeg` ribbon-mic chain (`100 Hz – 7 kHz` bandpass roll-off, `-16 LUFS` loudness normalization, and subtle room/tape warmth) to avoid crisp-digital vs. vintage-shellac acoustic whiplash.
+- **Concert-Safe & Opt-In Placement Rules:** Configure DJ breaks per station in `stations.json`—every 4–5 tracks on `shuffled` music/crate stations, **strictly between full concert blocks** (never mid-set) on `sequential` live concert stations (`CH 01`, `CH 02`), and disabled (or shortwave chimes/vintage PSAs only) on utility/dramatic frequencies like `CH 21`.
+- **Git-Clean Artifact Caching & Sync-Preserving Listener Toggle:** Keep generated `public/bumpers/*.mp3` (~20 MB) out of git history by caching them in `actions/cache` keyed to the manifest hash and uploading them solely in the GitHub Pages artifact (allowing `'self'` in `media-src` and `./bumpers/*.mp3` in URL validation). Provide a **`[ DJ: On / Chime ]`** UI preference that substitutes gentle room tone or an interval chime during `"type": "dj_break"` slots for archival purists while keeping 100% wall-clock sync.
