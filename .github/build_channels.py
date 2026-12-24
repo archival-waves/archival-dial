@@ -25,7 +25,7 @@ CACHE_DIR = Path(
     )
 )
 
-USER_AGENT = "ArchiveDial/1.0 (+https://archive.org)"
+USER_AGENT = "ArchivalDial/1.0 (+https://archival-waves.github.io/archival-dial/)"
 REQUEST_TIMEOUT_SEC = 25
 MAX_RESPONSE_BYTES = 10 * 1024 * 1024  # 10 MB safety cap per API response
 MAX_WORKERS = 4
@@ -827,7 +827,7 @@ def build_manifest(
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Build or verify Archive Dial station manifest.")
+    parser = argparse.ArgumentParser(description="Build or verify Archival Dial station manifest.")
     parser.add_argument(
         "--verify",
         action="store_true",

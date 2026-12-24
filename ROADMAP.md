@@ -1,4 +1,4 @@
-# Archive Dial — Product & Engineering Roadmap
+# Archival Dial — Product & Engineering Roadmap
 
 **Vision:** Build a serverless, free, 24/7 retro internet radio network powered by the Internet Archive—doing for forgotten audio, live concert tapes, 80s/90s hip-hop mixshows, public radio vaults, global shortwave, Old Time Radio, rescued vinyl, and cultural ephemera what `spelunkr.tv` does for archival video.
 
@@ -176,7 +176,7 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
 ---
 
 ### Phase 3 — Audio Consistency, Mobile Wake Sync & Listener QoL
-*Goal: Make Archive Dial effortless to leave running all day on desktop, mobile lock screens, or living-room speakers.*
+*Goal: Make Archival Dial effortless to leave running all day on desktop, mobile lock screens, or living-room speakers.*
 
 - **Sleep/Wake & Background Tab Wall-Clock Re-Sync:** Listen for `visibilitychange`, `pageshow`, and `online` events to detect drift (>5s) after a phone/laptop sleeps and snap cleanly back to live broadcast time.
 - **Media Session API, AirPlay/Bluetooth & Social Cards:** Populate OS/lock-screen metadata and hardware Next/Previous station surfing, enable seamless AirPlay/Remote Playback (`x-webkit-airplay="allow"`), and add OpenGraph meta tags for rich link sharing (`/#boombox_cipher`).

@@ -1,4 +1,4 @@
-# Archive Dial — Engineering & Curation Backlog
+# Archival Dial — Engineering & Curation Backlog
 
 Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
 

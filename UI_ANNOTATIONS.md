@@ -1,4 +1,4 @@
-# Archive Dial — Phase 1 UI Design Annotations (Final Draft)
+# Archival Dial — Phase 1 UI Design Annotations (Final Draft)
 
 **Reference Mockups:** [current-UI-dark.jpeg](current-UI-dark.jpeg) (Dark Mode) and [current-UI-light.jpeg](current-UI-light.jpeg) (Light Mode)  
 **Scope:** Phase 1 Single-Page App (SPA) Frontend Specification (`P1-10`)
@@ -59,7 +59,7 @@
 ### Semantic Landmark & Heading Tree
 
 - `<header class="site-header">` *(ARIA `banner` landmark)*
-  - `<h1>Archive Dial</h1>`
+  - `<h1>Archival Dial</h1>`
 - `<main id="main-content">` *(ARIA `main` landmark — wraps Regions 2, 3, and 4)*
   - **Region 2 — Band Filter Container:**
     - `<h2 id="bands-heading">Broadcast Bands</h2>` *(visible compact eyebrow)*
@@ -81,7 +81,7 @@
 ### Region 1: Top Header & Transport Bar (`<header class="site-header">`)
 
 - **Element 1A — Brand Block (`.brand`):**
-  - `<h1>Archive Dial</h1>` (`text-transform: uppercase`, bold `1.25rem`).
+  - `<h1>Archival Dial</h1>` (`text-transform: uppercase`, bold `1.25rem`).
   - `<p class="brand-subtitle">24/7 Virtual Radio • Internet Archive</p>` (`0.82rem`, `var(--muted)`).
 - **Element 1B — Transport & Preferences Controls (`.controls`):**
   1. **Play / Stop Button (`#play-stop-btn`):**
@@ -92,7 +92,7 @@
      - Styled in `--active-bg` + `var(--accent)` when `aria-pressed="true"`. Mutes both `<audio>` and Web Audio tuning static bursts.
   3. **Volume Control (`#volume-box`):**
      - `VOL` label + interactive 10-segment visual meter backed by native `<input type="range" id="volume-slider" min="0" max="100" step="5" aria-label="Volume">` + fixed-width `3ch` percentage readout (`80%`).
-     - Persisted in `localStorage` (`archiveDial.volume`); raising above `0%` while muted automatically unmutes.
+     - Persisted in `localStorage` (`archivalDial.volume`); raising above `0%` while muted automatically unmutes.
   4. **Theme Picker Button & Popover (`#theme-btn` + `#theme-menu`):**
      - Trigger button (`popovertarget="theme-menu"`): `[ Theme: Dark ▾ ]` (reflects current selection: `Dark`, `Light`, or `System`).
      - Anchored native `<div id="theme-menu" popover="auto" role="dialog" aria-label="Appearance theme">` containing a `<fieldset>` / radio group with three options:

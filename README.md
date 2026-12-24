@@ -1,10 +1,10 @@
-# Archive Dial
+# Archival Dial
 
 **24/7 Serverless Virtual Radio • Powered by the Internet Archive**
 
 **Live Broadcast:** [https://archival-waves.github.io/archival-dial/](https://archival-waves.github.io/archival-dial/)
 
-Archive Dial is a free, non-commercial, 24/7 retro internet radio network streaming forgotten audio, live soundboard concert tapes, uncut 1980s/90s FM hip-hop mixshows, rescued pre-1972 vinyl, global shortwave captures, public radio vaults, Old Time Radio drama, early netlabels, and cultural ephemera directly from the [Internet Archive](https://archive.org).
+Archival Dial is a free, non-commercial, 24/7 retro internet radio network streaming forgotten audio, live soundboard concert tapes, uncut 1980s/90s FM hip-hop mixshows, rescued pre-1972 vinyl, global shortwave captures, public radio vaults, Old Time Radio drama, early netlabels, and cultural ephemera directly from the [Internet Archive](https://archive.org).
 
 Everyone who tunes into a station hears the exact same program at the exact same moment—with zero backend servers, zero tracking, and $0 hosting cost.
 
@@ -12,7 +12,7 @@ Everyone who tunes into a station hears the exact same program at the exact same
 
 ## How It Works
 
-Archive Dial separates **offline station curation** from **deterministic client-side broadcast synchronization**:
+Archival Dial separates **offline station curation** from **deterministic client-side broadcast synchronization**:
 
 1. **Declarative Curation & Manifest Build ([`stations.json`](stations.json) + [`.github/build_channels.py`](.github/build_channels.py)):**
    - A scheduled GitHub Actions workflow runs weekly (every Sunday at `04:00 UTC`, plus on pushes to `main`) to query Archive.org, filter out restricted or sample-only items (`-access-restricted-item:true`, `-collection:samples_only`), deduplicate MP3 derivatives, and emit [`public/channels.json`](public/channels.json).
@@ -95,6 +95,6 @@ Fetched item metadata is cached for 7 days in `.cache/archive_metadata/` (and ca
 
 ## Attribution & Support
 
-Archive Dial is a 100% non-commercial project. All audio streams directly from the [Internet Archive](https://archive.org) and remains under the rights and licenses of its respective creators, tapers, and collections.
+Archival Dial is a 100% non-commercial project. All audio streams directly from the [Internet Archive](https://archive.org) and remains under the rights and licenses of its respective creators, tapers, and collections.
 
 If you enjoy listening, please **[Support the Internet Archive](https://archive.org/donate)**.

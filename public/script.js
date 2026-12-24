@@ -31,9 +31,15 @@ const scheduleList = document.getElementById("schedule-list");
 const srAnnouncer = document.getElementById("sr-announcer");
 
 const STORAGE_KEYS = {
-    theme: "archiveDial.theme",
-    volume: "archiveDial.volume",
-    muted: "archiveDial.muted",
+    theme: "archivalDial.theme",
+    volume: "archivalDial.volume",
+    muted: "archivalDial.muted",
+};
+
+const LEGACY_STORAGE_KEYS = {
+    "archivalDial.theme": "archiveDial.theme",
+    "archivalDial.volume": "archiveDial.volume",
+    "archivalDial.muted": "archiveDial.muted",
 };
 
 const MAX_RETRIES = 3;
@@ -81,7 +87,10 @@ const cardRefsById = new Map();
 
 function readStorage(key) {
     try {
-        return window.localStorage.getItem(key);
+        const val = window.localStorage.getItem(key);
+        if (val !== null) return val;
+        const legacyKey = LEGACY_STORAGE_KEYS[key];
+        return legacyKey ? window.localStorage.getItem(legacyKey) : null;
     } catch {
         return null;
     }
