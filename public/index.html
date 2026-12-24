@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
   <meta
     http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self'; style-src 'self'; media-src https://archive.org https://*.archive.org; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;"
@@ -123,6 +124,7 @@
       id="channel-list"
       class="dial-region"
       aria-labelledby="stations-heading"
+      tabindex="-1"
     >
       <h2 id="stations-heading" class="eyebrow-heading">Radio Stations</h2>
       <div id="channel-groups"></div>
@@ -132,6 +134,7 @@
       id="program-guide"
       class="screen"
       aria-labelledby="guide-heading"
+      tabindex="-1"
     >
       <h2 id="guide-heading" class="eyebrow-heading">Program Guide</h2>
 

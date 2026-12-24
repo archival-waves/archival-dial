@@ -110,6 +110,17 @@ button:not(:disabled):hover {
   border-color: var(--border-hover);
 }
 
+.dial-region:focus,
+.screen:focus {
+  outline: none;
+}
+
+.dial-region:focus-visible,
+.screen:focus-visible {
+  outline: 2px dashed var(--accent);
+  outline-offset: 4px;
+}
+
 button:focus-visible,
 a:focus-visible,
 summary:focus-visible,
@@ -763,6 +774,22 @@ button[aria-current="true"],
   }
 }
 
+@media (max-width: 480px) {
+  .schedule-list li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    row-gap: 0.25rem;
+    column-gap: 0.5rem;
+    align-items: center;
+  }
+
+  .sched-track {
+    grid-column: 1 / -1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* --- Windows High-Contrast / Forced-Colors Mode --- */
 
 @media (forced-colors: active) {
@@ -805,7 +832,18 @@ button[aria-current="true"],
     outline-offset: -2px;
   }
 
-  button:focus-visible,
+  .dial-region:focus,
+.screen:focus {
+  outline: none;
+}
+
+.dial-region:focus-visible,
+.screen:focus-visible {
+  outline: 2px dashed var(--accent);
+  outline-offset: 4px;
+}
+
+button:focus-visible,
   a:focus-visible,
   summary:focus-visible,
   .vol-slider:focus-visible,

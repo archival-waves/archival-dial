@@ -63,6 +63,9 @@ class TestArchiveUrlAndRedirectSecurity(unittest.TestCase):
             "https://user:pass@archive.org/download/item1/track.mp3",
             "https://user@archive.org/download/item1/track.mp3",
             "https://archive.org/download/../details/item1",
+            "https://archive.org/download/item1/%2e%2e/details/item2",
+            "https://archive.org/download/item1/%252e%252e/details/item2",
+            "https://archive.org/download/item1\\track.mp3",
             "javascript:alert(1)",
             "",
         ]
@@ -346,6 +349,75 @@ class TestManifestVerificationAndSync(unittest.TestCase):
         self.assertEqual(idx, 1)
         self.assertEqual(track["title"], "T2")
         self.assertAlmostEqual(offset, 25.0)
+
+    def test_build_manifest_refuses_to_overwrite_on_partial_station_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            stations_path = tmp_dir / "stations.json"
+            blocklist_path = tmp_dir / "blocklist.json"
+            manifest_path = tmp_dir / "channels.json"
+            cache_dir = tmp_dir / "cache"
+
+            bc.write_json_atomic(
+                blocklist_path,
+                {"identifiers": [], "title_keywords": [], "file_patterns": []},
+            )
+            bc.write_json_atomic(
+                stations_path,
+                [
+                    {
+                        "id": "good_station",
+                        "code": "CH 01",
+                        "name": "Good Station",
+                        "category": "Band",
+                        "short_category": "Band",
+                        "tagline": "Tagline",
+                        "description": "Description",
+                        "playback_mode": "shuffled",
+                        "identifiers": ["good_item"],
+                        "min_sec": 30,
+                        "max_sec": 600,
+                    },
+                    {
+                        "id": "failed_station",
+                        "code": "CH 02",
+                        "name": "Failed Station",
+                        "category": "Band",
+                        "short_category": "Band",
+                        "tagline": "Tagline",
+                        "description": "Description",
+                        "playback_mode": "shuffled",
+                        "identifiers": ["empty_item"],
+                        "min_sec": 30,
+                        "max_sec": 600,
+                    },
+                ],
+            )
+            sentinel = [{"sentinel": "keep_existing_manifest"}]
+            bc.write_json_atomic(manifest_path, sentinel)
+
+            def fake_fetch_meta(identifier, _cache_dir=None):
+                if identifier == "good_item":
+                    return (
+                        {
+                            "metadata": {"creator": "Artist"},
+                            "files": [{"name": "01.mp3", "length": "120"}],
+                        },
+                        True,
+                    )
+                return ({"metadata": {}, "files": []}, True)
+
+            with mock.patch.object(bc, "fetch_item_metadata", side_effect=fake_fetch_meta):
+                with self.assertRaises(ValueError):
+                    bc.build_manifest(
+                        stations_path=stations_path,
+                        blocklist_path=blocklist_path,
+                        output_path=manifest_path,
+                        cache_dir=cache_dir,
+                    )
+
+            with open(manifest_path, encoding="utf-8") as fh:
+                self.assertEqual(json.load(fh), sentinel)
 
 
 if __name__ == "__main__":

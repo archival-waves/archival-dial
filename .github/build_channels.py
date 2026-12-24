@@ -69,8 +69,17 @@ def _pace_request():
         _last_request_ts = time.monotonic()
 
 
+def _has_unsafe_path_segments(path_str):
+    if "\\" in path_str or "\x00" in path_str:
+        return True
+    segments = [seg for seg in path_str.split("/") if seg]
+    return ".." in segments or "." in segments
+
+
 def is_allowed_archive_url(raw_url, required_prefix=""):
     if not isinstance(raw_url, str) or not raw_url.strip():
+        return False
+    if "\\" in raw_url or "\x00" in raw_url:
         return False
     try:
         parsed = urllib.parse.urlsplit(raw_url)
@@ -86,13 +95,16 @@ def is_allowed_archive_url(raw_url, required_prefix=""):
     if host != "archive.org" and not host.endswith(".archive.org"):
         return False
 
-    segments = [seg for seg in parsed.path.split("/") if seg]
-    if ".." in segments:
-        return False
+    unquoted_once = urllib.parse.unquote(parsed.path)
+    unquoted_twice = urllib.parse.unquote(unquoted_once)
+    for candidate_path in (parsed.path, unquoted_once, unquoted_twice):
+        if _has_unsafe_path_segments(candidate_path):
+            return False
 
     if required_prefix:
-        if not parsed.path.startswith(required_prefix) or len(parsed.path) <= len(required_prefix):
-            return False
+        for candidate_path in (parsed.path, unquoted_once):
+            if not candidate_path.startswith(required_prefix) or len(candidate_path) <= len(required_prefix):
+                return False
 
     return True
 
@@ -661,15 +673,7 @@ def assemble_station_tracks(station, ids, metadata_by_id, blocklist):
     return tracks
 
 
-def verify_manifest(manifest_path=OUTPUT_PATH, stations_path=STATIONS_PATH):
-    stations = load_and_validate_stations(stations_path)
-    manifest_path = Path(manifest_path)
-    if not manifest_path.exists() or manifest_path.stat().st_size == 0:
-        raise ValueError(f"Manifest file is missing or empty: {manifest_path}")
-
-    with open(manifest_path, encoding="utf-8") as fh:
-        data = json.load(fh)
-
+def validate_manifest_data(data, stations):
     if not isinstance(data, list) or len(data) != len(stations):
         expected_count = len(stations)
         actual_count = len(data) if isinstance(data, list) else type(data).__name__
@@ -735,6 +739,18 @@ def verify_manifest(manifest_path=OUTPUT_PATH, stations_path=STATIONS_PATH):
             )
 
     return data
+
+
+def verify_manifest(manifest_path=OUTPUT_PATH, stations_path=STATIONS_PATH):
+    stations = load_and_validate_stations(stations_path)
+    manifest_path = Path(manifest_path)
+    if not manifest_path.exists() or manifest_path.stat().st_size == 0:
+        raise ValueError(f"Manifest file is missing or empty: {manifest_path}")
+
+    with open(manifest_path, encoding="utf-8") as fh:
+        data = json.load(fh)
+
+    return validate_manifest_data(data, stations)
 
 
 def build_manifest(
@@ -818,6 +834,7 @@ def build_manifest(
     if not channels:
         raise RuntimeError("No stations produced playable tracks; refusing to overwrite manifest.")
 
+    validate_manifest_data(channels, stations)
     write_json_atomic(output_path, channels)
     elapsed = time.monotonic() - started_at
     print(

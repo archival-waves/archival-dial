@@ -1,3 +1,6 @@
+(() => {
+"use strict";
+
 const deckA = document.getElementById("deck-a");
 const deckB = document.getElementById("deck-b");
 const decks = [deckA, deckB];
@@ -75,6 +78,7 @@ let themePreference = "dark";
 let tuneAbortController = null;
 let staticStopTimerId = null;
 let stallStaticTimerId = null;
+let audioSuspendTimerId = null;
 let retryTimerId = null;
 let gapBridgeTimerId = null;
 let announceTimerId = null;
@@ -146,6 +150,15 @@ function focusCheckedThemeRadio() {
 }
 
 function initTheme() {
+    const useLegacyPopover = typeof HTMLElement.prototype.showPopover !== "function";
+    const setLegacyThemeMenuOpen = open => {
+        themeMenu.hidden = !open;
+        themeBtn.setAttribute("aria-expanded", String(open));
+        if (open) {
+            focusCheckedThemeRadio();
+        }
+    };
+
     const saved = readStorage(STORAGE_KEYS.theme);
     applyTheme(saved || "dark", false);
 
@@ -172,33 +185,40 @@ function initTheme() {
         radio.addEventListener("click", e => {
             // Close popover cleanly on pointer click while preserving arrow-key browsing
             if (e.detail > 0) {
-                if (typeof themeMenu.hidePopover === "function") {
+                if (!useLegacyPopover && typeof themeMenu.hidePopover === "function") {
                     try {
                         themeMenu.hidePopover();
                     } catch {
                         // Already closed
                     }
                 } else {
-                    themeMenu.hidden = true;
+                    setLegacyThemeMenuOpen(false);
                 }
             }
         });
     });
 
     // Fallback for browsers without native Popover API
-    if (typeof HTMLElement.prototype.showPopover !== "function") {
-        themeMenu.hidden = true;
+    if (useLegacyPopover) {
+        setLegacyThemeMenuOpen(false);
         themeBtn.addEventListener("click", () => {
-            themeMenu.hidden = !themeMenu.hidden;
-            if (!themeMenu.hidden) {
-                focusCheckedThemeRadio();
-            }
+            setLegacyThemeMenuOpen(themeMenu.hidden);
         });
         themeMenu.addEventListener("keydown", e => {
             if (e.key === "Escape" && !themeMenu.hidden) {
                 e.preventDefault();
-                themeMenu.hidden = true;
+                setLegacyThemeMenuOpen(false);
                 themeBtn.focus();
+            }
+        });
+        document.addEventListener("click", e => {
+            if (
+                !themeMenu.hidden &&
+                e.target &&
+                !themeMenu.contains(e.target) &&
+                !themeBtn.contains(e.target)
+            ) {
+                setLegacyThemeMenuOpen(false);
             }
         });
     }
@@ -313,22 +333,53 @@ function initResponsiveDrawer() {
 
 // --- Security & Manifest Normalization ---
 
+function hasUnsafePathSegments(pathStr) {
+    if (typeof pathStr !== "string" || pathStr.includes("\\") || pathStr.includes("\0")) {
+        return true;
+    }
+    const segments = pathStr.split("/").filter(Boolean);
+    return segments.includes("..") || segments.includes(".");
+}
+
 function isSafeArchiveUrl(rawUrl, requiredPathPrefix = "") {
     if (typeof rawUrl !== "string" || !rawUrl) return false;
+    if (rawUrl.includes("\\") || rawUrl.includes("\0")) return false;
     try {
+        const rawPathMatch = rawUrl.match(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^/?#]*(\/[^?#]*)?/);
+        const rawPath = (rawPathMatch && rawPathMatch[1]) || "/";
+        if (hasUnsafePathSegments(rawPath)) return false;
+
         const parsed = new URL(rawUrl);
         if (parsed.protocol !== "https:") return false;
         if (parsed.username !== "" || parsed.password !== "") return false;
         if (parsed.hostname !== "archive.org" && !parsed.hostname.endsWith(".archive.org")) {
             return false;
         }
-        if (parsed.pathname.split("/").includes("..")) return false;
+
+        const unquotedOnce = decodeURIComponent(parsed.pathname);
+        let unquotedTwice = unquotedOnce;
+        try {
+            unquotedTwice = decodeURIComponent(unquotedOnce);
+        } catch {
+            // Single-encoded literal '%' inside decoded text is non-traversing
+        }
+
+        if (
+            hasUnsafePathSegments(parsed.pathname) ||
+            hasUnsafePathSegments(unquotedOnce) ||
+            hasUnsafePathSegments(unquotedTwice)
+        ) {
+            return false;
+        }
+
         if (requiredPathPrefix) {
-            if (
-                !parsed.pathname.startsWith(requiredPathPrefix) ||
-                parsed.pathname.length <= requiredPathPrefix.length
-            ) {
-                return false;
+            for (const candidate of [parsed.pathname, unquotedOnce]) {
+                if (
+                    !candidate.startsWith(requiredPathPrefix) ||
+                    candidate.length <= requiredPathPrefix.length
+                ) {
+                    return false;
+                }
             }
         }
         return true;
@@ -453,7 +504,27 @@ function effectiveStaticGain(baseGain) {
     return Math.max(baseGain * (volumePercent / 100), MIN_GAIN_FLOOR);
 }
 
+function clearAudioSuspendTimer() {
+    if (audioSuspendTimerId !== null) {
+        clearTimeout(audioSuspendTimerId);
+        audioSuspendTimerId = null;
+    }
+}
+
+function scheduleIdleAudioSuspend(delayMs = 120) {
+    clearAudioSuspendTimer();
+    audioSuspendTimerId = setTimeout(() => {
+        audioSuspendTimerId = null;
+        if (!isPlaying && !activeStatic && audioCtx && audioCtx.state === "running") {
+            if (typeof audioCtx.suspend === "function") {
+                audioCtx.suspend().catch(() => {});
+            }
+        }
+    }, delayMs);
+}
+
 function initAudioContext() {
+    clearAudioSuspendTimer();
     if (!audioCtx) {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return;
@@ -633,6 +704,16 @@ function updateMediaSessionPlaybackState() {
     }
 }
 
+function startPlaybackFromGesture(channel = currentChannel) {
+    if (!channels.length || !channel) return;
+    unlockDecksFromUserGesture();
+    isPlaying = true;
+    hasPlayedInSession = true;
+    consecutiveErrors = 0;
+    updateTransportButton();
+    tuneTo(channel);
+}
+
 function stepChannel(direction) {
     if (!channels.length) return;
     const currentIdx = currentChannel
@@ -643,12 +724,7 @@ function stepChannel(direction) {
     const targetChannel = channels[nextIdx];
     if (!targetChannel) return;
 
-    unlockDecksFromUserGesture();
-    isPlaying = true;
-    hasPlayedInSession = true;
-    consecutiveErrors = 0;
-    updateTransportButton();
-    tuneTo(targetChannel);
+    startPlaybackFromGesture(targetChannel);
 }
 
 function initMediaSession() {
@@ -660,14 +736,8 @@ function initMediaSession() {
         [
             "play",
             () => {
-                if (!channels.length || !currentChannel) return;
-                unlockDecksFromUserGesture();
                 if (!isPlaying) {
-                    isPlaying = true;
-                    hasPlayedInSession = true;
-                    consecutiveErrors = 0;
-                    updateTransportButton();
-                    tuneTo(currentChannel);
+                    startPlaybackFromGesture(currentChannel);
                 }
             },
         ],
@@ -983,6 +1053,7 @@ function stopPlayback(announceMessage = null) {
     isPlaying = false;
     activeTrackIndex = -1;
     stopStatic(0.05);
+    scheduleIdleAudioSuspend(120);
     clearAllMediaDecks();
     updateTransportButton();
 
@@ -1334,12 +1405,7 @@ playStopBtn.addEventListener("click", () => {
     if (isPlaying) {
         stopPlayback("Playback stopped.");
     } else {
-        unlockDecksFromUserGesture();
-        isPlaying = true;
-        hasPlayedInSession = true;
-        consecutiveErrors = 0;
-        updateTransportButton();
-        tuneTo(currentChannel);
+        startPlaybackFromGesture(currentChannel);
     }
 });
 
@@ -1383,6 +1449,15 @@ function renderCategoryBar() {
             activeBandFilter = filterLabel;
             updateCategoryBarButtons();
             renderChannelGroups();
+
+            const matchCount = filterLabel === "All"
+                ? channels.length
+                : channels.filter(ch => ch.shortCategory === filterLabel).length;
+            const countWord = matchCount === 1 ? "station" : "stations";
+            const announcement = filterLabel === "All"
+                ? `Showing all ${matchCount} ${countWord}.`
+                : `Showing ${matchCount} ${countWord} in ${filterLabel}.`;
+            notifyScreenReader(announcement, 100);
         });
         categoryBar.appendChild(btn);
     });
@@ -1411,12 +1486,7 @@ function createStationCard(channel) {
         if (alreadyActiveAndPlaying) {
             return;
         }
-        unlockDecksFromUserGesture();
-        isPlaying = true;
-        hasPlayedInSession = true;
-        consecutiveErrors = 0;
-        updateTransportButton();
-        tuneTo(channel);
+        startPlaybackFromGesture(channel);
     });
     heading.appendChild(btn);
 
@@ -1675,3 +1745,4 @@ async function init() {
 }
 
 init();
+})();
