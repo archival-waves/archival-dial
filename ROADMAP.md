@@ -146,6 +146,34 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
 
 ---
 
+## Planned Curation Expansion (Existing Station Upgrades & Wave 2 Channels)
+
+### Existing Station Source Upgrades
+* **Muzak & Associated Transcriptions (`MuzakTranscriptions6331`, `MuzakBroadcastReels`) → Fold into `CH 20` (*Attention Shoppers! Retail & Mall Muzak*):**
+  * *Context:* `CH 20` currently pulls 1980s/90s Kmart in-store cassettes (`collection:attentionkmartshoppers`) and `unlockedrecordings` easy-listening LPs, with `0` authentic Muzak transcription items.
+  * *Plan:* Add `MuzakTranscriptions6331` and `MuzakBroadcastReels` (1930s–1970s reel-to-reel Muzak broadcast masters and mid-century environmental background music) directly to `CH 20` so it spans genuine mid-century Muzak reels alongside late-20th-century retail store tapes.
+* **Recycled Records LP Collection (`collection:vinyl_recycledrecords`) → Deepen `CH 20` & `CH 22` (*Mid-Century Classroom, Industrial & Self-Help Vinyl*):**
+  * *Context:* While 17 `vinyl_recycledrecords` LPs already surface organically via `collection:unlockedrecordings` on `CH 04`–`CH 06`, mainstream genre filters currently skip Recycled Records' deeper production/library music cues, industrial LPs, vanity private-press oddities, and novelty albums.
+  * *Plan:* Add explicit `collection:vinyl_recycledrecords` clauses targeting library/background music on `CH 20` and industrial/novelty/private-press curiosities on `CH 22` rather than creating a redundant vinyl station that overlaps `CH 04`.
+
+### Wave 2 New Channel Candidates (23 → 27 Stations)
+* **Empty Bottle & Basement Tape: Underground Club Live** · *Target Band: Band 1 (`sequential`)*
+  * *Sources:* `collection:aadamjacobs` (nearly 10,000 secretly recorded live indie, punk, post-rock, noise-rock, and experimental club sets from Chicago venues) + live indie/rock radio studio sessions from `collection:freemusicarchive`.
+  * *Editorial Gap Filled:* `CH 01` (`etree` jam/rock soundboards) and `CH 02` (`etree` acoustic/bluegrass) have `0` DIY punk, indie, or post-rock club recordings.
+* **Terrestrial Time Capsule: 1960s–80s AM/FM Airchecks** · *Target Band: Band 1 or Band 3 (`shuffled`)*
+  * *Sources:* `collection:airchecks` (unedited off-the-air terrestrial radio recordings, including 1960s–70s underground progressive FM rock and Top-40 boss-jock broadcasts with original DJ banter, station jingles, weather, and local commercials).
+  * *Editorial Gap Filled:* Complements `CH 03` (80s/90s hip-hop mixshows) and `CH 09`–`CH 10` (non-commercial public/Pacifica talk) with classic music-radio airwaves that already carry period station breaks baked into the tape.
+  * *Curation Note:* Enforce `min_sec: 900` (15+ minutes) so queries select full uncut broadcasts rather than "telescoped" aircheck clips where songs were edited out leaving only short DJ talk breaks.
+* **Chrome Bias // Cassette Underground & WFMU Freeform** · *Target Band: Band 4 (`shuffled`)*
+  * *Sources:* The Scab Cassette Archive (`archive.org/details/scabcassettearchive` — 89 GB of home-dubbed cassettes spanning free jazz, industrial, electrocumbia, Moog compilations, and horror soundtracks) + avant-garde, noise, outsider folk, and live freeform sessions from `collection:freemusicarchive` (originally curated by WFMU).
+  * *Editorial Gap Filled:* `CH 18` covers smooth ambient/dub-techno netlabels and `CH 19` covers Amiga demoscene/chiptunes; neither captures raw home-dubbed cassette trading or outsider freeform experimentation.
+  * *Builder Note:* If `scabcassettearchive` is structured as a large multi-file Archive.org item rather than a `collection:`, wire it via `"identifiers": ["scabcassettearchive"]` with a tuned `max_tracks_per_item`.
+* **Dead Mall & Late-Night Signal // The Vapor Vault** · *Target Band: Band 4 or Band 5 (`shuffled`)*
+  * *Sources:* `collection:the-vapor-vault` (preservation archive for deleted Bandcamp vaporwave, mallsoft, signalwave/broken-transmission, and plunderphonics releases).
+  * *Editorial Gap Filled:* Signalwave, mallsoft, and retro commercial/weather-channel plunderphonics fit the virtual late-night dial aesthetic naturally, while giving them a dedicated frequency preserves the strict mid-century/1980s historical authenticity of `CH 20` (*Attention Shoppers!*).
+
+---
+
 ## Phased Milestones
 
 ### Phase 0 — Pipeline Repair, Security & Playback Reliability (✅ Completed)

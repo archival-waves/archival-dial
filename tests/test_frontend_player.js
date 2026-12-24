@@ -99,8 +99,9 @@ if (typeof globalThis.URL === "undefined") {
       const rawSegments = (m[5] || "/").split("/");
       const resolved = [];
       for (const seg of rawSegments) {
-        if (seg === "" || seg === ".") continue;
-        if (seg === "..") resolved.pop();
+        const low = seg.toLowerCase();
+        if (seg === "" || low === "." || low === "%2e") continue;
+        if (low === ".." || low === "%2e%2e" || low === ".%2e" || low === "%2e.") resolved.pop();
         else resolved.push(seg);
       }
       const trailingSlash = (m[5] || "/").endsWith("/") ? "/" : "";

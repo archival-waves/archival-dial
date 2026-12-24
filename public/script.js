@@ -341,13 +341,26 @@ function hasUnsafePathSegments(pathStr) {
     return segments.includes("..") || segments.includes(".");
 }
 
+function hasRawOrEncodedTraversal(pathStr) {
+    if (hasUnsafePathSegments(pathStr)) return true;
+    const unquotedOnce = decodeURIComponent(pathStr);
+    if (hasUnsafePathSegments(unquotedOnce)) return true;
+    try {
+        const unquotedTwice = decodeURIComponent(unquotedOnce);
+        if (hasUnsafePathSegments(unquotedTwice)) return true;
+    } catch {
+        // Single-encoded literal '%' inside decoded text is non-traversing
+    }
+    return false;
+}
+
 function isSafeArchiveUrl(rawUrl, requiredPathPrefix = "") {
     if (typeof rawUrl !== "string" || !rawUrl) return false;
     if (rawUrl.includes("\\") || rawUrl.includes("\0")) return false;
     try {
         const rawPathMatch = rawUrl.match(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^/?#]*(\/[^?#]*)?/);
         const rawPath = (rawPathMatch && rawPathMatch[1]) || "/";
-        if (hasUnsafePathSegments(rawPath)) return false;
+        if (hasRawOrEncodedTraversal(rawPath)) return false;
 
         const parsed = new URL(rawUrl);
         if (parsed.protocol !== "https:") return false;
@@ -356,24 +369,11 @@ function isSafeArchiveUrl(rawUrl, requiredPathPrefix = "") {
             return false;
         }
 
-        const unquotedOnce = decodeURIComponent(parsed.pathname);
-        let unquotedTwice = unquotedOnce;
-        try {
-            unquotedTwice = decodeURIComponent(unquotedOnce);
-        } catch {
-            // Single-encoded literal '%' inside decoded text is non-traversing
-        }
-
-        if (
-            hasUnsafePathSegments(parsed.pathname) ||
-            hasUnsafePathSegments(unquotedOnce) ||
-            hasUnsafePathSegments(unquotedTwice)
-        ) {
-            return false;
-        }
+        if (hasRawOrEncodedTraversal(parsed.pathname)) return false;
+        const unquotedPathname = decodeURIComponent(parsed.pathname);
 
         if (requiredPathPrefix) {
-            for (const candidate of [parsed.pathname, unquotedOnce]) {
+            for (const candidate of [rawPath, parsed.pathname, unquotedPathname]) {
                 if (
                     !candidate.startsWith(requiredPathPrefix) ||
                     candidate.length <= requiredPathPrefix.length
