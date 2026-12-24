@@ -41,7 +41,8 @@ You can deep-link directly to any station via URL hash (for example, [`#front_ro
 
 - **Minimal Monospace Broadcast Interface:** Zero-asset 100% system monospace UI with **`Dark`**, **`Light`**, and **`System`** appearance themes (`popover="auto"` menu).
 - **Live Multi-Channel Dial Previews:** Every station card displays what is airing right now, elapsed/total duration, and a live progress bar alongside a 6-track 24-hour `Up Next` Program Guide.
-- **Strict Live Transport Controls:** Explicit **`▶ Play` / `■ Stop`** live-sync transport (always snapping to real-time broadcast offset), static **`Mute`** toggle, and 10-segment **`VOL`** control persisted in `localStorage`.
+- **Strict Live Transport & Dual-Deck Gapless Playback:** Explicit **`▶ Play` / `■ Stop`** live-sync transport, static **`Mute`** toggle, 10-segment **`VOL`** control persisted in `localStorage`, and dual `<audio>` decks that pre-buffer upcoming programs ~18s ahead (`preload="none"` otherwise) for seamless static-free transitions on the same station.
+- **OS Lock-Screen & Headset Controls:** Media Session API integration populates track, creator, and station metadata and lets mobile lock screens, AirPods, and hardware media keys play/stop and surf stations (`Previous` / `Next`).
 - **Direct Archival Attribution:** Every active and upcoming program includes its Archive.org item identifier and a direct **`[Archive]`** link to the source recording.
 - **Security & Accessibility:** Strict Content Security Policy (`default-src 'self'`, zero inline styles/scripts), HTTPS `archive.org` URL allowlisting, WCAG AA contrast tokens, stretched heading-button cards, and `document.ariaNotify()` screen-reader notifications with `aria-live` fallback.
 

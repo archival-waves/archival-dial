@@ -1,4 +1,6 @@
-const player = document.getElementById("player");
+const deckA = document.getElementById("deck-a");
+const deckB = document.getElementById("deck-b");
+const decks = [deckA, deckB];
 const playStopBtn = document.getElementById("play-stop-btn");
 const playStopIcon = document.getElementById("play-stop-icon");
 const playStopLabel = document.getElementById("play-stop-label");
@@ -36,10 +38,19 @@ const STORAGE_KEYS = {
 
 const MAX_RETRIES = 3;
 const MIN_REMAINING_PLAY_SEC = 0.5;
+const PRELOAD_LEAD_SEC = 18;
+const SILENT_ROUNDING_GAP_MAX_SEC = 2.0;
+const STALL_STATIC_DELAY_MS = 900;
 const MIN_GAIN_FLOOR = 0.0001;
 const UP_NEXT_MAX_ROWS = 6;
 const BASE_STATIC_GAIN = 0.08;
 const BRIDGE_STATIC_GAIN = 0.035;
+
+let activeDeck = deckA;
+let standbyDeck = deckB;
+let standbyDeckUnlocked = false;
+let hasPlayedInSession = false;
+let preloadState = null;
 
 let channels = [];
 let currentChannel = null;
@@ -57,6 +68,7 @@ let themePreference = "dark";
 
 let tuneAbortController = null;
 let staticStopTimerId = null;
+let stallStaticTimerId = null;
 let retryTimerId = null;
 let gapBridgeTimerId = null;
 let announceTimerId = null;
@@ -185,6 +197,12 @@ function initTheme() {
 
 // --- Volume & Mute Management ---
 
+function applyDeckVolume(deck) {
+    if (!deck) return;
+    deck.muted = isMuted;
+    deck.volume = isMuted ? 0 : volumePercent / 100;
+}
+
 function applyVolumeState(persist = true) {
     const clamped = Math.max(0, Math.min(100, Math.round(volumePercent / 5) * 5));
     volumePercent = clamped;
@@ -203,8 +221,7 @@ function applyVolumeState(persist = true) {
         delete volumeBox.dataset.muted;
     }
 
-    player.muted = isMuted;
-    player.volume = isMuted ? 0 : clamped / 100;
+    decks.forEach(applyDeckVolume);
     syncActiveStaticGain();
 
     if (persist) {
@@ -565,6 +582,117 @@ function createSourceLink(track) {
     return link;
 }
 
+// --- Media Session API Integration ---
+
+function updateMediaSessionMetadata(channel, track) {
+    if (!("mediaSession" in navigator) || typeof window.MediaMetadata !== "function") {
+        return;
+    }
+    if (!channel || !track) {
+        navigator.mediaSession.metadata = null;
+        return;
+    }
+
+    const stationLabel = `${channel.code} — ${channel.name}`;
+    const artistLabel = track.creator && track.creator !== "Unknown"
+        ? track.creator
+        : "Internet Archive";
+
+    try {
+        navigator.mediaSession.metadata = new window.MediaMetadata({
+            title: track.title,
+            artist: artistLabel,
+            album: stationLabel,
+        });
+    } catch {
+        // Ignore non-fatal MediaMetadata errors on older browsers
+    }
+}
+
+function updateMediaSessionPlaybackState() {
+    if (!("mediaSession" in navigator)) return;
+    try {
+        if (isPlaying) {
+            navigator.mediaSession.playbackState = "playing";
+        } else if (hasPlayedInSession) {
+            navigator.mediaSession.playbackState = "paused";
+        } else {
+            navigator.mediaSession.playbackState = "none";
+        }
+    } catch {
+        // Ignore read-only / unsupported playbackState implementations
+    }
+}
+
+function stepChannel(direction) {
+    if (!channels.length) return;
+    const currentIdx = currentChannel
+        ? channels.findIndex(ch => ch.id === currentChannel.id)
+        : -1;
+    const baseIdx = currentIdx >= 0 ? currentIdx : 0;
+    const nextIdx = ((baseIdx + direction) % channels.length + channels.length) % channels.length;
+    const targetChannel = channels[nextIdx];
+    if (!targetChannel) return;
+
+    unlockDecksFromUserGesture();
+    isPlaying = true;
+    hasPlayedInSession = true;
+    consecutiveErrors = 0;
+    updateTransportButton();
+    tuneTo(targetChannel);
+}
+
+function initMediaSession() {
+    if (!("mediaSession" in navigator) || typeof navigator.mediaSession.setActionHandler !== "function") {
+        return;
+    }
+
+    const actions = [
+        [
+            "play",
+            () => {
+                if (!channels.length || !currentChannel) return;
+                unlockDecksFromUserGesture();
+                if (!isPlaying) {
+                    isPlaying = true;
+                    hasPlayedInSession = true;
+                    consecutiveErrors = 0;
+                    updateTransportButton();
+                    tuneTo(currentChannel);
+                }
+            },
+        ],
+        [
+            "pause",
+            () => {
+                if (isPlaying) {
+                    stopPlayback("Playback stopped.");
+                }
+            },
+        ],
+        [
+            "stop",
+            () => {
+                if (isPlaying) {
+                    stopPlayback("Playback stopped.");
+                }
+            },
+        ],
+        ["previoustrack", () => stepChannel(-1)],
+        ["nexttrack", () => stepChannel(1)],
+    ];
+
+    for (const [action, handler] of actions) {
+        try {
+            navigator.mediaSession.setActionHandler(action, handler);
+        } catch {
+            // Unsupported action in this browser
+        }
+    }
+
+    updateMediaSessionPlaybackState();
+}
+
 // --- Transport Button UI ---
 
 function updateTransportButton() {
@@ -577,6 +705,7 @@ function updateTransportButton() {
         playStopIcon.textContent = "\u25B6";
         playStopLabel.textContent = "Play";
     }
+    updateMediaSessionPlaybackState();
 }
 
 // --- Program Guide & Schedule Rendering ---
@@ -614,6 +743,7 @@ function setProgramGuideState(channel, stateLabelText, track, announceText = nul
     renderStationBanner(channel);
     playbackStateLabel.textContent = stateLabelText;
     renderActiveTrackDetails(track);
+    updateMediaSessionMetadata(channel, track);
 
     if (announceText) {
         notifyScreenReader(announceText, announceDelayMs);
@@ -674,7 +804,143 @@ function renderSchedule(channel) {
     }
 }
 
-// --- Playback Lifecycle & Sync ---
+// --- Dual-Deck Playback Lifecycle & Wall-Clock Sync ---
+
+function unlockDecksFromUserGesture() {
+    initAudioContext();
+    if (standbyDeckUnlocked || !standbyDeck) return;
+    standbyDeckUnlocked = true;
+
+    if (!standbyDeck.hasAttribute("src")) {
+        standbyDeck.muted = true;
+        try {
+            const unlockPromise = standbyDeck.play();
+            if (unlockPromise && typeof unlockPromise.catch === "function") {
+                unlockPromise.catch(() => {});
+            }
+            standbyDeck.pause();
+        } catch {
+            // Ignore synchronous DOM exceptions on empty deck unlock
+        }
+        applyDeckVolume(standbyDeck);
+    }
+}
+
+function resetDeck(deck) {
+    if (!deck) return;
+    deck.pause();
+    deck.preload = "none";
+    if (deck.hasAttribute("src")) {
+        deck.removeAttribute("src");
+        deck.load();
+    }
+}
+
+function clearStandbyPreload() {
+    if (preloadState?.abortController) {
+        preloadState.abortController.abort();
+    }
+    preloadState = null;
+    resetDeck(standbyDeck);
+}
+
+function isStandbyUsableFor(channelId, trackIndex) {
+    return Boolean(
+        preloadState &&
+        preloadState.channelId === channelId &&
+        preloadState.trackIndex === trackIndex &&
+        !preloadState.failed &&
+        standbyDeck &&
+        !standbyDeck.error &&
+        standbyDeck.hasAttribute("src")
+    );
+}
+
+function ensureStandbyPreload(channel, trackIndex) {
+    if (!channel || !standbyDeck || trackIndex < 0 || trackIndex >= channel.tracks.length) {
+        return;
+    }
+    if (
+        preloadState &&
+        preloadState.channelId === channel.id &&
+        preloadState.trackIndex === trackIndex
+    ) {
+        return;
+    }
+
+    clearStandbyPreload();
+
+    const nextTrack = channel.tracks[trackIndex];
+    if (!nextTrack) return;
+
+    const abortController = new AbortController();
+    const state = {
+        channelId: channel.id,
+        trackIndex,
+        track: nextTrack,
+        ready: false,
+        failed: false,
+        abortController,
+    };
+    preloadState = state;
+
+    applyDeckVolume(standbyDeck);
+    standbyDeck.autoplay = false;
+    standbyDeck.preload = "auto";
+    standbyDeck.src = nextTrack.url;
+    standbyDeck.load();
+
+    standbyDeck.addEventListener(
+        "loadedmetadata",
+        () => {
+            if (abortController.signal.aborted || preloadState !== state) return;
+            state.ready = true;
+        },
+        { once: true, signal: abortController.signal }
+    );
+}
+
+function maybePreloadNextTrack() {
+    if (!isPlaying || isTuningOrBridging || !currentChannel || activeTrackIndex < 0 || !activeDeck) {
+        return;
+    }
+
+    const sync = getSyncState(currentChannel);
+    if (!sync) return;
+
+    const slotRemaining = sync.index === activeTrackIndex
+        ? Math.max(0, sync.track.duration - sync.offset)
+        : 0;
+    const mediaDuration = activeDeck.duration;
+    const mediaRemaining = Number.isFinite(mediaDuration) && mediaDuration > 0
+        ? Math.max(0, mediaDuration - activeDeck.currentTime)
+        : Infinity;
+
+    const effectiveRemaining = Math.min(slotRemaining, mediaRemaining);
+    if (effectiveRemaining <= PRELOAD_LEAD_SEC) {
+        const nextIndex = (activeTrackIndex + 1) % currentChannel.tracks.length;
+        ensureStandbyPreload(currentChannel, nextIndex);
+    }
+}
+
+function clearStallStaticTimer() {
+    if (stallStaticTimerId !== null) {
+        clearTimeout(stallStaticTimerId);
+        stallStaticTimerId = null;
+    }
+}
+
+function armStallStaticTimer(channel, track) {
+    clearStallStaticTimer();
+    stallStaticTimerId = setTimeout(() => {
+        stallStaticTimerId = null;
+        if (!isPlaying || !isTuningOrBridging || currentChannel?.id !== channel.id) {
+            return;
+        }
+        startStatic(BRIDGE_STATIC_GAIN);
+        setProgramGuideState(channel, "Buffering Next Program...", track, null);
+    }, STALL_STATIC_DELAY_MS);
+}
 
 function cancelPendingPlaybackWork() {
     if (tuneAbortController) {
@@ -685,6 +951,7 @@ function cancelPendingPlaybackWork() {
         clearTimeout(staticStopTimerId);
         staticStopTimerId = null;
     }
+    clearStallStaticTimer();
     if (retryTimerId !== null) {
         clearTimeout(retryTimerId);
         retryTimerId = null;
@@ -696,12 +963,10 @@ function cancelPendingPlaybackWork() {
     isTuningOrBridging = false;
 }
 
-function clearMediaElement() {
-    player.pause();
-    if (player.hasAttribute("src")) {
-        player.removeAttribute("src");
-        player.load();
-    }
+function clearAllMediaDecks() {
+    clearStandbyPreload();
+    resetDeck(activeDeck);
+    resetDeck(standbyDeck);
 }
 
 function stopPlayback(announceMessage = null) {
@@ -709,7 +974,7 @@ function stopPlayback(announceMessage = null) {
     isPlaying = false;
     activeTrackIndex = -1;
     stopStatic(0.05);
-    clearMediaElement();
+    clearAllMediaDecks();
     updateTransportButton();
 
     if (currentChannel) {
@@ -734,35 +999,171 @@ function syncChannelUrlHash(channel) {
     }
 }
 
-function bridgeUntilNextTrack(channel, sync) {
+function bridgeUntilNextTrack(channel, sync, { silent = false, preserveStandby = false } = {}) {
     cancelPendingPlaybackWork();
-    clearMediaElement();
+    resetDeck(activeDeck);
+    if (!preserveStandby) {
+        clearStandbyPreload();
+    }
     isTuningOrBridging = true;
 
     const remainingSec = Math.max(0, sync.track.duration - sync.offset);
-    const waitMs = Math.ceil(remainingSec * 1000) + 60;
-    const nextTrack = channel.tracks[(sync.index + 1) % channel.tracks.length];
+    const waitMs = Math.ceil(remainingSec * 1000) + 40;
+    const nextIndex = (sync.index + 1) % channel.tracks.length;
+    const nextTrack = channel.tracks[nextIndex];
 
-    startStatic(BRIDGE_STATIC_GAIN);
-    setProgramGuideState(
-        channel,
-        "Standing By For Next Program...",
-        nextTrack,
-        `${channel.code} ${channel.name}. Standing by for ${formatTrackLabel(nextTrack)}.`,
-        300
-    );
+    if (preserveStandby && remainingSec <= PRELOAD_LEAD_SEC) {
+        ensureStandbyPreload(channel, nextIndex);
+    }
+
+    if (silent) {
+        stopStatic(0.05);
+    } else {
+        startStatic(BRIDGE_STATIC_GAIN);
+        setProgramGuideState(
+            channel,
+            "Standing By For Next Program...",
+            nextTrack,
+            `${channel.code} ${channel.name}. Standing by for ${formatTrackLabel(nextTrack)}.`,
+            300
+        );
+    }
 
     gapBridgeTimerId = setTimeout(() => {
         gapBridgeTimerId = null;
         isTuningOrBridging = false;
         if (isPlaying && currentChannel?.id === channel.id) {
-            tuneTo(channel);
+            tuneTo(channel, { updateHash: false, withTuningStatic: false });
         }
     }, waitMs);
 }
 
-function tuneTo(channel, { updateHash = true } = {}) {
+function startActiveDeckFromMetadata(channel, initialSync, { withTuningStatic = true } = {}) {
+    consecutiveErrors = 0;
+
+    const freshSync = getSyncState(channel);
+    if (!freshSync) return;
+
+    if (freshSync.index !== initialSync.index) {
+        tuneTo(channel, { updateHash: false, withTuningStatic });
+        return;
+    }
+
+    const mediaDuration = activeDeck.duration;
+    if (
+        Number.isFinite(mediaDuration) &&
+        mediaDuration > 0 &&
+        freshSync.offset >= mediaDuration - MIN_REMAINING_PLAY_SEC
+    ) {
+        clearStallStaticTimer();
+        bridgeUntilNextTrack(channel, freshSync, { silent: false, preserveStandby: true });
+        return;
+    }
+
+    const targetOffset = Math.max(0, freshSync.offset);
+    if (targetOffset > 0.25 || activeDeck.currentTime > 0.25) {
+        try {
+            activeDeck.currentTime = targetOffset;
+        } catch {
+            // Stream seek range may settle shortly after play starts
+        }
+    }
+    renderSchedule(channel);
+
+    tuneAbortController = new AbortController();
+    const { signal } = tuneAbortController;
+    const playingDeck = activeDeck;
+
+    playingDeck.play()
+        .then(() => {
+            if (signal.aborted || !isPlaying || playingDeck !== activeDeck) return;
+            tuneAbortController = null;
+            clearStallStaticTimer();
+            isTuningOrBridging = false;
+
+            if (activeStatic) {
+                const fadeDelayMs = withTuningStatic ? 180 : 40;
+                staticStopTimerId = setTimeout(() => {
+                    staticStopTimerId = null;
+                    stopStatic(0.15);
+                }, fadeDelayMs);
+            }
+
+            setProgramGuideState(
+                channel,
+                "Now Playing",
+                freshSync.track,
+                `${channel.code} ${channel.name}. Now playing: ${formatTrackLabel(freshSync.track)}.`,
+                120
+            );
+            maybePreloadNextTrack();
+        })
+        .catch(err => {
+            if (signal.aborted || playingDeck !== activeDeck) return;
+            tuneAbortController = null;
+            clearStallStaticTimer();
+            console.warn("Playback blocked:", err);
+            stopPlayback("Playback blocked by browser — press Play again.");
+        });
+}
+
+function awaitActiveDeckMetadata(channel, initialSync, { withTuningStatic = true } = {}) {
+    tuneAbortController = new AbortController();
+    const { signal } = tuneAbortController;
+    const targetDeck = activeDeck;
+
+    targetDeck.addEventListener(
+        "loadedmetadata",
+        () => {
+            if (
+                signal.aborted ||
+                !isPlaying ||
+                targetDeck !== activeDeck ||
+                currentChannel?.id !== channel.id
+            ) {
+                return;
+            }
+            tuneAbortController = null;
+            startActiveDeckFromMetadata(channel, initialSync, { withTuningStatic });
+        },
+        { once: true, signal }
+    );
+}
+
+function promoteStandbyDeck(channel, sync) {
     cancelPendingPlaybackWork();
+    stopStatic(0.05);
+
+    if (preloadState?.abortController) {
+        preloadState.abortController.abort();
+    }
+    preloadState = null;
+
+    const previousActiveDeck = activeDeck;
+    activeDeck = standbyDeck;
+    standbyDeck = previousActiveDeck;
+    resetDeck(standbyDeck);
+
+    isTuningOrBridging = true;
+    activeTrackIndex = sync.index;
+    hasPlayedInSession = true;
+    applyDeckVolume(activeDeck);
+    updateTransportButton();
+
+    if (activeDeck.readyState >= 1) {
+        startActiveDeckFromMetadata(channel, sync, { withTuningStatic: false });
+    } else {
+        armStallStaticTimer(channel, sync.track);
+        awaitActiveDeckMetadata(channel, sync, { withTuningStatic: false });
+    }
+}
+
+function tuneTo(channel, { updateHash = true, withTuningStatic = true } = {}) {
+    cancelPendingPlaybackWork();
+    if (preloadState && preloadState.channelId !== channel.id) {
+        clearStandbyPreload();
+    }
+
     currentChannel = channel;
     if (updateHash) {
         syncChannelUrlHash(channel);
@@ -778,6 +1179,7 @@ function tuneTo(channel, { updateHash = true } = {}) {
     }
 
     if (!isPlaying) {
+        clearStandbyPreload();
         setProgramGuideState(
             channel,
             "On Air Now (Audio Stopped)",
@@ -788,83 +1190,43 @@ function tuneTo(channel, { updateHash = true } = {}) {
         return;
     }
 
+    // Use prebuffered standby deck for seamless same-channel track transitions
+    if (!withTuningStatic && isStandbyUsableFor(channel.id, initialSync.index)) {
+        promoteStandbyDeck(channel, initialSync);
+        return;
+    }
+
+    clearStandbyPreload();
+    resetDeck(standbyDeck);
+
     isTuningOrBridging = true;
     activeTrackIndex = initialSync.index;
+    hasPlayedInSession = true;
+    applyDeckVolume(activeDeck);
     updateTransportButton();
 
-    setProgramGuideState(
-        channel,
-        "Tuning Stream...",
-        initialSync.track,
-        `${channel.code} ${channel.name}. Tuning stream: ${formatTrackLabel(initialSync.track)}.`,
-        450
-    );
+    if (withTuningStatic) {
+        setProgramGuideState(
+            channel,
+            "Tuning Stream...",
+            initialSync.track,
+            `${channel.code} ${channel.name}. Tuning stream: ${formatTrackLabel(initialSync.track)}.`,
+            450
+        );
+        startStatic(BASE_STATIC_GAIN);
+    } else {
+        stopStatic(0.05);
+        armStallStaticTimer(channel, initialSync.track);
+    }
 
-    startStatic(BASE_STATIC_GAIN);
+    activeDeck.preload = "auto";
+    activeDeck.src = initialSync.track.url;
+    activeDeck.load();
 
-    tuneAbortController = new AbortController();
-    const { signal } = tuneAbortController;
-
-    player.src = initialSync.track.url;
-    player.load();
-
-    player.addEventListener(
-        "loadedmetadata",
-        () => {
-            if (signal.aborted || !isPlaying || currentChannel?.id !== channel.id) {
-                return;
-            }
-            tuneAbortController = null;
-            consecutiveErrors = 0;
-
-            const freshSync = getSyncState(channel);
-            if (!freshSync) return;
-
-            if (freshSync.index !== initialSync.index) {
-                tuneTo(channel, { updateHash: false });
-                return;
-            }
-
-            const mediaDuration = player.duration;
-            if (
-                Number.isFinite(mediaDuration) &&
-                mediaDuration > 0 &&
-                freshSync.offset >= mediaDuration - MIN_REMAINING_PLAY_SEC
-            ) {
-                bridgeUntilNextTrack(channel, freshSync);
-                return;
-            }
-
-            player.currentTime = Math.max(0, freshSync.offset);
-            renderSchedule(channel);
-
-            player.play()
-                .then(() => {
-                    if (signal.aborted || !isPlaying) return;
-                    isTuningOrBridging = false;
-                    staticStopTimerId = setTimeout(() => {
-                        staticStopTimerId = null;
-                        stopStatic(0.15);
-                    }, 180);
-                    setProgramGuideState(
-                        channel,
-                        "Now Playing",
-                        freshSync.track,
-                        `${channel.code} ${channel.name}. Now playing: ${formatTrackLabel(freshSync.track)}.`,
-                        120
-                    );
-                })
-                .catch(err => {
-                    if (signal.aborted) return;
-                    console.warn("Playback blocked:", err);
-                    stopPlayback("Playback blocked by browser — press Play again.");
-                });
-        },
-        { once: true, signal }
-    );
+    awaitActiveDeckMetadata(channel, initialSync, { withTuningStatic });
 }
 
-player.addEventListener("ended", () => {
+function handleActiveDeckEnded() {
     if (!currentChannel || !isPlaying) return;
 
     const endedIndex = activeTrackIndex;
@@ -878,17 +1240,19 @@ player.addEventListener("ended", () => {
         remainingSec > 0.05;
 
     if (endedEarlyInSameSlot) {
-        bridgeUntilNextTrack(currentChannel, sync);
+        const silent = remainingSec <= SILENT_ROUNDING_GAP_MAX_SEC;
+        bridgeUntilNextTrack(currentChannel, sync, { silent, preserveStandby: true });
         return;
     }
 
-    tuneTo(currentChannel, { updateHash: false });
-});
+    tuneTo(currentChannel, { updateHash: false, withTuningStatic: false });
+}
 
-player.addEventListener("error", () => {
-    if (!isPlaying || !currentChannel || !player.hasAttribute("src")) return;
+function handleActiveDeckError() {
+    if (!isPlaying || !currentChannel || !activeDeck.hasAttribute("src")) return;
 
     cancelPendingPlaybackWork();
+    clearStandbyPreload();
     consecutiveErrors += 1;
 
     if (consecutiveErrors > MAX_RETRIES) {
@@ -915,9 +1279,44 @@ player.addEventListener("error", () => {
     retryTimerId = setTimeout(() => {
         retryTimerId = null;
         if (isPlaying && currentChannel?.id === retryChannel.id) {
-            tuneTo(retryChannel, { updateHash: false });
+            tuneTo(retryChannel, { updateHash: false, withTuningStatic: true });
         }
     }, delayMs);
+}
+
+decks.forEach(deck => {
+    if (!deck) return;
+
+    deck.addEventListener("timeupdate", () => {
+        if (deck === activeDeck) {
+            maybePreloadNextTrack();
+        }
+    });
+
+    deck.addEventListener("ended", () => {
+        if (deck === activeDeck) {
+            handleActiveDeckEnded();
+        }
+    });
+
+    deck.addEventListener("error", () => {
+        if (!deck.hasAttribute("src")) return;
+
+        if (deck === standbyDeck) {
+            if (preloadState) {
+                preloadState.failed = true;
+                if (preloadState.abortController) {
+                    preloadState.abortController.abort();
+                }
+            }
+            resetDeck(standbyDeck);
+            return;
+        }
+
+        if (deck === activeDeck) {
+            handleActiveDeckError();
+        }
+    });
 });
 
 playStopBtn.addEventListener("click", () => {
@@ -926,7 +1325,9 @@ playStopBtn.addEventListener("click", () => {
     if (isPlaying) {
         stopPlayback("Playback stopped.");
     } else {
+        unlockDecksFromUserGesture();
         isPlaying = true;
+        hasPlayedInSession = true;
         consecutiveErrors = 0;
         updateTransportButton();
         tuneTo(currentChannel);
@@ -1001,7 +1402,9 @@ function createStationCard(channel) {
         if (alreadyActiveAndPlaying) {
             return;
         }
+        unlockDecksFromUserGesture();
         isPlaying = true;
+        hasPlayedInSession = true;
         consecutiveErrors = 0;
         updateTransportButton();
         tuneTo(channel);
@@ -1112,6 +1515,7 @@ function refreshAllLivePreviews() {
         renderSchedule(currentChannel);
         if (!isPlaying) {
             renderActiveTrackDetails(sync.track);
+            updateMediaSessionMetadata(currentChannel, sync.track);
         }
     }
 }
@@ -1209,6 +1613,7 @@ async function init() {
     initTheme();
     initVolumeControls();
     initResponsiveDrawer();
+    initMediaSession();
     updateTransportButton();
 
     try {

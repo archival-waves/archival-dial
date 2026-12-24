@@ -193,13 +193,12 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
   - **Acceptance Criteria:**
     - Add an optional toggle button (`Hi-Fi` / `AM Warmth`) inserting a warm bandpass/lowpass filter and subtle background vinyl/tube floor when enabled.
 
-- [ ] **P2-04 · Integrate Media Session API & keyboard shortcuts** (`Frontend / UX`)
+- [x] **P2-04 · Integrate Media Session API** (`Frontend / UX`)
   - **Acceptance Criteria:**
     - Populate `navigator.mediaSession.metadata` with track title, creator, and channel name.
-    - Wire `play`, `pause`, `previoustrack` (previous station), and `nexttrack` (next station) Media Session handlers so mobile lock screens, AirPods, and media keys can surf the dial.
-    - Add keyboard shortcuts (`Space` = power/play toggle, `[` / `]` or arrows = previous/next channel, `M` = mute).
+    - Wire `play`, `pause`, `stop`, `previoustrack` (previous station), and `nexttrack` (next station) Media Session handlers so mobile lock screens, AirPods, and hardware media keys can surf the dial.
 
-- [ ] **P2-05 · Dual-deck gapless preloading for seamless same-channel transitions** (`Frontend / Audio`)
+- [x] **P2-05 · Dual-deck gapless preloading for seamless same-channel transitions** (`Frontend / Audio`)
   - **Context:** Using a single `<audio>` element causes a 1–3s redirect/buffer pause and triggers tuning static between back-to-back tracks on the same channel.
   - **Acceptance Criteria:**
     - Unlock two reusable `<audio>` decks (`deckA` / `deckB`) on the initial `"Tune In"` tap (preserving iOS/Android background autoplay blessing) while keeping `preload="none"` outside the ~15–20s pre-buffer window to conserve cellular data on large archival MP3s.
@@ -224,6 +223,11 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
   - **Acceptance Criteria:**
     - Suspend the 1-second visual DOM preview ticker while `document.hidden` is `true` and refresh immediately when returning to `visibilityState === "visible"` (coordinating cleanly with `P2-07`).
     - Switch `fetch("channels.json")` to `{ cache: "no-cache", signal: AbortSignal.timeout(15000) }` so browsers revalidate via `304 Not Modified` with fresh `Date` headers while failing cleanly on hung requests.
+
+- [ ] **P2-09 · Design & implement AT-safe keyboard shortcuts** (`Accessibility / UX`)
+  - **Context:** Deferred from `P2-04` pending dedicated planning so application shortcuts do not conflict with screen-reader / assistive-technology browse/virtual-cursor keys or violate WCAG 2.1.4 (Character Key Shortcuts).
+  - **Acceptance Criteria:**
+    - Conduct an accessibility planning review covering WCAG 2.1.4 compliance (modifier keys, focus scoping, remap/disable toggle, and NVDA/JAWS/VoiceOver single-key navigation conflicts) before binding global shortcuts for transport, station surfing, and mute.
 
 ---
 
