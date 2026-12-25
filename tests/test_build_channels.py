@@ -419,6 +419,158 @@ class TestManifestVerificationAndSync(unittest.TestCase):
             with open(manifest_path, encoding="utf-8") as fh:
                 self.assertEqual(json.load(fh), sentinel)
 
+    def test_build_manifest_preserves_last_known_good_station_on_partial_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            stations_path = tmp_dir / "stations.json"
+            blocklist_path = tmp_dir / "blocklist.json"
+            manifest_path = tmp_dir / "channels.json"
+            cache_dir = tmp_dir / "cache"
+
+            bc.write_json_atomic(
+                blocklist_path,
+                {"identifiers": ["blocked_old_item"], "title_keywords": [], "file_patterns": []},
+            )
+            bc.write_json_atomic(
+                stations_path,
+                [
+                    {
+                        "id": "good_station",
+                        "code": "CH 01",
+                        "name": "Good Station",
+                        "category": "New Band A",
+                        "short_category": "Band A",
+                        "tagline": "Tagline",
+                        "description": "Description",
+                        "playback_mode": "shuffled",
+                        "identifiers": ["good_item"],
+                        "min_sec": 30,
+                        "max_sec": 600,
+                    },
+                    {
+                        "id": "flaky_station",
+                        "code": "CH 02",
+                        "name": "Flaky Station",
+                        "category": "Reorganized Band B",
+                        "short_category": "Band B",
+                        "tagline": "Updated Tagline",
+                        "description": "Updated Description",
+                        "playback_mode": "shuffled",
+                        "identifiers": ["timed_out_item"],
+                        "min_sec": 30,
+                        "max_sec": 600,
+                    },
+                ],
+            )
+            previous_manifest = [
+                {
+                    "id": "flaky_station",
+                    "code": "CH 99",
+                    "name": "Old Flaky Name",
+                    "category": "Old Band",
+                    "shortCategory": "Old",
+                    "tagline": "Old Tagline",
+                    "description": "Old Description",
+                    "playbackMode": "shuffled",
+                    "totalDuration": 300.0,
+                    "tracks": [
+                        {
+                            "title": "Preserved Track",
+                            "creator": "Archival Artist",
+                            "identifier": "prev_item_ok",
+                            "source": "https://archive.org/details/prev_item_ok",
+                            "url": "https://archive.org/download/prev_item_ok/track1.mp3",
+                            "duration": 180.0,
+                        },
+                        {
+                            "title": "Newly Blocked Track",
+                            "creator": "Blocked Artist",
+                            "identifier": "blocked_old_item",
+                            "source": "https://archive.org/details/blocked_old_item",
+                            "url": "https://archive.org/download/blocked_old_item/bad.mp3",
+                            "duration": 120.0,
+                        },
+                    ],
+                }
+            ]
+            bc.write_json_atomic(manifest_path, previous_manifest)
+
+            def fake_fetch_meta(identifier, _cache_dir=None):
+                if identifier == "good_item":
+                    return (
+                        {
+                            "metadata": {"creator": "Artist"},
+                            "files": [{"name": "01.mp3", "length": "120"}],
+                        },
+                        True,
+                    )
+                raise TimeoutError("Archive.org timed out")
+
+            with mock.patch.object(bc, "fetch_item_metadata", side_effect=fake_fetch_meta):
+                bc.build_manifest(
+                    stations_path=stations_path,
+                    blocklist_path=blocklist_path,
+                    output_path=manifest_path,
+                    cache_dir=cache_dir,
+                )
+
+            with open(manifest_path, encoding="utf-8") as fh:
+                rebuilt = json.load(fh)
+
+            self.assertEqual(len(rebuilt), 2)
+            flaky = rebuilt[1]
+            self.assertEqual(flaky["id"], "flaky_station")
+            self.assertEqual(flaky["code"], "CH 02")
+            self.assertEqual(flaky["category"], "Reorganized Band B")
+            self.assertEqual(flaky["totalDuration"], 180.0)
+            self.assertEqual([t["title"] for t in flaky["tracks"]], ["Preserved Track"])
+
+    def test_fallback_url_security_and_url_health_checker(self):
+        self.assertTrue(
+            bc.is_allowed_fallback_url("https://archival-waves.github.io/archival-dial/channels.json")
+        )
+        for bad_url in (
+            "http://archival-waves.github.io/archival-dial/channels.json",
+            "https://localhost/channels.json",
+            "https://127.0.0.1/channels.json",
+            "https://user:pass@archival-waves.github.io/channels.json",
+        ):
+            self.assertFalse(bc.is_allowed_fallback_url(bad_url))
+
+        sample_data = [
+            {
+                "id": "ch1",
+                "code": "CH 01",
+                "tracks": [
+                    {
+                        "title": "Healthy Track",
+                        "url": "https://archive.org/download/item1/ok.mp3",
+                    }
+                ],
+            },
+            {
+                "id": "ch2",
+                "code": "CH 02",
+                "tracks": [
+                    {
+                        "title": "Dead Node Track",
+                        "url": "https://archive.org/download/item2/dead.mp3",
+                    }
+                ],
+            },
+        ]
+
+        def fake_health(url):
+            if "dead.mp3" in url:
+                return False, "HTTP 503"
+            return True, "HTTP 200"
+
+        with mock.patch.object(bc, "check_track_url_health", side_effect=fake_health):
+            failures = bc.check_manifest_urls(sample_data, sample_per_station=1)
+
+        self.assertEqual(len(failures), 1)
+        self.assertIn("Dead Node Track", failures[0])
+
 
 if __name__ == "__main__":
     unittest.main()

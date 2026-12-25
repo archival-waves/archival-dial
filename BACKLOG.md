@@ -238,7 +238,7 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
   - **Acceptance Criteria:**
     - Support per-station rotation configs seeded by ISO year+week (`YYYY-WW` + `station_id`), anchoring station identity via curated series/collections that pick *different* episodes/concerts each week and sampling at most a small multi-week-cooldown slice (e.g., 10–15%) from any finite pinned "Hall of Fame" crate.
 
-- [ ] **P3-02 · Build-time URL health validation & previous-manifest fallback** (`Pipeline / CI`)
+- [x] **P3-02 · Build-time URL health validation & previous-manifest fallback** (`Pipeline / CI`)
   - **Acceptance Criteria:**
     - Add HTTP timeouts, retry with backoff, and a polite `User-Agent` header to Archive.org API requests in `build_channels.py`.
     - Optionally fetch existing deployed `channels.json` before building so if Archive.org's search API times out on one station during a Sunday cron job, the last-known-good station schedule is preserved rather than dropping the channel.

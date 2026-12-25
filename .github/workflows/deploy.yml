@@ -75,7 +75,7 @@ jobs:
 
       - name: Build channels.json
         if: steps.check_rebuild.outputs.rebuild == 'true'
-        run: python .github/build_channels.py
+        run: python .github/build_channels.py --fallback-url https://archival-waves.github.io/archival-dial/channels.json
 
       - name: Verify manifest schema and URLs
         run: python .github/build_channels.py --verify

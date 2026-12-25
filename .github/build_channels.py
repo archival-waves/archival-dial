@@ -153,6 +153,153 @@ def fetch_json(url):
     raise RuntimeError(f"Failed to fetch {url}: {last_exc}")
 
 
+def is_allowed_fallback_url(raw_url):
+    if not isinstance(raw_url, str) or not raw_url.strip():
+        return False
+    if "\\" in raw_url or "\x00" in raw_url:
+        return False
+    try:
+        parsed = urllib.parse.urlsplit(raw_url)
+    except ValueError:
+        return False
+    if parsed.scheme != "https":
+        return False
+    if parsed.username is not None or parsed.password is not None:
+        return False
+    host = (parsed.hostname or "").lower()
+    if not host or host in {"localhost", "127.0.0.1", "::1"}:
+        return False
+    return True
+
+
+def fetch_fallback_manifest_json(url):
+    if not is_allowed_fallback_url(url):
+        raise ValueError(f"Blocked fallback URL: {url}")
+
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_SEC) as resp:
+        if not is_allowed_fallback_url(resp.geturl()):
+            raise urllib.error.URLError(f"Blocked fallback redirect URL: {resp.geturl()}")
+        raw = resp.read(MAX_RESPONSE_BYTES + 1)
+        if len(raw) > MAX_RESPONSE_BYTES:
+            raise ValueError(f"Fallback response exceeded {MAX_RESPONSE_BYTES} bytes: {url}")
+        return json.loads(raw.decode("utf-8"))
+
+
+def _extract_valid_fallback_tracks(raw_channels, blocklist):
+    if not isinstance(raw_channels, list):
+        return {}
+
+    fallback_by_id = {}
+    for ch in raw_channels:
+        if not isinstance(ch, dict):
+            continue
+        st_id = str(ch.get("id", "")).strip()
+        tracks = ch.get("tracks")
+        if not st_id or not isinstance(tracks, list):
+            continue
+
+        valid_tracks = []
+        for t in tracks:
+            if not isinstance(t, dict):
+                continue
+            title = str(t.get("title", "")).strip()
+            creator = str(t.get("creator", "")).strip()
+            identifier = str(t.get("identifier", "")).strip()
+            url = t.get("url")
+            source = t.get("source")
+            dur = t.get("duration")
+
+            if not title or not creator or not identifier:
+                continue
+            if identifier.lower() in blocklist["identifiers_lower"]:
+                continue
+            if isinstance(dur, bool) or not isinstance(dur, (int, float)) or dur <= 0:
+                continue
+            if not is_allowed_archive_url(url, required_prefix="/download/"):
+                continue
+            if not is_allowed_archive_url(source, required_prefix="/details/"):
+                continue
+
+            filename = urllib.parse.unquote(PurePosixPath(urllib.parse.urlsplit(url).path).name)
+            if _is_track_blocked(filename, title, blocklist):
+                continue
+
+            valid_tracks.append({
+                "title": title,
+                "creator": creator,
+                "identifier": identifier,
+                "source": source,
+                "url": url,
+                "duration": round(float(dur), 2),
+            })
+
+        if valid_tracks:
+            fallback_by_id[st_id] = valid_tracks
+
+    return fallback_by_id
+
+
+def load_fallback_tracks(output_path, blocklist, fallback_url=None):
+    """Loads last-known-good station tracks from local output_path and/or deployed fallback_url."""
+    merged = {}
+
+    if output_path and Path(output_path).exists():
+        try:
+            with open(output_path, encoding="utf-8") as fh:
+                local_data = json.load(fh)
+            merged.update(_extract_valid_fallback_tracks(local_data, blocklist))
+        except (OSError, ValueError, TypeError) as exc:
+            print(f"Note: could not load local fallback manifest ({output_path}): {exc}")
+
+    if fallback_url:
+        try:
+            remote_data = fetch_fallback_manifest_json(fallback_url)
+            remote_tracks = _extract_valid_fallback_tracks(remote_data, blocklist)
+            merged.update(remote_tracks)
+        except Exception as exc:
+            print(f"Note: could not fetch remote fallback manifest ({fallback_url}): {exc}")
+
+    return merged
+
+
+def check_track_url_health(url):
+    """Issues a polite HTTPS HEAD request (Archive.org redirects only) to verify stream reachability."""
+    if not is_allowed_archive_url(url, required_prefix="/download/"):
+        return False, "disallowed URL"
+    _pace_request()
+    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
+    try:
+        with _ARCHIVE_OPENER.open(req, timeout=REQUEST_TIMEOUT_SEC) as resp:
+            if not is_allowed_archive_url(resp.geturl()):
+                return False, f"untrusted redirect: {resp.geturl()}"
+            status = getattr(resp, "status", 200)
+            return (200 <= status < 400), f"HTTP {status}"
+    except Exception as exc:
+        return False, str(exc)
+
+
+def check_manifest_urls(data, sample_per_station=1):
+    """Spot-checks live Archive.org stream URLs across stations and returns list of failures."""
+    targets = []
+    for ch in data:
+        for track in ch.get("tracks", [])[:sample_per_station]:
+            targets.append((ch["code"], ch["id"], track["title"], track["url"]))
+
+    failures = []
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        future_to_target = {
+            pool.submit(check_track_url_health, target[3]): target
+            for target in targets
+        }
+        for future in as_completed(future_to_target):
+            code, st_id, title, url = future_to_target[future]
+            ok, detail = future.result()
+            if not ok:
+                failures.append(f"{code} ({st_id}) '{title}': {detail} ({url})")
+    return failures
+
+
 def load_and_validate_blocklist(path=BLOCKLIST_PATH):
     if not path.exists():
         raise FileNotFoundError(f"Missing required blocklist config: {path}")
@@ -758,11 +905,17 @@ def build_manifest(
     blocklist_path=BLOCKLIST_PATH,
     output_path=OUTPUT_PATH,
     cache_dir=CACHE_DIR,
+    fallback_url=None,
 ):
     started_at = time.monotonic()
     blocklist = load_and_validate_blocklist(blocklist_path)
     stations = load_and_validate_stations(stations_path)
     prune_expired_cache(cache_dir)
+    fallback_tracks_by_id = load_fallback_tracks(
+        output_path=output_path,
+        blocklist=blocklist,
+        fallback_url=fallback_url,
+    )
 
     # Phase 1: Resolve Archive.org item identifiers for each station in parallel
     station_identifiers = {}
@@ -809,13 +962,23 @@ def build_manifest(
 
     # Phase 3: Assemble deterministic station schedules in configured order
     channels = []
+    fallback_count = 0
     for st in stations:
         ids = station_identifiers.get(st["id"], [])
         tracks = assemble_station_tracks(st, ids, metadata_by_id, blocklist)
 
         if not tracks:
-            print(f"Warning: station {st['code']} ({st['id']}) produced 0 playable tracks")
-            continue
+            prior_tracks = fallback_tracks_by_id.get(st["id"])
+            if prior_tracks:
+                tracks = prior_tracks
+                fallback_count += 1
+                print(
+                    f"Fallback: preserved {len(tracks)} last-known-good tracks "
+                    f"for {st['code']} ({st['id']})"
+                )
+            else:
+                print(f"Warning: station {st['code']} ({st['id']}) produced 0 playable tracks")
+                continue
 
         total_duration = round(sum(t["duration"] for t in tracks), 2)
         channels.append({
@@ -837,9 +1000,10 @@ def build_manifest(
     validate_manifest_data(channels, stations)
     write_json_atomic(output_path, channels)
     elapsed = time.monotonic() - started_at
+    fallback_note = f", {fallback_count} fallback" if fallback_count else ""
     print(
         f"Built {len(channels)}/{len(stations)} stations -> {output_path} "
-        f"in {elapsed:.1f}s (metadata: {cache_hits} cached, {network_fetches} fetched)"
+        f"in {elapsed:.1f}s (metadata: {cache_hits} cached, {network_fetches} fetched{fallback_note})"
     )
 
 
@@ -849,6 +1013,16 @@ def main(argv=None):
         "--verify",
         action="store_true",
         help="Verify existing manifest schema and Archive.org URLs without crawling.",
+    )
+    parser.add_argument(
+        "--check-urls",
+        action="store_true",
+        help="With --verify, spot-check live Archive.org stream URLs via HTTPS HEAD.",
+    )
+    parser.add_argument(
+        "--fallback-url",
+        default=None,
+        help="Optional deployed channels.json HTTPS URL to preserve last-known-good stations on API failure.",
     )
     parser.add_argument(
         "--output",
@@ -874,12 +1048,18 @@ def main(argv=None):
         data = verify_manifest(manifest_path=args.output, stations_path=args.stations)
         total_tracks = sum(len(ch["tracks"]) for ch in data)
         print(f"Verified {len(data)} stations ({total_tracks} tracks) in {args.output}")
+        if args.check_urls:
+            failures = check_manifest_urls(data, sample_per_station=1)
+            if failures:
+                raise RuntimeError("URL health check failed:\n  " + "\n  ".join(failures))
+            print(f"URL health check passed for {len(data)} sampled station streams.")
         return
 
     build_manifest(
         stations_path=args.stations,
         blocklist_path=args.blocklist,
         output_path=args.output,
+        fallback_url=args.fallback_url,
     )
 
 
