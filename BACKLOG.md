@@ -92,7 +92,7 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Use explicit `▶ Play` / `■ Stop` transport controls (avoiding `Pause` ambiguity on a live-synced stream) alongside a volume slider + mute button persisted in `localStorage`.
     - Selecting a channel updates URL hash/query (e.g., `#noir_mystery`) via `history.replaceState`, and loading a URL with a valid hash selects that channel automatically.
 
-- [ ] **P1-06 · Add "Recently Aired" session history panel** (`Frontend / UX`)
+- [x] **P1-06 · Add "Recently Aired" session history panel** (`Frontend / UX`)
   - **Context:** Listeners tuning into unfamiliar archival audio often want to inspect or bookmark a track *after* it finishes playing.
   - **Acceptance Criteria:**
     - Record finished/visited tracks in a rolling "Recently Aired" list (up to 10 entries) with timestamp, station, title, creator, and `[Archive]` link.
@@ -211,7 +211,7 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Add an in-page SPA "Broadcast Log" drawer allowing listeners to pick any station + date/time block within the past 7 days to view the deterministically reconstructed setlist and `[Archive]` links without interrupting audio.
     - Add a car-stereo `SCAN` button that previews stations across the dial for ~6 seconds each until stopped.
 
-- [ ] **P2-07 · Sleep/wake wall-clock re-sync, AirPlay metadata & unattended dead-node recovery** (`Frontend / Mobile`)
+- [x] **P2-07 · Sleep/wake wall-clock re-sync, AirPlay metadata & unattended dead-node recovery** (`Frontend / Mobile`)
   - **Acceptance Criteria:**
     - Re-check wall-clock sync on `visibilitychange`, `pageshow`, and `online` so waking devices snap back to live broadcast time automatically if drifted >5s.
     - Add OpenGraph social preview tags, `x-webkit-airplay="allow"`, and graceful unattended recovery (advancing/waiting for the next scheduled slot instead of permanently halting if one Archive.org storage node times out).

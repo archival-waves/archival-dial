@@ -173,6 +173,55 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
   * *Sources:* `collection:the-vapor-vault` (preservation archive for deleted Bandcamp vaporwave, mallsoft, signalwave/broken-transmission, and plunderphonics releases).
   * *Editorial Gap Filled:* Signalwave, mallsoft, and retro commercial/weather-channel plunderphonics fit the virtual late-night dial aesthetic naturally, while giving them a dedicated frequency preserves the strict mid-century/1980s historical authenticity of `CH 20` (*Attention Shoppers!*).
 
+### Wave 3 Channel Candidates (Classic Dial & Archive Gaps)
+*Further expansion candidates filling classic broadcast formats and major untapped Internet Archive collections:*
+
+#### Classic Radio Staples
+* **Symphony Hall & Gramophone Opera** · *Target Band: Roots, Shellac & Classical Heritage (`shuffled`)*
+  * *Sources:* `collection:musopen`, `collection:78rpm` / `collection:georgeblood` (historic Caruso, Toscanini, and symphony shellac), and `collection:unlockedrecordings` (pre-1972 classical LPs).
+  * *Editorial Gap Filled:* Classical, chamber, and opera programming are currently absent from the dial despite being a cornerstone of traditional FM and public radio.
+* **Saddle & Frontier: OTR Westerns & Adventure** · *Target Band: Golden Age Radio Theater (`shuffled`)*
+  * *Sources:* `collection:oldtimeradio` (*Gunsmoke*, *Have Gun – Will Travel*, *The Lone Ranger*, *The Six Shooter*, *Escape*, *Frontier Gentleman*).
+  * *Editorial Gap Filled:* Completes the Golden Age Old Time Radio lineup alongside Noir (`CH 11`), Sci-Fi (`CH 12`), Horror (`CH 13`), and Comedy (`CH 14`).
+* **History As It Happened: Newsreels, WWII & Presidential Tapes** · *Target Band: Public Radio, History & Sports (`shuffled`)*
+  * *Sources:* `collection:newsandpublicaffairs`, `collection:oldtimeradio` (WWII dispatches, D-Day coverage, and complete broadcast days such as WJSV 1939), and `collection:presidential_recordings` (JFK, LBJ, and Nixon White House tapes).
+  * *Editorial Gap Filled:* Adds live historical broadcast journalism, speeches, and 20th-century archival news reels.
+* **Classic Ballpark & Ringside Radio** · *Target Band: Public Radio, History & Sports (`sequential`)*
+  * *Sources:* `collection:oldtimeradio` and `collection:radioprograms` (1930s–1960s World Series games, championship boxing bouts, and vintage play-by-play reels).
+  * *Editorial Gap Filled:* Captures classic AM play-by-play sports broadcasts, naturally suited to `playback_mode: "sequential"`.
+
+#### Music & Culture Gaps
+* **90s Rave, UK Pirate FM & Club Mixtapes** · *Target Band: Electronic, Club & Cassette Underground (`shuffled`)*
+  * *Sources:* `collection:ravearchive`, `collection:fmradioarchive` (pirate radio jungle/garage/DnB sets), and `collection:netlabels` (classic house, techno, and club mixes).
+  * *Editorial Gap Filled:* Bridges `CH 03` (80s/90s hip-hop mixshows) and `CH 18` (chill ambient netlabels) with high-energy 90s warehouse rave and pirate-radio dance culture.
+* **Kingston to London: Ska, Rocksteady, Dub & Sound System** · *Target Band: World Band & Global Shortwave (`shuffled`)*
+  * *Sources:* `collection:unlockedrecordings` and `collection:78rpm` (calypso, mento, ska, rocksteady 45s) + `collection:netlabels` (deep dub/reggae netlabel catalog).
+  * *Editorial Gap Filled:* Adds Caribbean and Jamaican roots/dub culture alongside the existing Latin (`CH 05`), African (`CH 06`), and Asian (`CH 07`) World Band stations.
+* **Continental Shellac: Chanson, Klezmer, Rebetiko & European Folk** · *Target Band: World Band & Global Shortwave (`shuffled`)*
+  * *Sources:* `collection:mayrent` (Mayrent Collection of Yiddish/Klezmer 78s), `collection:78rpm`, and `collection:georgeblood` (French musette/chanson, Italian Neapolitan, Greek rebetiko, Irish/Scottish trad).
+  * *Editorial Gap Filled:* Rounds out the World Band by adding European and Mediterranean archival recordings.
+* **Barn Dance & Honky-Tonk: Vintage Country & Western Swing** · *Target Band: Roots, Shellac & Classical Heritage (`shuffled`)*
+  * *Sources:* `collection:78rpm`, `collection:georgeblood`, and `collection:unlockedrecordings` (1920s–1960s honky-tonk, western swing, hillbilly 78s, and *Grand Ole Opry* / *WLS Barn Dance* transcriptions).
+  * *Editorial Gap Filled:* Gives classic country and western swing a dedicated home separate from `CH 17`'s Delta blues and Lomax folk field tapes.
+
+#### Spoken Word & Background Soundscapes
+* **Pure Field Recordings & Weather Band (No-Talk Soundscapes)** · *Target Band: Ephemera, Oddities & Soundscapes (`shuffled`)*
+  * *Sources:* `collection:field_recordings`, `collection:soundscapes`, `collection:naturesounds`, and `collection:unlockedrecordings` (vintage *Environments* LPs, ocean/rain storms, steam trains, and streetscapes).
+  * *Editorial Gap Filled:* Gives listeners a pure non-vocal ambient/focus/sleep soundscape channel without `CH 23`'s interleaved Beat poetry and ghost stories.
+* **University of the Air: Classic Lectures, Philosophy & Lit** · *Target Band: Public Radio, History & Sports (`shuffled`)*
+  * *Sources:* `collection:librivoxaudio`, `collection:naropa`, `collection:pacificaradioarchives`, and `collection:opensource_audio` (classic 20th-century lectures, symposiums, and public-domain literature).
+  * *Editorial Gap Filled:* Surfaces long-form intellectual lectures and classic audiobooks distinct from civic news (`CH 09`–`CH 10`) and Beat/pulp night radio (`CH 23`).
+
+### Planned Band Reorganization (Scaling from 5 → 7 Bands)
+As the dial expands from 23 stations toward 30+ across Waves 2 and 3, split the two broadest bands so browsing stays intuitive by era and mood:
+
+1. **Split Band 4 (*Archival & Underground Music*) into two bands:**
+   * **Roots, Shellac & Classical Heritage:** `CH 15` 1920s–40s Jazz & Swing, `CH 16` Wax Cylinder & Ragtime, `CH 17` Backporch Folk & Blues, *Symphony Hall & Gramophone Opera*, *Barn Dance & Honky-Tonk*.
+   * **Electronic, Club & Cassette Underground:** `CH 18` Ambient & Netlabel Drift, `CH 19` Tracker.MOD // Demoscene, *Chrome Bias // Cassette Underground & WFMU*, *The Vapor Vault*, *90s Rave & UK Pirate FM*.
+2. **Split Band 3 (*Public Radio, Old Time Drama & Spoken Airwaves*) into two bands:**
+   * **Golden Age Radio Theater:** `CH 11` Noir & Mystery, `CH 12` Atomic Age Sci-Fi, `CH 13` Midnight Horror, `CH 14` Golden Age Comedy, *Saddle & Frontier: OTR Westerns & Adventure*.
+   * **Public Radio, History & Sports:** `CH 09` Public Radio Chronicles, `CH 10` Left of the Dial, *Terrestrial Time Capsule (AM/FM Airchecks)*, *History As It Happened*, *Classic Ballpark & Ringside Radio*, *University of the Air*.
+
 ---
 
 ## Phased Milestones

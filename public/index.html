@@ -9,6 +9,24 @@
     content="default-src 'self'; script-src 'self'; style-src 'self'; media-src https://archive.org https://*.archive.org; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;"
   />
   <title>Archival Dial — 24/7 Virtual Radio</title>
+  <meta
+    name="description"
+    content="Free, non-commercial 24/7 retro internet radio streaming live concert tapes, 80s/90s hip-hop mixshows, rescued vinyl, global shortwave, Old Time Radio, and archival oddities from the Internet Archive."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Archival Dial" />
+  <meta property="og:title" content="Archival Dial — 24/7 Virtual Radio" />
+  <meta
+    property="og:description"
+    content="24/7 serverless retro internet radio powered by the Internet Archive. Tune into synchronized archival stations across live stages, world shortwave, public radio, Old Time Radio, and cultural ephemera."
+  />
+  <meta property="og:url" content="https://archival-waves.github.io/archival-dial/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Archival Dial — 24/7 Virtual Radio" />
+  <meta
+    name="twitter:description"
+    content="24/7 serverless retro internet radio powered by the Internet Archive. Synchronized live dial across archival stations."
+  />
   <link rel="stylesheet" href="./styles.css" />
   <script src="./script.js" defer></script>
 </head>
@@ -164,6 +182,17 @@
             <li class="schedule-empty">Loading broadcast schedule...</li>
           </ol>
         </details>
+
+        <details id="recently-aired-details" class="recently-aired">
+          <summary class="recently-aired-summary">
+            <h4 class="section-subhead">
+              Recently Aired <span id="recently-aired-count" class="history-count">(0)</span>
+            </h4>
+          </summary>
+          <ol id="recently-aired-list" class="history-list">
+            <li class="history-empty">Tracks you listen to will appear here.</li>
+          </ol>
+        </details>
       </div>
     </section>
   </main>
@@ -181,7 +210,7 @@
   </footer>
 
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-  <audio id="deck-a" preload="none"></audio>
-  <audio id="deck-b" preload="none"></audio>
+  <audio id="deck-a" preload="none" x-webkit-airplay="allow"></audio>
+  <audio id="deck-b" preload="none" x-webkit-airplay="allow"></audio>
 </body>
 </html>

@@ -617,9 +617,10 @@ button[aria-current="true"],
   color: var(--accent);
 }
 
-/* Up Next Schedule */
+/* Up Next Schedule & Recently Aired History */
 
-.up-next-summary {
+.up-next-summary,
+.recently-aired-summary {
   display: list-item;
   padding-bottom: 0.4rem;
   margin-bottom: 0.35rem;
@@ -629,17 +630,29 @@ button[aria-current="true"],
   user-select: none;
 }
 
-.up-next-summary .section-subhead {
+.up-next-summary .section-subhead,
+.recently-aired-summary .section-subhead {
   display: inline;
 }
 
-.schedule-list {
+.recently-aired {
+  margin-top: 1.15rem;
+}
+
+.history-count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule-list,
+.history-list {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.schedule-list li {
+.schedule-list li,
+.history-list li {
   display: flex;
   align-items: baseline;
   gap: 0.65rem;
@@ -648,29 +661,35 @@ button[aria-current="true"],
   font-size: 0.83rem;
 }
 
-.schedule-list li:last-child {
+.schedule-list li:last-child,
+.history-list li:last-child {
   border-bottom: 0;
   padding-bottom: 0.1rem;
 }
 
-.schedule-empty {
+.schedule-empty,
+.history-empty {
   color: var(--muted);
 }
 
-.sched-idx {
+.sched-idx,
+.history-station {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   flex-shrink: 0;
 }
 
-.schedule-list time {
+.schedule-list time,
+.history-list time {
   color: var(--accent);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
 
-.sched-track {
+.sched-track,
+.history-track {
   min-width: 0;
   flex: 1;
   overflow: hidden;
@@ -775,7 +794,8 @@ button[aria-current="true"],
 }
 
 @media (max-width: 480px) {
-  .schedule-list li {
+  .schedule-list li,
+  .history-list li {
     display: grid;
     grid-template-columns: auto 1fr auto;
     row-gap: 0.25rem;
@@ -783,7 +803,8 @@ button[aria-current="true"],
     align-items: center;
   }
 
-  .sched-track {
+  .sched-track,
+  .history-track {
     grid-column: 1 / -1;
     white-space: normal;
     overflow-wrap: anywhere;

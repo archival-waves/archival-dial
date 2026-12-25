@@ -31,6 +31,8 @@ const activeTrackTitle = document.getElementById("active-track-title");
 const activeTrackMeta = document.getElementById("active-track-meta");
 const upNextDetails = document.getElementById("up-next-details");
 const scheduleList = document.getElementById("schedule-list");
+const recentlyAiredCount = document.getElementById("recently-aired-count");
+const recentlyAiredList = document.getElementById("recently-aired-list");
 const srAnnouncer = document.getElementById("sr-announcer");
 
 const STORAGE_KEYS = {
@@ -46,12 +48,15 @@ const LEGACY_STORAGE_KEYS = {
 };
 
 const MAX_RETRIES = 3;
+const MAX_FAILED_SLOTS = 3;
 const MIN_REMAINING_PLAY_SEC = 0.5;
 const PRELOAD_LEAD_SEC = 18;
 const SILENT_ROUNDING_GAP_MAX_SEC = 2.0;
 const STALL_STATIC_DELAY_MS = 900;
+const WAKE_RESYNC_DRIFT_SEC = 5;
 const MIN_GAIN_FLOOR = 0.0001;
 const UP_NEXT_MAX_ROWS = 6;
+const RECENTLY_AIRED_MAX = 10;
 const BASE_STATIC_GAIN = 0.08;
 const BRIDGE_STATIC_GAIN = 0.035;
 
@@ -68,8 +73,11 @@ let displayedGuideTrackIndex = -1;
 let activeBandFilter = "All";
 let isPlaying = false;
 let isTuningOrBridging = false;
+let isWaitingOnDeadNode = false;
 let clockOffsetMs = 0;
 let consecutiveErrors = 0;
+let consecutiveFailedSlots = 0;
+const recentlyAired = [];
 
 let volumePercent = 75;
 let isMuted = false;
@@ -621,6 +629,13 @@ function formatClock24(ms) {
     return `${hh}:${mm}:${ss}`;
 }
 
+function formatClock24HM(ms) {
+    const d = new Date(ms);
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mm = String(d.getMinutes()).padStart(2, "0");
+    return `${hh}:${mm}`;
+}
+
 function formatDuration(sec) {
     const total = Math.max(0, Math.floor(Number(sec) || 0));
     const hours = Math.floor(total / 3600);
@@ -710,6 +725,7 @@ function startPlaybackFromGesture(channel = currentChannel) {
     isPlaying = true;
     hasPlayedInSession = true;
     consecutiveErrors = 0;
+    consecutiveFailedSlots = 0;
     updateTransportButton();
     tuneTo(channel);
 }
@@ -883,6 +899,76 @@ function renderSchedule(channel) {
     }
 }
 
+function renderRecentlyAired() {
+    if (recentlyAiredCount) {
+        recentlyAiredCount.textContent = `(${recentlyAired.length})`;
+    }
+    if (!recentlyAiredList) return;
+
+    recentlyAiredList.replaceChildren();
+    if (!recentlyAired.length) {
+        const emptyLi = document.createElement("li");
+        emptyLi.className = "history-empty";
+        emptyLi.textContent = "Tracks you listen to will appear here.";
+        recentlyAiredList.appendChild(emptyLi);
+        return;
+    }
+
+    for (const entry of recentlyAired) {
+        const li = document.createElement("li");
+
+        const timeEl = document.createElement("time");
+        timeEl.dateTime = new Date(entry.timestampMs).toISOString();
+        timeEl.textContent = formatClock24HM(entry.timestampMs);
+
+        const stationEl = document.createElement("span");
+        stationEl.className = "history-station";
+        stationEl.textContent = entry.channelCode;
+        stationEl.setAttribute("title", `${entry.channelCode} — ${entry.channelName}`);
+
+        const trackEl = document.createElement("span");
+        trackEl.className = "history-track";
+        trackEl.textContent = formatTrackLabel(entry.track);
+
+        li.append(timeEl, stationEl, trackEl);
+
+        const sourceLink = createSourceLink(entry.track);
+        if (sourceLink) {
+            li.appendChild(sourceLink);
+        }
+
+        recentlyAiredList.appendChild(li);
+    }
+}
+
+function recordRecentlyAired(channel, track, timestampMs = Date.now() + clockOffsetMs) {
+    if (!channel || !track) return;
+
+    const latest = recentlyAired[0];
+    if (
+        latest &&
+        latest.channelId === channel.id &&
+        latest.track.url === track.url &&
+        latest.track.title === track.title
+    ) {
+        return;
+    }
+
+    recentlyAired.unshift({
+        timestampMs,
+        channelId: channel.id,
+        channelCode: channel.code,
+        channelName: channel.name,
+        track,
+    });
+
+    if (recentlyAired.length > RECENTLY_AIRED_MAX) {
+        recentlyAired.length = RECENTLY_AIRED_MAX;
+    }
+
+    renderRecentlyAired();
+}
+
 // --- Dual-Deck Playback Lifecycle & Wall-Clock Sync ---
 
 function unlockDecksFromUserGesture() {
@@ -1040,6 +1126,7 @@ function cancelPendingPlaybackWork() {
         gapBridgeTimerId = null;
     }
     isTuningOrBridging = false;
+    isWaitingOnDeadNode = false;
 }
 
 function clearAllMediaDecks() {
@@ -1052,6 +1139,8 @@ function stopPlayback(announceMessage = null) {
     cancelPendingPlaybackWork();
     isPlaying = false;
     activeTrackIndex = -1;
+    consecutiveErrors = 0;
+    consecutiveFailedSlots = 0;
     stopStatic(0.05);
     scheduleIdleAudioSuspend(120);
     clearAllMediaDecks();
@@ -1079,13 +1168,24 @@ function syncChannelUrlHash(channel) {
     }
 }
 
-function bridgeUntilNextTrack(channel, sync, { silent = false, preserveStandby = false } = {}) {
+function bridgeUntilNextTrack(
+    channel,
+    sync,
+    {
+        silent = false,
+        preserveStandby = false,
+        stateLabel = null,
+        announceText = null,
+        isDeadNodeWait = false,
+    } = {}
+) {
     cancelPendingPlaybackWork();
     resetDeck(activeDeck);
     if (!preserveStandby) {
         clearStandbyPreload();
     }
     isTuningOrBridging = true;
+    isWaitingOnDeadNode = Boolean(isDeadNodeWait);
 
     const remainingSec = Math.max(0, sync.track.duration - sync.offset);
     const waitMs = Math.ceil(remainingSec * 1000) + 40;
@@ -1098,13 +1198,16 @@ function bridgeUntilNextTrack(channel, sync, { silent = false, preserveStandby =
 
     if (silent) {
         stopStatic(0.05);
+        if (stateLabel) {
+            setProgramGuideState(channel, stateLabel, nextTrack, announceText, 300);
+        }
     } else {
         startStatic(BRIDGE_STATIC_GAIN);
         setProgramGuideState(
             channel,
-            "Standing By For Next Program...",
+            stateLabel || "Standing By For Next Program...",
             nextTrack,
-            `${channel.code} ${channel.name}. Standing by for ${formatTrackLabel(nextTrack)}.`,
+            announceText || `${channel.code} ${channel.name}. Standing by for ${formatTrackLabel(nextTrack)}.`,
             300
         );
     }
@@ -1112,6 +1215,7 @@ function bridgeUntilNextTrack(channel, sync, { silent = false, preserveStandby =
     gapBridgeTimerId = setTimeout(() => {
         gapBridgeTimerId = null;
         isTuningOrBridging = false;
+        isWaitingOnDeadNode = false;
         if (isPlaying && currentChannel?.id === channel.id) {
             tuneTo(channel, { updateHash: false, withTuningStatic: false });
         }
@@ -1160,6 +1264,8 @@ function startActiveDeckFromMetadata(channel, initialSync, { withTuningStatic = 
             tuneAbortController = null;
             clearStallStaticTimer();
             isTuningOrBridging = false;
+            isWaitingOnDeadNode = false;
+            consecutiveFailedSlots = 0;
 
             if (activeStatic) {
                 const fadeDelayMs = withTuningStatic ? 180 : 40;
@@ -1169,6 +1275,7 @@ function startActiveDeckFromMetadata(channel, initialSync, { withTuningStatic = 
                 }, fadeDelayMs);
             }
 
+            recordRecentlyAired(channel, freshSync.track, freshSync.nowMs);
             setProgramGuideState(
                 channel,
                 "Now Playing",
@@ -1337,8 +1444,29 @@ function handleActiveDeckError() {
 
     if (consecutiveErrors > MAX_RETRIES) {
         const failedChannel = currentChannel;
-        stopPlayback(`${failedChannel.code} ${failedChannel.name} stream unavailable. Select another station.`);
-        playbackStateLabel.textContent = "Stream Unavailable — Try Another Station";
+        consecutiveFailedSlots += 1;
+
+        if (consecutiveFailedSlots >= MAX_FAILED_SLOTS || failedChannel.tracks.length <= 1) {
+            stopPlayback(`${failedChannel.code} ${failedChannel.name} stream unavailable. Select another station.`);
+            playbackStateLabel.textContent = "Stream Unavailable — Try Another Station";
+            return;
+        }
+
+        consecutiveErrors = 0;
+        const sync = getSyncState(failedChannel);
+        if (!sync) {
+            stopPlayback(`${failedChannel.code} ${failedChannel.name} schedule unavailable.`);
+            playbackStateLabel.textContent = "Schedule Unavailable";
+            return;
+        }
+
+        bridgeUntilNextTrack(failedChannel, sync, {
+            silent: true,
+            preserveStandby: true,
+            stateLabel: "Signal Unavailable — Standing By For Next Program...",
+            announceText: `${failedChannel.code} stream unavailable. Standing by for next program.`,
+            isDeadNodeWait: true,
+        });
         return;
     }
 
@@ -1659,9 +1787,55 @@ window.addEventListener("hashchange", () => {
     const target = resolveChannelFromHash();
     if (target && target.id !== currentChannel?.id) {
         consecutiveErrors = 0;
+        consecutiveFailedSlots = 0;
         tuneTo(target, { updateHash: false });
     }
 });
+
+function checkLivePlaybackDrift(reason = "wake") {
+    if (!isPlaying || !currentChannel) return;
+
+    if (reason === "online" && (isWaitingOnDeadNode || retryTimerId !== null)) {
+        consecutiveErrors = 0;
+        tuneTo(currentChannel, { updateHash: false, withTuningStatic: false });
+        return;
+    }
+
+    if (isTuningOrBridging || !activeDeck) return;
+
+    const sync = getSyncState(currentChannel);
+    if (!sync) return;
+
+    const trackChanged = sync.index !== activeTrackIndex;
+    const driftSec = Math.abs((activeDeck.currentTime || 0) - sync.offset);
+    const isStalledPaused = Boolean(activeDeck.paused && !activeDeck.ended);
+
+    if (!trackChanged && driftSec <= WAKE_RESYNC_DRIFT_SEC && !isStalledPaused) {
+        return;
+    }
+
+    if (!trackChanged && !isStalledPaused && activeDeck.readyState >= 1 && !activeDeck.error) {
+        const mediaDuration = activeDeck.duration;
+        if (
+            Number.isFinite(mediaDuration) &&
+            mediaDuration > 0 &&
+            sync.offset >= mediaDuration - MIN_REMAINING_PLAY_SEC
+        ) {
+            bridgeUntilNextTrack(currentChannel, sync, { silent: false, preserveStandby: true });
+            return;
+        }
+        try {
+            activeDeck.currentTime = Math.max(0, sync.offset);
+            renderSchedule(currentChannel);
+            maybePreloadNextTrack();
+            return;
+        } catch {
+            // Fall through to full re-tune if direct seek fails
+        }
+    }
+
+    tuneTo(currentChannel, { updateHash: false, withTuningStatic: false });
+}
 
 function stopLivePreviewTicker() {
     if (liveTickerId !== null) {
@@ -1683,6 +1857,22 @@ document.addEventListener("visibilitychange", () => {
     } else if (channels.length > 0) {
         refreshAllLivePreviews();
         startLivePreviewTicker();
+        checkLivePlaybackDrift("visibilitychange");
+    }
+});
+
+window.addEventListener("pageshow", () => {
+    if (channels.length > 0) {
+        refreshAllLivePreviews();
+        startLivePreviewTicker();
+        checkLivePlaybackDrift("pageshow");
+    }
+});
+
+window.addEventListener("online", () => {
+    if (channels.length > 0) {
+        refreshAllLivePreviews();
+        checkLivePlaybackDrift("online");
     }
 });
 

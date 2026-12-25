@@ -310,6 +310,8 @@ reg("active-track-title", new FakeElement("div"));
 reg("active-track-meta", new FakeElement("div"));
 reg("up-next-details", new FakeElement("details"));
 reg("schedule-list", new FakeElement("ol"));
+const mockHistoryCount = reg("recently-aired-count", new FakeElement("span"));
+const mockHistoryList = reg("recently-aired-list", new FakeElement("ol"));
 const mockSrAnnouncer = reg("sr-announcer", new FakeElement("div"));
 
 const volSegs = Array.from({ length: 10 }, () => new FakeElement("span"));
@@ -535,7 +537,57 @@ const settleMicrotasks = async (ticks = 6) => {
   assertEqual(mockDeckA.preload, "none", "finished deckA reset to preload=none");
   assertEqual(mediaSession.metadata.title, "Song Beta", "MediaSession metadata updated");
 
-  // 6. Media Session surfing & AudioContext.suspend() on Stop
+  // 6. Recently Aired session history logged Song Alpha & Song Beta (newest first)
+  assertEqual(mockHistoryCount.textContent, "(2)", "Recently Aired count is (2)");
+  assertEqual(mockHistoryList.children.length, 2, "Recently Aired list has 2 rows");
+  assertTrue(
+    mockHistoryList.children[0].children.some(c => c.textContent && c.textContent.includes("Song Beta")),
+    "Newest Recently Aired row is Song Beta"
+  );
+  assertTrue(
+    mockHistoryList.children[1].children.some(c => c.textContent && c.textContent.includes("Song Alpha")),
+    "Second Recently Aired row is Song Alpha"
+  );
+
+  // 7. Sleep/wake wall-clock re-sync on visibilitychange (>5s drift) and pageshow (track rollover)
+  fakeNowMs = 1_000_125_000; // 25s into Song Beta, while deckB is still at 0s (>5s drift)
+  mockDeckB.currentTime = 2;
+  docTarget.dispatchEvent("visibilitychange");
+  assertEqual(mockDeckB.currentTime, 25, "visibilitychange snaps drifted deckB to 25s live offset");
+
+  // Simulate device waking after track rolled over back to Song Alpha (1000210s % 200 = 10s)
+  fakeNowMs = 1_000_210_000;
+  winTarget.dispatchEvent("pageshow");
+  assertEqual(mockDeckB.src, "https://archive.org/download/item_1/01%20-%20alpha%20%28live%29.mp3", "pageshow re-tunes to rolled-over Song Alpha");
+  mockDeckB.duration = 100;
+  mockDeckB.readyState = 4;
+  mockDeckB.dispatchEvent("loadedmetadata");
+  await settleMicrotasks(4);
+  assertEqual(mockDeckB.currentTime, 10, "pageshow re-synced to 10s into Song Alpha");
+
+  // 8. Unattended dead-node recovery bridges to next slot instead of halting, and online retries immediately
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    mockDeckB.dispatchEvent("error");
+    if (attempt <= 3) {
+      flushTimersUpTo(attempt * 3000 + 50);
+    }
+  }
+  assertEqual(
+    elementsById.get("playback-state-label").textContent,
+    "Signal Unavailable — Standing By For Next Program...",
+    "exhausted retries on multi-track channel enters unattended standby"
+  );
+  assertEqual(mediaSession.playbackState, "playing", "stays live in standby instead of permanently stopping");
+
+  // Online event immediately retries without waiting for full slot duration
+  winTarget.dispatchEvent("online");
+  mockDeckB.duration = 100;
+  mockDeckB.readyState = 4;
+  mockDeckB.dispatchEvent("loadedmetadata");
+  await settleMicrotasks(4);
+  assertEqual(elementsById.get("playback-state-label").textContent, "Now Playing", "online event recovers playback");
+
+  // 9. Media Session surfing & AudioContext.suspend() on Stop
   mediaSessionHandlers.get("nexttrack")();
   assertEqual(globalThis.window.location.hash, "#ch_two", "surfed to #ch_two");
   mediaSessionHandlers.get("pause")();
