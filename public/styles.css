@@ -177,6 +177,32 @@ button[aria-current="true"],
   gap: 1rem 1.5rem;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-mark {
+  width: 2.35rem;
+  height: 2.35rem;
+  flex-shrink: 0;
+  display: block;
+}
+
+.brand-mark-bg {
+  fill: var(--surface);
+  stroke: var(--border);
+}
+
+.brand-mark-bracket {
+  stroke: var(--text);
+}
+
+.brand-mark-wave {
+  stroke: var(--accent);
+}
+
 .brand h1 {
   margin: 0;
   font-size: 1.28rem;
@@ -819,6 +845,19 @@ button[aria-current="true"],
 /* --- Windows High-Contrast / Forced-Colors Mode --- */
 
 @media (forced-colors: active) {
+  .brand-mark-bg {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .brand-mark-bracket {
+    stroke: CanvasText;
+  }
+
+  .brand-mark-wave {
+    stroke: Highlight;
+  }
+
   .vol-meter {
     display: none;
   }

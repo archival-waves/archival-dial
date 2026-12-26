@@ -259,6 +259,32 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Extract shared `_parse_safe_https_url()` and `_validate_track_entry()` helpers in `.github/build_channels.py`, and use case-insensitive clause checks in `build_effective_query()`.
     - Remove redundant `"query": ""` / unused top-level `"max_items"` on multi-query stations in `stations.json` (while keeping validation strict) and align station-count copy in `README.md` / `ROADMAP.md`.
 
+- [x] **P2-14 · Design brand logo mark & full favicon / icon / web manifest asset suite** (`Branding / Design`)
+  - **Context:** The header `.brand` block is currently plain text with no logo mark, and `public/index.html` lacks favicons, iOS touch icons, `<meta name="theme-color">`, and a `manifest.webmanifest`.
+  - **Acceptance Criteria:**
+    - Finalize a minimal geometric SVG brand mark matching Archival Dial's monospace phosphor-green aesthetic (`#4ade80` dark / `#147236` light) and integrate it into `.brand` in `public/index.html`.
+    - Add `favicon.svg` (adapting via `prefers-color-scheme`), `favicon.ico` / PNG fallbacks, `apple-touch-icon.png` (`180×180`), PWA icons (`192×192`, `512×512`), and `manifest.webmanifest`.
+    - Add `<meta name="theme-color">` and sync it with Dark (`#111111`) / Light (`#f6f6f3`) theme changes in `applyTheme()`.
+
+- [x] **P2-15 · Add social share card (`og:image`), Media Session lock-screen artwork & live tab title** (`Branding / UX`)
+  - **Context:** `public/index.html` defines `og:title`/`og:description` without `og:image`, `navigator.mediaSession.metadata` omits `artwork`, and `document.title` stays static during playback.
+  - **Acceptance Criteria:**
+    - Create a branded `1200×630` `og-image.png` and wire `og:image` / `twitter:image` (`twitter:card="summary_large_image"`) in `public/index.html`.
+    - Populate `MediaMetadata.artwork` (`512×512` PNG) in `public/script.js` so mobile lock screens, macOS Now Playing, and CarPlay display the Archival Dial mark.
+    - Update `document.title` dynamically while playing (e.g., `▶ CH 01 Front Row Live — Archival Dial`) and revert to the default title when stopped.
+
+- [ ] **P2-16 · Add Program Guide `[ Share ]` deep-link button & in-page `[ About ]` SPA drawer** (`Frontend / UX`)
+  - **Context:** Station deep-links (`#station_id`) exist in `script.js` and an `#about` SPA drawer is noted in `ROADMAP.md`, but neither is surfaced in the UI yet.
+  - **Acceptance Criteria:**
+    - Add a `[ Share ]` / `[ Copy Link ]` control in the Program Guide that copies the current station's deep-link URL with accessible feedback.
+    - Add an in-page `#about` drawer/dialog explaining the zero-server wall-clock sync model, zero-tracking ethos, and Internet Archive attribution without interrupting live `<audio>` playback.
+
+- [ ] **P2-17 · Refresh README presentation, live UI screenshots & align 28-station / 7-band doc copy** (`Branding / Docs`)
+  - **Context:** `README.md` lacks a logo header and UI screenshots, the older reference mockups (`current-UI-*.jpeg`) still show `ARCHIVE DIAL` / `archive.org/dial`, and `ROADMAP.md` / `UI_ANNOTATIONS.md` still mention 22/23 stations and 5 bands in several places.
+  - **Acceptance Criteria:**
+    - Add the finalized logo lockup and fresh Dark/Light screenshots of the live 28-station `Archival Dial` UI to `README.md`.
+    - Update outdated station/band counts in `ROADMAP.md` and `UI_ANNOTATIONS.md` to match the live 28-station / 7-band lineup.
+
 ---
 
 ## P3: Weekly Rotation, Dayparting & Build Resilience (Phase 4)

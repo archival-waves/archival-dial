@@ -47,6 +47,15 @@ const LEGACY_STORAGE_KEYS = {
     "archivalDial.muted": "archiveDial.muted",
 };
 
+const DEFAULT_DOCUMENT_TITLE = "Archival Dial — 24/7 Virtual Radio";
+const THEME_COLORS = {
+    dark: "#111111",
+    light: "#f6f6f3",
+};
+const themeColorMeta = document.querySelector
+    ? document.querySelector('meta[name="theme-color"]')
+    : null;
+
 const MAX_RETRIES = 3;
 const MAX_FAILED_SLOTS = 3;
 const MIN_REMAINING_PLAY_SEC = 0.5;
@@ -139,6 +148,9 @@ function applyTheme(mode, persist = true) {
 
     const effective = resolveEffectiveTheme(normalized);
     document.documentElement.dataset.theme = effective;
+    if (themeColorMeta) {
+        themeColorMeta.setAttribute("content", THEME_COLORS[effective] || THEME_COLORS.dark);
+    }
     themeCurrentLabel.textContent = formatThemeLabel(normalized);
 
     themeRadios.forEach(radio => {
@@ -677,9 +689,30 @@ function createSourceLink(track) {
     return link;
 }
 
-// --- Media Session API Integration ---
+// --- Media Session API & Document Title Integration ---
+
+function resolveAssetUrl(relativePath) {
+    try {
+        if (window.location && window.location.href) {
+            return new URL(relativePath, window.location.href).href;
+        }
+    } catch {
+        // Fall back to relative path in non-browser test environments
+    }
+    return relativePath;
+}
+
+function updateDocumentTitle() {
+    if (isPlaying && currentChannel) {
+        document.title = `\u25B6 ${currentChannel.code} ${currentChannel.name} — Archival Dial`;
+    } else {
+        document.title = DEFAULT_DOCUMENT_TITLE;
+    }
+}
 
 function updateMediaSessionMetadata(channel, track) {
+    updateDocumentTitle();
+
     if (!("mediaSession" in navigator) || typeof window.MediaMetadata !== "function") {
         return;
     }
@@ -698,6 +731,10 @@ function updateMediaSessionMetadata(channel, track) {
             title: track.title,
             artist: artistLabel,
             album: stationLabel,
+            artwork: [
+                { src: resolveAssetUrl("./icon-192.png"), sizes: "192x192", type: "image/png" },
+                { src: resolveAssetUrl("./icon-512.png"), sizes: "512x512", type: "image/png" },
+            ],
         });
     } catch {
         // Ignore non-fatal MediaMetadata errors on older browsers
@@ -786,6 +823,7 @@ function initMediaSession() {
     }
 
     updateMediaSessionPlaybackState();
+    updateDocumentTitle();
 }
 
 // --- Transport Button UI ---
@@ -801,6 +839,7 @@ function updateTransportButton() {
         playStopLabel.textContent = "Play";
     }
     updateMediaSessionPlaybackState();
+    updateDocumentTitle();
 }
 
 // --- Program Guide & Schedule Rendering ---
