@@ -1,12 +1,25 @@
-# Archival Dial
+<p align="center">
+  <img src="public/favicon.svg" alt="Archival Dial [AD] logo" width="56" height="56" />
+</p>
 
-**24/7 Serverless Virtual Radio • Powered by the Internet Archive**
+<h1 align="center">Archival Dial</h1>
 
-**Live Broadcast:** [https://archival-waves.github.io/archival-dial/](https://archival-waves.github.io/archival-dial/)
+<p align="center">
+  <strong>24/7 Serverless Virtual Radio • 32 Stations Across 7 Bands • Powered by the Internet Archive</strong><br />
+  <a href="https://archival-waves.github.io/archival-dial/"><strong>Listen Live → archival-waves.github.io/archival-dial</strong></a>
+</p>
 
 Archival Dial is a free, non-commercial, 24/7 retro internet radio network streaming forgotten audio, live soundboard concert tapes, uncut 1980s/90s FM hip-hop mixshows, rescued pre-1972 vinyl, global shortwave captures, public radio vaults, Old Time Radio drama, early netlabels, and cultural ephemera directly from the [Internet Archive](https://archive.org).
 
 Everyone who tunes into a station hears the exact same program at the exact same moment—with zero backend servers, zero tracking, and $0 hosting cost.
+
+---
+
+## Interface Preview
+
+| Dark Theme (Default) | Light Theme |
+| :---: | :---: |
+| ![Archival Dial Dark Theme](docs/screenshots/ui-dark.png) | ![Archival Dial Light Theme](docs/screenshots/ui-light.png) |
 
 ---
 
@@ -15,15 +28,16 @@ Everyone who tunes into a station hears the exact same program at the exact same
 Archival Dial separates **offline station curation** from **deterministic client-side broadcast synchronization**:
 
 1. **Declarative Curation & Manifest Build ([`stations.json`](stations.json) + [`.github/build_channels.py`](.github/build_channels.py)):**
-   - A scheduled GitHub Actions workflow runs weekly (every Sunday at `04:00 UTC`, plus on pushes to `main`) to query Archive.org, filter out restricted or sample-only items (`-access-restricted-item:true`, `-collection:samples_only`), deduplicate MP3 derivatives, and emit [`public/channels.json`](public/channels.json).
-   - Concert channels (`playback_mode: "sequential"`) keep multi-track performances in concert order, while crate/variety channels (`"shuffled"`) use deterministic seeded shuffling.
+   - A scheduled GitHub Actions workflow runs weekly (every Sunday at `04:00 UTC`, plus on pushes to `main` that touch curation/builder config) to query Archive.org, filter out restricted or sample-only items (`-access-restricted-item:true`, `-collection:samples_only`), deduplicate MP3 derivatives, apply [`blocklist.json`](blocklist.json), and emit [`public/channels.json`](public/channels.json).
+   - Concert channels (`playback_mode: "sequential"`) keep multi-track performances in concert order, while crate/variety channels (`"shuffled"`) use deterministic ISO-week seeded rotation so schedules stay fresh week to week without losing each station's identity.
+   - If Archive.org temporarily errors on a station during a scheduled rebuild, `--fallback-url` preserves the station's last-known-good schedule rather than dropping the channel.
 2. **Wall-Clock Modulo Sync ([`public/script.js`](public/script.js)):**
    - On page load, the single-page web client aligns its clock using the HTTP `Date` response header and computes `((nowSeconds) % channel.totalDuration)` for every station.
-   - Selecting a station seeks straight to the live broadcast offset via HTTP `Range` streaming, bridging inter-station tuning with synthesized Web Audio API bandpass radio static.
+   - Selecting a station seeks straight to the live broadcast offset via HTTP `Range` streaming, bridging manual station tuning with synthesized Web Audio API bandpass radio static.
 
 ---
 
-## Broadcast Bands & Station Lineup
+## Broadcast Bands & Station Lineup (32 Stations)
 
 | Band | Stations |
 | :--- | :--- |
@@ -35,25 +49,26 @@ Archival Dial separates **offline station curation** from **deterministic client
 | **Electronic, Club & Cassette Underground** | `CH 25` Underground Ambient & Netlabel Drift · `CH 26` Tracker.MOD // Demoscene & Chiptune FM · `CH 27` Chrome Bias // Cassette Underground & WFMU Freeform · `CH 28` Dead Mall & Late-Night Signal // The Vapor Vault |
 | **Ephemera, Oddities & Soundscapes** | `CH 29` Attention Shoppers! (Retail & Mall Muzak) · `CH 30` Mission Control, Numbers & The Ether · `CH 31` Mid-Century Classroom, Industrial & Self-Help Vinyl · `CH 32` Disembodied Poetics, Pulp & Night Trains |
 
-You can deep-link directly to any station via URL hash (for example, [`#front_row_live`](https://archival-waves.github.io/archival-dial/#front_row_live), [`#boombox_cipher`](https://archival-waves.github.io/archival-dial/#boombox_cipher), or [`#noir_mystery`](https://archival-waves.github.io/archival-dial/#noir_mystery)).
+You can deep-link directly to any station via URL hash (for example, [`#front_row_live`](https://archival-waves.github.io/archival-dial/#front_row_live), [`#boombox_cipher`](https://archival-waves.github.io/archival-dial/#boombox_cipher), or [`#noir_mystery`](https://archival-waves.github.io/archival-dial/#noir_mystery)) or copy a station link using the **`[ Share ]`** button in the Program Guide.
 
 ---
 
 ## Key Features
 
-- **Minimal Monospace Broadcast Interface:** Zero-asset 100% system monospace UI with **`Dark`**, **`Light`**, and **`System`** appearance themes (`popover="auto"` menu).
-- **Live Multi-Channel Dial Previews:** Every station card displays what is airing right now, elapsed/total duration, and a live progress bar alongside a 6-track 24-hour `Up Next` Program Guide.
+- **Minimal Monospace Broadcast Interface:** Zero-asset 100% system monospace UI with **`Dark`**, **`Light`**, and **`System`** appearance themes (`popover="auto"` menu), custom `[AD]` brand mark, favicons, and PWA manifest (`manifest.webmanifest`).
+- **Live Multi-Channel Dial, Program Guide & History:** Every station card displays what is airing right now, elapsed/total duration, and a live progress bar alongside a 6-track 24-hour `Up Next` schedule and a rolling 10-entry `Recently Aired` session history.
 - **Strict Live Transport & Dual-Deck Gapless Playback:** Explicit **`▶ Play` / `■ Stop`** live-sync transport, static **`Mute`** toggle, 10-segment **`VOL`** control persisted in `localStorage`, and dual `<audio>` decks that pre-buffer upcoming programs ~18s ahead (`preload="none"` otherwise) for seamless static-free transitions on the same station.
-- **OS Lock-Screen & Headset Controls:** Media Session API integration populates track, creator, and station metadata and lets mobile lock screens, AirPods, and hardware media keys play/stop and surf stations (`Previous` / `Next`).
-- **Direct Archival Attribution:** Every active and upcoming program includes its Archive.org item identifier and a direct **`[Archive]`** link to the source recording.
-- **Security & Accessibility:** Strict Content Security Policy (`default-src 'self'`, zero inline styles/scripts), HTTPS `archive.org` URL allowlisting, WCAG AA contrast tokens, stretched heading-button cards, and `document.ariaNotify()` screen-reader notifications with `aria-live` fallback.
+- **Mobile Wake Sync & Unattended Resilience:** Automatically re-syncs to live wall-clock time after device sleep or network drops (`visibilitychange`, `pageshow`, `online`), suspends background DOM tickers when hidden to save battery, and recovers gracefully if an Archive.org storage node times out.
+- **OS Lock-Screen, AirPlay & Headset Controls:** Media Session API integration populates track, creator, station metadata, and lock-screen artwork (`512×512`), updates the browser tab title dynamically while playing, supports AirPlay (`x-webkit-airplay="allow"`), and lets mobile lock screens, AirPods, and hardware media keys play/stop and surf stations (`Previous` / `Next`).
+- **In-Page `[About]` Drawer & Direct Archival Attribution:** Browse project info without interrupting live audio, and jump straight to any source recording via its Archive.org identifier and **`[Archive]`** link.
+- **Security & Accessibility:** Strict Content Security Policy (`default-src 'self'`, zero inline styles/scripts), HTTPS `archive.org` `/download/` & `/details/` URL allowlisting, WCAG AA contrast tokens, Windows High-Contrast (`forced-colors`) support, skip links, stretched heading-button cards, and `document.ariaNotify()` screen-reader notifications with `aria-live` fallback.
 
 ---
 
 ## Local Development
 
 ### Prerequisites
-- Python `3.10+` (uses only the Python standard library—no third-party packages required)
+- Python `3.10+` (uses only the Python standard library—no third-party packages required to build or serve)
 
 ### Serve the Frontend Locally
 Because [`public/channels.json`](public/channels.json) is committed in the repository, you can start listening locally right away:
@@ -64,14 +79,29 @@ python3 -m http.server 8000 -d public
 
 Then open [http://localhost:8000](http://localhost:8000) in your browser.
 
-### Rebuild the Station Manifest
+### Rebuild & Verify the Station Manifest
 To re-query Archive.org and regenerate `public/channels.json` from [`stations.json`](stations.json) and [`blocklist.json`](blocklist.json):
 
 ```bash
 python3 .github/build_channels.py
 ```
 
+To validate `public/channels.json` against schema, HTTPS Archive.org URL rules, and `blocklist.json` without querying Archive.org:
+
+```bash
+python3 .github/build_channels.py --verify
+```
+
 Fetched item metadata is cached for 7 days in `.cache/archive_metadata/` (and cached in CI via `actions/cache`) so repeat builds complete in under a minute without straining Archive.org.
+
+### Run Automated Tests
+```bash
+# Python manifest builder & frontend integrity tests
+python3 -m unittest discover -s tests -v
+
+# Node.js player sync, dual-deck & wake-recovery tests
+node --test tests/test_frontend_player.js
+```
 
 ---
 
@@ -79,14 +109,24 @@ Fetched item metadata is cached for 7 days in `.cache/archive_metadata/` (and ca
 
 ```text
 ├── .github/
-│   ├── build_channels.py       # Parallel/cached Archive.org manifest builder & validator
-│   └── workflows/deploy.yml    # Weekly Sunday cron + push build & GitHub Pages deploy
+│   ├── build_channels.py       # Parallel/cached Archive.org manifest builder & --verify validator
+│   └── workflows/deploy.yml    # Weekly Sunday cron + smart push build & GitHub Pages deploy
+├── docs/
+│   └── screenshots/            # Live Dark & Light UI screenshots used in README.md
 ├── public/
-│   ├── index.html              # Single-page broadcast shell & strict CSP
-│   ├── styles.css              # Minimal monospace Dark/Light token system & responsive grid
-│   ├── script.js               # Wall-clock sync, Web Audio tuning static & live guide UI
-│   └── channels.json           # Generated multi-station broadcast manifest
-├── stations.json               # Declarative station definitions, queries & promo copy
+│   ├── index.html              # Single-page broadcast shell, strict CSP & OpenGraph metadata
+│   ├── styles.css              # Minimal monospace Dark/Light/forced-colors token system
+│   ├── script.js               # Wall-clock sync, dual-deck preloading, Web Audio static & UI
+│   ├── channels.json           # Generated 32-station broadcast manifest
+│   ├── manifest.webmanifest    # PWA web app manifest
+│   ├── favicon.svg             # Adaptive dark/light [AD] vector icon (plus .ico & PNG icons)
+│   └── og-image.png            # 1200×630 social preview card
+├── tests/
+│   ├── test_build_channels.py  # Manifest builder, rotation, redirect & blocklist unit tests
+│   ├── test_frontend.py        # Static HTML/CSP/schema checks
+│   ├── test_frontend_player.js # Wall-clock sync, dual-deck & wake-recovery tests
+│   └── test_a11y_axe.py        # Automated Playwright + axe-core accessibility checks
+├── stations.json               # Declarative 32-station definitions, queries & promo copy
 ├── blocklist.json              # Owner-reviewed blocklist for broken/unplayable items
 ├── ROADMAP.md                  # Product vision, station editorial briefs & phased milestones
 └── BACKLOG.md                  # Prioritized engineering & curation work items

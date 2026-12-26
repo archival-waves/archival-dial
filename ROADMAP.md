@@ -12,7 +12,7 @@
 ## Product Decisions Log
 
 ### Locked-In Decisions
-1. **Launch Lineup Scale:** Launch with the full **23-station lineup** across all 5 Broadcast Bands below.
+1. **Lineup Scale:** Initially launched with **23 stations across 5 Broadcast Bands** and subsequently expanded in Waves 2 & 3 to the current **32 stations across 7 Broadcast Bands** (see [stations.json](stations.json) and [README.md](README.md)).
 2. **Sequential vs. Shuffled Programming:** Use **sequential playback** (`playback_mode: "sequential"`) on channels where album/concert order matters (e.g., *Front Row Live*, *Backroom Acoustic*, multi-part radio serials) and deterministic track shuffling (`"shuffled"`) on variety/crate channels.
 3. **Interstitials Timing:** Hold off on vintage commercials, PSAs, and station ID bumpers until **Phase 2**.
 4. **Station Promo Copy Placement:** Show **both** a short **preview subtitle (`tagline`)** directly on each station row in the dial and the **fuller radio-ad promo (`description`)** inside the Program Guide when tuned in.
@@ -32,7 +32,7 @@
 
 ---
 
-## Broadcast Bands & Launch Station Lineup (23 Stations)
+## Original Launch Lineup (23 Stations → Expanded to 32 Stations Across 7 Bands)
 
 Every station includes its target Internet Archive sources, a short **Dial Tagline** (button subtitle), and a full **On-Air Promo** (Program Guide banner copy written in a radio announcer voice).
 
@@ -286,11 +286,11 @@ As the dial expands from 23 stations toward 30+ across Waves 2 and 3, split the 
 
 ---
 
-### Phase 1 — Declarative Config, 22-Station Launch & Selected Visual Design
-*Goal: Launch all 22 stations across the 5 bands with fast builds, sequential concert support, dual promo copy, and the chosen visual design.*
+### Phase 1 — Declarative Config, Launch Lineup & Selected Visual Design (✅ Completed)
+*Goal: Launch the initial 23-station lineup across 5 bands with fast builds, sequential concert support, dual promo copy, and the chosen visual design (since expanded to 32 stations across 7 bands in Waves 2 & 3).*
 
 - **Declarative `stations.json` & Owner-Reviewed `blocklist.json`:** Separate station definitions (`id`, `name`, `category`, `tagline`, `description`, `playback_mode`, `query`, `identifiers`, `min_sec`, `max_sec`) from Python builder logic, backed by fast pre-build schema validation.
-- **Fast, Polite Parallel Manifest Builder:** Use bounded concurrency (e.g., 4 workers + polite request pacing) and metadata caching (`actions/cache`) so building all 22 stations completes in under a minute without straining Archive.org.
+- **Fast, Polite Parallel Manifest Builder:** Use bounded concurrency (e.g., 4 workers + polite request pacing) and metadata caching (`actions/cache`) so building the full station lineup completes in under a minute without straining Archive.org.
 - **Unrestricted Full-Stream Filtering:** Enforce `-access-restricted-item:true` alongside `-collection:samples_only` across all queries.
 - **Sequential Playback Mode:** Preserve multi-track performance order for live concert channels (`etree`) and serialized shows while shuffling variety channels.
 - **Visual Redesign + Dual Promo Copy + Attribution Footer:** Implement the 2-column Minimal Monospace Dark/Light UI (`current-UI-dark.jpeg` / `current-UI-light.jpeg`) with **`▶ Play` / `■ Stop`**, Mute + Volume controls, Theme toggle, short `tagline` subtitles + live progress previews on dial cards, full `description` radio-ad promos in the sticky Program Guide, and a "Support the Internet Archive" footer link.
