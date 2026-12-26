@@ -3579,15 +3579,23 @@
     "tagline": "Classic 1950s\u201370s salsa, cumbia, merengue, boogaloo & guaracha.",
     "description": "Clear the living-room rug and turn up the percussion! Classic mid-century salsa, Colombian and Peruvian cumbia, Dominican merengue, and New York boogaloo spun straight from vintage Latin vinyl vaults.",
     "playbackMode": "shuffled",
-    "totalDuration": 12317.59,
+    "totalDuration": 13029.7,
     "tracks": [
       {
-        "title": "Cuatro palabras",
-        "creator": "artist",
-        "identifier": "1994GrupoDstellosMagiaBlancaMCYG",
-        "source": "https://archive.org/details/1994GrupoDstellosMagiaBlancaMCYG",
-        "url": "https://archive.org/download/1994GrupoDstellosMagiaBlancaMCYG/11-%20Cuatro%20palabras.mp3",
-        "duration": 203.66
+        "title": "Que Me Coma El Tigre - Duque Y Su Combo",
+        "creator": "FerchoMelodia - El Guarachero",
+        "identifier": "los-mas-grandes-exitos",
+        "source": "https://archive.org/details/los-mas-grandes-exitos",
+        "url": "https://archive.org/download/los-mas-grandes-exitos/8%20-%20Que%20Me%20Coma%20El%20Tigre%20-%20Duque%20Y%20Su%20Combo.mp3",
+        "duration": 198.53
+      },
+      {
+        "title": "Boogaloo Para Los Pollos",
+        "creator": "Papa Orbe & Los Cient\u00edficos Del Sabor",
+        "identifier": "latin-jazz",
+        "source": "https://archive.org/details/latin-jazz",
+        "url": "https://archive.org/download/latin-jazz/Boogaloo%20Para%20Los%20Pollos%20-%20Papa%20Orbe%20%26%20Los%20Cient%C3%ADficos%20Del%20Sabor%20-%20Sabor%20Y%20Medio.mp3",
+        "duration": 193.02
       },
       {
         "title": "El Baile Del Pinguino",
@@ -3598,6 +3606,102 @@
         "duration": 178.73
       },
       {
+        "title": "Merecumbe En Bogota - Pacho Galan Y Su Orquesta",
+        "creator": "FerchoMelodia - El Guarachero",
+        "identifier": "los-mas-grandes-exitos",
+        "source": "https://archive.org/details/los-mas-grandes-exitos",
+        "url": "https://archive.org/download/los-mas-grandes-exitos/16%20-%20Merecumbe%20En%20Bogota%20-%20Pacho%20Galan%20Y%20Su%20Orquesta.mp3",
+        "duration": 162.95
+      },
+      {
+        "title": "04 es por tu amor que soy feliz",
+        "creator": "Unknown",
+        "identifier": "1981QI-FTCEQI-MCYG",
+        "source": "https://archive.org/details/1981QI-FTCEQI-MCYG",
+        "url": "https://archive.org/download/1981QI-FTCEQI-MCYG/04%20es%20por%20tu%20amor%20que%20soy%20feliz.mp3",
+        "duration": 172.73
+      },
+      {
+        "title": "MARIMBA MERENGUE",
+        "creator": "GLORIA PARKER AND HER MERENGUE RHYTHMS;Gloria Parker",
+        "identifier": "78_marimba-merengue_gloria-parker-and-her-merengue-rhythms-gloria-parker_gbia0185052b",
+        "source": "https://archive.org/details/78_marimba-merengue_gloria-parker-and-her-merengue-rhythms-gloria-parker_gbia0185052b",
+        "url": "https://archive.org/download/78_marimba-merengue_gloria-parker-and-her-merengue-rhythms-gloria-parker_gbia0185052b/MARIMBA%20MERENGUE%20-%20GLORIA%20PARKER%20AND%20HER%20MERENGUE%20RHYTHMS.mp3",
+        "duration": 134.0
+      },
+      {
+        "title": "Una vez m\u00e1s",
+        "creator": "artist",
+        "identifier": "1991GrupoDstellosMiEnamoradaMCYG",
+        "source": "https://archive.org/details/1991GrupoDstellosMiEnamoradaMCYG",
+        "url": "https://archive.org/download/1991GrupoDstellosMiEnamoradaMCYG/03%20-%20Una%20vez%20m%C3%A1s.mp3",
+        "duration": 187.8
+      },
+      {
+        "title": "Ahora vete",
+        "creator": "artist",
+        "identifier": "1991GrupoDstellosMiEnamoradaMCYG",
+        "source": "https://archive.org/details/1991GrupoDstellosMiEnamoradaMCYG",
+        "url": "https://archive.org/download/1991GrupoDstellosMiEnamoradaMCYG/05%20-%20Ahora%20vete.mp3",
+        "duration": 214.37
+      },
+      {
+        "title": "La rubia del avi\u00f3n",
+        "creator": "artist",
+        "identifier": "1994GrupoDstellosMagiaBlancaMCYG",
+        "source": "https://archive.org/details/1994GrupoDstellosMagiaBlancaMCYG",
+        "url": "https://archive.org/download/1994GrupoDstellosMagiaBlancaMCYG/05-%20La%20rubia%20del%20avi%C3%B3n.mp3",
+        "duration": 217.24
+      },
+      {
+        "title": "Taking Over",
+        "creator": "Ralph Robles",
+        "identifier": "brown-sugar-latin-breakbeats-basslines-boogaloo",
+        "source": "https://archive.org/details/brown-sugar-latin-breakbeats-basslines-boogaloo",
+        "url": "https://archive.org/download/brown-sugar-latin-breakbeats-basslines-boogaloo/Brown%20Sugar_%20Latin%20Breakbeasts%2C%20Bassline/07%20Taking%20Over.mp3",
+        "duration": 196.44
+      },
+      {
+        "title": "Festival En Guarare",
+        "creator": "Alfredo Gutierrez",
+        "identifier": "joyas-de-la-musica-colombia",
+        "source": "https://archive.org/details/joyas-de-la-musica-colombia",
+        "url": "https://archive.org/download/joyas-de-la-musica-colombia/Festival%20En%20Guarare%20-%20Alfredo%20Gutierrez.mp3",
+        "duration": 288.92
+      },
+      {
+        "title": "Goza la kumbia dark",
+        "creator": "Bigote",
+        "identifier": "va-tormenta_de_sudor-cassette_blog_4to_aniversario",
+        "source": "https://archive.org/details/va-tormenta_de_sudor-cassette_blog_4to_aniversario",
+        "url": "https://archive.org/download/va-tormenta_de_sudor-cassette_blog_4to_aniversario/02%20Bigote%20-%20Goza%20la%20kumbia%20dark.mp3",
+        "duration": 236.06
+      },
+      {
+        "title": "05 amor bajo la lluvia",
+        "creator": "Unknown",
+        "identifier": "1993SieteLunasLaGeneracionDel2001MCYG",
+        "source": "https://archive.org/details/1993SieteLunasLaGeneracionDel2001MCYG",
+        "url": "https://archive.org/download/1993SieteLunasLaGeneracionDel2001MCYG/05%20amor%20bajo%20la%20lluvia.MP3",
+        "duration": 216.02
+      },
+      {
+        "title": "El Hombre Marinero-Nini Vasquez con el Conjunto Alegres Dominicanos",
+        "creator": "Nini Vasquez con el Conjunto Alegres Dominicanos",
+        "identifier": "NiniVasquezConElConjuntoAlegresDominicanos-Merengues",
+        "source": "https://archive.org/details/NiniVasquezConElConjuntoAlegresDominicanos-Merengues",
+        "url": "https://archive.org/download/NiniVasquezConElConjuntoAlegresDominicanos-Merengues/El_Hombre_Marinero-Nini_Vasquez_con_el_Conjunto_Alegres_Dominicanos.mp3",
+        "duration": 177.0
+      },
+      {
+        "title": "04 Nada se parece a ti",
+        "creator": "Unknown",
+        "identifier": "1983LosLamasLosLamasMCYG",
+        "source": "https://archive.org/details/1983LosLamasLosLamasMCYG",
+        "url": "https://archive.org/download/1983LosLamasLosLamasMCYG/04%20Nada%20se%20parece%20a%20ti.mp3",
+        "duration": 123.4
+      },
+      {
         "title": "Consolaci\u00f3n",
         "creator": "Roberto Roena Y Su Apollo Sound",
         "identifier": "salsacaliente",
@@ -3606,60 +3710,20 @@
         "duration": 207.46
       },
       {
-        "title": "Los Amantes Son Eternos",
-        "creator": "G\u00e9nesis",
-        "identifier": "yaktamama",
-        "source": "https://archive.org/details/yaktamama",
-        "url": "https://archive.org/download/yaktamama/05.%20Los%20amantes%20son%20eternos.mp3",
-        "duration": 197.73
+        "title": "EL SAPO Y LA ESTACA",
+        "creator": "DAMIRON Y CHAPUSEAUX;CHARLIE MIRO Y SUS PAJAROS LOCOS;CHAPUSEAUX",
+        "identifier": "78_el-sapo-y-la-estaca_damiron-y-chapuseaux-charlie-miro-y-sus-pajaros-locos-chapuseau_gbia0284985a",
+        "source": "https://archive.org/details/78_el-sapo-y-la-estaca_damiron-y-chapuseaux-charlie-miro-y-sus-pajaros-locos-chapuseau_gbia0284985a",
+        "url": "https://archive.org/download/78_el-sapo-y-la-estaca_damiron-y-chapuseaux-charlie-miro-y-sus-pajaros-locos-chapuseau_gbia0284985a/EL%20SAPO%20Y%20LA%20ESTACA%20-%20DAMIRON%20Y%20CHAPUSEAUX.mp3",
+        "duration": 159.14
       },
       {
-        "title": "Tumbaloflesicodelicomicoso",
-        "creator": "Celia Cruz",
-        "identifier": "the-rough-guide-to-boogaloo",
-        "source": "https://archive.org/details/the-rough-guide-to-boogaloo",
-        "url": "https://archive.org/download/the-rough-guide-to-boogaloo/The%20Rough%20Guide%20To%20Boogaloo/13%20Tumbaloflesicodelicomicoso.mp3",
-        "duration": 146.7
-      },
-      {
-        "title": "Cubita La Bella - Emir Boscan",
-        "creator": "FerchoMelodia El Guarachero",
-        "identifier": "capital-mundial-de-la-salsa",
-        "source": "https://archive.org/details/capital-mundial-de-la-salsa",
-        "url": "https://archive.org/download/capital-mundial-de-la-salsa/Cubita%20La%20Bella%20-%20Emir%20Boscan.mp3",
-        "duration": 148.4
-      },
-      {
-        "title": "10 TU RETRATO",
-        "creator": "DjMakina",
-        "identifier": "1992GrupoLlamaradaLaCumbiaPeruanaMCYG",
-        "source": "https://archive.org/details/1992GrupoLlamaradaLaCumbiaPeruanaMCYG",
-        "url": "https://archive.org/download/1992GrupoLlamaradaLaCumbiaPeruanaMCYG/10%20TU%20RETRATO.mp3",
-        "duration": 246.21
-      },
-      {
-        "title": "SAGUATE CUMBIA",
-        "creator": "PASTOR LOPEZ",
-        "identifier": "musica-tropical-pastor-lopez",
-        "source": "https://archive.org/details/musica-tropical-pastor-lopez",
-        "url": "https://archive.org/download/musica-tropical-pastor-lopez/Saguate%20Cumbia%20-%20Pastor%20Lopez.mp3",
-        "duration": 188.06
-      },
-      {
-        "title": "02 Por tu ausencia,mujer",
-        "creator": "Unknown",
-        "identifier": "1983LosLamasLosLamasMCYG",
-        "source": "https://archive.org/details/1983LosLamasLosLamasMCYG",
-        "url": "https://archive.org/download/1983LosLamasLosLamasMCYG/02%20Por%20tu%20ausencia%2Cmujer.mp3",
-        "duration": 140.0
-      },
-      {
-        "title": "(I'll Be) A Happy Man",
-        "creator": "The Latin Blues Band Feat. Luis Avilez",
-        "identifier": "brown-sugar-latin-breakbeats-basslines-boogaloo",
-        "source": "https://archive.org/details/brown-sugar-latin-breakbeats-basslines-boogaloo",
-        "url": "https://archive.org/download/brown-sugar-latin-breakbeats-basslines-boogaloo/Brown%20Sugar_%20Latin%20Breakbeasts%2C%20Bassline/03%20%28I%27ll%20Be%29%20A%20Happy%20Man.mp3",
-        "duration": 211.72
+        "title": "carlos vives - la gota fria",
+        "creator": "Carlos Vives",
+        "identifier": "compilacion-de-canciones-del-cantautor-colombiano-carlos-vives.",
+        "source": "https://archive.org/details/compilacion-de-canciones-del-cantautor-colombiano-carlos-vives.",
+        "url": "https://archive.org/download/compilacion-de-canciones-del-cantautor-colombiano-carlos-vives./carlos%20vives%20-%20la%20gota%20fria.mp3",
+        "duration": 212.72
       },
       {
         "title": "Merengue #28",
@@ -3670,20 +3734,156 @@
         "duration": 132.0
       },
       {
-        "title": "Un Dia",
-        "creator": "G\u00e9nesis",
-        "identifier": "yaktamama",
-        "source": "https://archive.org/details/yaktamama",
-        "url": "https://archive.org/download/yaktamama/03.%20Un%20d%C3%ADa.mp3",
-        "duration": 118.1
+        "title": "Cari\u00f1o Infiel",
+        "creator": "Grupo Pintado",
+        "identifier": "1993GrupoPintadoConMuchoCarinoMCYG",
+        "source": "https://archive.org/details/1993GrupoPintadoConMuchoCarinoMCYG",
+        "url": "https://archive.org/download/1993GrupoPintadoConMuchoCarinoMCYG/12%20-%20Cari%C3%B1o%20Infiel.mp3",
+        "duration": 215.07
       },
       {
-        "title": "Sabroso - Ray Davila",
+        "title": "04 TODO TRUCHO",
+        "creator": "Unknown",
+        "identifier": "1992LosPrincipesLosPrincipesMCYG",
+        "source": "https://archive.org/details/1992LosPrincipesLosPrincipesMCYG",
+        "url": "https://archive.org/download/1992LosPrincipesLosPrincipesMCYG/04%20TODO%20TRUCHO.mp3",
+        "duration": 218.85
+      },
+      {
+        "title": "El masoquismo",
+        "creator": "Unknown",
+        "identifier": "1996EpidemiaTeAmre",
+        "source": "https://archive.org/details/1996EpidemiaTeAmre",
+        "url": "https://archive.org/download/1996EpidemiaTeAmre/02.%20El%20masoquismo.mp3",
+        "duration": 241.5
+      },
+      {
+        "title": "06 cuando me vaya de aqui",
+        "creator": "Unknown",
+        "identifier": "1993SieteLunasLaGeneracionDel2001MCYG",
+        "source": "https://archive.org/details/1993SieteLunasLaGeneracionDel2001MCYG",
+        "url": "https://archive.org/download/1993SieteLunasLaGeneracionDel2001MCYG/06%20cuando%20me%20vaya%20de%20aqui.MP3",
+        "duration": 199.12
+      },
+      {
+        "title": "A Puerto Rico - Sexteto Juventud",
         "creator": "FerchoMelodia El Guarachero",
-        "identifier": "ferchomelodia-salsa",
-        "source": "https://archive.org/details/ferchomelodia-salsa",
-        "url": "https://archive.org/download/ferchomelodia-salsa/Sabroso%20-%20Ray%20Davila.mp3",
-        "duration": 248.71
+        "identifier": "cumbanchero-soy",
+        "source": "https://archive.org/details/cumbanchero-soy",
+        "url": "https://archive.org/download/cumbanchero-soy/A%20Puerto%20Rico%20-%20Sexteto%20Juventud.mp3",
+        "duration": 246.0
+      },
+      {
+        "title": "Festival En Guarare",
+        "creator": "Los Corraleros De Majagual",
+        "identifier": "joyas-de-la-musica-colombia",
+        "source": "https://archive.org/details/joyas-de-la-musica-colombia",
+        "url": "https://archive.org/download/joyas-de-la-musica-colombia/Festival%20En%20Guarare%20-%20%20Los%20Corraleros%20De%20Majagual.mp3",
+        "duration": 195.89
+      },
+      {
+        "title": "No me comprendes",
+        "creator": "Unknown",
+        "identifier": "1996EpidemiaTeAmre",
+        "source": "https://archive.org/details/1996EpidemiaTeAmre",
+        "url": "https://archive.org/download/1996EpidemiaTeAmre/04.%20No%20me%20comprendes.mp3",
+        "duration": 186.57
+      },
+      {
+        "title": "Amor de estudiante",
+        "creator": "Unknown",
+        "identifier": "GrupoAceitunaGrandesExitosMCYG",
+        "source": "https://archive.org/details/GrupoAceitunaGrandesExitosMCYG",
+        "url": "https://archive.org/download/GrupoAceitunaGrandesExitosMCYG/14%20-%20Amor%20de%20estudiante.mp3",
+        "duration": 244.27
+      },
+      {
+        "title": "Baila Cinderella",
+        "creator": "Hubert Laws",
+        "identifier": "latin-jazz-la-casa-del-mambo",
+        "source": "https://archive.org/details/latin-jazz-la-casa-del-mambo",
+        "url": "https://archive.org/download/latin-jazz-la-casa-del-mambo/Baila%20Cinderella%20-%20Hubert%20Laws.MP3",
+        "duration": 269.56
+      },
+      {
+        "title": "Rutina",
+        "creator": "Willie Rosario",
+        "identifier": "la-salsa-nueva",
+        "source": "https://archive.org/details/la-salsa-nueva",
+        "url": "https://archive.org/download/la-salsa-nueva/Rutina%20-%20Willie%20Rosario.mp3",
+        "duration": 308.0
+      },
+      {
+        "title": "02 Por tu ausencia,mujer",
+        "creator": "Unknown",
+        "identifier": "1983LosLamasLosLamasMCYG",
+        "source": "https://archive.org/details/1983LosLamasLosLamasMCYG",
+        "url": "https://archive.org/download/1983LosLamasLosLamasMCYG/02%20Por%20tu%20ausencia%2Cmujer.mp3",
+        "duration": 140.0
+      },
+      {
+        "title": "Vuelve",
+        "creator": "Noro Morales & His Orchestra",
+        "identifier": "lp_noro-morales-and-his-orchestra-at-the-harv_noro-morales-his-orchestra",
+        "source": "https://archive.org/details/lp_noro-morales-and-his-orchestra-at-the-harv_noro-morales-his-orchestra",
+        "url": "https://archive.org/download/lp_noro-morales-and-his-orchestra-at-the-harv_noro-morales-his-orchestra/disc1/01.02.%20Vuelve.mp3",
+        "duration": 184.54
+      },
+      {
+        "title": "Cubita La Bella - Emir Boscan",
+        "creator": "FerchoMelodia El Guarachero",
+        "identifier": "capital-mundial-de-la-salsa",
+        "source": "https://archive.org/details/capital-mundial-de-la-salsa",
+        "url": "https://archive.org/download/capital-mundial-de-la-salsa/Cubita%20La%20Bella%20-%20Emir%20Boscan.mp3",
+        "duration": 148.4
+      },
+      {
+        "title": "06 no habra mas tristezas",
+        "creator": "Unknown",
+        "identifier": "1981QI-FTCEQI-MCYG",
+        "source": "https://archive.org/details/1981QI-FTCEQI-MCYG",
+        "url": "https://archive.org/download/1981QI-FTCEQI-MCYG/06%20no%20habra%20mas%20tristezas.mp3",
+        "duration": 122.57
+      },
+      {
+        "title": "Autumn Leaves",
+        "creator": "Pete Terrace Quintet",
+        "identifier": "lp_going-loco_pete-terrace-quintet",
+        "source": "https://archive.org/details/lp_going-loco_pete-terrace-quintet",
+        "url": "https://archive.org/download/lp_going-loco_pete-terrace-quintet/disc1/01.01.%20Autumn%20Leaves.mp3",
+        "duration": 246.34
+      },
+      {
+        "title": "Monte Adentro",
+        "creator": "Gilberto Sextet",
+        "identifier": "latin-jazz-la-casa-del-mambo",
+        "source": "https://archive.org/details/latin-jazz-la-casa-del-mambo",
+        "url": "https://archive.org/download/latin-jazz-la-casa-del-mambo/Monte%20Adentro%20-%20Gilberto%20Sextet.MP3",
+        "duration": 163.58
+      },
+      {
+        "title": "Mala Mujer",
+        "creator": "Sonora Matancera",
+        "identifier": "la-sonora-matancera",
+        "source": "https://archive.org/details/la-sonora-matancera",
+        "url": "https://archive.org/download/la-sonora-matancera/Mala%20Mujer%20-%20Sonora%20Matancera.mp3",
+        "duration": 233.8
+      },
+      {
+        "title": "190607-Daiana-Rose-Lola-Granillo-3",
+        "creator": "Radionauta",
+        "identifier": "Programas4-6A7-6-19",
+        "source": "https://archive.org/details/Programas4-6A7-6-19",
+        "url": "https://archive.org/download/Programas4-6A7-6-19/190607-Daiana-Rose-Lola-Granillo-3.mp3",
+        "duration": 333.58
+      },
+      {
+        "title": "Refrescate La Memoria -Los Soneros",
+        "creator": "FerchoMelodia El Guarachero",
+        "identifier": "la-salsa-nueva",
+        "source": "https://archive.org/details/la-salsa-nueva",
+        "url": "https://archive.org/download/la-salsa-nueva/Refrescate%20La%20Memoria%20-Los%20Soneros.mp3",
+        "duration": 383.58
       },
       {
         "title": "Fiestas",
@@ -3702,28 +3902,12 @@
         "duration": 158.0
       },
       {
-        "title": "Que Me Coma El Tigre - Duque Y Su Combo",
-        "creator": "FerchoMelodia - El Guarachero",
-        "identifier": "los-mas-grandes-exitos",
-        "source": "https://archive.org/details/los-mas-grandes-exitos",
-        "url": "https://archive.org/download/los-mas-grandes-exitos/8%20-%20Que%20Me%20Coma%20El%20Tigre%20-%20Duque%20Y%20Su%20Combo.mp3",
-        "duration": 198.53
-      },
-      {
-        "title": "CD Track 17",
-        "creator": "Masterbits",
-        "identifier": "masterbits-world-zone-3",
-        "source": "https://archive.org/details/masterbits-world-zone-3",
-        "url": "https://archive.org/download/masterbits-world-zone-3/Masterbits%20-%20World%20Zone%203%20-%20Salsa%20Picante/17%20-%20CD%20Track%2017.mp3",
-        "duration": 146.0
-      },
-      {
-        "title": "GOLPE CON GOLPE (VICTOR GUTIERREZ)",
-        "creator": "PASTOR LOPEZ Y SU COMBO",
-        "identifier": "musica-tropical-pastor-lopez",
-        "source": "https://archive.org/details/musica-tropical-pastor-lopez",
-        "url": "https://archive.org/download/musica-tropical-pastor-lopez/GOLPE%20CON%20GOLPE%20-%20PASTOR%20LOPEZ%20Y%20SU%20COMBO%20%28Victor%20Gutierrez%29.mp3",
-        "duration": 217.67
+        "title": "05 dime de nuestro amor",
+        "creator": "Unknown",
+        "identifier": "1986LosLamasComoHareParaOlvidarteMCYG",
+        "source": "https://archive.org/details/1986LosLamasComoHareParaOlvidarteMCYG",
+        "url": "https://archive.org/download/1986LosLamasComoHareParaOlvidarteMCYG/05%20dime%20de%20nuestro%20amor.mp3",
+        "duration": 177.02
       },
       {
         "title": "Amor Y Llanto",
@@ -3734,28 +3918,12 @@
         "duration": 244.19
       },
       {
-        "title": "02 muchachita",
-        "creator": "Unknown",
-        "identifier": "2008TT-ER-MCYG",
-        "source": "https://archive.org/details/2008TT-ER-MCYG",
-        "url": "https://archive.org/download/2008TT-ER-MCYG/02%20muchachita.mp3",
-        "duration": 228.26
-      },
-      {
-        "title": "Vuelve",
-        "creator": "Noro Morales & His Orchestra",
-        "identifier": "lp_noro-morales-and-his-orchestra-at-the-harv_noro-morales-his-orchestra",
-        "source": "https://archive.org/details/lp_noro-morales-and-his-orchestra-at-the-harv_noro-morales-his-orchestra",
-        "url": "https://archive.org/download/lp_noro-morales-and-his-orchestra-at-the-harv_noro-morales-his-orchestra/disc1/01.02.%20Vuelve.mp3",
-        "duration": 184.54
-      },
-      {
-        "title": "Festival En Guarare",
-        "creator": "Alfredo Gutierrez",
-        "identifier": "joyas-de-la-musica-colombia",
-        "source": "https://archive.org/details/joyas-de-la-musica-colombia",
-        "url": "https://archive.org/download/joyas-de-la-musica-colombia/Festival%20En%20Guarare%20-%20Alfredo%20Gutierrez.mp3",
-        "duration": 288.92
+        "title": "Suenan los Tambores",
+        "creator": "Sonora Matancera",
+        "identifier": "la-sonora-matancera",
+        "source": "https://archive.org/details/la-sonora-matancera",
+        "url": "https://archive.org/download/la-sonora-matancera/Suenan%20los%20Tambores%20-%20Sonora%20Matancera.mp3",
+        "duration": 160.84
       },
       {
         "title": "02 UN DEDO",
@@ -3766,180 +3934,44 @@
         "duration": 211.75
       },
       {
-        "title": "05 dime de nuestro amor",
-        "creator": "Unknown",
-        "identifier": "1986LosLamasComoHareParaOlvidarteMCYG",
-        "source": "https://archive.org/details/1986LosLamasComoHareParaOlvidarteMCYG",
-        "url": "https://archive.org/download/1986LosLamasComoHareParaOlvidarteMCYG/05%20dime%20de%20nuestro%20amor.mp3",
-        "duration": 177.02
+        "title": "Tu Cuerpo Cha-Cha-Cha",
+        "creator": "Chico Lopez And His Orchestra",
+        "identifier": "lp_cha-cha-chas-and-merengues_chico-lopez-and-his-orchestra",
+        "source": "https://archive.org/details/lp_cha-cha-chas-and-merengues_chico-lopez-and-his-orchestra",
+        "url": "https://archive.org/download/lp_cha-cha-chas-and-merengues_chico-lopez-and-his-orchestra/disc1/01.01.%20Tu%20Cuerpo%20Cha-Cha-Cha.mp3",
+        "duration": 149.93
       },
       {
-        "title": "Autumn Leaves",
-        "creator": "Pete Terrace Quintet",
-        "identifier": "lp_going-loco_pete-terrace-quintet",
-        "source": "https://archive.org/details/lp_going-loco_pete-terrace-quintet",
-        "url": "https://archive.org/download/lp_going-loco_pete-terrace-quintet/disc1/01.01.%20Autumn%20Leaves.mp3",
-        "duration": 246.34
+        "title": "MaryWanna",
+        "creator": "Andr\u00c3\u00a9s Digital",
+        "identifier": "va-tormenta_de_sudor-cassette_blog_4to_aniversario",
+        "source": "https://archive.org/details/va-tormenta_de_sudor-cassette_blog_4to_aniversario",
+        "url": "https://archive.org/download/va-tormenta_de_sudor-cassette_blog_4to_aniversario/15%20Andr%C3%A9s%20Digital%20-%20MaryWanna.mp3",
+        "duration": 234.1
       },
       {
-        "title": "No Me Toque Alli-Miguel Santana Y Su Conjunto",
-        "creator": "Miguel Santana y su Conjunto",
-        "identifier": "MiguelSantanaYSuConjunto-Merengue",
-        "source": "https://archive.org/details/MiguelSantanaYSuConjunto-Merengue",
-        "url": "https://archive.org/download/MiguelSantanaYSuConjunto-Merengue/No_Me_Toque_Alli-Miguel_Santana_Y_Su_Conjunto.mp3",
-        "duration": 157.0
+        "title": "Ahora - La Sonora Borinque",
+        "creator": "FerchoMelodia El Guarachero",
+        "identifier": "cumbanchero-soy",
+        "source": "https://archive.org/details/cumbanchero-soy",
+        "url": "https://archive.org/download/cumbanchero-soy/Ahora%20-%20La%20Sonora%20Borinque.mp3",
+        "duration": 291.0
       },
       {
-        "title": "El Niche",
-        "creator": "Unknown Artist",
-        "identifier": "lp_dance-party-acapulco_unknown-artist",
-        "source": "https://archive.org/details/lp_dance-party-acapulco_unknown-artist",
-        "url": "https://archive.org/download/lp_dance-party-acapulco_unknown-artist/disc1/01.01.%20El%20Niche.mp3",
-        "duration": 169.22
-      },
-      {
-        "title": "Rutina",
-        "creator": "Willie Rosario",
-        "identifier": "la-salsa-nueva",
-        "source": "https://archive.org/details/la-salsa-nueva",
-        "url": "https://archive.org/download/la-salsa-nueva/Rutina%20-%20Willie%20Rosario.mp3",
-        "duration": 308.0
-      },
-      {
-        "title": "Todas Me Gustan A Mi-Miguel Santana Y Su Conjunto",
-        "creator": "Miguel Santana y su Conjunto",
-        "identifier": "MiguelSantanaYSuConjunto-Merengue",
-        "source": "https://archive.org/details/MiguelSantanaYSuConjunto-Merengue",
-        "url": "https://archive.org/download/MiguelSantanaYSuConjunto-Merengue/Todas_Me_Gustan_A_Mi-Miguel_Santana_Y_Su_Conjunto.mp3",
-        "duration": 163.0
-      },
-      {
-        "title": "Taking Over",
-        "creator": "Ralph Robles",
+        "title": "(I'll Be) A Happy Man",
+        "creator": "The Latin Blues Band Feat. Luis Avilez",
         "identifier": "brown-sugar-latin-breakbeats-basslines-boogaloo",
         "source": "https://archive.org/details/brown-sugar-latin-breakbeats-basslines-boogaloo",
-        "url": "https://archive.org/download/brown-sugar-latin-breakbeats-basslines-boogaloo/Brown%20Sugar_%20Latin%20Breakbeasts%2C%20Bassline/07%20Taking%20Over.mp3",
-        "duration": 196.44
+        "url": "https://archive.org/download/brown-sugar-latin-breakbeats-basslines-boogaloo/Brown%20Sugar_%20Latin%20Breakbeasts%2C%20Bassline/03%20%28I%27ll%20Be%29%20A%20Happy%20Man.mp3",
+        "duration": 211.72
       },
       {
-        "title": "La Esencia Del Guaguanc\u00f3",
-        "creator": "Pete Conde",
-        "identifier": "ferchomelodia-salsa",
-        "source": "https://archive.org/details/ferchomelodia-salsa",
-        "url": "https://archive.org/download/ferchomelodia-salsa/La%20Esencia%20Del%20Guaguanco%20-%20Pete%20Conde%20Rodriguez.mp3",
-        "duration": 245.24
-      },
-      {
-        "title": "Son, Cuero Y Boogaloo",
-        "creator": "Fania All-Stars",
-        "identifier": "the-rough-guide-to-boogaloo",
-        "source": "https://archive.org/details/the-rough-guide-to-boogaloo",
-        "url": "https://archive.org/download/the-rough-guide-to-boogaloo/The%20Rough%20Guide%20To%20Boogaloo/08%20Son%2C%20Cuero%20Y%20Boogaloo.mp3",
-        "duration": 511.32
-      },
-      {
-        "title": "y2mate.com - Luis R Conriquez Grupo Frontera Dame Un Chance La Cumbia Belica En Vivo 2023",
-        "creator": "Unknown",
-        "identifier": "y-2mate.com-luis-r-conriquez-grupo-frontera-dame-un-chance-la-cumbia-belica-en-vivo-2023",
-        "source": "https://archive.org/details/y-2mate.com-luis-r-conriquez-grupo-frontera-dame-un-chance-la-cumbia-belica-en-vivo-2023",
-        "url": "https://archive.org/download/y-2mate.com-luis-r-conriquez-grupo-frontera-dame-un-chance-la-cumbia-belica-en-vivo-2023/y2mate.com%20-%20Luis%20R%20Conriquez%20Grupo%20Frontera%20%20Dame%20Un%20Chance%20La%20Cumbia%20Belica%20En%20Vivo%202023.mp3",
-        "duration": 183.01
-      },
-      {
-        "title": "Refrescate La Memoria -Los Soneros",
-        "creator": "FerchoMelodia El Guarachero",
-        "identifier": "la-salsa-nueva",
-        "source": "https://archive.org/details/la-salsa-nueva",
-        "url": "https://archive.org/download/la-salsa-nueva/Refrescate%20La%20Memoria%20-Los%20Soneros.mp3",
-        "duration": 383.58
-      },
-      {
-        "title": "\u00c0 Mon Ami Lucien Jolibois",
-        "creator": "Raymond Cicault Et Son Orchestre Volcan",
-        "identifier": "gozatelo",
-        "source": "https://archive.org/details/gozatelo",
-        "url": "https://archive.org/download/gozatelo/%C3%80%20Mon%20Ami%20Lucien%20Jolibois%20-%20Raymond%20Cicault%20Et%20Son%20Orchestre%20Volcan.mp3",
-        "duration": 225.07
-      },
-      {
-        "title": "El Hombre Marinero-Nini Vasquez con el Conjunto Alegres Dominicanos",
-        "creator": "Nini Vasquez con el Conjunto Alegres Dominicanos",
-        "identifier": "NiniVasquezConElConjuntoAlegresDominicanos-Merengues",
-        "source": "https://archive.org/details/NiniVasquezConElConjuntoAlegresDominicanos-Merengues",
-        "url": "https://archive.org/download/NiniVasquezConElConjuntoAlegresDominicanos-Merengues/El_Hombre_Marinero-Nini_Vasquez_con_el_Conjunto_Alegres_Dominicanos.mp3",
-        "duration": 177.0
-      },
-      {
-        "title": "10 Compadre juan",
-        "creator": "MCYG (DjMakina)",
-        "identifier": "1991LosChipsSiempreTeAmareMCYG",
-        "source": "https://archive.org/details/1991LosChipsSiempreTeAmareMCYG",
-        "url": "https://archive.org/download/1991LosChipsSiempreTeAmareMCYG/10%20Compadre%20juan.mp3",
-        "duration": 182.61
-      },
-      {
-        "title": "06 cuando me vaya de aqui",
-        "creator": "Unknown",
-        "identifier": "1993SieteLunasLaGeneracionDel2001MCYG",
-        "source": "https://archive.org/details/1993SieteLunasLaGeneracionDel2001MCYG",
-        "url": "https://archive.org/download/1993SieteLunasLaGeneracionDel2001MCYG/06%20cuando%20me%20vaya%20de%20aqui.MP3",
-        "duration": 199.12
-      },
-      {
-        "title": "El Pito",
-        "creator": "Alfredo Linares Y Su Sonora",
-        "identifier": "gozatelo",
-        "source": "https://archive.org/details/gozatelo",
-        "url": "https://archive.org/download/gozatelo/El%20Pito%20-%20Alfredito%20Linares.mp3",
-        "duration": 216.32
-      },
-      {
-        "title": "La rubia del avi\u00f3n",
-        "creator": "artist",
-        "identifier": "1994GrupoDstellosMagiaBlancaMCYG",
-        "source": "https://archive.org/details/1994GrupoDstellosMagiaBlancaMCYG",
-        "url": "https://archive.org/download/1994GrupoDstellosMagiaBlancaMCYG/05-%20La%20rubia%20del%20avi%C3%B3n.mp3",
-        "duration": 217.24
-      },
-      {
-        "title": "Merengue A. Borinquen",
-        "creator": "Negrito Chapuseau Conjunto",
-        "identifier": "78_merengue-a-borinquen_negrito-chapuseau-conjunto_gbia0409462a",
-        "source": "https://archive.org/details/78_merengue-a-borinquen_negrito-chapuseau-conjunto_gbia0409462a",
-        "url": "https://archive.org/download/78_merengue-a-borinquen_negrito-chapuseau-conjunto_gbia0409462a/Merengue%20A.%20Borinquen%20-%20Negrito%20Chapuseau%20Conjunto.mp3",
-        "duration": 178.32
-      },
-      {
-        "title": "04 TODO TRUCHO",
-        "creator": "Unknown",
-        "identifier": "1992LosPrincipesLosPrincipesMCYG",
-        "source": "https://archive.org/details/1992LosPrincipesLosPrincipesMCYG",
-        "url": "https://archive.org/download/1992LosPrincipesLosPrincipesMCYG/04%20TODO%20TRUCHO.mp3",
-        "duration": 218.85
-      },
-      {
-        "title": "06 EN ESTE MUNDO",
-        "creator": "DjMakina",
-        "identifier": "1992GrupoLlamaradaLaCumbiaPeruanaMCYG",
-        "source": "https://archive.org/details/1992GrupoLlamaradaLaCumbiaPeruanaMCYG",
-        "url": "https://archive.org/download/1992GrupoLlamaradaLaCumbiaPeruanaMCYG/06%20EN%20ESTE%20MUNDO.mp3",
-        "duration": 311.67
-      },
-      {
-        "title": "Festival En Guarare",
-        "creator": "Los Corraleros De Majagual",
-        "identifier": "joyas-de-la-musica-colombia",
-        "source": "https://archive.org/details/joyas-de-la-musica-colombia",
-        "url": "https://archive.org/download/joyas-de-la-musica-colombia/Festival%20En%20Guarare%20-%20%20Los%20Corraleros%20De%20Majagual.mp3",
-        "duration": 195.89
-      },
-      {
-        "title": "CD Track 13",
-        "creator": "Masterbits",
-        "identifier": "masterbits-world-zone-3",
-        "source": "https://archive.org/details/masterbits-world-zone-3",
-        "url": "https://archive.org/download/masterbits-world-zone-3/Masterbits%20-%20World%20Zone%203%20-%20Salsa%20Picante/13%20-%20CD%20Track%2013.mp3",
-        "duration": 195.0
+        "title": "Voy A Olvidarme De Mi (salsa)",
+        "creator": "Carlos Vives",
+        "identifier": "compilacion-de-canciones-del-cantautor-colombiano-carlos-vives.",
+        "source": "https://archive.org/details/compilacion-de-canciones-del-cantautor-colombiano-carlos-vives.",
+        "url": "https://archive.org/download/compilacion-de-canciones-del-cantautor-colombiano-carlos-vives./carlos%20vives-voy%20a%20olvidarme%20de%20mi%20%28salsa%29.mp3",
+        "duration": 256.43
       },
       {
         "title": "Dakar, Punto Final",
@@ -3950,12 +3982,12 @@
         "duration": 223.09
       },
       {
-        "title": "02 silencios de la noche",
-        "creator": "Unknown",
-        "identifier": "1986LosLamasComoHareParaOlvidarteMCYG",
-        "source": "https://archive.org/details/1986LosLamasComoHareParaOlvidarteMCYG",
-        "url": "https://archive.org/download/1986LosLamasComoHareParaOlvidarteMCYG/02%20silencios%20de%20la%20noche.mp3",
-        "duration": 140.56
+        "title": "Un Dia",
+        "creator": "G\u00e9nesis",
+        "identifier": "yaktamama",
+        "source": "https://archive.org/details/yaktamama",
+        "url": "https://archive.org/download/yaktamama/03.%20Un%20d%C3%ADa.mp3",
+        "duration": 118.1
       },
       {
         "title": "Papa Boco",
@@ -3966,76 +3998,76 @@
         "duration": 241.4
       },
       {
-        "title": "09 Como quisiera decirte",
-        "creator": "MCYG (DjMakina)",
-        "identifier": "1991LosChipsSiempreTeAmareMCYG",
-        "source": "https://archive.org/details/1991LosChipsSiempreTeAmareMCYG",
-        "url": "https://archive.org/download/1991LosChipsSiempreTeAmareMCYG/09%20Como%20quisiera%20decirte.mp3",
-        "duration": 189.11
-      },
-      {
-        "title": "Cari\u00f1o Infiel",
-        "creator": "Grupo Pintado",
-        "identifier": "1993GrupoPintadoConMuchoCarinoMCYG",
-        "source": "https://archive.org/details/1993GrupoPintadoConMuchoCarinoMCYG",
-        "url": "https://archive.org/download/1993GrupoPintadoConMuchoCarinoMCYG/12%20-%20Cari%C3%B1o%20Infiel.mp3",
-        "duration": 215.07
-      },
-      {
-        "title": "AnkararAnamamaSirkeci.mp3 Mixdown 1",
-        "creator": "Acik Radyo",
-        "identifier": "13Ekim__Sirkecideankaraanmasi",
-        "source": "https://archive.org/details/13Ekim__Sirkecideankaraanmasi",
-        "url": "https://archive.org/download/13Ekim__Sirkecideankaraanmasi/Ankararanamamasirkeci.mp3Mixdown1.mp3",
-        "duration": 418.0
-      },
-      {
-        "title": "05 amor bajo la lluvia",
+        "title": "02 silencios de la noche",
         "creator": "Unknown",
-        "identifier": "1993SieteLunasLaGeneracionDel2001MCYG",
-        "source": "https://archive.org/details/1993SieteLunasLaGeneracionDel2001MCYG",
-        "url": "https://archive.org/download/1993SieteLunasLaGeneracionDel2001MCYG/05%20amor%20bajo%20la%20lluvia.MP3",
-        "duration": 216.02
+        "identifier": "1986LosLamasComoHareParaOlvidarteMCYG",
+        "source": "https://archive.org/details/1986LosLamasComoHareParaOlvidarteMCYG",
+        "url": "https://archive.org/download/1986LosLamasComoHareParaOlvidarteMCYG/02%20silencios%20de%20la%20noche.mp3",
+        "duration": 140.56
       },
       {
-        "title": "Yo Sabia",
-        "creator": "Argueso And His Orchestra; Damiron Y Chapuseaux; Ram\u00f3n M\u00e1rquez & His Orchestra",
-        "identifier": "lp_cha-cha-cha_argueso-and-his-orchestra-damiron-y-chapus",
-        "source": "https://archive.org/details/lp_cha-cha-cha_argueso-and-his-orchestra-damiron-y-chapus",
-        "url": "https://archive.org/download/lp_cha-cha-cha_argueso-and-his-orchestra-damiron-y-chapus/disc1/01.01.%20Yo%20Sabia.mp3",
-        "duration": 178.94
-      },
-      {
-        "title": "Merecumbe En Bogota - Pacho Galan Y Su Orquesta",
-        "creator": "FerchoMelodia - El Guarachero",
-        "identifier": "los-mas-grandes-exitos",
-        "source": "https://archive.org/details/los-mas-grandes-exitos",
-        "url": "https://archive.org/download/los-mas-grandes-exitos/16%20-%20Merecumbe%20En%20Bogota%20-%20Pacho%20Galan%20Y%20Su%20Orquesta.mp3",
-        "duration": 162.95
-      },
-      {
-        "title": "08 por ella",
+        "title": "Sufre y llora",
         "creator": "Unknown",
-        "identifier": "2008TT-ER-MCYG",
-        "source": "https://archive.org/details/2008TT-ER-MCYG",
-        "url": "https://archive.org/download/2008TT-ER-MCYG/08%20por%20ella.mp3",
-        "duration": 202.81
+        "identifier": "GrupoAceitunaGrandesExitosMCYG",
+        "source": "https://archive.org/details/GrupoAceitunaGrandesExitosMCYG",
+        "url": "https://archive.org/download/GrupoAceitunaGrandesExitosMCYG/11%20-%20Sufre%20y%20llora.mp3",
+        "duration": 206.26
       },
       {
-        "title": "04 Nada se parece a ti",
-        "creator": "Unknown",
-        "identifier": "1983LosLamasLosLamasMCYG",
-        "source": "https://archive.org/details/1983LosLamasLosLamasMCYG",
-        "url": "https://archive.org/download/1983LosLamasLosLamasMCYG/04%20Nada%20se%20parece%20a%20ti.mp3",
-        "duration": 123.4
+        "title": "Tin Tin Deo",
+        "creator": "Dizzy Gillespie",
+        "identifier": "latin-jazz",
+        "source": "https://archive.org/details/latin-jazz",
+        "url": "https://archive.org/download/latin-jazz/Tin%20Tin%20Deo%20-%20Dizzy%20Gillespie.MP3",
+        "duration": 261.76
       },
       {
-        "title": "y2mate.com - Mar\u00edlia Mendon\u00e7a Cumbia do Amor Decretos Reais 3",
-        "creator": "Unknown",
-        "identifier": "y-2mate.com-marilia-mendonca-cumbia-do-amor-decretos-reais-3",
-        "source": "https://archive.org/details/y-2mate.com-marilia-mendonca-cumbia-do-amor-decretos-reais-3",
-        "url": "https://archive.org/download/y-2mate.com-marilia-mendonca-cumbia-do-amor-decretos-reais-3/y2mate.com%20-%20Mar%C3%ADlia%20Mendon%C3%A7a%20%20Cumbia%20do%20Amor%20%20Decretos%20Reais%203.mp3",
-        "duration": 163.55
+        "title": "Los Amantes Son Eternos",
+        "creator": "G\u00e9nesis",
+        "identifier": "yaktamama",
+        "source": "https://archive.org/details/yaktamama",
+        "url": "https://archive.org/download/yaktamama/05.%20Los%20amantes%20son%20eternos.mp3",
+        "duration": 197.73
+      },
+      {
+        "title": "190607-Daiana-Rose-Lola-Granillo-vivo-2",
+        "creator": "Radionauta",
+        "identifier": "Programas4-6A7-6-19",
+        "source": "https://archive.org/details/Programas4-6A7-6-19",
+        "url": "https://archive.org/download/Programas4-6A7-6-19/190607-Daiana-Rose-Lola-Granillo-vivo-2.mp3",
+        "duration": 164.99
+      },
+      {
+        "title": "Merengue A. Borinquen",
+        "creator": "Negrito Chapuseau Conjunto",
+        "identifier": "78_merengue-a-borinquen_negrito-chapuseau-conjunto_gbia0409462a",
+        "source": "https://archive.org/details/78_merengue-a-borinquen_negrito-chapuseau-conjunto_gbia0409462a",
+        "url": "https://archive.org/download/78_merengue-a-borinquen_negrito-chapuseau-conjunto_gbia0409462a/Merengue%20A.%20Borinquen%20-%20Negrito%20Chapuseau%20Conjunto.mp3",
+        "duration": 178.32
+      },
+      {
+        "title": "P.d:",
+        "creator": "Populacho",
+        "identifier": "Posdata",
+        "source": "https://archive.org/details/Posdata",
+        "url": "https://archive.org/download/Posdata/06.-P.d.mp3",
+        "duration": 304.0
+      },
+      {
+        "title": "Cuatro palabras",
+        "creator": "artist",
+        "identifier": "1994GrupoDstellosMagiaBlancaMCYG",
+        "source": "https://archive.org/details/1994GrupoDstellosMagiaBlancaMCYG",
+        "url": "https://archive.org/download/1994GrupoDstellosMagiaBlancaMCYG/11-%20Cuatro%20palabras.mp3",
+        "duration": 203.66
+      },
+      {
+        "title": "Tiempo al tiempo",
+        "creator": "Populacho",
+        "identifier": "Posdata",
+        "source": "https://archive.org/details/Posdata",
+        "url": "https://archive.org/download/Posdata/05.-TiempoAlTiempo.mp3",
+        "duration": 236.0
       },
       {
         "title": "Strangers In The Night",
@@ -4046,12 +4078,12 @@
         "duration": 221.83
       },
       {
-        "title": "Tu Cuerpo Cha-Cha-Cha",
-        "creator": "Chico Lopez And His Orchestra",
-        "identifier": "lp_cha-cha-chas-and-merengues_chico-lopez-and-his-orchestra",
-        "source": "https://archive.org/details/lp_cha-cha-chas-and-merengues_chico-lopez-and-his-orchestra",
-        "url": "https://archive.org/download/lp_cha-cha-chas-and-merengues_chico-lopez-and-his-orchestra/disc1/01.01.%20Tu%20Cuerpo%20Cha-Cha-Cha.mp3",
-        "duration": 149.93
+        "title": "Yo Sabia",
+        "creator": "Argueso And His Orchestra; Damiron Y Chapuseaux; Ram\u00f3n M\u00e1rquez & His Orchestra",
+        "identifier": "lp_cha-cha-cha_argueso-and-his-orchestra-damiron-y-chapus",
+        "source": "https://archive.org/details/lp_cha-cha-cha_argueso-and-his-orchestra-damiron-y-chapus",
+        "url": "https://archive.org/download/lp_cha-cha-cha_argueso-and-his-orchestra-damiron-y-chapus/disc1/01.01.%20Yo%20Sabia.mp3",
+        "duration": 178.94
       }
     ]
   },
@@ -4714,7 +4746,7 @@
     "tagline": "Classical ragas, Sh\u014dwa Tokyo swing, and Balinese gamelan 78s.",
     "description": "From morning ragas pressed on vintage Calcutta shellac to neon-lit Sh\u014dwa Tokyo swing and shimmering Javanese gamelan\u2014journey across South, East, and Southeast Asia's richest recorded heritage without leaving your armchair.",
     "playbackMode": "shuffled",
-    "totalDuration": 15923.57,
+    "totalDuration": 16217.97,
     "tracks": [
       {
         "title": "14658 indian music vintagesense.com arsi47-meriAnkhiyanNisDinRoyen vintagesense.com song id 14658",
@@ -4757,28 +4789,28 @@
         "duration": 216.0
       },
       {
-        "title": "LA JAVA DES DURS",
-        "creator": "ANDRE GARDONI ET SON ENSEMBLE MUSETTE, M. Pagnoul, E. Ruauli",
-        "identifier": "78_la-java-des-durs_andre-gardoni-et-son-ensemble-musette-m-pagnoul-e-ruauli_gbia0400319a",
-        "source": "https://archive.org/details/78_la-java-des-durs_andre-gardoni-et-son-ensemble-musette-m-pagnoul-e-ruauli_gbia0400319a",
-        "url": "https://archive.org/download/78_la-java-des-durs_andre-gardoni-et-son-ensemble-musette-m-pagnoul-e-ruauli_gbia0400319a/LA%20JAVA%20DES%20DURS%20-%20ANDRE%20GARDONI%20ET%20SON%20ENSEMBLE%20MUSETTE.mp3",
-        "duration": 151.08
+        "title": "Lagoe Longgor II - Gong Pangkoeng Bali",
+        "creator": "Gong Pangkoeng Bali",
+        "identifier": "78_lagoe-longgor-ii_gong-pangkoeng-bali_gbia3038669b",
+        "source": "https://archive.org/details/78_lagoe-longgor-ii_gong-pangkoeng-bali_gbia3038669b",
+        "url": "https://archive.org/download/78_lagoe-longgor-ii_gong-pangkoeng-bali_gbia3038669b/Lagoe%20Longgor%20II%20-%20Gong%20Pangkoeng%20Bali.mp3",
+        "duration": 187.0
       },
       {
-        "title": "COLEREUX",
-        "creator": "ANDRE GARDONI ET SON ENSEMBLE MUSETTE, Valentin, Th\u00e9bault",
-        "identifier": "78_colereux_andre-gardoni-et-son-ensemble-musette-valentin-thbault_gbia0400302b",
-        "source": "https://archive.org/details/78_colereux_andre-gardoni-et-son-ensemble-musette-valentin-thbault_gbia0400302b",
-        "url": "https://archive.org/download/78_colereux_andre-gardoni-et-son-ensemble-musette-valentin-thbault_gbia0400302b/COLEREUX%20-%20ANDRE%20GARDONI%20ET%20SON%20ENSEMBLE%20MUSETTE.mp3",
-        "duration": 180.19
+        "title": "Akenu Parachute(Paraquedas N\u00e3o Abre)",
+        "creator": "Ono Meguru",
+        "identifier": "eumesmoaquinarede_bol_20130809",
+        "source": "https://archive.org/details/eumesmoaquinarede_bol_20130809",
+        "url": "https://archive.org/download/eumesmoaquinarede_bol_20130809/%E9%96%8B%E3%81%8B%E3%81%AC%E3%83%91%E3%83%A9%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%88%E3%80%80%E5%B0%8F%E9%87%8E%E5%B7%A1.mp3",
+        "duration": 222.78
       },
       {
-        "title": "Side 5: Scene 6: A Rescue Plan",
-        "creator": "China Peking Opera Troupe",
-        "identifier": "lp_shachiapang_china-peking-opera-troupe_0",
-        "source": "https://archive.org/details/lp_shachiapang_china-peking-opera-troupe_0",
-        "url": "https://archive.org/download/lp_shachiapang_china-peking-opera-troupe_0/disc1/01.01.%20Side%205%3A%20Scene%206%3A%20A%20Rescue%20Plan.mp3",
-        "duration": 632.43
+        "title": "Northern Shensi Folk Song: Our Leader Mao Tsetung",
+        "creator": "Song And Dance Ensemble Of Shensi Province",
+        "identifier": "lp_five-revolutionary-folk-songs-of-the_song-and-dance-ensemble-of-shensi-provi",
+        "source": "https://archive.org/details/lp_five-revolutionary-folk-songs-of-the_song-and-dance-ensemble-of-shensi-provi",
+        "url": "https://archive.org/download/lp_five-revolutionary-folk-songs-of-the_song-and-dance-ensemble-of-shensi-provi/disc1/01.01.%20Northern%20Shensi%20Folk%20Song%3A%20Our%20Leader%20Mao%20Tsetung.mp3",
+        "duration": 103.44
       },
       {
         "title": "18165 indian music VintageSense.com Shri Ram Bharat Milan 03 1965 AshaUsha Mangeshkar chorus Yahi-n raho raam ji mat jaao banwas Shiv Ram VintageSense.com song id 18165",
@@ -4789,12 +4821,12 @@
         "duration": 268.0
       },
       {
-        "title": "Sekaten Kyahi Guntur Mady Gamelan",
-        "creator": "Various",
-        "identifier": "lp_java-historic-gamelans_various",
-        "source": "https://archive.org/details/lp_java-historic-gamelans_various",
-        "url": "https://archive.org/download/lp_java-historic-gamelans_various/disc1/01.01.%20Sekaten%20Kyahi%20Guntur%20Mady%20Gamelan.mp3",
-        "duration": 1045.35
+        "title": "MUSIC OF THE ORIENT: 9. JAVA - Kraton Jogjakarta",
+        "creator": "Kraton Jogjakarta",
+        "identifier": "78_music-of-the-orient-9-java_kraton-jogjakarta_gbia7038926a",
+        "source": "https://archive.org/details/78_music-of-the-orient-9-java_kraton-jogjakarta_gbia7038926a",
+        "url": "https://archive.org/download/78_music-of-the-orient-9-java_kraton-jogjakarta_gbia7038926a/MUSIC%20OF%20THE%20ORIENT%3A%209.%20JAVA%20-%20Kraton%20Jogjakarta.mp3",
+        "duration": 178.0
       },
       {
         "title": "11551 indian music VintageSense.com 1964 Sangam--1964- Mukesh--Mahendar-Kapoor--Lata 1964-Sangam--1964--Har-dil-jo-pyar-kare-ga VintageSense.com song id 11551",
@@ -4813,12 +4845,12 @@
         "duration": 178.0
       },
       {
-        "title": "Northern Shensi Folk Song: Our Leader Mao Tsetung",
-        "creator": "Song And Dance Ensemble Of Shensi Province",
-        "identifier": "lp_five-revolutionary-folk-songs-of-the_song-and-dance-ensemble-of-shensi-provi",
-        "source": "https://archive.org/details/lp_five-revolutionary-folk-songs-of-the_song-and-dance-ensemble-of-shensi-provi",
-        "url": "https://archive.org/download/lp_five-revolutionary-folk-songs-of-the_song-and-dance-ensemble-of-shensi-provi/disc1/01.01.%20Northern%20Shensi%20Folk%20Song%3A%20Our%20Leader%20Mao%20Tsetung.mp3",
-        "duration": 103.44
+        "title": "Side 5: Scene 6: A Rescue Plan",
+        "creator": "China Peking Opera Troupe",
+        "identifier": "lp_shachiapang_china-peking-opera-troupe_0",
+        "source": "https://archive.org/details/lp_shachiapang_china-peking-opera-troupe_0",
+        "url": "https://archive.org/download/lp_shachiapang_china-peking-opera-troupe_0/disc1/01.01.%20Side%205%3A%20Scene%206%3A%20A%20Rescue%20Plan.mp3",
+        "duration": 632.43
       },
       {
         "title": "18654 indian music VintageSense.com Zila 26 02 Bhairvi In Three Forms Zila Khan VintageSense.com song id 18654",
@@ -4901,20 +4933,20 @@
         "duration": 229.0
       },
       {
-        "title": "Oshidori Douchuu",
-        "creator": "Shoji Taro e Aoba Shouko",
-        "identifier": "oshidoridouchuu2versions",
-        "source": "https://archive.org/details/oshidoridouchuu2versions",
-        "url": "https://archive.org/download/oshidoridouchuu2versions/%281940%29%E6%9D%B1%E6%B5%B7%E6%9E%97%E5%A4%AA%E9%83%8E%E3%80%80%E9%9D%92%E8%91%89%E7%AC%99%E5%AD%90%E3%80%80%E9%B4%9B%E9%B4%A6%E9%81%93%E4%B8%AD.mp3",
-        "duration": 213.68
+        "title": "Ile-Ile (Sumatra)",
+        "creator": "Unknown Artist",
+        "identifier": "lp_music-of-indonesia_unknown-artist_0",
+        "source": "https://archive.org/details/lp_music-of-indonesia_unknown-artist_0",
+        "url": "https://archive.org/download/lp_music-of-indonesia_unknown-artist_0/disc1/01.01.%20Ile-Ile%20%28Sumatra%29.mp3",
+        "duration": 159.84
       },
       {
-        "title": "GAMELAN GONG ORCHESTRA",
-        "creator": "Unknown",
-        "identifier": "78_gamelan-gong-orchestra_gbia3011896a",
-        "source": "https://archive.org/details/78_gamelan-gong-orchestra_gbia3011896a",
-        "url": "https://archive.org/download/78_gamelan-gong-orchestra_gbia3011896a/GAMELAN%20GONG%20ORCHESTRA.mp3",
-        "duration": 181.0
+        "title": "Lagoe Ngisep Doeblag -",
+        "creator": "-",
+        "identifier": "78_lagoe-ngisep-doeblag_gbia3038663b",
+        "source": "https://archive.org/details/78_lagoe-ngisep-doeblag_gbia3038663b",
+        "url": "https://archive.org/download/78_lagoe-ngisep-doeblag_gbia3038663b/Lagoe%20Ngisep%20Doeblag%20-.mp3",
+        "duration": 191.0
       },
       {
         "title": "\u5348\u591c\u9059\u805e\u9421\u99ac\u8072",
@@ -4925,12 +4957,12 @@
         "duration": 143.04
       },
       {
-        "title": "\u9d1b\u9d26\u9053\u4e2d",
-        "creator": "Unknown",
+        "title": "Oshidori Douchuu",
+        "creator": "Shoji Taro e Aoba Shouko",
         "identifier": "oshidoridouchuu2versions",
         "source": "https://archive.org/details/oshidoridouchuu2versions",
-        "url": "https://archive.org/download/oshidoridouchuu2versions/%E9%B4%9B%E9%B4%A6%E9%81%93%E4%B8%AD%20%20%E4%B8%8A%E5%8E%9F%E6%95%8F%26%E9%9D%92%E8%91%89%E7%AC%99%E5%AD%90.mp3",
-        "duration": 228.44
+        "url": "https://archive.org/download/oshidoridouchuu2versions/%281940%29%E6%9D%B1%E6%B5%B7%E6%9E%97%E5%A4%AA%E9%83%8E%E3%80%80%E9%9D%92%E8%91%89%E7%AC%99%E5%AD%90%E3%80%80%E9%B4%9B%E9%B4%A6%E9%81%93%E4%B8%AD.mp3",
+        "duration": 213.68
       },
       {
         "title": "13331 indian music vintagesense.com 1970 dastak1970 lata 1970Dastak1970HumHainMata-e-koocha-o-bazarKi vintagesense.com song id 13331",
@@ -4941,12 +4973,12 @@
         "duration": 214.0
       },
       {
-        "title": "Lagoe Longgor IV - Gong Pangkoeng Bali",
+        "title": "Lagoe Longgor III - Gong Pangkoeng Bali",
         "creator": "Gong Pangkoeng Bali",
-        "identifier": "78_lagoe-longgor-iv_gong-pangkoeng-bali_gbia3038668b",
-        "source": "https://archive.org/details/78_lagoe-longgor-iv_gong-pangkoeng-bali_gbia3038668b",
-        "url": "https://archive.org/download/78_lagoe-longgor-iv_gong-pangkoeng-bali_gbia3038668b/Lagoe%20Longgor%20IV%20-%20Gong%20Pangkoeng%20Bali.mp3",
-        "duration": 181.0
+        "identifier": "78_lagoe-longgor-iii_gong-pangkoeng-bali_gbia3038668a",
+        "source": "https://archive.org/details/78_lagoe-longgor-iii_gong-pangkoeng-bali_gbia3038668a",
+        "url": "https://archive.org/download/78_lagoe-longgor-iii_gong-pangkoeng-bali_gbia3038668a/Lagoe%20Longgor%20III%20-%20Gong%20Pangkoeng%20Bali.mp3",
+        "duration": 198.0
       },
       {
         "title": "18146 indian music VintageSense.com Shree Ganesh 05 1962 Suman Kalyanpur Aa jaa meray mohan pyare Bulo C Rani VintageSense.com song id 18146",
@@ -4965,12 +4997,20 @@
         "duration": 210.0
       },
       {
-        "title": "ON REMET \u00c7A",
-        "creator": "ROGER LECLERCO et son Ensemble musette, Jean DECOUSSER",
-        "identifier": "78_on-remet-a_roger-leclerco-et-son-ensemble-musette-jean-decousser_gbia0397088b",
-        "source": "https://archive.org/details/78_on-remet-a_roger-leclerco-et-son-ensemble-musette-jean-decousser_gbia0397088b",
-        "url": "https://archive.org/download/78_on-remet-a_roger-leclerco-et-son-ensemble-musette-jean-decousser_gbia0397088b/ON%20REMET%20%C3%87A%20-%20ROGER%20LECLERCO%20et%20son%20Ensemble%20musette.mp3",
-        "duration": 189.55
+        "title": "Gandrung Bulo (Bamboo Drums)",
+        "creator": "Unknown Artist",
+        "identifier": "lp_music-of-indonesia_unknown-artist",
+        "source": "https://archive.org/details/lp_music-of-indonesia_unknown-artist",
+        "url": "https://archive.org/download/lp_music-of-indonesia_unknown-artist/disc1/01.01.%20Gandrung%20Bulo%20%28Bamboo%20Drums%29.mp3",
+        "duration": 122.64
+      },
+      {
+        "title": "\u9d1b\u9d26\u9053\u4e2d",
+        "creator": "Unknown",
+        "identifier": "oshidoridouchuu2versions",
+        "source": "https://archive.org/details/oshidoridouchuu2versions",
+        "url": "https://archive.org/download/oshidoridouchuu2versions/%E9%B4%9B%E9%B4%A6%E9%81%93%E4%B8%AD%20%20%E4%B8%8A%E5%8E%9F%E6%95%8F%26%E9%9D%92%E8%91%89%E7%AC%99%E5%AD%90.mp3",
+        "duration": 228.44
       },
       {
         "title": "Shina Yakyoku(H\u00c3\u00a9r\u00c3\u00ac j?n z\u00c3\u00a0il\u00c3\u00a1i)",
@@ -4981,28 +5021,28 @@
         "duration": 202.14
       },
       {
-        "title": "??????????????????",
-        "creator": "Unknown",
-        "identifier": "eumesmoaquinarede_bol_20130809",
-        "source": "https://archive.org/details/eumesmoaquinarede_bol_20130809",
-        "url": "https://archive.org/download/eumesmoaquinarede_bol_20130809/%E9%96%8B%E3%81%8B%E3%81%AC%E3%83%91%E3%83%A9%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%88%E3%80%80%E5%B0%8F%E9%87%8E%E5%B7%A1%EF%BC%88%E5%86%8D%E7%B7%A8%E8%BC%AF%EF%BC%89.mp3",
-        "duration": 220.04
+        "title": "Sekaten Kyahi Guntur Mady Gamelan",
+        "creator": "Various",
+        "identifier": "lp_java-historic-gamelans_various",
+        "source": "https://archive.org/details/lp_java-historic-gamelans_various",
+        "url": "https://archive.org/download/lp_java-historic-gamelans_various/disc1/01.01.%20Sekaten%20Kyahi%20Guntur%20Mady%20Gamelan.mp3",
+        "duration": 1045.35
       },
       {
-        "title": "DOMINO",
-        "creator": "FREDDY BALTA et son Orchestre, F. Balta",
-        "identifier": "78_domino_freddy-balta-et-son-orchestre-f-balta_gbia0443862b",
-        "source": "https://archive.org/details/78_domino_freddy-balta-et-son-orchestre-f-balta_gbia0443862b",
-        "url": "https://archive.org/download/78_domino_freddy-balta-et-son-orchestre-f-balta_gbia0443862b/DOMINO%20-%20FREDDY%20BALTA%20et%20son%20Orchestre%20-%20F.%20Balta.mp3",
-        "duration": 161.9
+        "title": "Lagu Kebiar\" - BOESOENGBIEO",
+        "creator": "BOESOENGBIEO",
+        "identifier": "78_lagu-kebiar_boesoengbieo_gbia3029295a",
+        "source": "https://archive.org/details/78_lagu-kebiar_boesoengbieo_gbia3029295a",
+        "url": "https://archive.org/download/78_lagu-kebiar_boesoengbieo_gbia3029295a/Lagu%20Kebiar%22%20-%20BOESOENGBIEO.mp3",
+        "duration": 181.0
       },
       {
-        "title": "Baris-Bapan",
-        "creator": "Gamelan Gong Sekar Anjar; Gend\u00e8r Wayang; Ki Mantle Hood",
-        "identifier": "lp_the-exotic-sounds-of-bali_gamelan-gong-sekar-anjar-gendr-wayang-ki-m",
-        "source": "https://archive.org/details/lp_the-exotic-sounds-of-bali_gamelan-gong-sekar-anjar-gendr-wayang-ki-m",
-        "url": "https://archive.org/download/lp_the-exotic-sounds-of-bali_gamelan-gong-sekar-anjar-gendr-wayang-ki-m/disc1/01.01.%20Baris-Bapan.mp3",
-        "duration": 161.74
+        "title": "\u0e04\u0e27\u0e32\u0e21\u0e1d\u0e31\u0e19 \u0e19\u0e2a \u0e01\u0e21\u0e25 \u0e19\u0e2a \u0e25\u0e31\u0e14\u0e14\u0e32 \u0e41\u0e1c\u0e48\u0e19\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e15\u0e23\u0e32\u0e01\u0e23\u0e30\u0e15\u0e48\u0e32\u0e22 T 7031",
+        "creator": "Rabbit Brand",
+        "identifier": "t-70311",
+        "source": "https://archive.org/details/t-70311",
+        "url": "https://archive.org/download/t-70311/%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%9D%E0%B8%B1%E0%B8%99%20%E0%B8%99%E0%B8%AA%20%E0%B8%81%E0%B8%A1%E0%B8%A5%20%E0%B8%99%E0%B8%AA%20%E0%B8%A5%E0%B8%B1%E0%B8%94%E0%B8%94%E0%B8%B2%20%E0%B9%81%E0%B8%9C%E0%B9%88%E0%B8%99%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%95%E0%B8%A3%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%95%E0%B9%88%E0%B8%B2%E0%B8%A2%20T%207031.mp3",
+        "duration": 189.29
       },
       {
         "title": "12654 indian music vintagesense.com 1967 noorJehan1967 asha 1967NoorJehan196705MohabbatHoGayiHai vintagesense.com song id 12654",
@@ -5037,20 +5077,20 @@
         "duration": 191.14
       },
       {
-        "title": "Pr\u00e9lude Instrumental",
-        "creator": "Louis Berthe",
-        "identifier": "lp_barong-drame-musical-balinais_louis-berthe",
-        "source": "https://archive.org/details/lp_barong-drame-musical-balinais_louis-berthe",
-        "url": "https://archive.org/download/lp_barong-drame-musical-balinais_louis-berthe/disc1/01.01.%20Pr%C3%A9lude%20Instrumental.mp3",
-        "duration": 267.43
+        "title": "Baris-Bapan",
+        "creator": "Gamelan Gong Sekar Anjar; Gend\u00e8r Wayang; Ki Mantle Hood",
+        "identifier": "lp_the-exotic-sounds-of-bali_gamelan-gong-sekar-anjar-gendr-wayang-ki-m",
+        "source": "https://archive.org/details/lp_the-exotic-sounds-of-bali_gamelan-gong-sekar-anjar-gendr-wayang-ki-m",
+        "url": "https://archive.org/download/lp_the-exotic-sounds-of-bali_gamelan-gong-sekar-anjar-gendr-wayang-ki-m/disc1/01.01.%20Baris-Bapan.mp3",
+        "duration": 161.74
       },
       {
-        "title": "Akenu Parachute(Paraquedas N\u00e3o Abre)",
-        "creator": "Ono Meguru",
+        "title": "??????????????????",
+        "creator": "Unknown",
         "identifier": "eumesmoaquinarede_bol_20130809",
         "source": "https://archive.org/details/eumesmoaquinarede_bol_20130809",
-        "url": "https://archive.org/download/eumesmoaquinarede_bol_20130809/%E9%96%8B%E3%81%8B%E3%81%AC%E3%83%91%E3%83%A9%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%88%E3%80%80%E5%B0%8F%E9%87%8E%E5%B7%A1.mp3",
-        "duration": 222.78
+        "url": "https://archive.org/download/eumesmoaquinarede_bol_20130809/%E9%96%8B%E3%81%8B%E3%81%AC%E3%83%91%E3%83%A9%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%88%E3%80%80%E5%B0%8F%E9%87%8E%E5%B7%A1%EF%BC%88%E5%86%8D%E7%B7%A8%E8%BC%AF%EF%BC%89.mp3",
+        "duration": 220.04
       },
       {
         "title": "\u7b2c\u4e94\u573a: \u5c71\u53e3\u963b\u51fb, \u82f1\u52c7\u6740\u654c = Scene Five: Holding Out In The Mountain Pass ; Valiantly Killing The Enemy",
@@ -5085,12 +5125,12 @@
         "duration": 184.0
       },
       {
-        "title": "Ile-Ile (Sumatra)",
-        "creator": "Unknown Artist",
-        "identifier": "lp_music-of-indonesia_unknown-artist_0",
-        "source": "https://archive.org/details/lp_music-of-indonesia_unknown-artist_0",
-        "url": "https://archive.org/download/lp_music-of-indonesia_unknown-artist_0/disc1/01.01.%20Ile-Ile%20%28Sumatra%29.mp3",
-        "duration": 159.84
+        "title": "Pr\u00e9lude Instrumental",
+        "creator": "Louis Berthe",
+        "identifier": "lp_barong-drame-musical-balinais_louis-berthe",
+        "source": "https://archive.org/details/lp_barong-drame-musical-balinais_louis-berthe",
+        "url": "https://archive.org/download/lp_barong-drame-musical-balinais_louis-berthe/disc1/01.01.%20Pr%C3%A9lude%20Instrumental.mp3",
+        "duration": 267.43
       },
       {
         "title": "08768 indian music vintagesense.com 1958 sohniMahiwal1958 118 01TitleMusicSherByMahendarKap naushad vintagesense.com song id 08768",
@@ -5133,12 +5173,12 @@
         "duration": 834.02
       },
       {
-        "title": "Lagoe Longgor III - Gong Pangkoeng Bali",
-        "creator": "Gong Pangkoeng Bali",
-        "identifier": "78_lagoe-longgor-iii_gong-pangkoeng-bali_gbia3038668a",
-        "source": "https://archive.org/details/78_lagoe-longgor-iii_gong-pangkoeng-bali_gbia3038668a",
-        "url": "https://archive.org/download/78_lagoe-longgor-iii_gong-pangkoeng-bali_gbia3038668a/Lagoe%20Longgor%20III%20-%20Gong%20Pangkoeng%20Bali.mp3",
-        "duration": 198.0
+        "title": "\u0e16\u0e34\u0e48\u0e19\u0e44\u0e17\u0e22 \u0e19\u0e2a \u0e2d\u0e31\u0e21\u0e1e\u0e23 \u0e0a\u0e31\u0e0a\u0e01\u0e38\u0e25 \u0e41\u0e1c\u0e48\u0e19\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e15\u0e23\u0e32\u0e01\u0e23\u0e30\u0e15\u0e48\u0e32\u0e22 T 7031",
+        "creator": "Rabbit Brand",
+        "identifier": "t-70311",
+        "source": "https://archive.org/details/t-70311",
+        "url": "https://archive.org/download/t-70311/%E0%B8%96%E0%B8%B4%E0%B9%88%E0%B8%99%E0%B9%84%E0%B8%97%E0%B8%A2%20%E0%B8%99%E0%B8%AA%20%E0%B8%AD%E0%B8%B1%E0%B8%A1%E0%B8%9E%E0%B8%A3%20%E0%B8%8A%E0%B8%B1%E0%B8%8A%E0%B8%81%E0%B8%B8%E0%B8%A5%20%E0%B9%81%E0%B8%9C%E0%B9%88%E0%B8%99%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%95%E0%B8%A3%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%95%E0%B9%88%E0%B8%B2%E0%B8%A2%20T%207031.mp3",
+        "duration": 195.71
       },
       {
         "title": "In A Persian Market",
@@ -5149,12 +5189,12 @@
         "duration": 253.0
       },
       {
-        "title": "LA SAUTILLANTE",
-        "creator": "ETIENNE LORIN et sa formation musette, Fred Alban, Etienne Lorin",
-        "identifier": "78_la-sautillante_etienne-lorin-et-sa-formation-musette-fred-alban-etienne-lorin_gbia0378180b",
-        "source": "https://archive.org/details/78_la-sautillante_etienne-lorin-et-sa-formation-musette-fred-alban-etienne-lorin_gbia0378180b",
-        "url": "https://archive.org/download/78_la-sautillante_etienne-lorin-et-sa-formation-musette-fred-alban-etienne-lorin_gbia0378180b/LA%20SAUTILLANTE%20-%20ETIENNE%20LORIN%20et%20sa%20formation%20musette.mp3",
-        "duration": 182.52
+        "title": "The Ketjak Of Bona",
+        "creator": "Gamelan Orchestra \" Gong Gede Of Bedulu\"",
+        "identifier": "lp_music-from-bali_various-gamelan-orchestra-gong-gede-of",
+        "source": "https://archive.org/details/lp_music-from-bali_various-gamelan-orchestra-gong-gede-of",
+        "url": "https://archive.org/download/lp_music-from-bali_various-gamelan-orchestra-gong-gede-of/disc1/01.01.%20The%20Ketjak%20Of%20Bona.mp3",
+        "duration": 277.0
       },
       {
         "title": "Ketawang: Pusp\u00e5w\u00e5rn\u00e5",
@@ -5215,31 +5255,31 @@
     "tagline": "Classical Arabic oud, Anatolian shellac, Persian radif & Silk Road strings.",
     "description": "Caravans of sound from Cairo and Istanbul to Tehran and Samarkand! Classical Arabic tarab, vintage Turkish 78s, Persian santur improvisations, and Caucasus-to-Silk-Road archival recordings spinning through the night.",
     "playbackMode": "shuffled",
-    "totalDuration": 14623.89,
+    "totalDuration": 15469.42,
     "tracks": [
       {
-        "title": "Side 1",
-        "creator": "Dubrovskii, Viktor., Gosudarstvennyi russkii narodnyi orkestr imeni N.P. Osipova.",
-        "identifier": "osipovbalalaikao00dubr",
-        "source": "https://archive.org/details/osipovbalalaikao00dubr",
-        "url": "https://archive.org/download/osipovbalalaikao00dubr/01_Side_1.mp3",
-        "duration": 1128.0
+        "title": "None legible",
+        "creator": "Orchestre Farid El-Atrache",
+        "identifier": "78_none-legible_orchestre-farid-el-atrache_gbia3015526b",
+        "source": "https://archive.org/details/78_none-legible_orchestre-farid-el-atrache_gbia3015526b",
+        "url": "https://archive.org/download/78_none-legible_orchestre-farid-el-atrache_gbia3015526b/None%20legible%20-%20Orchestre%20Farid%20El-Atrache.mp3",
+        "duration": 216.0
       },
       {
-        "title": "Harmandali-RecepEfendi&CemalEfendi",
-        "creator": "Unknown",
-        "identifier": "Harmandali-RecepEfendiCemalEfendi",
-        "source": "https://archive.org/details/Harmandali-RecepEfendiCemalEfendi",
-        "url": "https://archive.org/download/Harmandali-RecepEfendiCemalEfendi/Harmandali-RecepEfendiCemalEfendi.mp3",
-        "duration": 179.2
+        "title": "Armenian Ensemble-Dance of Erivan-ca1946",
+        "creator": "Armenian Folk Ensemble",
+        "identifier": "ArmenianEnsembleKazbekCa1946",
+        "source": "https://archive.org/details/ArmenianEnsembleKazbekCa1946",
+        "url": "https://archive.org/download/ArmenianEnsembleKazbekCa1946/Armenian_Ensemble-Dance_of_Erivan-ca1946.mp3",
+        "duration": 168.0
       },
       {
-        "title": "Victor 20752A hq",
-        "creator": "Kirilloff's Russian Balalaika Orchestra",
-        "identifier": "victor-20752-a",
-        "source": "https://archive.org/details/victor-20752-a",
-        "url": "https://archive.org/download/victor-20752-a/Victor%2020752A_hq.mp3",
-        "duration": 160.92
+        "title": "Columbia E3787 - 58772",
+        "creator": "Columbia Record",
+        "identifier": "columbia-e-3787-58772",
+        "source": "https://archive.org/details/columbia-e-3787-58772",
+        "url": "https://archive.org/download/columbia-e-3787-58772/Columbia%20E3787%20-%2058772.mp3",
+        "duration": 210.18
       },
       {
         "title": "Abdel Wahab-117-B",
@@ -5250,188 +5290,28 @@
         "duration": 212.0
       },
       {
-        "title": "Imperial 19234 C3996",
-        "creator": "Ika Ikanoff's Balalaika Orchestra",
-        "identifier": "imperial-19234-c-3996",
-        "source": "https://archive.org/details/imperial-19234-c-3996",
-        "url": "https://archive.org/download/imperial-19234-c-3996/Imperial%2019234_C3996.mp3",
-        "duration": 183.26
+        "title": "Columbia E3787 - 58772 raw",
+        "creator": "Columbia Record",
+        "identifier": "columbia-e-3787-58772",
+        "source": "https://archive.org/details/columbia-e-3787-58772",
+        "url": "https://archive.org/download/columbia-e-3787-58772/Columbia%20E3787%20-%2058772_raw.mp3",
+        "duration": 214.47
       },
       {
-        "title": "Asmaousemara",
-        "creator": "Anissa ZOUINA - Gesang",
-        "identifier": "Asmaousemara",
-        "source": "https://archive.org/details/Asmaousemara",
-        "url": "https://archive.org/download/Asmaousemara/Asmaousemara.mp3",
-        "duration": 232.0
+        "title": "Alamak an tarik el-hak",
+        "creator": "Negib Ef. Barakat Mousallem",
+        "identifier": "alamak-an-tarik-el-hak",
+        "source": "https://archive.org/details/alamak-an-tarik-el-hak",
+        "url": "https://archive.org/download/alamak-an-tarik-el-hak/Alamak%20an%20tarik%20el-hak.mp3",
+        "duration": 216.19
       },
       {
-        "title": "Paul Godwin And His Orchestra With Wurlitzer Organ - In A Persian Market - Brunswick 4459 1-2, 57026 - 1932",
-        "creator": "Paul Godwin And His Orchestra, Albert Ket\u00e8lbey",
-        "identifier": "paul-godwin-and-his-orchestra-with-wurlitzer-organ-in-a-persian-market-brunswick-4459-1-2-57026-1932",
-        "source": "https://archive.org/details/paul-godwin-and-his-orchestra-with-wurlitzer-organ-in-a-persian-market-brunswick-4459-1-2-57026-1932",
-        "url": "https://archive.org/download/paul-godwin-and-his-orchestra-with-wurlitzer-organ-in-a-persian-market-brunswick-4459-1-2-57026-1932/Paul%20Godwin%20And%20His%20Orchestra%20With%20Wurlitzer%20Organ%20-%20In%20A%20Persian%20Market%20-%20Brunswick%204459%201-2%2C%2057026%20-%201932.mp3",
-        "duration": 186.44
-      },
-      {
-        "title": "Twee Reebruine Ogen (1956)",
-        "creator": "De Selvera's",
-        "identifier": "78T-LIST-0014",
-        "source": "https://archive.org/details/78T-LIST-0014",
-        "url": "https://archive.org/download/78T-LIST-0014/De%20Selvera%27s%20-%20Twee%20Reebruine%20Ogen%20%281956%29.mp3",
-        "duration": 186.87
-      },
-      {
-        "title": "Th Demirtzoglou-Kasap Misak-ca1936",
-        "creator": "Th. Demirtzoglou",
-        "identifier": "ThDemirtzoglouKasapMisakCa1936",
-        "source": "https://archive.org/details/ThDemirtzoglouKasapMisakCa1936",
-        "url": "https://archive.org/download/ThDemirtzoglouKasapMisakCa1936/Th_Demirtzoglou-Kasap_Misak-ca1936.mp3",
-        "duration": 206.0
-      },
-      {
-        "title": "Th Demirtzoglou-Asmalarin Dalere-ca1936",
-        "creator": "Th. Demirtzoglou",
-        "identifier": "ThDemirtzoglouKasapMisakCa1936",
-        "source": "https://archive.org/details/ThDemirtzoglouKasapMisakCa1936",
-        "url": "https://archive.org/download/ThDemirtzoglouKasapMisakCa1936/Th_Demirtzoglou-Asmalarin_Dalere-ca1936.mp3",
-        "duration": 204.0
-      },
-      {
-        "title": "Scheiden doet lijden (1939)",
-        "creator": "Willy Derby",
-        "identifier": "78T-LIST-0032",
-        "source": "https://archive.org/details/78T-LIST-0032",
-        "url": "https://archive.org/download/78T-LIST-0032/Willy%20Derby%20-%20Scheiden%20doet%20lijden%20%281939%29.mp3",
-        "duration": 181.11
-      },
-      {
-        "title": "Abdulla Yuce-Bu Ne Sevgi Ah Bu Ne Izdirap-ca1948",
-        "creator": "Abdullah Yuce",
-        "identifier": "AbdullaYuceBuNeSevgiAhBuNeIzdirapCa1948",
-        "source": "https://archive.org/details/AbdullaYuceBuNeSevgiAhBuNeIzdirapCa1948",
-        "url": "https://archive.org/download/AbdullaYuceBuNeSevgiAhBuNeIzdirapCa1948/Abdulla_Yuce-Bu_Ne_Sevgi_Ah_Bu_Ne_Izdirap-ca1948.mp3",
-        "duration": 193.0
-      },
-      {
-        "title": "Columbia C127 N19143 hq",
-        "creator": "Stefan (Stepan Ivanovich) Danilevsky",
-        "identifier": "columbia-c-127-n-19143-hq",
-        "source": "https://archive.org/details/columbia-c-127-n-19143-hq",
-        "url": "https://archive.org/download/columbia-c-127-n-19143-hq/Columbia%20C127%20N19143_hq.mp3",
-        "duration": 169.3
-      },
-      {
-        "title": "Persian Dance",
-        "creator": "A. MALOOF",
-        "identifier": "78_persian-dance_a-maloof_gbia0285990b",
-        "source": "https://archive.org/details/78_persian-dance_a-maloof_gbia0285990b",
-        "url": "https://archive.org/download/78_persian-dance_a-maloof_gbia0285990b/Persian%20Dance%20-%20A.%20MALOOF.mp3",
-        "duration": 183.55
-      },
-      {
-        "title": "Dr. Hesari 1391.2.19",
-        "creator": "Unknown",
-        "identifier": "LecturesOnMedianArchaeology",
-        "source": "https://archive.org/details/LecturesOnMedianArchaeology",
-        "url": "https://archive.org/download/LecturesOnMedianArchaeology/4__Dr._Hesari__1391.2.19.mp3",
-        "duration": 768.6
-      },
-      {
-        "title": "Sara je rok zakt af (1924)",
-        "creator": "Willy Derby met orkest",
-        "identifier": "78T-LIST-0032",
-        "source": "https://archive.org/details/78T-LIST-0032",
-        "url": "https://archive.org/download/78T-LIST-0032/Willy%20Derby%20met%20orkest%20-%20Sara%20je%20rok%20zakt%20af%20%281924%29.mp3",
-        "duration": 179.91
-      },
-      {
-        "title": "2015 03 30 Newsflash",
-        "creator": "Sonali Kolhatkar and Bipasha Shom",
-        "identifier": "20150330Uprising",
-        "source": "https://archive.org/details/20150330Uprising",
-        "url": "https://archive.org/download/20150330Uprising/2015_03_30_Newsflash.mp3",
-        "duration": 377.16
-      },
-      {
-        "title": "International Chukri Record - 3004 - Ibrahim Effendi - Tchiftetelli raw",
-        "creator": "International Chukri Record",
-        "identifier": "international-chukri-record-3004-ibrahim-effendi-tchiftetelli",
-        "source": "https://archive.org/details/international-chukri-record-3004-ibrahim-effendi-tchiftetelli",
-        "url": "https://archive.org/download/international-chukri-record-3004-ibrahim-effendi-tchiftetelli/International%20Chukri%20Record%20-%203004%20-%20Ibrahim%20Effendi%20-%20Tchiftetelli_raw.mp3",
-        "duration": 201.82
-      },
-      {
-        "title": "Katibim(UskudaraGiderIken)-SafiyeAyla",
-        "creator": "Unknown",
-        "identifier": "KatibimuskudaraGiderIken-SafiyeAyla",
-        "source": "https://archive.org/details/KatibimuskudaraGiderIken-SafiyeAyla",
-        "url": "https://archive.org/download/KatibimuskudaraGiderIken-SafiyeAyla/KatibimUskudaraGiderIken-SafiyeAyla.mp3",
-        "duration": 201.42
-      },
-      {
-        "title": "Mahgoub Elsayed-2",
-        "creator": "unknown",
-        "identifier": "MahgoubElsayed-2",
-        "source": "https://archive.org/details/MahgoubElsayed-2",
-        "url": "https://archive.org/download/MahgoubElsayed-2/MahgoubElsayed-2.mp3",
-        "duration": 165.0
-      },
-      {
-        "title": "C.-Sooss-Zaimat-Ya-Hos Zolof-Part1-1920(Columbia E4434)",
-        "creator": "Constantine Sooss",
-        "identifier": "c.-sooss-zaimat-ya-hos-zolof-part-1-1920-columbia-e-4434",
-        "source": "https://archive.org/details/c.-sooss-zaimat-ya-hos-zolof-part-1-1920-columbia-e-4434",
-        "url": "https://archive.org/download/c.-sooss-zaimat-ya-hos-zolof-part-1-1920-columbia-e-4434/C.-Sooss-Zaimat-Ya-Hos_Zolof-Part1-1920%28Columbia%20E4434%29.mp3",
-        "duration": 196.32
-      },
-      {
-        "title": "Kamran and the Oud on the Austin Artists show",
-        "creator": "Unknown",
-        "identifier": "KamranAndTheOudOnTheAustinArtistsShow",
-        "source": "https://archive.org/details/KamranAndTheOudOnTheAustinArtistsShow",
-        "url": "https://archive.org/download/KamranAndTheOudOnTheAustinArtistsShow/Kamran%20and%20the%20Oud%20on%20the%20Austin%20Artists%20show.mp3",
-        "duration": 857.52
-      },
-      {
-        "title": "a. Molodka b. Sun in the sky stop shining",
-        "creator": "Andreieff's Balalaika Orch.",
-        "identifier": "andreieffs-balalaika-orch-hmv-d-165-1911",
-        "source": "https://archive.org/details/andreieffs-balalaika-orch-hmv-d-165-1911",
-        "url": "https://archive.org/download/andreieffs-balalaika-orch-hmv-d-165-1911/Andreieffs%20Balalaika%20Orch%20-%20HMV%20D%20165%201911.mp3",
-        "duration": 193.0
-      },
-      {
-        "title": "Als je weggaat doe de deur dan dicht (1953)",
-        "creator": "Eddy Christiani",
-        "identifier": "78T-LIST-0050",
-        "source": "https://archive.org/details/78T-LIST-0050",
-        "url": "https://archive.org/download/78T-LIST-0050/Eddy%20Christiani%20-%20Als%20je%20weggaat%20doe%20de%20deur%20dan%20dicht%20%281953%29.mp3",
-        "duration": 168.86
-      },
-      {
-        "title": "Oh mooie grijze Laurenstoren (1946)",
-        "creator": "Albert de Booy",
-        "identifier": "78T-LIST-0058",
-        "source": "https://archive.org/details/78T-LIST-0058",
-        "url": "https://archive.org/download/78T-LIST-0058/Albert%20de%20Booy%20-%20Oh%20mooie%20grijze%20Laurenstoren%20%281946%29.mp3",
-        "duration": 334.44
-      },
-      {
-        "title": "2015 03 03 Newsflash",
-        "creator": "Sonali Kolhatkar and Bipasha Shom",
-        "identifier": "20150303Uprising",
-        "source": "https://archive.org/details/20150303Uprising",
-        "url": "https://archive.org/download/20150303Uprising/2015_03_03_Newsflash.mp3",
-        "duration": 372.48
-      },
-      {
-        "title": "De Marktkoopman (1928)",
-        "creator": "Rienus de Wilde",
-        "identifier": "78T-LIST-0030",
-        "source": "https://archive.org/details/78T-LIST-0030",
-        "url": "https://archive.org/download/78T-LIST-0030/Rienus%20de%20Wilde%20-%20De%20marktkoopman%20%281928%29.mp3",
-        "duration": 192.71
+        "title": "Denia Vesia",
+        "creator": "Negib Ef. Barakat Mousallem",
+        "identifier": "alamak-an-tarik-el-hak",
+        "source": "https://archive.org/details/alamak-an-tarik-el-hak",
+        "url": "https://archive.org/download/alamak-an-tarik-el-hak/Denia%20Vasea.mp3",
+        "duration": 210.67
       },
       {
         "title": "SariZeybek-HanendeIbrahimEfendi",
@@ -5442,68 +5322,28 @@
         "duration": 173.58
       },
       {
-        "title": "A PERSIAN ROSEBUD",
-        "creator": "JACK HYLTON AND HIS ORCHESTRA and Cinema Organ;Nicholls",
-        "identifier": "78_a-persian-rosebud_jack-hylton-and-his-orchestra-and-cinema-organ-nicholls_gbia0264465a",
-        "source": "https://archive.org/details/78_a-persian-rosebud_jack-hylton-and-his-orchestra-and-cinema-organ-nicholls_gbia0264465a",
-        "url": "https://archive.org/download/78_a-persian-rosebud_jack-hylton-and-his-orchestra-and-cinema-organ-nicholls_gbia0264465a/A%20PERSIAN%20ROSEBUD%20-%20JACK%20HYLTON%20AND%20HIS%20ORCHESTRA%20and%20Cinema%20Organ.mp3",
-        "duration": 194.71
+        "title": "In a Persian Garden - Ah! Moon of My Delight",
+        "creator": "John McCormack;Khayy\u00e1m;Lehmann",
+        "identifier": "78_in-a-persian-garden-ah-moon-of-my-delight_john-mccormack-khayym-lehmann_gbia0295843a",
+        "source": "https://archive.org/details/78_in-a-persian-garden-ah-moon-of-my-delight_john-mccormack-khayym-lehmann_gbia0295843a",
+        "url": "https://archive.org/download/78_in-a-persian-garden-ah-moon-of-my-delight_john-mccormack-khayym-lehmann_gbia0295843a/In%20a%20Persian%20Garden%20-%20Ah%21%20Moon%20of%20My%20Deli%20-%20John%20McCormack.mp3",
+        "duration": 262.68
       },
       {
-        "title": "Salamtak-1",
-        "creator": "unnknown",
-        "identifier": "SanaSalamtak",
-        "source": "https://archive.org/details/SanaSalamtak",
-        "url": "https://archive.org/download/SanaSalamtak/Salamtak-1.mp3",
-        "duration": 182.0
+        "title": "Arziv Orchestra-Tamara-ca1948",
+        "creator": "Arziv Orchestra",
+        "identifier": "ArzivOrchestraTamaraCa1948_20170306",
+        "source": "https://archive.org/details/ArzivOrchestraTamaraCa1948_20170306",
+        "url": "https://archive.org/download/ArzivOrchestraTamaraCa1948_20170306/Arziv_Orchestra-Tamara-ca1948.mp3",
+        "duration": 169.0
       },
       {
-        "title": "Ome Kootje Met Zijn Motorbootje (1938)",
-        "creator": "Kees Pruis",
-        "identifier": "78T-LIST-0014",
-        "source": "https://archive.org/details/78T-LIST-0014",
-        "url": "https://archive.org/download/78T-LIST-0014/Kees%20Pruis%20-%20Ome%20Kootje%20Met%20Zijn%20Motorbootje%20%281938%29.mp3",
-        "duration": 171.57
-      },
-      {
-        "title": "Columbia C128 N19064 hq",
-        "creator": "Scriabin's Balalaika Orchestra",
-        "identifier": "columbia-c-128-n19074",
-        "source": "https://archive.org/details/columbia-c-128-n19074",
-        "url": "https://archive.org/download/columbia-c-128-n19074/Columbia%20C128_N19064_hq.mp3",
-        "duration": 204.29
-      },
-      {
-        "title": "Serenade Falet",
-        "creator": "unknown",
-        "identifier": "SerenadeFalet",
-        "source": "https://archive.org/details/SerenadeFalet",
-        "url": "https://archive.org/download/SerenadeFalet/SerenadeFalet.mp3",
-        "duration": 154.0
-      },
-      {
-        "title": "2015 03 30 Fatima Bhutto",
-        "creator": "Sonali Kolhatkar and Bipasha Shom",
-        "identifier": "20150330Uprising",
-        "source": "https://archive.org/details/20150330Uprising",
-        "url": "https://archive.org/download/20150330Uprising/2015_03_30_Fatima_Bhutto.mp3",
-        "duration": 1007.31
-      },
-      {
-        "title": "Salamtak-2",
-        "creator": "unnknown",
-        "identifier": "SanaSalamtak",
-        "source": "https://archive.org/details/SanaSalamtak",
-        "url": "https://archive.org/download/SanaSalamtak/Salamtak-2.mp3",
-        "duration": 173.0
-      },
-      {
-        "title": "International Chukri Record - 3004 - Ibrahim Effendi - Tchiftetelli",
-        "creator": "International Chukri Record",
-        "identifier": "international-chukri-record-3004-ibrahim-effendi-tchiftetelli",
-        "source": "https://archive.org/details/international-chukri-record-3004-ibrahim-effendi-tchiftetelli",
-        "url": "https://archive.org/download/international-chukri-record-3004-ibrahim-effendi-tchiftetelli/International%20Chukri%20Record%20-%203004%20-%20Ibrahim%20Effendi%20-%20Tchiftetelli.mp3",
-        "duration": 186.83
+        "title": "Vosbikian V-1008B - Vosbikian Special",
+        "creator": "Vosbikian Records",
+        "identifier": "vosbikian-v-1008-b-vosbikian-special",
+        "source": "https://archive.org/details/vosbikian-v-1008-b-vosbikian-special",
+        "url": "https://archive.org/download/vosbikian-v-1008-b-vosbikian-special/Vosbikian%20V-1008B%20-%20Vosbikian%20Special.mp3",
+        "duration": 179.65
       },
       {
         "title": "Trio Caucasianne-Yes Boojoor-ca1946",
@@ -5514,68 +5354,68 @@
         "duration": 159.0
       },
       {
-        "title": "Ik hou van holland (1937)",
-        "creator": "Joseph Schmit",
-        "identifier": "78T-LIST-0030",
-        "source": "https://archive.org/details/78T-LIST-0030",
-        "url": "https://archive.org/download/78T-LIST-0030/Joseph%20Schmit%20-%20Ik%20hou%20van%20holland%20%281937%29.mp3",
-        "duration": 208.64
+        "title": "Vosbikian 1002-A - Instrumental - Jezayir",
+        "creator": "Vosbikian Records",
+        "identifier": "vosbikian-1002-a-instrumental-jezayir",
+        "source": "https://archive.org/details/vosbikian-1002-a-instrumental-jezayir",
+        "url": "https://archive.org/download/vosbikian-1002-a-instrumental-jezayir/Vosbikian%201002-A%20-%20Instrumental%20-%20Jezayir.mp3",
+        "duration": 167.52
       },
       {
-        "title": "Marko Melkon and Nick Doneff-Geozlerinden Bellidir-ca1946",
-        "creator": "Marko Melkon and Nick Doneff",
-        "identifier": "MarkoMelkonAndNickDoneffGeozlerindenBellidirCa1946",
-        "source": "https://archive.org/details/MarkoMelkonAndNickDoneffGeozlerindenBellidirCa1946",
-        "url": "https://archive.org/download/MarkoMelkonAndNickDoneffGeozlerindenBellidirCa1946/Marko_Melkon_and_Nick_Doneff-Geozlerinden_Bellidir-ca1946.mp3",
-        "duration": 202.0
+        "title": "tanhayi dar shab-pezhman mosl",
+        "creator": "42",
+        "identifier": "LonelinessAtNightProfessorPezhmanMosleh",
+        "source": "https://archive.org/details/LonelinessAtNightProfessorPezhmanMosleh",
+        "url": "https://archive.org/download/LonelinessAtNightProfessorPezhmanMosleh/Loneliness%20at%20night-pezhman%20moslehTrack04.mp3",
+        "duration": 310.67
       },
       {
-        "title": "Baglamamin Dugumu-NecmiyeArarat&Muzaffer",
+        "title": "Mandela song in Wandsworth Radio by Pezhman Mosleh",
         "creator": "Unknown",
-        "identifier": "BaglamaminDugumu-NecmiyeAraratAndMuzaffer",
-        "source": "https://archive.org/details/BaglamaminDugumu-NecmiyeAraratAndMuzaffer",
-        "url": "https://archive.org/download/BaglamaminDugumu-NecmiyeAraratAndMuzaffer/BaglamaminDugumu-necmiyeararatmuzaffer.mp3",
-        "duration": 179.87
+        "identifier": "MandelaSongByPezhmanMoslehonwandsworthradio",
+        "source": "https://archive.org/details/MandelaSongByPezhmanMoslehonwandsworthradio",
+        "url": "https://archive.org/download/MandelaSongByPezhmanMoslehonwandsworthradio/Mandela%20song%20in%20Wandsworth%20Radio%20by%20Pezhman%20Mosleh.mp3",
+        "duration": 777.6
       },
       {
-        "title": "HUNGARIAN DANCE NO. 7",
-        "creator": "THE IMPERIAL CONCERT ORCHESTRA, Brahms, Elliott Everett",
-        "identifier": "78_hungarian-dance-no-7_the-imperial-concert-orchestra-brahms-irving-riskin_gbia8003140",
-        "source": "https://archive.org/details/78_hungarian-dance-no-7_the-imperial-concert-orchestra-brahms-irving-riskin_gbia8003140",
-        "url": "https://archive.org/download/78_hungarian-dance-no-7_the-imperial-concert-orchestra-brahms-irving-riskin_gbia8003140/02%20-%20HUNGARIAN%20DANCE%20NO.%207%20-%20THE%20IMPERIAL%20CONCERT%20ORCHESTRA.mp3",
-        "duration": 118.56
+        "title": "Columbia E3787 - 58753",
+        "creator": "Columbia Record",
+        "identifier": "columbia-e-3787-58753",
+        "source": "https://archive.org/details/columbia-e-3787-58753",
+        "url": "https://archive.org/download/columbia-e-3787-58753/Columbia%20E3787%20-%2058753.mp3",
+        "duration": 224.55
       },
       {
-        "title": "Kemany Minas-Eghin Havasi-1925",
-        "creator": "Kemany Minas",
-        "identifier": "KemanyMinas-EghinHavasi1925",
-        "source": "https://archive.org/details/KemanyMinas-EghinHavasi1925",
-        "url": "https://archive.org/download/KemanyMinas-EghinHavasi1925/Kemany_Minas-Eghin_Havasi-1925.mp3",
-        "duration": 206.0
+        "title": "El Hag Ibrahim-Taksim-Victor-67175",
+        "creator": "El Hag Ibrahim",
+        "identifier": "ElHagIbrahimTaksimVictor67175",
+        "source": "https://archive.org/details/ElHagIbrahimTaksimVictor67175",
+        "url": "https://archive.org/download/ElHagIbrahimTaksimVictor67175/El_Hag_Ibrahim-Taksim-Victor-67175.mp3",
+        "duration": 177.0
       },
       {
-        "title": "LAKME-Persian Dance",
-        "creator": "JACK SHILKRET and his CONCERT ORCHESTRA, Delibes",
-        "identifier": "78_hungarian-dance-no-7_the-imperial-concert-orchestra-brahms-irving-riskin_gbia8003140",
-        "source": "https://archive.org/details/78_hungarian-dance-no-7_the-imperial-concert-orchestra-brahms-irving-riskin_gbia8003140",
-        "url": "https://archive.org/download/78_hungarian-dance-no-7_the-imperial-concert-orchestra-brahms-irving-riskin_gbia8003140/07%20-%20LAKME-Persian%20Dance%20-%20JACK%20SHILKRET%20and%20his%20CONCERT%20ORCHESTRA.mp3",
-        "duration": 178.8
+        "title": "Nishan Sedefjian and Marko Melkon-Chifte Telli-ca1946",
+        "creator": "Nishan Sedefjian and Marko Melkon",
+        "identifier": "NishanSedefjianAndMarkoMelkonChifteTelliCa1946",
+        "source": "https://archive.org/details/NishanSedefjianAndMarkoMelkonChifteTelliCa1946",
+        "url": "https://archive.org/download/NishanSedefjianAndMarkoMelkonChifteTelliCa1946/Nishan_Sedefjian_and_Marko_Melkon-Chifte_Telli-ca1946.mp3",
+        "duration": 180.0
       },
       {
-        "title": "Nishan Sedefjian-Sabahi Taksim-ca1946",
-        "creator": "Nishan Sedefjian",
-        "identifier": "NishanSedefjianSabahiTaksimCa1946",
-        "source": "https://archive.org/details/NishanSedefjianSabahiTaksimCa1946",
-        "url": "https://archive.org/download/NishanSedefjianSabahiTaksimCa1946/Nishan_Sedefjian-Sabahi_Taksim-ca1946.mp3",
-        "duration": 198.0
+        "title": "None legible - Seham Refki",
+        "creator": "Seham Refki",
+        "identifier": "78_none-legible_seham-refki_gbia3015527b",
+        "source": "https://archive.org/details/78_none-legible_seham-refki_gbia3015527b",
+        "url": "https://archive.org/download/78_none-legible_seham-refki_gbia3015527b/None%20legible%20-%20Seham%20Refki.mp3",
+        "duration": 197.0
       },
       {
-        "title": "Khosha Be Man",
+        "title": "Harmandali-RecepEfendi&CemalEfendi",
         "creator": "Unknown",
-        "identifier": "SadLoveSong",
-        "source": "https://archive.org/details/SadLoveSong",
-        "url": "https://archive.org/download/SadLoveSong/Khosha%20Be%20Man.mp3",
-        "duration": 123.43
+        "identifier": "Harmandali-RecepEfendiCemalEfendi",
+        "source": "https://archive.org/details/Harmandali-RecepEfendiCemalEfendi",
+        "url": "https://archive.org/download/Harmandali-RecepEfendiCemalEfendi/Harmandali-RecepEfendiCemalEfendi.mp3",
+        "duration": 179.2
       },
       {
         "title": "Trio Caucasianne-Karsi Bar-ca1946",
@@ -5586,6 +5426,54 @@
         "duration": 146.0
       },
       {
+        "title": "Amer Khaddaj-1",
+        "creator": "unknown",
+        "identifier": "AmerKhaddaj--hawillYagannam-arabic",
+        "source": "https://archive.org/details/AmerKhaddaj--hawillYagannam-arabic",
+        "url": "https://archive.org/download/AmerKhaddaj--hawillYagannam-arabic/AmerKhaddaj-1.mp3",
+        "duration": 192.0
+      },
+      {
+        "title": "Salamtak-2",
+        "creator": "unnknown",
+        "identifier": "SanaSalamtak",
+        "source": "https://archive.org/details/SanaSalamtak",
+        "url": "https://archive.org/download/SanaSalamtak/Salamtak-2.mp3",
+        "duration": 173.0
+      },
+      {
+        "title": "RAST TAKSIM",
+        "creator": "MARKO MELKON, N. DONEFF",
+        "identifier": "78_rast-taksim_marko-melkon-n-doneff_gbia0474054b",
+        "source": "https://archive.org/details/78_rast-taksim_marko-melkon-n-doneff_gbia0474054b",
+        "url": "https://archive.org/download/78_rast-taksim_marko-melkon-n-doneff_gbia0474054b/RAST%20TAKSIM%20-%20MARKO%20MELKON%20-%20N.%20DONEFF.mp3",
+        "duration": 202.18
+      },
+      {
+        "title": "columbia E6131 - 56208",
+        "creator": "Columbia Record",
+        "identifier": "columbia-e-6131-56208",
+        "source": "https://archive.org/details/columbia-e-6131-56208",
+        "url": "https://archive.org/download/columbia-e-6131-56208/columbia%20E6131%20-%2056208.mp3",
+        "duration": 203.0
+      },
+      {
+        "title": "Mahgoub Elsayed-2",
+        "creator": "unknown",
+        "identifier": "MahgoubElsayed-2",
+        "source": "https://archive.org/details/MahgoubElsayed-2",
+        "url": "https://archive.org/download/MahgoubElsayed-2/MahgoubElsayed-2.mp3",
+        "duration": 165.0
+      },
+      {
+        "title": "Ya Bay",
+        "creator": "Anissa ZOUINA - Gesang",
+        "identifier": "yabay",
+        "source": "https://archive.org/details/yabay",
+        "url": "https://archive.org/download/yabay/Ya%20Bay.mp3",
+        "duration": 209.0
+      },
+      {
         "title": "Behnam Manahedji - Lost Desires - 03 Gusheh Chakavak",
         "creator": "Behnam`Manahedji-Lost Desires",
         "identifier": "Master-Of-Persian-Santoo",
@@ -5594,28 +5482,108 @@
         "duration": 257.93
       },
       {
-        "title": "CANTO - CAHVE YEMENDEN - Achilles Poulos",
-        "creator": "Achilles Poulos",
-        "identifier": "78_canto-cahve-yemenden_achilles-poulos_gbia0525520a",
-        "source": "https://archive.org/details/78_canto-cahve-yemenden_achilles-poulos_gbia0525520a",
-        "url": "https://archive.org/download/78_canto-cahve-yemenden_achilles-poulos_gbia0525520a/CANTO%20-%20CAHVE%20YEMENDEN%20-%20Achilles%20Poulos.mp3",
-        "duration": 251.0
+        "title": "Salamtak-1",
+        "creator": "unnknown",
+        "identifier": "SanaSalamtak",
+        "source": "https://archive.org/details/SanaSalamtak",
+        "url": "https://archive.org/download/SanaSalamtak/Salamtak-1.mp3",
+        "duration": 182.0
       },
       {
-        "title": "Aanzoek (1943)",
-        "creator": "Piet van Dijk",
-        "identifier": "78T-LIST-0058",
-        "source": "https://archive.org/details/78T-LIST-0058",
-        "url": "https://archive.org/download/78T-LIST-0058/Piet%20van%20Dijk%20-%20Aanzoek%20%281943%29.mp3",
-        "duration": 161.44
+        "title": "Baglamamin Dugumu-NecmiyeArarat&Muzaffer",
+        "creator": "Unknown",
+        "identifier": "BaglamaminDugumu-NecmiyeAraratAndMuzaffer",
+        "source": "https://archive.org/details/BaglamaminDugumu-NecmiyeAraratAndMuzaffer",
+        "url": "https://archive.org/download/BaglamaminDugumu-NecmiyeAraratAndMuzaffer/BaglamaminDugumu-necmiyeararatmuzaffer.mp3",
+        "duration": 179.87
       },
       {
-        "title": "Marko Melkon and Nick Doneff-Olmaz Ilach-ca1946",
-        "creator": "Marko Melkon and Nick Doneff",
-        "identifier": "MarkoMelkonAndNickDoneffOlmazIlachCa1946",
-        "source": "https://archive.org/details/MarkoMelkonAndNickDoneffOlmazIlachCa1946",
-        "url": "https://archive.org/download/MarkoMelkonAndNickDoneffOlmazIlachCa1946/Marko_Melkon_and_Nick_Doneff-Olmaz_Ilach-ca1946.mp3",
-        "duration": 189.0
+        "title": "barf-pezhman moslehTrack01",
+        "creator": "39",
+        "identifier": "SnowProfessorPezhmanMosleh",
+        "source": "https://archive.org/details/SnowProfessorPezhmanMosleh",
+        "url": "https://archive.org/download/SnowProfessorPezhmanMosleh/Snow-pezhman%20moslehTrack01.mp3",
+        "duration": 291.57
+      },
+      {
+        "title": "El Hag Ibrahim-Ya Ghosne El Nokali-Victor-67175",
+        "creator": "El Hag Ibrahim",
+        "identifier": "ElHagIbrahimTaksimVictor67175",
+        "source": "https://archive.org/details/ElHagIbrahimTaksimVictor67175",
+        "url": "https://archive.org/download/ElHagIbrahimTaksimVictor67175/El_Hag_Ibrahim-Ya_Ghosne_El_Nokali-Victor-67175.mp3",
+        "duration": 166.0
+      },
+      {
+        "title": "International Chukri Record - 3004 - Ibrahim Effendi - Tchiftetelli",
+        "creator": "International Chukri Record",
+        "identifier": "international-chukri-record-3004-ibrahim-effendi-tchiftetelli",
+        "source": "https://archive.org/details/international-chukri-record-3004-ibrahim-effendi-tchiftetelli",
+        "url": "https://archive.org/download/international-chukri-record-3004-ibrahim-effendi-tchiftetelli/International%20Chukri%20Record%20-%203004%20-%20Ibrahim%20Effendi%20-%20Tchiftetelli.mp3",
+        "duration": 186.83
+      },
+      {
+        "title": "columbia E6131 - 56208 raw",
+        "creator": "Columbia Record",
+        "identifier": "columbia-e-6131-56208",
+        "source": "https://archive.org/details/columbia-e-6131-56208",
+        "url": "https://archive.org/download/columbia-e-6131-56208/columbia%20E6131%20-%2056208_raw.mp3",
+        "duration": 224.03
+      },
+      {
+        "title": "Columbia E3787 - 58753 raw",
+        "creator": "Columbia Record",
+        "identifier": "columbia-e-3787-58753",
+        "source": "https://archive.org/details/columbia-e-3787-58753",
+        "url": "https://archive.org/download/columbia-e-3787-58753/Columbia%20E3787%20-%2058753_raw.mp3",
+        "duration": 231.55
+      },
+      {
+        "title": "Armenian Ensemble-Kazbek-ca1946",
+        "creator": "Armenian Folk Ensemble",
+        "identifier": "ArmenianEnsembleKazbekCa1946",
+        "source": "https://archive.org/details/ArmenianEnsembleKazbekCa1946",
+        "url": "https://archive.org/download/ArmenianEnsembleKazbekCa1946/Armenian_Ensemble-Kazbek-ca1946.mp3",
+        "duration": 188.0
+      },
+      {
+        "title": "C.-Sooss-Zaimat-Ya-Hos Zolof-Part1-1920(Columbia E4434)",
+        "creator": "Constantine Sooss",
+        "identifier": "c.-sooss-zaimat-ya-hos-zolof-part-1-1920-columbia-e-4434",
+        "source": "https://archive.org/details/c.-sooss-zaimat-ya-hos-zolof-part-1-1920-columbia-e-4434",
+        "url": "https://archive.org/download/c.-sooss-zaimat-ya-hos-zolof-part-1-1920-columbia-e-4434/C.-Sooss-Zaimat-Ya-Hos_Zolof-Part1-1920%28Columbia%20E4434%29.mp3",
+        "duration": 196.32
+      },
+      {
+        "title": "Vosbikian 1002-A - Instrumental - Jezayir raw",
+        "creator": "Vosbikian Records",
+        "identifier": "vosbikian-1002-a-instrumental-jezayir",
+        "source": "https://archive.org/details/vosbikian-1002-a-instrumental-jezayir",
+        "url": "https://archive.org/download/vosbikian-1002-a-instrumental-jezayir/Vosbikian%201002-A%20-%20Instrumental%20-%20Jezayir_raw.mp3",
+        "duration": 180.27
+      },
+      {
+        "title": "columbia E3065 - 44023",
+        "creator": "Columbia Record",
+        "identifier": "columbia-e-3065-44023",
+        "source": "https://archive.org/details/columbia-e-3065-44023",
+        "url": "https://archive.org/download/columbia-e-3065-44023/columbia%20E3065%20-%2044023.mp3",
+        "duration": 208.85
+      },
+      {
+        "title": "Katibim(UskudaraGiderIken)-SafiyeAyla",
+        "creator": "Unknown",
+        "identifier": "KatibimuskudaraGiderIken-SafiyeAyla",
+        "source": "https://archive.org/details/KatibimuskudaraGiderIken-SafiyeAyla",
+        "url": "https://archive.org/download/KatibimuskudaraGiderIken-SafiyeAyla/KatibimUskudaraGiderIken-SafiyeAyla.mp3",
+        "duration": 201.42
+      },
+      {
+        "title": "Kemany Minas-Eghin Havasi-1925",
+        "creator": "Kemany Minas",
+        "identifier": "KemanyMinas-EghinHavasi1925",
+        "source": "https://archive.org/details/KemanyMinas-EghinHavasi1925",
+        "url": "https://archive.org/download/KemanyMinas-EghinHavasi1925/Kemany_Minas-Eghin_Havasi-1925.mp3",
+        "duration": 206.0
       },
       {
         "title": "Nazmiye-RizeliSadik",
@@ -5626,12 +5594,68 @@
         "duration": 180.09
       },
       {
-        "title": "Tot ziens en welbedankt meneer (1959)",
-        "creator": "Henk Elsink",
-        "identifier": "78T-LIST-0050",
-        "source": "https://archive.org/details/78T-LIST-0050",
-        "url": "https://archive.org/download/78T-LIST-0050/Henk%20Elsink%20-%20Tot%20ziens%20en%20welbedankt%20meneer%20%281959%29.mp3",
-        "duration": 230.14
+        "title": "Kamran and the Oud on the Austin Artists show",
+        "creator": "Unknown",
+        "identifier": "KamranAndTheOudOnTheAustinArtistsShow",
+        "source": "https://archive.org/details/KamranAndTheOudOnTheAustinArtistsShow",
+        "url": "https://archive.org/download/KamranAndTheOudOnTheAustinArtistsShow/Kamran%20and%20the%20Oud%20on%20the%20Austin%20Artists%20show.mp3",
+        "duration": 857.52
+      },
+      {
+        "title": "Abdulla Yuce-Bu Ne Sevgi Ah Bu Ne Izdirap-ca1948",
+        "creator": "Abdullah Yuce",
+        "identifier": "AbdullaYuceBuNeSevgiAhBuNeIzdirapCa1948",
+        "source": "https://archive.org/details/AbdullaYuceBuNeSevgiAhBuNeIzdirapCa1948",
+        "url": "https://archive.org/download/AbdullaYuceBuNeSevgiAhBuNeIzdirapCa1948/Abdulla_Yuce-Bu_Ne_Sevgi_Ah_Bu_Ne_Izdirap-ca1948.mp3",
+        "duration": 193.0
+      },
+      {
+        "title": "Part II",
+        "creator": "Abol Mansur Ferdovci; Shah-Keh Agajanian",
+        "identifier": "lp_the-persian-epic-shah-nameh-the-book-of_abol-mansur-ferdovci-shah-keh-agajanian",
+        "source": "https://archive.org/details/lp_the-persian-epic-shah-nameh-the-book-of_abol-mansur-ferdovci-shah-keh-agajanian",
+        "url": "https://archive.org/download/lp_the-persian-epic-shah-nameh-the-book-of_abol-mansur-ferdovci-shah-keh-agajanian/disc1/02.01.%20Part%20II.mp3",
+        "duration": 1195.73
+      },
+      {
+        "title": "BAH\u00c7E DUVARIN A\u00c7DI - Victoria Hazan - Marco Melkon",
+        "creator": "Victoria Hazan, Marco Melkon, Nick Doneff",
+        "identifier": "78_bahe-duvarin-adi_victoria-hazan-marco-melkon-nick-doneff_gbia3014918b",
+        "source": "https://archive.org/details/78_bahe-duvarin-adi_victoria-hazan-marco-melkon-nick-doneff_gbia3014918b",
+        "url": "https://archive.org/download/78_bahe-duvarin-adi_victoria-hazan-marco-melkon-nick-doneff_gbia3014918b/BAH%C3%87E%20DUVARIN%20A%C3%87DI%20-%20Victoria%20Hazan%20-%20Marco%20Melkon.mp3",
+        "duration": 177.0
+      },
+      {
+        "title": "International Chukri Record - 3004 - Ibrahim Effendi - Tchiftetelli raw",
+        "creator": "International Chukri Record",
+        "identifier": "international-chukri-record-3004-ibrahim-effendi-tchiftetelli",
+        "source": "https://archive.org/details/international-chukri-record-3004-ibrahim-effendi-tchiftetelli",
+        "url": "https://archive.org/download/international-chukri-record-3004-ibrahim-effendi-tchiftetelli/International%20Chukri%20Record%20-%203004%20-%20Ibrahim%20Effendi%20-%20Tchiftetelli_raw.mp3",
+        "duration": 201.82
+      },
+      {
+        "title": "Iran Sadeghi - Avaze Abu-Atta",
+        "creator": "Iran Sadeghi",
+        "identifier": "iran-sadeghi-avaze-abu-atta",
+        "source": "https://archive.org/details/iran-sadeghi-avaze-abu-atta",
+        "url": "https://archive.org/download/iran-sadeghi-avaze-abu-atta/Iran%20Sadeghi%20-%20Avaze%20Abu-Atta.mp3",
+        "duration": 245.0
+      },
+      {
+        "title": "columbia E3065 - 44023 raw",
+        "creator": "Columbia Record",
+        "identifier": "columbia-e-3065-44023",
+        "source": "https://archive.org/details/columbia-e-3065-44023",
+        "url": "https://archive.org/download/columbia-e-3065-44023/columbia%20E3065%20-%2044023_raw.mp3",
+        "duration": 218.49
+      },
+      {
+        "title": "Night and Day",
+        "creator": "Mary Lou Williams Trio;Mary Lou Williams;Bill Coleman;Al Hall;Cole Porter",
+        "identifier": "78_blue-skies_mary-lou-williams-trio-mary-lou-williams-bill-coleman-al-hall-irving-ber_gbia0072430",
+        "source": "https://archive.org/details/78_blue-skies_mary-lou-williams-trio-mary-lou-williams-bill-coleman-al-hall-irving-ber_gbia0072430",
+        "url": "https://archive.org/download/78_blue-skies_mary-lou-williams-trio-mary-lou-williams-bill-coleman-al-hall-irving-ber_gbia0072430/04%20-%20Night%20and%20Day%20-%20Mary%20Lou%20Williams%20Trio%20-%20Mary%20Lou%20Williams.mp3",
+        "duration": 175.0
       },
       {
         "title": "Behnam Manahedji - Lost Desires - 13 In Search For Peace",
@@ -5642,28 +5666,68 @@
         "duration": 799.5
       },
       {
-        "title": "Electrola EG344 A25066",
-        "creator": "Kirilloff's Russian Balalaika Orchestra",
-        "identifier": "electrola-eg-344-a-25066",
-        "source": "https://archive.org/details/electrola-eg-344-a-25066",
-        "url": "https://archive.org/download/electrola-eg-344-a-25066/Electrola%20EG344_A25066.mp3",
-        "duration": 179.28
+        "title": "Salmo Effendi - Dizzeit Bistam Hajrak",
+        "creator": "Salmo Effendi El-Midani De Damas",
+        "identifier": "salmo-effendi-dizzeit-bistam-hajrak",
+        "source": "https://archive.org/details/salmo-effendi-dizzeit-bistam-hajrak",
+        "url": "https://archive.org/download/salmo-effendi-dizzeit-bistam-hajrak/Salmo%20Effendi%20-%20Dizzeit%20Bistam%20Hajrak.mp3",
+        "duration": 185.0
       },
       {
-        "title": "Maziyar Fallahi",
+        "title": "None legible - Seham Refki",
+        "creator": "Seham Refki",
+        "identifier": "78_none-legible_seham-refki_gbia3015527a",
+        "source": "https://archive.org/details/78_none-legible_seham-refki_gbia3015527a",
+        "url": "https://archive.org/download/78_none-legible_seham-refki_gbia3015527a/None%20legible%20-%20Seham%20Refki.mp3",
+        "duration": 210.0
+      },
+      {
+        "title": "Marko Melkon and Nick Doneff-Geozlerinden Bellidir-ca1946",
+        "creator": "Marko Melkon and Nick Doneff",
+        "identifier": "MarkoMelkonAndNickDoneffGeozlerindenBellidirCa1946",
+        "source": "https://archive.org/details/MarkoMelkonAndNickDoneffGeozlerindenBellidirCa1946",
+        "url": "https://archive.org/download/MarkoMelkonAndNickDoneffGeozlerindenBellidirCa1946/Marko_Melkon_and_Nick_Doneff-Geozlerinden_Bellidir-ca1946.mp3",
+        "duration": 202.0
+      },
+      {
+        "title": "Amer Khaddaj-2",
+        "creator": "unknown",
+        "identifier": "AmerKhaddaj--hawillYagannam-arabic",
+        "source": "https://archive.org/details/AmerKhaddaj--hawillYagannam-arabic",
+        "url": "https://archive.org/download/AmerKhaddaj--hawillYagannam-arabic/AmerKhaddaj-2.mp3",
+        "duration": 184.0
+      },
+      {
+        "title": "Russian Lullaby",
+        "creator": "Mary Lou Williams Trio;Mary Lou Williams;Bill Coleman;Al Hall;Irving Berlin",
+        "identifier": "78_blue-skies_mary-lou-williams-trio-mary-lou-williams-bill-coleman-al-hall-irving-ber_gbia0072430",
+        "source": "https://archive.org/details/78_blue-skies_mary-lou-williams-trio-mary-lou-williams-bill-coleman-al-hall-irving-ber_gbia0072430",
+        "url": "https://archive.org/download/78_blue-skies_mary-lou-williams-trio-mary-lou-williams-bill-coleman-al-hall-irving-ber_gbia0072430/01%20-%20Russian%20Lullaby%20-%20Mary%20Lou%20Williams%20Trio.mp3",
+        "duration": 176.0
+      },
+      {
+        "title": "Vosbikian V-1008B - Vosbikian Special raw",
+        "creator": "Vosbikian Records",
+        "identifier": "vosbikian-v-1008-b-vosbikian-special",
+        "source": "https://archive.org/details/vosbikian-v-1008-b-vosbikian-special",
+        "url": "https://archive.org/download/vosbikian-v-1008-b-vosbikian-special/Vosbikian%20V-1008B%20-%20Vosbikian%20Special_raw.mp3",
+        "duration": 196.08
+      },
+      {
+        "title": "Colloquial Persian (Abdi Rafi) (2001) AC2b",
         "creator": "Unknown",
-        "identifier": "SadLoveSong",
-        "source": "https://archive.org/details/SadLoveSong",
-        "url": "https://archive.org/download/SadLoveSong/Maziyar%20Fallahi.mp3",
-        "duration": 213.03
+        "identifier": "50-languages-persian-part-2",
+        "source": "https://archive.org/details/50-languages-persian-part-2",
+        "url": "https://archive.org/download/50-languages-persian-part-2/Colloquial%20Persian%20%28Abdi%20Rafi%29%20%282001%29%20AC2b.mp3",
+        "duration": 1079.41
       },
       {
-        "title": "Nishan Sedefjian and Marko Melkon-Chifte Telli-ca1946",
-        "creator": "Nishan Sedefjian and Marko Melkon",
-        "identifier": "NishanSedefjianAndMarkoMelkonChifteTelliCa1946",
-        "source": "https://archive.org/details/NishanSedefjianAndMarkoMelkonChifteTelliCa1946",
-        "url": "https://archive.org/download/NishanSedefjianAndMarkoMelkonChifteTelliCa1946/Nishan_Sedefjian_and_Marko_Melkon-Chifte_Telli-ca1946.mp3",
-        "duration": 180.0
+        "title": "Nishan Sedefjian-Sabahi Taksim-ca1946",
+        "creator": "Nishan Sedefjian",
+        "identifier": "NishanSedefjianSabahiTaksimCa1946",
+        "source": "https://archive.org/details/NishanSedefjianSabahiTaksimCa1946",
+        "url": "https://archive.org/download/NishanSedefjianSabahiTaksimCa1946/Nishan_Sedefjian-Sabahi_Taksim-ca1946.mp3",
+        "duration": 198.0
       }
     ]
   },
@@ -5676,103 +5740,15 @@
     "tagline": "Yiddish klezmer, Paris musette, flamenco guitar, fado & Celtic 78s.",
     "description": "Candlelit caf\u00e9s from Lisbon and Seville to Paris, Athens, and Eastern Europe! Clarinet-wailing klezmer 78s, French accordion musette, fiery flamenco guitars, Neapolitan tenors, and old-world folk reels.",
     "playbackMode": "shuffled",
-    "totalDuration": 10234.4,
+    "totalDuration": 9939.27,
     "tracks": [
       {
-        "title": "MALAGUENAS - SABICAS - E. Lecuona",
-        "creator": "SABICAS, E. Lecuona",
-        "identifier": "78_flamenco-concert_sabicas_gbia8006443",
-        "source": "https://archive.org/details/78_flamenco-concert_sabicas_gbia8006443",
-        "url": "https://archive.org/download/78_flamenco-concert_sabicas_gbia8006443/02%20-%20MALAGUENAS%20-%20SABICAS%20-%20E.%20Lecuona.mp3",
-        "duration": 166.0
-      },
-      {
-        "title": "CSARDAS",
-        "creator": "JOSEPH V. BURNS;EDITH S. WHEELER",
-        "identifier": "78_tarantella_joseph-v-burns-edith-s-wheeler_gbia0344958",
-        "source": "https://archive.org/details/78_tarantella_joseph-v-burns-edith-s-wheeler_gbia0344958",
-        "url": "https://archive.org/download/78_tarantella_joseph-v-burns-edith-s-wheeler_gbia0344958/04%20-%20CSARDAS%20-%20JOSEPH%20V.%20BURNS%20-%20EDITH%20S.%20WHEELER.mp3",
-        "duration": 263.47
-      },
-      {
-        "title": "Bolsjevikvisan",
-        "creator": "Sk\u00e5nska Lasse",
-        "identifier": "SwedishLaborSongs",
-        "source": "https://archive.org/details/SwedishLaborSongs",
-        "url": "https://archive.org/download/SwedishLaborSongs/13Bolsjevikvisan.mp3",
-        "duration": 193.93
-      },
-      {
-        "title": "The Texas Rangers",
-        "creator": "Cartwright Brothers",
-        "identifier": "CowboyAndHoboSongs",
-        "source": "https://archive.org/details/CowboyAndHoboSongs",
-        "url": "https://archive.org/download/CowboyAndHoboSongs/02TheTexasRangers.mp3",
-        "duration": 193.72
-      },
-      {
-        "title": "Dave Tarras Jewish Instrumental Trio-Sirba-1941",
-        "creator": "Dave Tarras Jewish Instrumental Trio",
-        "identifier": "DaveTarrasJewishInstrumentalTrioSirba1941",
-        "source": "https://archive.org/details/DaveTarrasJewishInstrumentalTrioSirba1941",
-        "url": "https://archive.org/download/DaveTarrasJewishInstrumentalTrioSirba1941/Dave_Tarras_Jewish_Instrumental_Trio-Sirba-1941.mp3",
-        "duration": 168.0
-      },
-      {
-        "title": "Maria, Maria",
-        "creator": "Antonio Scotti, E. di Capua",
-        "identifier": "78_maria-maria_antonio-scotti-e-di-capua_gbia0524599b",
-        "source": "https://archive.org/details/78_maria-maria_antonio-scotti-e-di-capua_gbia0524599b",
-        "url": "https://archive.org/download/78_maria-maria_antonio-scotti-e-di-capua_gbia0524599b/Maria%2C%20Maria%20-%20Antonio%20Scotti%20-%20E.%20di%20Capua.mp3",
-        "duration": 238.0
-      },
-      {
-        "title": "A Harbe Shayle",
-        "creator": "Pepi Litman",
-        "identifier": "AHarbeShale",
-        "source": "https://archive.org/details/AHarbeShale",
-        "url": "https://archive.org/download/AHarbeShale/10%20A%20Harbe%20Shayle.mp3",
-        "duration": 152.58
-      },
-      {
-        "title": "F\u00f6r Hennes Skull",
-        "creator": "various artists",
-        "identifier": "HjalmarPetersonPt.02_489",
-        "source": "https://archive.org/details/HjalmarPetersonPt.02_489",
-        "url": "https://archive.org/download/HjalmarPetersonPt.02_489/09%20F%C3%B6r%20Hennes%20Skull.mp3",
-        "duration": 162.02
-      },
-      {
-        "title": "Et Barn Er F\u00f8dt I Bethlehem",
-        "creator": "Oscar Stribolt",
-        "identifier": "ChristmasAnnual",
-        "source": "https://archive.org/details/ChristmasAnnual",
-        "url": "https://archive.org/download/ChristmasAnnual/08EtBarnErFdtIBethlehem.mp3",
-        "duration": 134.62
-      },
-      {
-        "title": "ANA MARIA (Cante Andaluz)",
-        "creator": "La Nina Valiente;Jironimo Villarino",
-        "identifier": "78_medias-granadinas_la-nina-valiente-jironimo-villarino_gbia8000966",
-        "source": "https://archive.org/details/78_medias-granadinas_la-nina-valiente-jironimo-villarino_gbia8000966",
-        "url": "https://archive.org/download/78_medias-granadinas_la-nina-valiente-jironimo-villarino_gbia8000966/06%20-%20ANA%20MARIA%20%28Cante%20Andaluz%29%20-%20La%20Nina%20Valiente.mp3",
-        "duration": 169.0
-      },
-      {
-        "title": "Thalassa pola to nera",
-        "creator": "Fiesta Record",
-        "identifier": "greeksongsdances00newy",
-        "source": "https://archive.org/details/greeksongsdances00newy",
-        "url": "https://archive.org/download/greeksongsdances00newy/01_Thalassa_pola_to_nera.mp3",
-        "duration": 138.0
-      },
-      {
-        "title": "Song Of Granada (Chant De Grenade)",
-        "creator": "Pedro De Linares",
-        "identifier": "lp_flamenco-carnival_pedro-de-linares",
-        "source": "https://archive.org/details/lp_flamenco-carnival_pedro-de-linares",
-        "url": "https://archive.org/download/lp_flamenco-carnival_pedro-de-linares/disc1/01.01.%20Song%20Of%20Granada%20%28Chant%20De%20Grenade%29.mp3",
-        "duration": 323.23
+        "title": "Till En Stad Jag \u00c4r P\u00e5 Vandring (D\u00e4r Som Rosor Aldrig D\u00f6r)",
+        "creator": "Carl-Einar H\u00e4ckner",
+        "identifier": "SwedishHymnwriters",
+        "source": "https://archive.org/details/SwedishHymnwriters",
+        "url": "https://archive.org/download/SwedishHymnwriters/B12TillEnStadJagrPVandringdrSomRosorAldrigDr.mp3",
+        "duration": 239.07
       },
       {
         "title": "Champagne Polka",
@@ -5783,52 +5759,148 @@
         "duration": 171.0
       },
       {
-        "title": "John, go and put your Trousers on",
-        "creator": "Will Danby",
-        "identifier": "whi-162",
-        "source": "https://archive.org/details/whi-162",
-        "url": "https://archive.org/download/whi-162/whi-162.mp3",
-        "duration": 132.0
+        "title": "A Harbe Shayle",
+        "creator": "Pepi Litman",
+        "identifier": "AHarbeShale",
+        "source": "https://archive.org/details/AHarbeShale",
+        "url": "https://archive.org/download/AHarbeShale/10%20A%20Harbe%20Shayle.mp3",
+        "duration": 152.58
       },
       {
-        "title": "Joe Hill",
-        "creator": "Alfred Hayes and Earl Robinson",
-        "identifier": "SwedishLaborSongs",
-        "source": "https://archive.org/details/SwedishLaborSongs",
-        "url": "https://archive.org/download/SwedishLaborSongs/28JoeHill.mp3",
-        "duration": 176.92
+        "title": "Dave Tarras Jewish Instrumental Trio-Shifra Tantzt-1941",
+        "creator": "Dave Tarras Jewish Instrumental Trio",
+        "identifier": "DaveTarrasJewishInstrumentalTrioSirba1941",
+        "source": "https://archive.org/details/DaveTarrasJewishInstrumentalTrioSirba1941",
+        "url": "https://archive.org/download/DaveTarrasJewishInstrumentalTrioSirba1941/Dave_Tarras_Jewish_Instrumental_Trio-Shifra_Tantzt-1941.mp3",
+        "duration": 166.0
       },
       {
-        "title": "IRISH LILT",
-        "creator": "JOSEPH V. BURNS;EDITH S. WHEELER",
-        "identifier": "78_tarantella_joseph-v-burns-edith-s-wheeler_gbia0344958",
-        "source": "https://archive.org/details/78_tarantella_joseph-v-burns-edith-s-wheeler_gbia0344958",
-        "url": "https://archive.org/download/78_tarantella_joseph-v-burns-edith-s-wheeler_gbia0344958/08%20-%20IRISH%20LILT%20-%20JOSEPH%20V.%20BURNS%20-%20EDITH%20S.%20WHEELER.mp3",
-        "duration": 255.55
+        "title": "MALAGUENAS - SABICAS - E. Lecuona",
+        "creator": "SABICAS, E. Lecuona",
+        "identifier": "78_flamenco-concert_sabicas_gbia8006443",
+        "source": "https://archive.org/details/78_flamenco-concert_sabicas_gbia8006443",
+        "url": "https://archive.org/download/78_flamenco-concert_sabicas_gbia8006443/02%20-%20MALAGUENAS%20-%20SABICAS%20-%20E.%20Lecuona.mp3",
+        "duration": 166.0
       },
       {
-        "title": "Bohusl\u00e4nska Sj\u00f6mansvalsen",
-        "creator": "Charles G. Widd\u00e9n",
-        "identifier": "SwedishSailorSongs",
-        "source": "https://archive.org/details/SwedishSailorSongs",
-        "url": "https://archive.org/download/SwedishSailorSongs/CwBohuslnskaSjmansvalsen.mp3",
-        "duration": 196.0
+        "title": "Dave Tarras Jewish Instrumental Trio-Sirba-1941",
+        "creator": "Dave Tarras Jewish Instrumental Trio",
+        "identifier": "DaveTarrasJewishInstrumentalTrioSirba1941",
+        "source": "https://archive.org/details/DaveTarrasJewishInstrumentalTrioSirba1941",
+        "url": "https://archive.org/download/DaveTarrasJewishInstrumentalTrioSirba1941/Dave_Tarras_Jewish_Instrumental_Trio-Sirba-1941.mp3",
+        "duration": 168.0
       },
       {
-        "title": "Toireh Iz Beste Schoireh",
-        "creator": "Mordechai Hershman",
-        "identifier": "lp_the-yiddish-folk-singer-volume-2_mordechai-hershman",
-        "source": "https://archive.org/details/lp_the-yiddish-folk-singer-volume-2_mordechai-hershman",
-        "url": "https://archive.org/download/lp_the-yiddish-folk-singer-volume-2_mordechai-hershman/disc1/01.01.%20Toireh%20Iz%20Beste%20Schoireh.mp3",
-        "duration": 239.83
+        "title": "Tattare-Emma",
+        "creator": "Gustav Fonandern.",
+        "identifier": "GustavFonandern",
+        "source": "https://archive.org/details/GustavFonandern",
+        "url": "https://archive.org/download/GustavFonandern/01Tattare-emma.mp3",
+        "duration": 182.44
       },
       {
-        "title": "Tristan and Isolde - Hore Iche Nur (",
-        "creator": "Unknown",
-        "identifier": "OperaticAndClassical78RpmTransferWavs",
-        "source": "https://archive.org/details/OperaticAndClassical78RpmTransferWavs",
-        "url": "https://archive.org/download/OperaticAndClassical78RpmTransferWavs/tristanIsoldeHoreIcheNur.mp3",
-        "duration": 246.0
+        "title": "O s\u00e4llhet stor",
+        "creator": "Sunne Missionskyrka",
+        "identifier": "SwedishHymnwriters",
+        "source": "https://archive.org/details/SwedishHymnwriters",
+        "url": "https://archive.org/download/SwedishHymnwriters/28OSllhetStor.mp3",
+        "duration": 210.4
+      },
+      {
+        "title": "La Vie En Rose",
+        "creator": "Luc Poret; The Jimmy Lyon Trio",
+        "identifier": "lp_a-frenchman-in-new-york_luc-poret-the-jimmy-lyon-trio",
+        "source": "https://archive.org/details/lp_a-frenchman-in-new-york_luc-poret-the-jimmy-lyon-trio",
+        "url": "https://archive.org/download/lp_a-frenchman-in-new-york_luc-poret-the-jimmy-lyon-trio/disc1/01.02.%20La%20Vie%20En%20Rose.mp3",
+        "duration": 164.33
+      },
+      {
+        "title": "Solang Noch Unter'n Linden",
+        "creator": "Marlene Dietrich",
+        "identifier": "lp_marlene-dietrichs-berlin-her-nostalgic_marlene-dietrich",
+        "source": "https://archive.org/details/lp_marlene-dietrichs-berlin-her-nostalgic_marlene-dietrich",
+        "url": "https://archive.org/download/lp_marlene-dietrichs-berlin-her-nostalgic_marlene-dietrich/disc1/01.01.%20Solang%20Noch%20Unter%27n%20Linden.mp3",
+        "duration": 95.14
+      },
+      {
+        "title": "Nalklas Oss En Fara",
+        "creator": "Gustav Fonandern.",
+        "identifier": "GustavFonandern",
+        "source": "https://archive.org/details/GustavFonandern",
+        "url": "https://archive.org/download/GustavFonandern/01NalklasOssEnFara.mp3",
+        "duration": 207.18
+      },
+      {
+        "title": "ANA MARIA (Cante Andaluz)",
+        "creator": "La Nina Valiente;Jironimo Villarino",
+        "identifier": "78_medias-granadinas_la-nina-valiente-jironimo-villarino_gbia8000966",
+        "source": "https://archive.org/details/78_medias-granadinas_la-nina-valiente-jironimo-villarino_gbia8000966",
+        "url": "https://archive.org/download/78_medias-granadinas_la-nina-valiente-jironimo-villarino_gbia8000966/06%20-%20ANA%20MARIA%20%28Cante%20Andaluz%29%20-%20La%20Nina%20Valiente.mp3",
+        "duration": 169.0
+      },
+      {
+        "title": "Introduction (Hosiannah)",
+        "creator": "Lotte Lenya; Kurt Weill; Bertolt Brecht; Wilhelm Br\u00fcckner-R\u00fcggeberg",
+        "identifier": "lp_happy-end-with-lotte-lenya_lotte-lenya-kurt-weill-bertolt-brecht-w",
+        "source": "https://archive.org/details/lp_happy-end-with-lotte-lenya_lotte-lenya-kurt-weill-bertolt-brecht-w",
+        "url": "https://archive.org/download/lp_happy-end-with-lotte-lenya_lotte-lenya-kurt-weill-bertolt-brecht-w/disc1/01.01.%20Introduction%20%28Hosiannah%29.mp3",
+        "duration": 150.14
+      },
+      {
+        "title": "Tanguillo de Cadiz",
+        "creator": "Carlos Montoya",
+        "identifier": "78_tanguillo-de-cadiz_carlos-montoya_gbia0033900",
+        "source": "https://archive.org/details/78_tanguillo-de-cadiz_carlos-montoya_gbia0033900",
+        "url": "https://archive.org/download/78_tanguillo-de-cadiz_carlos-montoya_gbia0033900/02%20-%20Tanguillo%20de%20Cadiz%20-%20Carlos%20Montoya.mp3",
+        "duration": 165.0
+      },
+      {
+        "title": "Kostervalsen",
+        "creator": "Ernst Rolf",
+        "identifier": "SwedishRevueSongs02",
+        "source": "https://archive.org/details/SwedishRevueSongs02",
+        "url": "https://archive.org/download/SwedishRevueSongs02/Kostervalsen.mp3",
+        "duration": 179.0
+      },
+      {
+        "title": "Visa P\u00e5 F\u00f6rstukvisten",
+        "creator": "Calle Sj\u00f6quist",
+        "identifier": "HjalmarPetersonPt.04",
+        "source": "https://archive.org/details/HjalmarPetersonPt.04",
+        "url": "https://archive.org/download/HjalmarPetersonPt.04/06VisaPFrstukvisten.mp3",
+        "duration": 197.0
+      },
+      {
+        "title": "P\u00e5 Briggen",
+        "creator": "Eric Engstam",
+        "identifier": "SwedishRevueSongs02",
+        "source": "https://archive.org/details/SwedishRevueSongs02",
+        "url": "https://archive.org/download/SwedishRevueSongs02/AaPBriggen.mp3",
+        "duration": 142.97
+      },
+      {
+        "title": "Var \u00e4r min son i kv\u00e4ll",
+        "creator": "Brooklyn Svenska Mans Kvartetten",
+        "identifier": "SwedishHymns",
+        "source": "https://archive.org/details/SwedishHymns",
+        "url": "https://archive.org/download/SwedishHymns/09VarrMinSonIKvll.mp3",
+        "duration": 173.38
+      },
+      {
+        "title": "MEDIAS GRANADINAS",
+        "creator": "La Nina Valiente;Jironimo Villarino",
+        "identifier": "78_medias-granadinas_la-nina-valiente-jironimo-villarino_gbia8000966",
+        "source": "https://archive.org/details/78_medias-granadinas_la-nina-valiente-jironimo-villarino_gbia8000966",
+        "url": "https://archive.org/download/78_medias-granadinas_la-nina-valiente-jironimo-villarino_gbia8000966/03%20-%20MEDIAS%20GRANADINAS%20-%20La%20Nina%20Valiente%20-%20Jironimo%20Villarino.mp3",
+        "duration": 197.0
+      },
+      {
+        "title": "Malm\u00f6 Valsen 1917",
+        "creator": "Hjalmar Peterson and Olga Lindgren",
+        "identifier": "SwedishSongbird",
+        "source": "https://archive.org/details/SwedishSongbird",
+        "url": "https://archive.org/download/SwedishSongbird/01MalmValsen1917.mp3",
+        "duration": 176.0
       },
       {
         "title": "Sonata In E Minor, K. 11",
@@ -5855,6 +5927,14 @@
         "duration": 175.0
       },
       {
+        "title": "Song Of Granada (Chant De Grenade)",
+        "creator": "Pedro De Linares",
+        "identifier": "lp_flamenco-carnival_pedro-de-linares",
+        "source": "https://archive.org/details/lp_flamenco-carnival_pedro-de-linares",
+        "url": "https://archive.org/download/lp_flamenco-carnival_pedro-de-linares/disc1/01.01.%20Song%20Of%20Granada%20%28Chant%20De%20Grenade%29.mp3",
+        "duration": 323.23
+      },
+      {
         "title": "Mayn Vaybl Khaye",
         "creator": "Pepi Litman",
         "identifier": "MaynVayblKhaye",
@@ -5871,36 +5951,12 @@
         "duration": 165.02
       },
       {
-        "title": "La Isla",
-        "creator": "Cuadro Flamenco",
-        "identifier": "lp_the-soul-of-flamenco_cuadro-flamenco",
-        "source": "https://archive.org/details/lp_the-soul-of-flamenco_cuadro-flamenco",
-        "url": "https://archive.org/download/lp_the-soul-of-flamenco_cuadro-flamenco/disc1/01.01.%20La%20Isla.mp3",
-        "duration": 157.34
-      },
-      {
-        "title": "Hashachar = The Dawn",
-        "creator": "Toby David; Eldad Peery",
-        "identifier": "lp_back-from-israel_toby-david-eldad-peery",
-        "source": "https://archive.org/details/lp_back-from-israel_toby-david-eldad-peery",
-        "url": "https://archive.org/download/lp_back-from-israel_toby-david-eldad-peery/disc1/01.01.%20Hashachar%20%3D%20The%20Dawn.mp3",
-        "duration": 203.0
-      },
-      {
-        "title": "Fandangos",
-        "creator": "Ana Maria \"La Jerezana\"; Rafael De Los Reyes; Rafael Ortega",
-        "identifier": "lp_juerga-flamenca-fiesta-flamenca_ana-maria-la-jerezana-rafael-de-los-reyes",
-        "source": "https://archive.org/details/lp_juerga-flamenca-fiesta-flamenca_ana-maria-la-jerezana-rafael-de-los-reyes",
-        "url": "https://archive.org/download/lp_juerga-flamenca-fiesta-flamenca_ana-maria-la-jerezana-rafael-de-los-reyes/disc1/01.01.%20Fandangos.mp3",
-        "duration": 143.04
-      },
-      {
-        "title": "Dave Tarras Jewish Instrumental Trio-Shifra Tantzt-1941",
-        "creator": "Dave Tarras Jewish Instrumental Trio",
-        "identifier": "DaveTarrasJewishInstrumentalTrioSirba1941",
-        "source": "https://archive.org/details/DaveTarrasJewishInstrumentalTrioSirba1941",
-        "url": "https://archive.org/download/DaveTarrasJewishInstrumentalTrioSirba1941/Dave_Tarras_Jewish_Instrumental_Trio-Shifra_Tantzt-1941.mp3",
-        "duration": 166.0
+        "title": "Thalassa pola to nera",
+        "creator": "Fiesta Record",
+        "identifier": "greeksongsdances00newy",
+        "source": "https://archive.org/details/greeksongsdances00newy",
+        "url": "https://archive.org/download/greeksongsdances00newy/01_Thalassa_pola_to_nera.mp3",
+        "duration": 138.0
       },
       {
         "title": "GRANADINAS - SABICAS",
@@ -5911,20 +5967,36 @@
         "duration": 187.0
       },
       {
-        "title": "Chanson Hebraique (Hebrew Song)",
-        "creator": "Alma Gluck and Efrem Zimbalist;Ravel;Pasternack",
-        "identifier": "78_chanson-hebraique-hebrew-song_alma-gluck-and-efrem-zimbalist-ravel-pasternack_gbia0033106a",
-        "source": "https://archive.org/details/78_chanson-hebraique-hebrew-song_alma-gluck-and-efrem-zimbalist-ravel-pasternack_gbia0033106a",
-        "url": "https://archive.org/download/78_chanson-hebraique-hebrew-song_alma-gluck-and-efrem-zimbalist-ravel-pasternack_gbia0033106a/Chanson%20Hebraique%20%28Hebrew%20-%20Alma%20Gluck%20and%20Efrem%20Zimbalist.mp3",
-        "duration": 178.0
+        "title": "Fandangos",
+        "creator": "Ana Maria \"La Jerezana\"; Rafael De Los Reyes; Rafael Ortega",
+        "identifier": "lp_juerga-flamenca-fiesta-flamenca_ana-maria-la-jerezana-rafael-de-los-reyes",
+        "source": "https://archive.org/details/lp_juerga-flamenca-fiesta-flamenca_ana-maria-la-jerezana-rafael-de-los-reyes",
+        "url": "https://archive.org/download/lp_juerga-flamenca-fiesta-flamenca_ana-maria-la-jerezana-rafael-de-los-reyes/disc1/01.01.%20Fandangos.mp3",
+        "duration": 143.04
       },
       {
-        "title": "La Vie En Rose",
-        "creator": "Luc Poret; The Jimmy Lyon Trio",
-        "identifier": "lp_a-frenchman-in-new-york_luc-poret-the-jimmy-lyon-trio",
-        "source": "https://archive.org/details/lp_a-frenchman-in-new-york_luc-poret-the-jimmy-lyon-trio",
-        "url": "https://archive.org/download/lp_a-frenchman-in-new-york_luc-poret-the-jimmy-lyon-trio/disc1/01.02.%20La%20Vie%20En%20Rose.mp3",
-        "duration": 164.33
+        "title": "Hashachar = The Dawn",
+        "creator": "Toby David; Eldad Peery",
+        "identifier": "lp_back-from-israel_toby-david-eldad-peery",
+        "source": "https://archive.org/details/lp_back-from-israel_toby-david-eldad-peery",
+        "url": "https://archive.org/download/lp_back-from-israel_toby-david-eldad-peery/disc1/01.01.%20Hashachar%20%3D%20The%20Dawn.mp3",
+        "duration": 203.0
+      },
+      {
+        "title": "Sevillanas",
+        "creator": "Anita Sheer",
+        "identifier": "lp_sheer-flamenco_anita-sheer",
+        "source": "https://archive.org/details/lp_sheer-flamenco_anita-sheer",
+        "url": "https://archive.org/download/lp_sheer-flamenco_anita-sheer/disc1/01.01.%20Sevillanas.mp3",
+        "duration": 159.02
+      },
+      {
+        "title": "Toireh Iz Beste Schoireh",
+        "creator": "Mordechai Hershman",
+        "identifier": "lp_the-yiddish-folk-singer-volume-2_mordechai-hershman",
+        "source": "https://archive.org/details/lp_the-yiddish-folk-singer-volume-2_mordechai-hershman",
+        "url": "https://archive.org/download/lp_the-yiddish-folk-singer-volume-2_mordechai-hershman/disc1/01.01.%20Toireh%20Iz%20Beste%20Schoireh.mp3",
+        "duration": 239.83
       },
       {
         "title": "Tolko tri chassa",
@@ -5943,12 +6015,12 @@
         "duration": 211.0
       },
       {
-        "title": "Variaciones",
-        "creator": "Luis Lopez Tejera",
-        "identifier": "lp_allegrias-y-penas-de-analucia-joys-and-sor_luis-lopez-tejera",
-        "source": "https://archive.org/details/lp_allegrias-y-penas-de-analucia-joys-and-sor_luis-lopez-tejera",
-        "url": "https://archive.org/download/lp_allegrias-y-penas-de-analucia-joys-and-sor_luis-lopez-tejera/disc1/01.01.%20Variaciones.mp3",
-        "duration": 318.84
+        "title": "Storm Och B\u00f6ljor Tystna Ren FE 39",
+        "creator": "Bellman",
+        "identifier": "SongsAndPoemsFromSweden",
+        "source": "https://archive.org/details/SongsAndPoemsFromSweden",
+        "url": "https://archive.org/download/SongsAndPoemsFromSweden/Be3StormOchBljorTystnaRenFe39.mp3",
+        "duration": 259.0
       },
       {
         "title": "Malague\u00f1a",
@@ -5959,28 +6031,28 @@
         "duration": 186.02
       },
       {
-        "title": "MEDIAS GRANADINAS",
-        "creator": "La Nina Valiente;Jironimo Villarino",
-        "identifier": "78_medias-granadinas_la-nina-valiente-jironimo-villarino_gbia8000966",
-        "source": "https://archive.org/details/78_medias-granadinas_la-nina-valiente-jironimo-villarino_gbia8000966",
-        "url": "https://archive.org/download/78_medias-granadinas_la-nina-valiente-jironimo-villarino_gbia8000966/03%20-%20MEDIAS%20GRANADINAS%20-%20La%20Nina%20Valiente%20-%20Jironimo%20Villarino.mp3",
-        "duration": 197.0
+        "title": "Variaciones",
+        "creator": "Luis Lopez Tejera",
+        "identifier": "lp_allegrias-y-penas-de-analucia-joys-and-sor_luis-lopez-tejera",
+        "source": "https://archive.org/details/lp_allegrias-y-penas-de-analucia-joys-and-sor_luis-lopez-tejera",
+        "url": "https://archive.org/download/lp_allegrias-y-penas-de-analucia-joys-and-sor_luis-lopez-tejera/disc1/01.01.%20Variaciones.mp3",
+        "duration": 318.84
       },
       {
-        "title": "Tanguillo de Cadiz",
-        "creator": "Carlos Montoya",
-        "identifier": "78_tanguillo-de-cadiz_carlos-montoya_gbia0033900",
-        "source": "https://archive.org/details/78_tanguillo-de-cadiz_carlos-montoya_gbia0033900",
-        "url": "https://archive.org/download/78_tanguillo-de-cadiz_carlos-montoya_gbia0033900/02%20-%20Tanguillo%20de%20Cadiz%20-%20Carlos%20Montoya.mp3",
-        "duration": 165.0
+        "title": "La Isla",
+        "creator": "Cuadro Flamenco",
+        "identifier": "lp_the-soul-of-flamenco_cuadro-flamenco",
+        "source": "https://archive.org/details/lp_the-soul-of-flamenco_cuadro-flamenco",
+        "url": "https://archive.org/download/lp_the-soul-of-flamenco_cuadro-flamenco/disc1/01.01.%20La%20Isla.mp3",
+        "duration": 157.34
       },
       {
-        "title": "Hello Wisconsin",
-        "creator": "Scandinavian American festival",
-        "identifier": "ScandinavianAmericanFestival",
-        "source": "https://archive.org/details/ScandinavianAmericanFestival",
-        "url": "https://archive.org/download/ScandinavianAmericanFestival/FbHelloWisconsin.mp3",
-        "duration": 215.15
+        "title": "Dumt Folk",
+        "creator": "Hugo Duhs",
+        "identifier": "KarlstadNewspaper",
+        "source": "https://archive.org/details/KarlstadNewspaper",
+        "url": "https://archive.org/download/KarlstadNewspaper/05XDumtFolk.mp3",
+        "duration": 105.3
       },
       {
         "title": "tmp",
@@ -5991,20 +6063,20 @@
         "duration": 194.0
       },
       {
-        "title": "Pansarb\u00e5tsvisan",
-        "creator": "Charles G. Widd\u00e9n",
-        "identifier": "SwedishSailorSongs",
-        "source": "https://archive.org/details/SwedishSailorSongs",
-        "url": "https://archive.org/download/SwedishSailorSongs/CwPansarbtsvisan.mp3",
-        "duration": 198.0
+        "title": "Jag Vet En Dejlig Rosa",
+        "creator": "folkvisa",
+        "identifier": "SwedishSongsAndBallads",
+        "source": "https://archive.org/details/SwedishSongsAndBallads",
+        "url": "https://archive.org/download/SwedishSongsAndBallads/JagVetEnDejligRosa.mp3",
+        "duration": 159.0
       },
       {
-        "title": "The Marriage of Figaro - Porgi Amor",
-        "creator": "Unknown",
-        "identifier": "OperaticAndClassical78RpmTransferWavs",
-        "source": "https://archive.org/details/OperaticAndClassical78RpmTransferWavs",
-        "url": "https://archive.org/download/OperaticAndClassical78RpmTransferWavs/FigPorgAm.mp3",
-        "duration": 263.0
+        "title": "O S\u00e4llhet Stor",
+        "creator": "Lapp-Lisa",
+        "identifier": "SwedishSongsOfFaith",
+        "source": "https://archive.org/details/SwedishSongsOfFaith",
+        "url": "https://archive.org/download/SwedishSongsOfFaith/01OSllhetStor.mp3",
+        "duration": 200.0
       },
       {
         "title": "Let's Join In",
@@ -6023,44 +6095,44 @@
         "duration": 211.63
       },
       {
-        "title": "Det D\u00f8ende Barn",
-        "creator": "Scandinavian American festival",
-        "identifier": "ScandinavianAmericanFestival",
-        "source": "https://archive.org/details/ScandinavianAmericanFestival",
-        "url": "https://archive.org/download/ScandinavianAmericanFestival/BaDetDendeBarn.mp3",
-        "duration": 161.54
+        "title": "G\u00e5 P\u00e5 Dompen",
+        "creator": "Gunde Johansson",
+        "identifier": "KarlstadNewspaper",
+        "source": "https://archive.org/details/KarlstadNewspaper",
+        "url": "https://archive.org/download/KarlstadNewspaper/10GPDompen.mp3",
+        "duration": 156.0
       },
       {
-        "title": "The Texas Rangers",
-        "creator": "Harry McClintock",
-        "identifier": "CowboyAndHoboSongs",
-        "source": "https://archive.org/details/CowboyAndHoboSongs",
-        "url": "https://archive.org/download/CowboyAndHoboSongs/01TheTexasRangers.mp3",
-        "duration": 202.41
+        "title": "Opp Amaryllis FS 31",
+        "creator": "Bellman",
+        "identifier": "SongsAndPoemsFromSweden",
+        "source": "https://archive.org/details/SongsAndPoemsFromSweden",
+        "url": "https://archive.org/download/SongsAndPoemsFromSweden/Bes1OppAmaryllisFs31.mp3",
+        "duration": 177.0
       },
       {
-        "title": "Lutfisk",
-        "creator": "Charles G. Widd\u00e9n",
-        "identifier": "ChristmasAnnual",
-        "source": "https://archive.org/details/ChristmasAnnual",
-        "url": "https://archive.org/download/ChristmasAnnual/05XLutfisk.mp3",
-        "duration": 169.01
+        "title": "Tack F\u00f6r Gl\u00e4dje Och Lycka",
+        "creator": "Lapp-Lisa",
+        "identifier": "SwedishSongsOfFaith",
+        "source": "https://archive.org/details/SwedishSongsOfFaith",
+        "url": "https://archive.org/download/SwedishSongsOfFaith/01TackFrGldjeOchLycka.mp3",
+        "duration": 168.0
       },
       {
-        "title": "Tom Ennis - Irish Reels Medley No 6",
-        "creator": "Tom Ennis",
-        "identifier": "Tom_Ennis_Irish_Reels_Medley_No_6",
-        "source": "https://archive.org/details/Tom_Ennis_Irish_Reels_Medley_No_6",
-        "url": "https://archive.org/download/Tom_Ennis_Irish_Reels_Medley_No_6/Tom_Ennis-Irish_Reels_Medley_No_6.mp3",
-        "duration": 167.0
+        "title": "Tom Ennis and John Gerrity - Irish Polkas",
+        "creator": "Tom Ennis and John Gerrity",
+        "identifier": "TomEnnisAndJohnGerrityIrishPolkas",
+        "source": "https://archive.org/details/TomEnnisAndJohnGerrityIrishPolkas",
+        "url": "https://archive.org/download/TomEnnisAndJohnGerrityIrishPolkas/TomEnnisAndJohnGerrity-IrishPolkas.mp3",
+        "duration": 183.83
       },
       {
-        "title": "Old Man Dillon, Kerrigan's Fancy",
-        "creator": "Michael Coleman and Paddy Finlay",
-        "identifier": "MichaelColemanandPaddyFinlayOldManDillonKerrigansFancy",
-        "source": "https://archive.org/details/MichaelColemanandPaddyFinlayOldManDillonKerrigansFancy",
-        "url": "https://archive.org/download/MichaelColemanandPaddyFinlayOldManDillonKerrigansFancy/Michael_Coleman_and_Paddy_Finlay__Old_Man_Dillon_Kerrigans_Fancy.mp3",
-        "duration": 173.23
+        "title": "Fjorton \u00c5r Tror Jag Visst Att Jag Var",
+        "creator": "Ebba Wilton",
+        "identifier": "SwedishSongbird",
+        "source": "https://archive.org/details/SwedishSongbird",
+        "url": "https://archive.org/download/SwedishSongbird/09%20Fjorton%20%C3%85r%20Tror%20Jag%20Visst%20Att%20Jag%20Var.mp3",
+        "duration": 155.22
       },
       {
         "title": "Davenen Fun Eyn Makhzerl",
@@ -6079,36 +6151,36 @@
         "duration": 262.0
       },
       {
-        "title": "Sevillanas",
-        "creator": "Anita Sheer",
-        "identifier": "lp_sheer-flamenco_anita-sheer",
-        "source": "https://archive.org/details/lp_sheer-flamenco_anita-sheer",
-        "url": "https://archive.org/download/lp_sheer-flamenco_anita-sheer/disc1/01.01.%20Sevillanas.mp3",
-        "duration": 159.02
+        "title": "Jag har i himlen en va\u0308n sa\u030a god",
+        "creator": "Hasse Svensson",
+        "identifier": "SwedishHymns",
+        "source": "https://archive.org/details/SwedishHymns",
+        "url": "https://archive.org/download/SwedishHymns/03JagHarIHimlenEnVanSaGod.mp3",
+        "duration": 107.62
       },
       {
-        "title": "Comme Les Bl\u00e9s",
-        "creator": "Eva",
-        "identifier": "lp_eva_eva",
-        "source": "https://archive.org/details/lp_eva_eva",
-        "url": "https://archive.org/download/lp_eva_eva/disc1/01.01.%20Comme%20Les%20Bl%C3%A9s.mp3",
-        "duration": 184.34
+        "title": "\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u0440\u0430\u0437",
+        "creator": "\u041f\u0430\u0442\u0440\u0438\u0446\u0438\u044f \u041a\u0430\u0440\u043b\u0438",
+        "identifier": "lp_izplniava-patritsiia-karli_patritsiia-karli",
+        "source": "https://archive.org/details/lp_izplniava-patritsiia-karli_patritsiia-karli",
+        "url": "https://archive.org/download/lp_izplniava-patritsiia-karli_patritsiia-karli/disc1/01.01.%20%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%80%D0%B0%D0%B7.mp3",
+        "duration": 158.14
       },
       {
-        "title": "Farv\u00e4l Du Falska Stina",
-        "creator": "various artists",
-        "identifier": "HjalmarPetersonPt.02_489",
-        "source": "https://archive.org/details/HjalmarPetersonPt.02_489",
-        "url": "https://archive.org/download/HjalmarPetersonPt.02_489/05%20Farv%C3%A4l%20Du%20Falska%20Stina.mp3",
-        "duration": 122.8
+        "title": "Josefin Med Symaskin",
+        "creator": "Bert Leman",
+        "identifier": "HjalmarPetersonPt.04",
+        "source": "https://archive.org/details/HjalmarPetersonPt.04",
+        "url": "https://archive.org/download/HjalmarPetersonPt.04/05JosefinMedSymaskin.mp3",
+        "duration": 170.0
       },
       {
-        "title": "Tom Ennis and James Morrison - The Blackbird",
-        "creator": "Tom Ennis and James Morrison",
-        "identifier": "TomEnnisAndJamesMorrisonTheBlackbird",
-        "source": "https://archive.org/details/TomEnnisAndJamesMorrisonTheBlackbird",
-        "url": "https://archive.org/download/TomEnnisAndJamesMorrisonTheBlackbird/TomEnnisAndJamesMorrison-TheBlackbird.mp3",
-        "duration": 179.25
+        "title": "Opp Amaryllis FS 31",
+        "creator": "Carl Michael Bellman",
+        "identifier": "SwedishSongsAndBallads",
+        "source": "https://archive.org/details/SwedishSongsAndBallads",
+        "url": "https://archive.org/download/SwedishSongsAndBallads/VvOppAmaryllisFs31.mp3",
+        "duration": 159.0
       }
     ]
   },
@@ -6121,23 +6193,23 @@
     "tagline": "Transoceanic shortwave captures, chimes, and global dispatches.",
     "description": "Bouncing off the ionosphere straight to your receiver! Catch real transoceanic dispatches, haunting station chimes, and international broadcasts from BBC World Service, Radio Australia, RCI, Radio New Zealand, and beyond.",
     "playbackMode": "shuffled",
-    "totalDuration": 36180.79,
+    "totalDuration": 36985.05,
     "tracks": [
       {
-        "title": "Voice of Croatia - 9925 - 20090825 004955GMT",
-        "creator": "Unknown",
-        "identifier": "HfShortwaveRecordings2008To2011",
-        "source": "https://archive.org/details/HfShortwaveRecordings2008To2011",
-        "url": "https://archive.org/download/HfShortwaveRecordings2008To2011/Voice_of_Croatia_-_9925_-_20090825_004955GMT.mp3",
-        "duration": 202.78
+        "title": "WBCQ Voice of the ReportoftheWeek 7940khz 4-5 PM EST 2-20-2016",
+        "creator": "bobbywmc",
+        "identifier": "WBCQVORWTheReportoftheWeek7940khz4PMEST2-20-2016",
+        "source": "https://archive.org/details/WBCQVORWTheReportoftheWeek7940khz4PMEST2-20-2016",
+        "url": "https://archive.org/download/WBCQVORWTheReportoftheWeek7940khz4PMEST2-20-2016/WBCQ%20Voice%20of%20the%20ReportoftheWeek%207940khz%204-5%20PM%20EST%202-20-2016.mp3",
+        "duration": 3609.0
       },
       {
-        "title": "3:27:64 Amateur Radio",
+        "title": "09 Figures of '62",
         "creator": "Unknown",
-        "identifier": "AmateurRadio",
-        "source": "https://archive.org/details/AmateurRadio",
-        "url": "https://archive.org/download/AmateurRadio/32764AmateurRadio.mp3",
-        "duration": 605.0
+        "identifier": "11-in-your-debt",
+        "source": "https://archive.org/details/11-in-your-debt",
+        "url": "https://archive.org/download/11-in-your-debt/09%20Figures%20of%20%2762.mp3",
+        "duration": 159.24
       },
       {
         "title": "RL10059-CS-0044 02",
@@ -6148,12 +6220,12 @@
         "duration": 2547.0
       },
       {
-        "title": "Radio_Bulgaria_-_Plovdiv,_Bulgaria_-_9700_-_20090817_232442GMT",
-        "creator": "Unknown",
-        "identifier": "HfShortwaveRecordings2008To2011",
-        "source": "https://archive.org/details/HfShortwaveRecordings2008To2011",
-        "url": "https://archive.org/download/HfShortwaveRecordings2008To2011/Radio_Bulgaria_-_Plovdiv_Bulgaria_-_9700_-_20090817_232442GMT.mp3",
-        "duration": 336.5
+        "title": "Survival",
+        "creator": "Shortwave Dahlia",
+        "identifier": "Illuminated",
+        "source": "https://archive.org/details/Illuminated",
+        "url": "https://archive.org/download/Illuminated/Illuminated10.mp3",
+        "duration": 431.99
       },
       {
         "title": "RadioAustralia-NewYearsEve-1999-2000",
@@ -6196,12 +6268,12 @@
         "duration": 3600.04
       },
       {
-        "title": "RNA 11780 Brazil GOOAAALLLLL",
+        "title": "04 Better Than Bad",
         "creator": "Unknown",
-        "identifier": "rna-11780-brazil-gooaaalllll",
-        "source": "https://archive.org/details/rna-11780-brazil-gooaaalllll",
-        "url": "https://archive.org/download/rna-11780-brazil-gooaaalllll/RNA%2011780%20Brazil%20GOOAAALLLLL.mp3",
-        "duration": 160.39
+        "identifier": "11-in-your-debt",
+        "source": "https://archive.org/details/11-in-your-debt",
+        "url": "https://archive.org/download/11-in-your-debt/04%20Better%20Than%20Bad.mp3",
+        "duration": 130.06
       },
       {
         "title": "RL10059-CS-1491 01",
@@ -6212,12 +6284,12 @@
         "duration": 1842.0
       },
       {
-        "title": "WMLK_English_5_July_2023_15150kHz_0416UTC_SONY_7600G_[2meter_wire antenna]",
-        "creator": "ShortwaveRecordings",
-        "identifier": "wmlk-english-5-july-2023-15150k-hz-0416-utc-sony-7600-g-2meter-wire-antenna-mp-3",
-        "source": "https://archive.org/details/wmlk-english-5-july-2023-15150k-hz-0416-utc-sony-7600-g-2meter-wire-antenna-mp-3",
-        "url": "https://archive.org/download/wmlk-english-5-july-2023-15150k-hz-0416-utc-sony-7600-g-2meter-wire-antenna-mp-3/WMLK_English_5_July_2023_15150kHz_0416UTC_SONY_7600G_%5B2meter_wire%5D_%5Bmp3%5D.mp3",
-        "duration": 1967.15
+        "title": "2023-02-05 RSI 6005kHz 14h59TUC D-219",
+        "creator": "Unknown",
+        "identifier": "2023-02-05-rsi-6005k-hz-14h-59-tuc-d-219",
+        "source": "https://archive.org/details/2023-02-05-rsi-6005k-hz-14h-59-tuc-d-219",
+        "url": "https://archive.org/download/2023-02-05-rsi-6005k-hz-14h-59-tuc-d-219/2023-02-05_RSI_6005kHz_14h59TUC_D-219.mp3",
+        "duration": 150.74
       },
       {
         "title": "DW - Se\u00f1ales musicales de ID",
@@ -6228,12 +6300,12 @@
         "duration": 3379.37
       },
       {
-        "title": "4045a selection of Nazi shortwave propaganda radio broadcasts",
-        "creator": "Unknown",
-        "identifier": "Nazishortwavepropagandaradiobroadcasts",
-        "source": "https://archive.org/details/Nazishortwavepropagandaradiobroadcasts",
-        "url": "https://archive.org/download/Nazishortwavepropagandaradiobroadcasts/4045a_selection_of_Nazi_shortwave_propaganda_radio_broadcasts.mp3",
-        "duration": 729.16
+        "title": "The Human Condition",
+        "creator": "Shortwave Dahlia",
+        "identifier": "Illuminated",
+        "source": "https://archive.org/details/Illuminated",
+        "url": "https://archive.org/download/Illuminated/Illuminated03.mp3",
+        "duration": 324.21
       },
       {
         "title": "RL10059-RR-0660 01",
@@ -6270,103 +6342,15 @@
     "tagline": "Classic US, Canadian, Australian & UK public radio docs & interviews.",
     "description": "Made possible by listeners like you\u2014without a single tote-bag pledge break! Settle in for unhurried author interviews, street-level audio documentaries, and historic civic voices rescued from Pacifica, Studs Terkel, CBC, ABC Radio National, and BBC vaults.",
     "playbackMode": "shuffled",
-    "totalDuration": 59496.76,
+    "totalDuration": 63836.78,
     "tracks": [
       {
-        "title": "2008-06-15 Bicycle Heaven",
-        "creator": "ABC Radio National",
-        "identifier": "Street-Stories",
-        "source": "https://archive.org/details/Street-Stories",
-        "url": "https://archive.org/download/Street-Stories/2008-06-15%20Bicycle%20Heaven.mp3",
-        "duration": 1810.36
-      },
-      {
-        "title": "As It Happens - 27 Apr 2020: Back to school.",
-        "creator": "Canadian Broadcasting Corporation",
-        "identifier": "cbc_as-it-happens-2",
-        "source": "https://archive.org/details/cbc_as-it-happens-2",
-        "url": "https://archive.org/download/cbc_as-it-happens-2/cbc_as-it-happens_2020-04-27_04-00-00.mp3",
-        "duration": 4409.36
-      },
-      {
-        "title": "orr_20081026Under the hammer",
-        "creator": "ABC Radio National",
-        "identifier": "Orr_20081026underTheHammer",
-        "source": "https://archive.org/details/Orr_20081026underTheHammer",
-        "url": "https://archive.org/download/Orr_20081026underTheHammer/Orr_20081026underTheHammer.mp3",
-        "duration": 886.15
-      },
-      {
-        "title": "Information Radio - MB - 18 Dec 2020: Wondering what to serve this festive season during a pandemic and still have it be holly jolly?",
-        "creator": "Canadian Broadcasting Corporation",
-        "identifier": "cbc_information-radio-mb",
-        "source": "https://archive.org/details/cbc_information-radio-mb",
-        "url": "https://archive.org/download/cbc_information-radio-mb/cbc_information-radio-mb_2020-12-18_05-00-00_1.mp3",
-        "duration": 592.27
-      },
-      {
-        "title": "Der Reaktor (2012)",
-        "creator": "Filhol, Elisabeth",
-        "identifier": "HorspielF",
-        "source": "https://archive.org/details/HorspielF",
-        "url": "https://archive.org/download/HorspielF/Filhol%2C%20Elisabeth%20-%20Der%20Reaktor%20%282012%29.mp3",
-        "duration": 4312.06
-      },
-      {
-        "title": "02Tragedy and Hope A History of the World In Our Time Ch 7 part 2 -Audiobook-",
-        "creator": "Unknown",
-        "identifier": "02-tragedy-and-hope-a-history-of-the-world-in-our-time-ch-7-mp3s",
-        "source": "https://archive.org/details/02-tragedy-and-hope-a-history-of-the-world-in-our-time-ch-7-mp3s",
-        "url": "https://archive.org/download/02-tragedy-and-hope-a-history-of-the-world-in-our-time-ch-7-mp3s/02Tragedy%20and%20Hope%20A%20History%20of%20the%20World%20In%20Our%20Time%20Ch%207%20part%202%20-Audiobook-.mp3",
-        "duration": 3864.24
-      },
-      {
-        "title": "orson welles interview 01",
-        "creator": "pamstv",
-        "identifier": "InterviewsWithOrsonWelles",
-        "source": "https://archive.org/details/InterviewsWithOrsonWelles",
-        "url": "https://archive.org/download/InterviewsWithOrsonWelles/OrsonWellesInterview01.mp3",
-        "duration": 1660.17
-      },
-      {
-        "title": "01Tragedy and Hope A History of the World In Our Time Ch 7 part 1 Audiobook",
-        "creator": "Unknown",
-        "identifier": "02-tragedy-and-hope-a-history-of-the-world-in-our-time-ch-7-mp3s",
-        "source": "https://archive.org/details/02-tragedy-and-hope-a-history-of-the-world-in-our-time-ch-7-mp3s",
-        "url": "https://archive.org/download/02-tragedy-and-hope-a-history-of-the-world-in-our-time-ch-7-mp3s/01Tragedy%20and%20Hope%20A%20History%20of%20the%20World%20In%20Our%20Time%20Ch%207%20part%201%20Audiobook.mp3",
-        "duration": 953.97
-      },
-      {
-        "title": "BC Today - 11 Aug 2020: Back-to-school uncertainty. Perseid meteor shower.",
-        "creator": "Canadian Broadcasting Corporation",
-        "identifier": "cbc_bc-today",
-        "source": "https://archive.org/details/cbc_bc-today",
-        "url": "https://archive.org/download/cbc_bc-today/cbc_bc-today_2020-08-11_04-00-00.mp3",
-        "duration": 3034.64
-      },
-      {
-        "title": "Quirks and Quarks - 23 Nov 2019: Psychedelics and \u2018waking-dreams,\u2019 adding feeling to virtual reality, the greatest ape, AI learns how music affects us, foreign accent syndrome and the latitude of venomous animals.",
-        "creator": "Canadian Broadcasting Corporation",
-        "identifier": "cbc_quirks-and-quarks",
-        "source": "https://archive.org/details/cbc_quirks-and-quarks",
-        "url": "https://archive.org/download/cbc_quirks-and-quarks/cbc_quirks-and-quarks_2019-11-23_05-00-00.mp3",
-        "duration": 3241.04
-      },
-      {
-        "title": "BC Today - 18 Sep 2020: How safe are B.C. schools during COVID-19? Gardener Brian Minter.",
-        "creator": "Canadian Broadcasting Corporation",
-        "identifier": "cbc_bc-today",
-        "source": "https://archive.org/details/cbc_bc-today",
-        "url": "https://archive.org/download/cbc_bc-today/cbc_bc-today_2020-09-18_04-00-00.mp3",
-        "duration": 2997.21
-      },
-      {
-        "title": "Bauern, Bonzen und Bomben (H\u00f6rspiel)",
-        "creator": "Fallada, Hans",
-        "identifier": "HorspielF",
-        "source": "https://archive.org/details/HorspielF",
-        "url": "https://archive.org/download/HorspielF/Bauern%2C%20Bonzen%20und%20Bomben%20%28H%C3%B6rspiel%29/Fallada%2C%20Hans-Bauern%2C%20Bonzen%20und%20Bomben%20%28H%C3%B6rspiel%29%2043.mp3",
-        "duration": 308.69
+        "title": "Cambodian blood antiquities",
+        "creator": "Books and Arts Daily",
+        "identifier": "CambodianBloodAntiquities-AbcRadioNationalAustralia",
+        "source": "https://archive.org/details/CambodianBloodAntiquities-AbcRadioNationalAustralia",
+        "url": "https://archive.org/download/CambodianBloodAntiquities-AbcRadioNationalAustralia/CambodianBloodAntiquitiesBay_20120620_1046.mp3",
+        "duration": 787.0
       },
       {
         "title": "As It Happens - 25 Sep 2020: The scene of more crimes.",
@@ -6377,12 +6361,20 @@
         "duration": 4474.49
       },
       {
-        "title": "The Debaters - 11 Mar 2021: 1521: Lobster & Clich\u00e9s",
+        "title": "Billie Piper, actor",
+        "creator": "BBC Radio 4",
+        "identifier": "desert-island-discs-20210509-billie-piper-actor",
+        "source": "https://archive.org/details/desert-island-discs-20210509-billie-piper-actor",
+        "url": "https://archive.org/download/desert-island-discs-20210509-billie-piper-actor/DesertIslandDiscs-20210509-BilliePiperActor.mp3",
+        "duration": 2183.03
+      },
+      {
+        "title": "Information Radio - MB - 9 Sep 2020: Treating misinformation around COVID-19",
         "creator": "Canadian Broadcasting Corporation",
-        "identifier": "cbc_the-debaters",
-        "source": "https://archive.org/details/cbc_the-debaters",
-        "url": "https://archive.org/download/cbc_the-debaters/cbc_the-debaters_2021-03-11_05-00-00.mp3",
-        "duration": 1650.02
+        "identifier": "cbc_information-radio-mb",
+        "source": "https://archive.org/details/cbc_information-radio-mb",
+        "url": "https://archive.org/download/cbc_information-radio-mb/cbc_information-radio-mb_2020-09-09_04-00-00_1.mp3",
+        "duration": 405.65
       },
       {
         "title": "CACountsTownHallProp64",
@@ -6393,20 +6385,36 @@
         "duration": 2935.0
       },
       {
-        "title": "KXPRConnections 15-16",
-        "creator": "Unknown",
-        "identifier": "KXPRConnections_15-16",
-        "source": "https://archive.org/details/KXPRConnections_15-16",
-        "url": "https://archive.org/download/KXPRConnections_15-16/KXPRConnections_15-16.mp3",
-        "duration": 3540.34
+        "title": "Alfredo Campoli",
+        "creator": "BBC Radio 4",
+        "identifier": "1976-01-17",
+        "source": "https://archive.org/details/1976-01-17",
+        "url": "https://archive.org/download/1976-01-17/1953-08-21.mp3",
+        "duration": 1309.02
       },
       {
-        "title": "Cambodian blood antiquities",
-        "creator": "Books and Arts Daily",
-        "identifier": "CambodianBloodAntiquities-AbcRadioNationalAustralia",
-        "source": "https://archive.org/details/CambodianBloodAntiquities-AbcRadioNationalAustralia",
-        "url": "https://archive.org/download/CambodianBloodAntiquities-AbcRadioNationalAustralia/CambodianBloodAntiquitiesBay_20120620_1046.mp3",
-        "duration": 787.0
+        "title": "orson welles interview 01",
+        "creator": "pamstv",
+        "identifier": "InterviewsWithOrsonWelles",
+        "source": "https://archive.org/details/InterviewsWithOrsonWelles",
+        "url": "https://archive.org/download/InterviewsWithOrsonWelles/OrsonWellesInterview01.mp3",
+        "duration": 1660.17
+      },
+      {
+        "title": "orr_20081012Science and technology in 1859",
+        "creator": "ABC Radio National",
+        "identifier": "Orr_20081012scienceAndTechnologyIn1859",
+        "source": "https://archive.org/details/Orr_20081012scienceAndTechnologyIn1859",
+        "url": "https://archive.org/download/Orr_20081012scienceAndTechnologyIn1859/Orr_20081012scienceAndTechnologyIn1859.mp3",
+        "duration": 876.17
+      },
+      {
+        "title": "Quirks and Quarks - 23 Nov 2019: Psychedelics and \u2018waking-dreams,\u2019 adding feeling to virtual reality, the greatest ape, AI learns how music affects us, foreign accent syndrome and the latitude of venomous animals.",
+        "creator": "Canadian Broadcasting Corporation",
+        "identifier": "cbc_quirks-and-quarks",
+        "source": "https://archive.org/details/cbc_quirks-and-quarks",
+        "url": "https://archive.org/download/cbc_quirks-and-quarks/cbc_quirks-and-quarks_2019-11-23_05-00-00.mp3",
+        "duration": 3241.04
       },
       {
         "title": "Quirks and Quarks - 12 Oct 2019: Canada\u2019s latest Nobel laureate and our election science policy debate",
@@ -6415,6 +6423,54 @@
         "source": "https://archive.org/details/cbc_quirks-and-quarks",
         "url": "https://archive.org/download/cbc_quirks-and-quarks/cbc_quirks-and-quarks_2019-10-12_04-00-00.mp3",
         "duration": 3241.69
+      },
+      {
+        "title": "BC Today - 11 Aug 2020: Back-to-school uncertainty. Perseid meteor shower.",
+        "creator": "Canadian Broadcasting Corporation",
+        "identifier": "cbc_bc-today",
+        "source": "https://archive.org/details/cbc_bc-today",
+        "url": "https://archive.org/download/cbc_bc-today/cbc_bc-today_2020-08-11_04-00-00.mp3",
+        "duration": 3034.64
+      },
+      {
+        "title": "KXPRConnections 14-15",
+        "creator": "Unknown",
+        "identifier": "KXPRConnections_14-15",
+        "source": "https://archive.org/details/KXPRConnections_14-15",
+        "url": "https://archive.org/download/KXPRConnections_14-15/KXPRConnections_14-15.mp3",
+        "duration": 3540.17
+      },
+      {
+        "title": "Information Radio - MB - 18 Dec 2020: Wondering what to serve this festive season during a pandemic and still have it be holly jolly?",
+        "creator": "Canadian Broadcasting Corporation",
+        "identifier": "cbc_information-radio-mb",
+        "source": "https://archive.org/details/cbc_information-radio-mb",
+        "url": "https://archive.org/download/cbc_information-radio-mb/cbc_information-radio-mb_2020-12-18_05-00-00_1.mp3",
+        "duration": 592.27
+      },
+      {
+        "title": "BC Today - 18 Sep 2020: How safe are B.C. schools during COVID-19? Gardener Brian Minter.",
+        "creator": "Canadian Broadcasting Corporation",
+        "identifier": "cbc_bc-today",
+        "source": "https://archive.org/details/cbc_bc-today",
+        "url": "https://archive.org/download/cbc_bc-today/cbc_bc-today_2020-09-18_04-00-00.mp3",
+        "duration": 2997.21
+      },
+      {
+        "title": "As It Happens - 27 Apr 2020: Back to school.",
+        "creator": "Canadian Broadcasting Corporation",
+        "identifier": "cbc_as-it-happens-2",
+        "source": "https://archive.org/details/cbc_as-it-happens-2",
+        "url": "https://archive.org/download/cbc_as-it-happens-2/cbc_as-it-happens_2020-04-27_04-00-00.mp3",
+        "duration": 4409.36
+      },
+      {
+        "title": "KXPRConnections 15-16",
+        "creator": "Unknown",
+        "identifier": "KXPRConnections_15-16",
+        "source": "https://archive.org/details/KXPRConnections_15-16",
+        "url": "https://archive.org/download/KXPRConnections_15-16/KXPRConnections_15-16.mp3",
+        "duration": 3540.34
       },
       {
         "title": "BBC Radio 4 - Desert Island Discs - 1955 12 12 - Bob Monkhouse And Denis Goodwin",
@@ -6433,62 +6489,6 @@
         "duration": 1137.4
       },
       {
-        "title": "DIDA: Percy Kahn",
-        "creator": "BBC Radio 4",
-        "identifier": "desert-island-discs-Archive-1956-1960",
-        "source": "https://archive.org/details/desert-island-discs-Archive-1956-1960",
-        "url": "https://archive.org/download/desert-island-discs-Archive-1956-1960/DesertIslandDiscs-19580908-PercyKahn.mp3",
-        "duration": 1386.94
-      },
-      {
-        "title": "No Woman, No Cry (feat. Jimmy Bufett)",
-        "creator": "Club Trini",
-        "identifier": "club-trini-late-night-live",
-        "source": "https://archive.org/details/club-trini-late-night-live",
-        "url": "https://archive.org/download/club-trini-late-night-live/Club%20Trini%20-%20Late%20Night%20Live%20-%2013%20-%20No%20Woman%2C%20No%20Cry%20%28feat.%20Jimmy%20Bufett%29.mp3",
-        "duration": 385.28
-      },
-      {
-        "title": "2008-11-23 Taking the Waters... in Moree",
-        "creator": "ABC Radio National",
-        "identifier": "Street-Stories",
-        "source": "https://archive.org/details/Street-Stories",
-        "url": "https://archive.org/download/Street-Stories/2008-11-23%20Taking%20the%20Waters...%20in%20M.mp3",
-        "duration": 1809.84
-      },
-      {
-        "title": "DIDA: Ben Lyon",
-        "creator": "BBC Radio 4",
-        "identifier": "desert-island-discs-Archive-1956-1960",
-        "source": "https://archive.org/details/desert-island-discs-Archive-1956-1960",
-        "url": "https://archive.org/download/desert-island-discs-Archive-1956-1960/DesertIslandDiscs-19580217-BenLyon.mp3",
-        "duration": 1160.67
-      },
-      {
-        "title": "KXPRConnections 11-02",
-        "creator": "Unknown",
-        "identifier": "KXPRConnections_11-02",
-        "source": "https://archive.org/details/KXPRConnections_11-02",
-        "url": "https://archive.org/download/KXPRConnections_11-02/KXPRConnections_11-02.mp3",
-        "duration": 3540.38
-      },
-      {
-        "title": "The Debaters - 17 Jun 2021: 1532: Northern Lights & The Dump",
-        "creator": "Canadian Broadcasting Corporation",
-        "identifier": "cbc_the-debaters",
-        "source": "https://archive.org/details/cbc_the-debaters",
-        "url": "https://archive.org/download/cbc_the-debaters/cbc_the-debaters_2021-06-17_04-00-00.mp3",
-        "duration": 1650.02
-      },
-      {
-        "title": "Soltar",
-        "creator": "Club Trini",
-        "identifier": "club-trini-late-night-live",
-        "source": "https://archive.org/details/club-trini-late-night-live",
-        "url": "https://archive.org/download/club-trini-late-night-live/Club%20Trini%20-%20Late%20Night%20Live%20-%2003%20-%20Soltar.mp3",
-        "duration": 366.71
-      },
-      {
         "title": "BBC Radio 4 - Desert Island Discs - 1957 11 04 - Bransby Williams",
         "creator": "acsantosawr",
         "identifier": "bbc-radio-4-desert-island-discs",
@@ -6497,20 +6497,60 @@
         "duration": 1525.85
       },
       {
-        "title": "Information Radio - MB - 9 Sep 2020: Treating misinformation around COVID-19",
-        "creator": "Canadian Broadcasting Corporation",
-        "identifier": "cbc_information-radio-mb",
-        "source": "https://archive.org/details/cbc_information-radio-mb",
-        "url": "https://archive.org/download/cbc_information-radio-mb/cbc_information-radio-mb_2020-09-09_04-00-00_1.mp3",
-        "duration": 405.65
+        "title": "Fatal shore: the deaths of three teenage surf lifesavers",
+        "creator": "Background Briefing",
+        "identifier": "FatalShoreTheDeathsOfThreeTeenageSurfLifesavers",
+        "source": "https://archive.org/details/FatalShoreTheDeathsOfThreeTeenageSurfLifesavers",
+        "url": "https://archive.org/download/FatalShoreTheDeathsOfThreeTeenageSurfLifesavers/FatalShore-TheDeathsOfThreeTeenageSurfLifesavers.mp3",
+        "duration": 2749.0
       },
       {
-        "title": "Life Began Changing",
-        "creator": "Van Kleef",
-        "identifier": "Peace_In_Our_Time",
-        "source": "https://archive.org/details/Peace_In_Our_Time",
-        "url": "https://archive.org/download/Peace_In_Our_Time/Peace_In_Our_Time.mp3",
-        "duration": 429.81
+        "title": "Desert Island Discs[BBC Radio 4] 12 08 2022 09 00 01.mp3",
+        "creator": "Unknown",
+        "identifier": "desert-island-discs-bbc-radio-4-12-08-2022-09-00-01.mp-3",
+        "source": "https://archive.org/details/desert-island-discs-bbc-radio-4-12-08-2022-09-00-01.mp-3",
+        "url": "https://archive.org/download/desert-island-discs-bbc-radio-4-12-08-2022-09-00-01.mp-3/Desert%20Island%20Discs%5BBBC%20Radio%204%5D_12_08_2022_09_00_01.mp3.mp3",
+        "duration": 2702.05
+      },
+      {
+        "title": "20996_Hey Listen - Oct 14 - FINAL",
+        "creator": "Nick Brunner",
+        "identifier": "HeyListen-058-DryCleanExorcism",
+        "source": "https://archive.org/details/HeyListen-058-DryCleanExorcism",
+        "url": "https://archive.org/download/HeyListen-058-DryCleanExorcism/20996_heyListen-Oct14-Final.mp3",
+        "duration": 7183.56
+      },
+      {
+        "title": "The Debaters - 11 Mar 2021: 1521: Lobster & Clich\u00e9s",
+        "creator": "Canadian Broadcasting Corporation",
+        "identifier": "cbc_the-debaters",
+        "source": "https://archive.org/details/cbc_the-debaters",
+        "url": "https://archive.org/download/cbc_the-debaters/cbc_the-debaters_2021-03-11_05-00-00.mp3",
+        "duration": 1650.02
+      },
+      {
+        "title": "18:10 The Most Dangerous Man In The World",
+        "creator": "ABC Radio National",
+        "identifier": "AbcRadioNational-BigIdeas-TheMostDangerousManInTheWorld",
+        "source": "https://archive.org/details/AbcRadioNational-BigIdeas-TheMostDangerousManInTheWorld",
+        "url": "https://archive.org/download/AbcRadioNational-BigIdeas-TheMostDangerousManInTheWorld/AbcRadioNational-BigIdeas-TheMostDangerousManInTheWorld.mp3",
+        "duration": 2899.0
+      },
+      {
+        "title": "Angela Hartnett",
+        "creator": "BBC Radio 4",
+        "identifier": "1976-01-17",
+        "source": "https://archive.org/details/1976-01-17",
+        "url": "https://archive.org/download/1976-01-17/2018-01-14.mp3",
+        "duration": 2113.12
+      },
+      {
+        "title": "The Debaters - 17 Jun 2021: 1532: Northern Lights & The Dump",
+        "creator": "Canadian Broadcasting Corporation",
+        "identifier": "cbc_the-debaters",
+        "source": "https://archive.org/details/cbc_the-debaters",
+        "url": "https://archive.org/download/cbc_the-debaters/cbc_the-debaters_2021-06-17_04-00-00.mp3",
+        "duration": 1650.02
       }
     ]
   },

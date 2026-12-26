@@ -170,15 +170,15 @@
     "playback_mode": "shuffled",
     "queries": [
       {
-        "query": "(collection:unlockedrecordings OR collection:vinyl_recycledrecords OR collection:folksoundomy) AND (subject:\"salsa\" OR subject:\"boogaloo\" OR subject:\"guaracha\" OR subject:\"plena\" OR subject:\"bomba\" OR title:\"salsa\") AND -title:\"Himno\" AND -title:\"y2mate\" AND -title:\"yt1s\" AND -creator:\"Music Minus One\" AND -title:\"Music Minus One\"",
+        "query": "(collection:unlockedrecordings OR collection:vinyl_recycledrecords OR collection:folksoundomy) AND (subject:\"salsa\" OR subject:\"boogaloo\" OR subject:\"guaracha\" OR subject:\"plena\" OR subject:\"bomba y plena\" OR title:\"salsa\") AND -title:\"Himno\" AND -title:\"y2mate\" AND -title:\"y2mate.com\" AND -identifier:y-2mate* AND -title:\"yt1s\" AND -creator:\"Acik Radyo\" AND -creator:\"Masterbits\" AND -creator:\"Music Minus One\" AND -title:\"Music Minus One\"",
         "max_items": 16
       },
       {
-        "query": "(collection:unlockedrecordings OR collection:vinyl_recycledrecords OR collection:folksoundomy OR collection:78rpm) AND (subject:\"cumbia\" OR title:\"cumbia\") AND -title:\"Himno\" AND -title:\"y2mate\" AND -title:\"yt1s\"",
+        "query": "(collection:unlockedrecordings OR collection:vinyl_recycledrecords OR collection:folksoundomy OR collection:78rpm) AND (subject:\"cumbia\" OR title:\"cumbia\") AND -title:\"Himno\" AND -title:\"y2mate\" AND -title:\"y2mate.com\" AND -identifier:y-2mate* AND -title:\"yt1s\"",
         "max_items": 15
       },
       {
-        "query": "(collection:unlockedrecordings OR collection:vinyl_recycledrecords OR collection:folksoundomy OR collection:78rpm) AND (subject:\"merengue\" OR title:\"merengue\" OR subject:\"bachata\" OR title:\"bachata\") AND -title:\"Himno\" AND -title:\"y2mate\" AND -title:\"yt1s\" AND -creator:\"Music Minus One\" AND -title:\"Music Minus One\"",
+        "query": "(collection:unlockedrecordings OR collection:vinyl_recycledrecords OR collection:folksoundomy OR collection:78rpm) AND (subject:\"merengue\" OR title:\"merengue\" OR subject:\"bachata\" OR title:\"bachata\") AND -title:\"Himno\" AND -title:\"y2mate\" AND -title:\"y2mate.com\" AND -identifier:y-2mate* AND -title:\"yt1s\" AND -creator:\"Music Minus One\" AND -title:\"Music Minus One\"",
         "max_items": 12
       }
     ],
@@ -258,7 +258,7 @@
         "max_items": 14
       },
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"gamelan\" OR subject:\"Indonesia\" OR subject:\"Indonesian\" OR subject:\"Bali\" OR subject:\"Java\" OR subject:\"Thailand\" OR subject:\"Thai\" OR subject:\"Vietnam\" OR subject:\"Vietnamese\" OR subject:\"Philippines\" OR subject:\"Filipino\" OR subject:\"Burma\" OR subject:\"Cambodia\" OR subject:\"Malaysia\" OR title:\"gamelan\" OR title:\"kroncong\") AND -subject:\"Quran\" AND -subject:\"Bible\"",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"gamelan\" OR subject:\"Indonesia\" OR subject:\"Indonesian\" OR subject:\"Bali\" OR subject:\"Javanese\" OR subject:\"Sumatra\" OR subject:\"Thailand\" OR subject:\"Thai\" OR subject:\"Vietnam\" OR subject:\"Vietnamese\" OR subject:\"Philippines\" OR subject:\"Filipino\" OR subject:\"Burma\" OR subject:\"Cambodia\" OR subject:\"Malaysia\" OR title:\"gamelan\" OR title:\"kroncong\") AND -subject:\"musette\" AND -subject:\"Quran\" AND -subject:\"Bible\" AND -title:\"Persian Market\" AND -identifier:eumesmoaquinarede_bol_20130809",
         "max_items": 13
       }
     ],
@@ -278,7 +278,7 @@
     "playback_mode": "shuffled",
     "queries": [
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Arabic\" OR subject:\"Arab\" OR subject:\"Egypt\" OR subject:\"Egyptian\" OR subject:\"Lebanon\" OR subject:\"Lebanese\" OR subject:\"Syria\" OR subject:\"oud\" OR subject:\"maqam\" OR title:\"oud\") AND -subject:\"Quran\" AND -subject:\"Islam\" AND -subject:\"language\"",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Arabic\" OR subject:\"Arab\" OR subject:\"Egypt\" OR subject:\"Egyptian\" OR subject:\"Lebanon\" OR subject:\"Lebanese\" OR subject:\"Syria\" OR subject:\"maqam\" OR (subject:\"oud\" AND (subject:\"Arabic\" OR subject:\"Middle East\"))) AND -identifier:78T-LIST-* AND -subject:\"Dutch\" AND -subject:\"Nederlands\" AND -title:\"Austin Artists\" AND -subject:\"Quran\" AND -subject:\"Islam\" AND -subject:\"language\"",
         "max_items": 12
       },
       {
@@ -286,11 +286,11 @@
         "max_items": 12
       },
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:folksoundomy) AND (subject:\"Persian\" OR subject:\"Iranian\" OR subject:\"santur\" OR subject:\"radif\" OR title:\"Persian\" OR title:\"santur\") AND -title:\"Newsflash\" AND -subject:\"news\" AND -subject:\"Quran\" AND -subject:\"classical\"",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:folksoundomy) AND (subject:\"Persian\" OR subject:\"Iranian\" OR subject:\"santur\" OR subject:\"radif\" OR title:\"Persian\" OR title:\"santur\") AND -title:\"Newsflash\" AND -title:\"Uprising\" AND -identifier:*Uprising* AND -title:\"Persian Market\" AND -title:\"Persian Rosebud\" AND -title:\"Lectures\" AND -subject:\"lecture\" AND -subject:\"archaeology\" AND -subject:\"news\" AND -subject:\"Quran\" AND -subject:\"classical\"",
         "max_items": 10
       },
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Armenia\" OR subject:\"Armenian\" OR subject:\"Azerbaijan\" OR subject:\"Uzbek\" OR subject:\"Kazakh\" OR subject:\"Mongolia\" OR subject:\"Mongolian\" OR subject:\"Central Asia\" OR subject:\"balalaika\") AND -title:\"Marşı\" AND -title:\"Himno\" AND -title:\"Georgia Camp Meeting\"",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Armenia\" OR subject:\"Armenian\" OR subject:\"Azerbaijan\" OR subject:\"Caucasus\" OR subject:\"Caucasian\" OR subject:\"Uzbek\" OR subject:\"Kazakh\" OR subject:\"Kyrgyz\" OR subject:\"Tajik\" OR subject:\"Mongolia\" OR subject:\"Mongolian\" OR subject:\"Central Asia\" OR subject:\"shashmaqam\") AND -subject:\"classical\" AND -title:\"Hungarian Dance\" AND -title:\"Marşı\" AND -title:\"Himno\" AND -title:\"Georgia Camp Meeting\"",
         "max_items": 10
       }
     ],
@@ -314,15 +314,15 @@
         "max_items": 12
       },
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"chanson\" OR subject:\"musette\" OR subject:\"Neapolitan\" OR subject:\"tarantella\" OR title:\"musette\" OR title:\"chanson\" OR title:\"tarantella\") AND -subject:\"classical\"",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"chanson\" OR subject:\"musette\" OR subject:\"Neapolitan\" OR subject:\"tarantella\" OR title:\"musette\" OR title:\"chanson\" OR title:\"tarantella\") AND -subject:\"classical\" AND -subject:\"opera\" AND -title:\"Operatic\"",
         "max_items": 11
       },
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"rebetiko\" OR subject:\"fado\" OR subject:\"flamenco\" OR subject:\"Greek\" OR subject:\"Portuguese\" OR title:\"fado\" OR title:\"flamenco\" OR title:\"rebetiko\") AND -subject:\"classical\"",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"rebetiko\" OR subject:\"fado\" OR subject:\"flamenco\" OR subject:\"Greek\" OR subject:\"Portuguese\" OR title:\"fado\" OR title:\"flamenco\" OR title:\"rebetiko\") AND -subject:\"classical\" AND -subject:\"opera\"",
         "max_items": 11
       },
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Irish\" OR subject:\"Scottish\" OR subject:\"Celtic\" OR subject:\"Balkan\" OR subject:\"polka\" OR subject:\"Hungarian\" OR subject:\"Swedish\") AND -subject:\"classical\"",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Irish\" OR subject:\"Scottish\" OR subject:\"Celtic\" OR subject:\"Balkan\" OR subject:\"polka\" OR subject:\"Hungarian\" OR subject:\"Swedish\") AND -subject:\"classical\" AND -subject:\"opera\" AND -subject:\"cowboy\" AND -title:\"Cowboy\"",
         "max_items": 11
       }
     ],
@@ -382,7 +382,7 @@
         "max_items": 7
       },
       {
-        "query": "collection:radioprograms AND (subject:\"interview\" OR subject:\"documentary\" OR subject:\"public radio\") AND -title:\"Horspiel\" AND -title:\"Hoerspiel\" AND -title:\"Hörspiel\"",
+        "query": "collection:radioprograms AND (subject:\"interview\" OR subject:\"documentary\" OR subject:\"public radio\") AND -title:\"Horspiel\" AND -title:\"Hoerspiel\" AND -title:\"Hörspiel\" AND -identifier:*Horspiel*",
         "max_items": 5
       },
       {
@@ -390,11 +390,11 @@
         "max_items": 5
       },
       {
-        "query": "(collection:radioprograms OR collection:opensource_audio OR collection:fmradioarchive) AND (title:\"Late Night Live\" OR title:\"ABC Radio National\" OR creator:\"ABC Radio National\" OR title:\"Phillip Adams\" OR title:\"All In The Mind\")",
+        "query": "(collection:radioprograms OR collection:opensource_audio OR collection:fmradioarchive) AND ((title:\"Late Night Live\" AND (creator:\"ABC\" OR subject:\"ABC\" OR subject:\"Australia\" OR title:\"ABC\")) OR title:\"ABC Radio National\" OR creator:\"ABC Radio National\" OR title:\"Phillip Adams\" OR title:\"All In The Mind\")",
         "max_items": 4
       },
       {
-        "query": "(collection:radioprograms OR collection:opensource_audio) AND (title:\"In Our Time\" OR title:\"Reith Lectures\" OR title:\"Desert Island Discs\") AND -subject:\"drama\" AND -title:\"dramatized\"",
+        "query": "(collection:radioprograms OR collection:opensource_audio) AND ((title:\"In Our Time\" AND (creator:\"BBC\" OR title:\"BBC\" OR subject:\"BBC\")) OR title:\"Reith Lectures\" OR title:\"Desert Island Discs\") AND -subject:\"drama\" AND -title:\"dramatized\"",
         "max_items": 4
       }
     ],
