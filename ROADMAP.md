@@ -24,7 +24,7 @@
 10. **Rights Filtering & Attribution:** Enforce `-collection:samples_only` and `-access-restricted-item:true` (excluding 30-second DRM previews and `401/403` lending-locked files), stay 100% non-commercial/ad-free, and include a **"Support the Internet Archive"** footer link.
 11. **Visual Direction (Extended Minimal Monospace UI — Dark & Light):** Clean, zero-asset 100% monospace 2-column broadcast interface extending the existing prototype's token system (reference mockups: `current-UI-dark.jpeg` and `current-UI-light.jpeg`), with Concept C's Archival Folio aesthetic available as a potential future CSS theme.
 12. **Phase 1 Transport & Header Scope:** Replace `"Power / Tune In"` terminology with universal **`▶ Play` / `■ Stop`** controls (plus mute, volume bar, and Dark/Light theme toggle) in Phase 1; defer **`Scan Dial`** and the **stateful status lamp (`OFF AIR` → `TUNING…` → `● ON AIR`)** to Phase 2+.
-13. **Approved Phase 1 UI Specification (`P1-10`):** Locked in [UI_ANNOTATIONS.md](UI_ANNOTATIONS.md) (stretched heading-button cards, `popover="auto"` Dark/Light/System theme picker, static `Mute` + `aria-pressed`, dynamic `Play`/`Stop`, visible `<h2>` section headings, and `ariaNotify()` with progressive `aria-live` fallback).
+13. **Approved Phase 1 UI Specification (`P1-10`):** Stretched heading-button cards, `popover="auto"` Dark/Light/System theme picker, static `Mute` + `aria-pressed`, dynamic `Play`/`Stop`, visible `<h2>` section headings, and `ariaNotify()` with progressive `aria-live` fallback.
 
 ### Open Decisions to Finalize (Later Phases)
 1. **Weekly Rotation Strategy (Phase 4):** Finalize per-station rotation profiles so stations keep their signature identity without repeating fixed tracks week after week.
@@ -242,7 +242,7 @@ As the dial expands from 23 stations toward 30+ across Waves 2 and 3, split the 
 - **Fast, Polite Parallel Manifest Builder:** Use bounded concurrency (e.g., 4 workers + polite request pacing) and metadata caching (`actions/cache`) so building all 22 stations completes in under a minute without straining Archive.org.
 - **Unrestricted Full-Stream Filtering:** Enforce `-access-restricted-item:true` alongside `-collection:samples_only` across all queries.
 - **Sequential Playback Mode:** Preserve multi-track performance order for live concert channels (`etree`) and serialized shows while shuffling variety channels.
-- **Visual Redesign + Dual Promo Copy + Attribution Footer:** Following owner sign-off on [UI_ANNOTATIONS.md](UI_ANNOTATIONS.md), implement the 2-column Minimal Monospace Dark/Light UI (`current-UI-dark.jpeg` / `current-UI-light.jpeg`) with **`▶ Play` / `■ Stop`**, Mute + Volume controls, Theme toggle, short `tagline` subtitles + live progress previews on dial cards, full `description` radio-ad promos in the sticky Program Guide, and a "Support the Internet Archive" footer link.
+- **Visual Redesign + Dual Promo Copy + Attribution Footer:** Implement the 2-column Minimal Monospace Dark/Light UI (`current-UI-dark.jpeg` / `current-UI-light.jpeg`) with **`▶ Play` / `■ Stop`**, Mute + Volume controls, Theme toggle, short `tagline` subtitles + live progress previews on dial cards, full `description` radio-ad promos in the sticky Program Guide, and a "Support the Internet Archive" footer link.
 
 ---
 

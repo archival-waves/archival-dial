@@ -280,10 +280,10 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Add an in-page `#about` drawer/dialog explaining the zero-server wall-clock sync model, zero-tracking ethos, and Internet Archive attribution without interrupting live `<audio>` playback.
 
 - [ ] **P2-17 · Refresh README presentation, live UI screenshots & align 28-station / 7-band doc copy** (`Branding / Docs`)
-  - **Context:** `README.md` lacks a logo header and UI screenshots, the older reference mockups (`current-UI-*.jpeg`) still show `ARCHIVE DIAL` / `archive.org/dial`, and `ROADMAP.md` / `UI_ANNOTATIONS.md` still mention 22/23 stations and 5 bands in several places.
+  - **Context:** `README.md` lacks a logo header and UI screenshots, the older reference mockups (`current-UI-*.jpeg`) still show `ARCHIVE DIAL` / `archive.org/dial`, and `ROADMAP.md` still mentions 22/23 stations and 5 bands in several places.
   - **Acceptance Criteria:**
     - Add the finalized logo lockup and fresh Dark/Light screenshots of the live 28-station `Archival Dial` UI to `README.md`.
-    - Update outdated station/band counts in `ROADMAP.md` and `UI_ANNOTATIONS.md` to match the live 28-station / 7-band lineup.
+    - Update outdated station/band counts in `ROADMAP.md` to match the live 28-station / 7-band lineup.
 
 ---
 

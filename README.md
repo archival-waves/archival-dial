@@ -89,8 +89,7 @@ Fetched item metadata is cached for 7 days in `.cache/archive_metadata/` (and ca
 ├── stations.json               # Declarative station definitions, queries & promo copy
 ├── blocklist.json              # Owner-reviewed blocklist for broken/unplayable items
 ├── ROADMAP.md                  # Product vision, station editorial briefs & phased milestones
-├── BACKLOG.md                  # Prioritized engineering & curation work items
-└── UI_ANNOTATIONS.md           # Phase 1 UI/UX & accessibility specification
+└── BACKLOG.md                  # Prioritized engineering & curation work items
 ```
 
 ---
