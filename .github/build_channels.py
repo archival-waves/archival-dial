@@ -9,6 +9,7 @@ import os
 from pathlib import Path, PurePosixPath
 import random
 import re
+import socket
 import tempfile
 import threading
 import time
@@ -224,7 +225,18 @@ def fetch_json(url):
     raise RuntimeError(f"Failed to fetch {url}: {last_exc}")
 
 
-def is_allowed_fallback_url(raw_url):
+def _is_disallowed_ip(ip_obj):
+    return (
+        ip_obj.is_private
+        or ip_obj.is_loopback
+        or ip_obj.is_link_local
+        or ip_obj.is_multicast
+        or ip_obj.is_reserved
+        or ip_obj.is_unspecified
+    )
+
+
+def is_allowed_fallback_url(raw_url, resolve_dns=False):
     parsed = _parse_safe_https_url(raw_url)
     if parsed is None:
         return False
@@ -233,24 +245,36 @@ def is_allowed_fallback_url(raw_url):
         return False
     try:
         ip = ipaddress.ip_address(host)
-        if (
-            ip.is_private
-            or ip.is_loopback
-            or ip.is_link_local
-            or ip.is_multicast
-            or ip.is_reserved
-            or ip.is_unspecified
-        ):
-            return False
+        return not _is_disallowed_ip(ip)
     except ValueError:
         pass
+
+    if resolve_dns:
+        port = parsed.port or 443
+        try:
+            addr_infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+        except OSError:
+            return False
+        if not addr_infos:
+            return False
+        for info in addr_infos:
+            sockaddr = info[4]
+            if not sockaddr:
+                return False
+            try:
+                resolved_ip = ipaddress.ip_address(sockaddr[0])
+            except ValueError:
+                return False
+            if _is_disallowed_ip(resolved_ip):
+                return False
+
     return True
 
 
 class FallbackHttpsRedirectHandler(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         resolved_url = urllib.parse.urljoin(req.full_url, newurl)
-        if not is_allowed_fallback_url(resolved_url):
+        if not is_allowed_fallback_url(resolved_url, resolve_dns=True):
             raise urllib.error.URLError(f"Blocked fallback redirect to untrusted URL: {resolved_url}")
         return super().redirect_request(req, fp, code, msg, headers, resolved_url)
 
@@ -259,12 +283,12 @@ _FALLBACK_OPENER = urllib.request.build_opener(FallbackHttpsRedirectHandler)
 
 
 def fetch_fallback_manifest_json(url):
-    if not is_allowed_fallback_url(url):
+    if not is_allowed_fallback_url(url, resolve_dns=True):
         raise ValueError(f"Blocked fallback URL: {url}")
 
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with _FALLBACK_OPENER.open(req, timeout=REQUEST_TIMEOUT_SEC) as resp:
-        if not is_allowed_fallback_url(resp.geturl()):
+        if not is_allowed_fallback_url(resp.geturl(), resolve_dns=True):
             raise urllib.error.URLError(f"Blocked fallback redirect URL: {resp.geturl()}")
         raw = resp.read(MAX_RESPONSE_BYTES + 1)
         if len(raw) > MAX_RESPONSE_BYTES:
@@ -508,7 +532,9 @@ def load_and_validate_stations(path=STATIONS_PATH):
         min_sec = st.get("min_sec")
         max_sec = st.get("max_sec")
         if (
-            not isinstance(min_sec, (int, float))
+            isinstance(min_sec, bool)
+            or isinstance(max_sec, bool)
+            or not isinstance(min_sec, (int, float))
             or not isinstance(max_sec, (int, float))
             or min_sec <= 0
             or max_sec < min_sec
@@ -517,9 +543,9 @@ def load_and_validate_stations(path=STATIONS_PATH):
 
         max_items = st.get("max_items", 20)
         max_tracks_per_item = st.get("max_tracks_per_item", 2)
-        if not isinstance(max_items, int) or max_items < 1:
+        if isinstance(max_items, bool) or not isinstance(max_items, int) or max_items < 1:
             raise ValueError(f"Station '{st_id}' has invalid max_items={max_items}")
-        if not isinstance(max_tracks_per_item, int) or max_tracks_per_item < 1:
+        if isinstance(max_tracks_per_item, bool) or not isinstance(max_tracks_per_item, int) or max_tracks_per_item < 1:
             raise ValueError(f"Station '{st_id}' has invalid max_tracks_per_item={max_tracks_per_item}")
 
         raw_rotation = st.get("rotation")
@@ -957,31 +983,23 @@ def resolve_station_identifiers(station, blocklist, week_key=None):
         else:
             _add_ids(pinned_candidates)
 
-    if station.get("queries"):
-        for q_idx, q_entry in enumerate(station["queries"]):
-            target_items = q_entry["max_items"]
-            pool_rows = min(target_items * pool_multiplier, MAX_SEARCH_POOL_ROWS)
-            try:
-                searched = search_archive(q_entry["query"], rows=pool_rows)
-            except Exception as exc:
+    query_entries = (
+        station["queries"]
+        if station.get("queries")
+        else ([{"query": station["query"], "max_items": station["max_items"]}] if station["query"] else [])
+    )
+    is_multi_query = len(query_entries) > 1
+
+    for q_idx, q_entry in enumerate(query_entries):
+        target_items = q_entry["max_items"]
+        pool_rows = min(target_items * pool_multiplier, MAX_SEARCH_POOL_ROWS)
+        try:
+            searched = search_archive(q_entry["query"], rows=pool_rows)
+        except Exception as exc:
+            if is_multi_query:
                 print(f"Sub-query failed for station {station['id']}: {exc}")
                 continue
-            filtered = [
-                fid for fid in searched
-                if fid.lower() not in seen and fid.lower() not in blocklist["identifiers_lower"]
-            ]
-            rotated = select_rotated_slice(
-                filtered,
-                limit=target_items,
-                week_key=week_key,
-                seed_key=f"{station['id']}:q{q_idx}",
-                stride=pool_multiplier,
-            )
-            _add_ids(rotated, limit=target_items)
-    elif station["query"]:
-        target_items = station["max_items"]
-        pool_rows = min(target_items * pool_multiplier, MAX_SEARCH_POOL_ROWS)
-        searched = search_archive(station["query"], rows=pool_rows)
+            raise
         filtered = [
             fid for fid in searched
             if fid.lower() not in seen and fid.lower() not in blocklist["identifiers_lower"]
@@ -990,7 +1008,7 @@ def resolve_station_identifiers(station, blocklist, week_key=None):
             filtered,
             limit=target_items,
             week_key=week_key,
-            seed_key=f"{station['id']}:q0",
+            seed_key=f"{station['id']}:q{q_idx}",
             stride=pool_multiplier,
         )
         _add_ids(rotated, limit=target_items)
@@ -1034,7 +1052,7 @@ def assemble_station_tracks(station, ids, metadata_by_id, blocklist, week_key=No
     return tracks
 
 
-def validate_manifest_data(data, stations):
+def validate_manifest_data(data, stations, blocklist=None):
     if not isinstance(data, list) or len(data) != len(stations):
         expected_count = len(stations)
         actual_count = len(data) if isinstance(data, list) else type(data).__name__
@@ -1078,7 +1096,7 @@ def validate_manifest_data(data, stations):
         computed_total = 0.0
         for idx, track in enumerate(tracks, start=1):
             try:
-                normalized_track = _validate_track_entry(track)
+                normalized_track = _validate_track_entry(track, blocklist=blocklist)
             except ValueError as exc:
                 raise ValueError(f"Station '{ch['id']}' track #{idx} {exc}") from exc
             computed_total += normalized_track["duration"]
@@ -1091,8 +1109,9 @@ def validate_manifest_data(data, stations):
     return data
 
 
-def verify_manifest(manifest_path=OUTPUT_PATH, stations_path=STATIONS_PATH):
+def verify_manifest(manifest_path=OUTPUT_PATH, stations_path=STATIONS_PATH, blocklist_path=BLOCKLIST_PATH):
     stations = load_and_validate_stations(stations_path)
+    blocklist = load_and_validate_blocklist(blocklist_path) if blocklist_path is not None else None
     manifest_path = Path(manifest_path)
     if not manifest_path.exists() or manifest_path.stat().st_size == 0:
         raise ValueError(f"Manifest file is missing or empty: {manifest_path}")
@@ -1100,7 +1119,7 @@ def verify_manifest(manifest_path=OUTPUT_PATH, stations_path=STATIONS_PATH):
     with open(manifest_path, encoding="utf-8") as fh:
         data = json.load(fh)
 
-    return validate_manifest_data(data, stations)
+    return validate_manifest_data(data, stations, blocklist=blocklist)
 
 
 def build_manifest(
@@ -1203,7 +1222,7 @@ def build_manifest(
     if not channels:
         raise RuntimeError("No stations produced playable tracks; refusing to overwrite manifest.")
 
-    validate_manifest_data(channels, stations)
+    validate_manifest_data(channels, stations, blocklist=blocklist)
     write_json_atomic(output_path, channels)
     elapsed = time.monotonic() - started_at
     fallback_note = f", {fallback_count} fallback" if fallback_count else ""
@@ -1256,7 +1275,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     if args.verify:
-        data = verify_manifest(manifest_path=args.output, stations_path=args.stations)
+        data = verify_manifest(
+            manifest_path=args.output,
+            stations_path=args.stations,
+            blocklist_path=args.blocklist,
+        )
         total_tracks = sum(len(ch["tracks"]) for ch in data)
         print(f"Verified {len(data)} stations ({total_tracks} tracks) in {args.output}")
         if args.check_urls:

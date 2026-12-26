@@ -638,19 +638,15 @@ function getSyncState(channel) {
     return { index: 0, track: channel.tracks[0], offset: 0, nowMs };
 }
 
-function formatClock24(ms) {
+function formatClock24(ms, { includeSeconds = true } = {}) {
     const d = new Date(ms);
     const hh = String(d.getHours()).padStart(2, "0");
     const mm = String(d.getMinutes()).padStart(2, "0");
+    if (!includeSeconds) {
+        return `${hh}:${mm}`;
+    }
     const ss = String(d.getSeconds()).padStart(2, "0");
     return `${hh}:${mm}:${ss}`;
-}
-
-function formatClock24HM(ms) {
-    const d = new Date(ms);
-    const hh = String(d.getHours()).padStart(2, "0");
-    const mm = String(d.getMinutes()).padStart(2, "0");
-    return `${hh}:${mm}`;
 }
 
 function formatDuration(sec) {
@@ -922,13 +918,32 @@ function initShareButton() {
     });
 }
 
+let aboutDrawerReturnFocusEl = null;
+
+function restoreAboutDrawerFocus() {
+    const target = aboutDrawerReturnFocusEl && typeof aboutDrawerReturnFocusEl.focus === "function"
+        ? aboutDrawerReturnFocusEl
+        : aboutBtn;
+    aboutDrawerReturnFocusEl = null;
+    if (target && typeof target.focus === "function") {
+        target.focus();
+    }
+}
+
 function openAboutDrawer({ updateHash = true } = {}) {
     if (!aboutDrawer) return;
     if (!aboutDrawer.open) {
+        aboutDrawerReturnFocusEl =
+            document.activeElement && document.activeElement !== document.body
+                ? document.activeElement
+                : aboutBtn;
         if (typeof aboutDrawer.showModal === "function") {
             aboutDrawer.showModal();
         } else {
             aboutDrawer.setAttribute("open", "");
+        }
+        if (aboutCloseBtn && typeof aboutCloseBtn.focus === "function") {
+            aboutCloseBtn.focus();
         }
     }
     if (updateHash && window.location && window.location.hash !== "#about") {
@@ -942,6 +957,10 @@ function closeAboutDrawer() {
         aboutDrawer.close();
     } else {
         aboutDrawer.removeAttribute("open");
+        if (window.location && window.location.hash === "#about" && currentChannel) {
+            syncChannelUrlHash(currentChannel);
+        }
+        restoreAboutDrawerFocus();
     }
 }
 
@@ -970,6 +989,7 @@ function initAboutDrawer() {
         if (window.location && window.location.hash === "#about" && currentChannel) {
             syncChannelUrlHash(currentChannel);
         }
+        restoreAboutDrawerFocus();
     });
 }
 
@@ -1081,7 +1101,7 @@ function renderRecentlyAired() {
 
         const timeEl = document.createElement("time");
         timeEl.dateTime = new Date(entry.timestampMs).toISOString();
-        timeEl.textContent = formatClock24HM(entry.timestampMs);
+        timeEl.textContent = formatClock24(entry.timestampMs, { includeSeconds: false });
 
         const stationEl = document.createElement("span");
         stationEl.className = "history-station";
@@ -1388,6 +1408,16 @@ function bridgeUntilNextTrack(
     }, waitMs);
 }
 
+function isNearOrPastMediaEnd(deck, offset) {
+    if (!deck) return false;
+    const mediaDuration = deck.duration;
+    return (
+        Number.isFinite(mediaDuration) &&
+        mediaDuration > 0 &&
+        offset >= mediaDuration - MIN_REMAINING_PLAY_SEC
+    );
+}
+
 function startActiveDeckFromMetadata(channel, initialSync, { withTuningStatic = true } = {}) {
     consecutiveErrors = 0;
 
@@ -1399,12 +1429,7 @@ function startActiveDeckFromMetadata(channel, initialSync, { withTuningStatic = 
         return;
     }
 
-    const mediaDuration = activeDeck.duration;
-    if (
-        Number.isFinite(mediaDuration) &&
-        mediaDuration > 0 &&
-        freshSync.offset >= mediaDuration - MIN_REMAINING_PLAY_SEC
-    ) {
+    if (isNearOrPastMediaEnd(activeDeck, freshSync.offset)) {
         clearStallStaticTimer();
         bridgeUntilNextTrack(channel, freshSync, { silent: false, preserveStandby: true });
         return;
@@ -1997,12 +2022,7 @@ function checkLivePlaybackDrift(reason = "wake") {
     }
 
     if (!trackChanged && !isStalledPaused && activeDeck.readyState >= 1 && !activeDeck.error) {
-        const mediaDuration = activeDeck.duration;
-        if (
-            Number.isFinite(mediaDuration) &&
-            mediaDuration > 0 &&
-            sync.offset >= mediaDuration - MIN_REMAINING_PLAY_SEC
-        ) {
+        if (isNearOrPastMediaEnd(activeDeck, sync.offset)) {
             bridgeUntilNextTrack(currentChannel, sync, { silent: false, preserveStandby: true });
             return;
         }

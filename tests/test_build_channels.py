@@ -695,6 +695,108 @@ class TestManifestVerificationAndSync(unittest.TestCase):
         self.assertEqual(len(w51_titles), 3)
         self.assertNotEqual(w50_titles, w51_titles)
 
+    def test_verify_manifest_enforces_blocklist(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            stations_path = tmp_dir / "stations.json"
+            blocklist_path = tmp_dir / "blocklist.json"
+            manifest_path = tmp_dir / "channels.json"
+
+            bc.write_json_atomic(
+                stations_path,
+                [
+                    {
+                        "id": "demo",
+                        "code": "CH 01",
+                        "name": "Demo Station",
+                        "category": "Band",
+                        "short_category": "Band",
+                        "tagline": "Tag",
+                        "description": "Desc",
+                        "playback_mode": "shuffled",
+                        "identifiers": ["blocked_id"],
+                        "min_sec": 60,
+                        "max_sec": 600,
+                    }
+                ],
+            )
+            bc.write_json_atomic(
+                blocklist_path,
+                {"identifiers": ["blocked_id"], "title_keywords": [], "file_patterns": []},
+            )
+            bc.write_json_atomic(
+                manifest_path,
+                [
+                    {
+                        "id": "demo",
+                        "code": "CH 01",
+                        "name": "Demo Station",
+                        "category": "Band",
+                        "shortCategory": "Band",
+                        "tagline": "Tag",
+                        "description": "Desc",
+                        "playbackMode": "shuffled",
+                        "totalDuration": 120.0,
+                        "tracks": [
+                            {
+                                "title": "Track",
+                                "creator": "Artist",
+                                "identifier": "blocked_id",
+                                "source": "https://archive.org/details/blocked_id",
+                                "url": "https://archive.org/download/blocked_id/t.mp3",
+                                "duration": 120.0,
+                            }
+                        ],
+                    }
+                ],
+            )
+
+            with self.assertRaises(ValueError):
+                bc.verify_manifest(
+                    manifest_path=manifest_path,
+                    stations_path=stations_path,
+                    blocklist_path=blocklist_path,
+                )
+
+    def test_load_and_validate_stations_rejects_booleans_for_numeric_fields(self):
+        base_station = {
+            "id": "demo",
+            "code": "CH 01",
+            "name": "Demo Station",
+            "category": "Band",
+            "short_category": "Band",
+            "tagline": "Tag",
+            "description": "Desc",
+            "playback_mode": "shuffled",
+            "identifiers": ["item_1"],
+            "min_sec": 60,
+            "max_sec": 600,
+            "max_items": 10,
+            "max_tracks_per_item": 2,
+        }
+        for field in ("min_sec", "max_sec", "max_items", "max_tracks_per_item"):
+            with self.subTest(field=field), tempfile.TemporaryDirectory() as tmp:
+                stations_path = Path(tmp) / "stations.json"
+                bad_station = dict(base_station)
+                bad_station[field] = True
+                bc.write_json_atomic(stations_path, [bad_station])
+                with self.assertRaises(ValueError):
+                    bc.load_and_validate_stations(stations_path)
+
+    def test_fallback_url_dns_resolution_blocks_private_ips(self):
+        private_addr = [(2, 1, 6, "", ("127.0.0.1", 443))]
+        public_addr = [(2, 1, 6, "", ("185.199.108.153", 443))]
+
+        with mock.patch.object(bc.socket, "getaddrinfo", return_value=private_addr):
+            self.assertFalse(
+                bc.is_allowed_fallback_url("https://rebind.example.com/channels.json", resolve_dns=True)
+            )
+
+        with mock.patch.object(bc.socket, "getaddrinfo", return_value=public_addr):
+            self.assertTrue(
+                bc.is_allowed_fallback_url("https://archival-waves.github.io/channels.json", resolve_dns=True)
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

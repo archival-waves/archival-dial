@@ -10,8 +10,8 @@
   />
   <title>Archival Dial — 24/7 Virtual Radio</title>
   <meta name="theme-color" content="#111111" />
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="./favicon.ico" sizes="32x32" />
+  <link rel="icon" href="./favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="icon" href="./favicon.ico?v=2" sizes="32x32" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta
@@ -37,8 +37,8 @@
     content="24/7 serverless retro internet radio powered by the Internet Archive. Synchronized live dial across archival stations."
   />
   <meta name="twitter:image" content="https://archival-waves.github.io/archival-dial/og-image.png" />
-  <link rel="stylesheet" href="./styles.css?v=3" />
-  <script src="./script.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=4" />
+  <script src="./script.js?v=2" defer></script>
 </head>
 <body>
   <div class="skip-links">
@@ -210,7 +210,7 @@
 
         <details id="up-next-details" class="up-next" open>
           <summary class="up-next-summary">
-            <h4 class="section-subhead">Up Next</h4>
+            <span class="section-subhead">Up Next</span>
           </summary>
           <ol id="schedule-list" class="schedule-list" aria-label="Upcoming tracks">
             <li class="schedule-empty">Loading broadcast schedule...</li>
@@ -219,9 +219,9 @@
 
         <details id="recently-aired-details" class="recently-aired">
           <summary class="recently-aired-summary">
-            <h4 class="section-subhead">
+            <span class="section-subhead">
               Recently Aired <span id="recently-aired-count" class="history-count">(0)</span>
-            </h4>
+            </span>
           </summary>
           <ol id="recently-aired-list" class="history-list" aria-label="Recently aired tracks">
             <li class="history-empty">Tracks you listen to will appear here.</li>
@@ -238,6 +238,8 @@
         id="about-btn"
         type="button"
         class="footer-about-btn"
+        aria-haspopup="dialog"
+        aria-controls="about-drawer"
       >[About]</button>
       &bull;
       <a

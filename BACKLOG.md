@@ -298,6 +298,34 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Make transport controls reachable while scrolling all 32 stations (sticky header and/or `Prev`/`Next` station buttons in the Program Guide) and tighten mobile header controls to ≤2 rows.
     - Add subtle station counts to Broadcast Bands (or section header) and make the mobile band bar horizontally scrollable.
 
+- [x] **P2-19 · Enforce `blocklist.json` in `--verify`, guard `bool`-as-`int` schema fields & resolve fallback DNS IPs** (`Security / Integrity`)
+  - **Context:** Code review of `.github/build_channels.py` found three validation/security gaps:
+    - `verify_manifest()` / `validate_manifest_data()` calls `_validate_track_entry(track)` without passing `blocklist`, so adding an identifier to `blocklist.json` without rebuilding `public/channels.json` still passes `--verify`.
+    - `load_and_validate_stations()` guards `isinstance(..., bool)` on `rotation.*` and `queries[*].max_items`, but omits the `bool` check on `min_sec`, `max_sec`, `max_items`, and `max_tracks_per_item` (where Python treats `True` as `1`).
+    - `is_allowed_fallback_url()` blocks private/loopback IP literals via `ipaddress.ip_address()`, but does not check DNS-resolved IPs (e.g., DNS-rebinding/nip.io hostnames resolving to private ranges).
+  - **Acceptance Criteria:**
+    - Load `blocklist.json` in `verify_manifest()` and pass it into `validate_manifest_data()` / `_validate_track_entry()` so `--verify` fails if any blocklisted item remains in `public/channels.json`.
+    - Reject `bool` values on `min_sec`, `max_sec`, `max_items`, and `max_tracks_per_item` in `load_and_validate_stations()`, with unit tests.
+    - Resolve and validate host IPs (rejecting private/loopback/link-local/reserved addresses) when fetching `--fallback-url`.
+
+- [x] **P2-20 · DRY refactor of query resolution, frontend clock/end-of-track helpers & asset cache-busting** (`DRY / Best Practices`)
+  - **Context:**
+    - `resolve_station_identifiers()` in `.github/build_channels.py` duplicates the `pool_rows` → `search_archive()` → filter → `select_rotated_slice()` → `_add_ids()` pipeline across `if station.get("queries"):` and `elif station["query"]:`.
+    - `public/script.js` duplicates 24-hour clock formatting across `formatClock24()` and `formatClock24HM()`, and repeats the `mediaDuration > 0 && offset >= mediaDuration - MIN_REMAINING_PLAY_SEC` guard in `startActiveDeckFromMetadata()` and `checkLivePlaybackDrift()`.
+    - `public/index.html` cache-busts `styles.css?v=3`, but omits cache-busters on `script.js`, `favicon.svg`, and `favicon.ico`.
+  - **Acceptance Criteria:**
+    - Normalize single `query` into a 1-element list inside `resolve_station_identifiers()` so both single- and multi-query stations share one loop.
+    - Consolidate `formatClock24` and extract an `isNearOrPastMediaEnd(deck, offset)` helper in `public/script.js`.
+    - Align cache-busting query versions on `favicon.svg`, `favicon.ico`, `styles.css`, and `script.js` in `public/index.html`.
+
+- [x] **P2-21 · Polish `<dialog>` focus management & `<summary>` ARIA semantics** (`Accessibility`)
+  - **Context:**
+    - `#about-btn` lacks `aria-haspopup="dialog"` / `aria-controls="about-drawer"`, and closing `#about-drawer` does not explicitly restore focus to `#about-btn` (notably when opened via `#about` hash or non-modal fallback).
+    - `#up-next-details` and `#recently-aired-details` nest `<h4>` headings inside `<summary>` (`role="button"`), where ARIA treats children of buttons as presentational and screen readers like VoiceOver strip the heading role.
+  - **Acceptance Criteria:**
+    - Add `aria-haspopup="dialog"` and `aria-controls="about-drawer"` on `#about-btn`, focus `#about-close-btn` when opening `#about-drawer`, and restore focus to `#about-btn` on close.
+    - Replace `<h4>` inside `<summary>` with `<span class="section-subhead">` (or place headings outside `<details>`) and verify zero regressions with `tests/test_a11y_axe.py`.
+
 ---
 
 ## P3: Weekly Rotation, Dayparting & Build Resilience (Phase 4)
