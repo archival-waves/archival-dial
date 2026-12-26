@@ -235,6 +235,37 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
   * *Sources:* `collection:librivoxaudio`, `collection:naropa`, `collection:pacificaradioarchives`, and `collection:opensource_audio` (classic 20th-century lectures, symposiums, and public-domain literature).
   * *Editorial Gap Filled:* Surfaces long-form intellectual lectures and classic audiobooks distinct from civic news (`CH 09`–`CH 10`) and Beat/pulp night radio (`CH 23`).
 
+### Wave 4 Channel Candidates (Remaining Dial & Archive Gaps)
+*Further high-impact radio formats and major Archive.org holdings not yet covered by Waves 1–3:*
+
+#### Core Genre & Dial Staples
+* **Midnight Soul, Jump Blues & Doo-Wop** · *Target Band: Roots, Shellac & Parlor Heritage (`shuffled`)*
+  * *Sources:* `collection:unlockedrecordings`, `collection:vinyl_recycledrecords`, `collection:78rpm`, `collection:georgeblood`, and `collection:oldtimeradio` (AFRS *Jubilee* broadcasts, 1940s–70s jump blues, doo-wop 45s, R&B, soul, and funk).
+  * *Editorial Gap Filled:* Bridges 1930s Delta blues (`CH 24`) and 1980s/90s hip-hop (`CH 05`), giving R&B, soul, funk, and doo-wop a dedicated home instead of burying `subject:"soul"` inside `CH 06`'s general pre-1972 grab bag.
+* **Blue Note After Hours: Modern, Cool & Hard Bop Jazz** · *Target Band: Roots, Shellac & Parlor Heritage (`shuffled`)*
+  * *Sources:* `collection:unlockedrecordings` (pre-1972 jazz LPs), `collection:fmradioarchive` (live jazz broadcasts & festivals), `collection:vinyl_recycledrecords`, and `collection:etree` jazz sets.
+  * *Editorial Gap Filled:* Extends jazz beyond `CH 22`'s 1920s–40s 78rpm shellac era into the post-war LP era—bebop, cool jazz, hard bop, modal, spiritual, and late-night FM jazz.
+* **Jukebox 45s: Rock 'n' Roll, Rockabilly, Surf & Garage** · *Target Band: Live Stages, Mixshow Tapes & Rescued Vinyl (`shuffled`)*
+  * *Sources:* `collection:unlockedrecordings`, `collection:vinyl_recycledrecords`, and `collection:78rpm` (1950s–60s rock 'n' roll, rockabilly, surf instrumentals, garage 45s, and early psych).
+  * *Editorial Gap Filled:* Provides a dedicated studio frequency for classic 1950s–60s rock 'n' roll, surf, and garage singles—distinct from `CH 03`/`CH 04`'s live concert tapes, `CH 17`'s airchecks, and `CH 06`'s eclectic pre-1972 mix.
+* **Silver Screen & Spy Jazz: Film Scores, Stage & Library LPs** · *Target Band: Ephemera, Oddities & Soundscapes (`shuffled`)*
+  * *Sources:* `collection:unlockedrecordings` and `collection:vinyl_recycledrecords` (classic Hollywood & European film scores, 1960s–70s spy-jazz & lounge soundtracks, Broadway cast albums, and vintage production library music).
+  * *Editorial Gap Filled:* Adds cinema, stage, and library-music programming distinct from `CH 29`'s retail/mall Muzak cassettes.
+
+#### Archive Strongholds & World/Cultural Heritage
+* **Insert Coin // Console & Arcade VGM Radio** · *Target Band: Electronic, Club & Cassette Underground (`shuffled`)*
+  * *Sources:* `collection:videogame_music`, `collection:opensource_audio`, and archival console/arcade/PC soundtrack rips (NES, SNES, Sega, PS1, DOS, and arcade audio).
+  * *Editorial Gap Filled:* Complements `CH 26` (Amiga/DOS demoscene & tracker chiptunes) with classic console and arcade video game soundtracks.
+* **Turn the Page! Saturday Morning, Storybooks & Kid Serials** · *Target Band: Ephemera, Oddities & Soundscapes (`shuffled`)*
+  * *Sources:* `collection:unlockedrecordings` (Golden Records, Disneyland/Peter Pan storybook LPs, read-along 45s) and `collection:oldtimeradio` juvenile adventure serials (*Superman*, *Captain Midnight*, *The Green Hornet*).
+  * *Editorial Gap Filled:* Captures nostalgic mid-century children's records and Saturday-morning adventure radio in pure `spelunkr.tv` spirit.
+* **Pacific Shellac & First Voices: Hawaiian, Oceania & Indigenous Archives** · *Target Band: World Band & Global Shortwave (`shuffled`)*
+  * *Sources:* `collection:78rpm`, `collection:georgeblood`, `collection:unlockedrecordings`, and `collection:folksoundomy` (golden-age Hawaiian steel guitar & slack-key 78s, Polynesian/Oceania recordings, and Indigenous/First Nations field tapes).
+  * *Editorial Gap Filled:* Completes global World Band coverage alongside Latin, African, Asian, Middle Eastern, European, and slated Caribbean stations while tapping into one of the largest genres of the 78rpm shellac era.
+* **Sunday Morning Sanctuary: Gospel Quartets, Spirituals & Choral Shellac** · *Target Band: Roots, Shellac & Parlor Heritage (`shuffled`)*
+  * *Sources:* `collection:78rpm`, `collection:georgeblood`, `collection:folksoundomy`, and `collection:unlockedrecordings` (golden-age Black gospel quartets, sanctified blues, Sacred Harp / shape-note singing, and vintage choral/liturgical recordings).
+  * *Editorial Gap Filled:* Honors a foundational Sunday-morning AM/FM radio format and one of the deepest historical categories in Archive.org's 78rpm and folk holdings (can launch standalone or initially as a sub-query inside *Midnight Soul, Jump Blues & Doo-Wop*).
+
 ### Planned Band Reorganization (Scaling from 5 → 7 Bands — ✅ Shipped)
 As the dial expands from 23 stations toward 30+ across Waves 2 and 3, split the two broadest bands so browsing stays intuitive by era and mood:
 
