@@ -138,19 +138,19 @@
     "playback_mode": "shuffled",
     "queries": [
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"bolero\" OR subject:\"son cubano\" OR subject:\"guaracha\" OR subject:\"Cuba\" OR subject:\"Cuban\") AND -creator:\"Ravel\" AND -title:\"Ravel\" AND -subject:\"tango\" AND -subject:\"samba\" AND -creator:\"Music Minus One\" AND -title:\"Music Minus One\"",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"bolero\" OR subject:\"son cubano\" OR subject:\"guaracha\" OR subject:\"Cuba\" OR subject:\"Cuban\") AND -creator:\"Ravel\" AND -title:\"Ravel\" AND -subject:\"tango\" AND -subject:\"samba\" AND -creator:\"Music Minus One\" AND -title:\"Music Minus One\" AND -creator:\"Snooky Lanson\" AND -creator:\"Bob Stanley\" AND -title:\"Stereo Spectacular\" AND -title:\"African\"",
         "max_items": 12
       },
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"tango\" OR title:\"tango\") AND -subject:\"classical\" AND -creator:\"Szeryng\"",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"tango\" OR title:\"tango\") AND -subject:\"classical\" AND -creator:\"Szeryng\" AND -subject:\"Polish\" AND -subject:\"German\" AND -title:\"Avant De Mourir\"",
         "max_items": 11
       },
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"samba\" OR subject:\"choro\" OR subject:\"bossa nova\" OR subject:\"maxixe\" OR title:\"samba\" OR title:\"choro\") AND -creator:\"Music Minus One\" AND -title:\"Music Minus One\"",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"samba\" OR subject:\"choro\" OR subject:\"bossa nova\" OR subject:\"maxixe\" OR title:\"samba\" OR title:\"choro\") AND -creator:\"Music Minus One\" AND -title:\"Music Minus One\" AND -title:\"Stereo Spectacular\"",
         "max_items": 11
       },
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"mambo\" OR subject:\"cha-cha\" OR subject:\"rumba\") AND -creator:\"Music Minus One\" AND -title:\"Music Minus One\"",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"mambo\" OR subject:\"cha-cha\" OR subject:\"rumba\") AND -creator:\"Music Minus One\" AND -title:\"Music Minus One\" AND -title:\"Stereo Spectacular\"",
         "max_items": 11
       }
     ],
@@ -226,12 +226,24 @@
     "playback_mode": "shuffled",
     "queries": [
       {
-        "query": "(collection:unlockedrecordings OR collection:78rpm OR collection:georgeblood) AND (subject:\"Africa\" OR subject:\"African\" OR subject:\"highlife\" OR subject:\"Congo\" OR subject:\"Nigeria\" OR subject:\"Ghana\" OR subject:\"Ethiopia\" OR subject:\"Morocco\" OR subject:\"rumba\")",
-        "max_items": 28
+        "query": "(subject:\"highlife\" OR title:\"highlife\" OR subject:\"afrobeat\" OR title:\"afrobeat\" OR subject:\"juju\" OR title:\"Sunny Adé\" OR title:\"Koo Nimo\" OR title:\"Guy Warren\") AND -title:\"instrumentals.com.ng\" AND -creator:\"instrumentals.com.ng\" AND -title:\"type beat\" AND -subject:\"type beat\" AND -subject:\"vaporwave\" AND -subject:\"sermon\" AND -subject:\"preaching\" AND -subject:\"Islam\" AND -subject:\"Quran\" AND -title:\"Ghana Raga\" AND -title:\"Berlin\" AND -identifier:13juju* AND -creator:\"Masterbits\" AND -identifier:the-commodores-brick-house",
+        "max_items": 10
       },
       {
-        "query": "collection:folksoundomy AND (subject:\"Africa\" OR subject:\"African\" OR subject:\"Ghana\" OR subject:\"Nigeria\" OR subject:\"Congo\" OR subject:\"Ethiopia\") AND -title:\"instrumentals.com.ng\" AND -title:\"Hookah\"",
-        "max_items": 12
+        "query": "(subject:\"soukous\" OR subject:\"Congolese\" OR title:\"soukous\" OR title:\"Congolese\" OR title:\"Lutumba Simaro\" OR title:\"Tabu Ley\" OR ((subject:\"Congo\" OR title:\"Congo\") AND (subject:\"music\" OR subject:\"rumba\" OR subject:\"Africa\" OR subject:\"Traditional\" OR title:\"Modern\")) OR (subject:\"rumba\" AND (subject:\"Africa\" OR subject:\"African\" OR subject:\"Congo\"))) AND -subject:\"Cuba\" AND -subject:\"Cuban\" AND -subject:\"Latin\" AND -subject:\"cha-cha\" AND -subject:\"mambo\" AND -creator:\"Justin Podur\" AND -title:\"Scramble\" AND -title:\"Jesus Culture\" AND -title:\"Interview\"",
+        "max_items": 9
+      },
+      {
+        "query": "(subject:\"gnawa\" OR subject:\"berber\" OR subject:\"tuareg\" OR subject:\"amazigh\" OR subject:\"kora\" OR title:\"gnawa\" OR title:\"berber\" OR title:\"tuareg\" OR title:\"guembri\" OR title:\"Amazigh\" OR ((collection:unlockedrecordings OR collection:78rpm) AND (title:\"Music Of Morocco\" OR title:\"Musique Berbère\" OR subject:\"Senegal\" OR subject:\"Mali\"))) AND -collection:librivoxaudio AND -creator:\"HistoCast\" AND -creator:\"Nickelodeon\" AND -title:\"Nickelodeon\" AND -title:\"Глава\" AND -identifier:02-04_202305 AND -subject:\"Islam\" AND -subject:\"Quran\" AND -subject:\"podcast\" AND -title:\"Sahara Rose\" AND -title:\"Dry Like You\" AND -creator:\"Billy Murray\" AND -creator:\"Jack Hylton\"",
+        "max_items": 8
+      },
+      {
+        "query": "(subject:\"ethio-jazz\" OR title:\"ethiopiques\" OR title:\"Hailu Mergia\" OR title:\"Mulatu\" OR subject:\"taarab\" OR title:\"taarab\" OR ((collection:unlockedrecordings OR collection:78rpm OR collection:georgeblood) AND (subject:\"Ethiopia\" OR subject:\"Ethiopian\" OR title:\"British East Africa\" OR title:\"Tanzania Master Musicians\"))) AND -subject:\"sermon\" AND -subject:\"Islam\" AND -subject:\"Quran\" AND -title:\"DJ Mix\" AND -subject:\"Arabic\"",
+        "max_items": 7
+      },
+      {
+        "query": "(subject:\"kwela\" OR subject:\"mbaqanga\" OR subject:\"mbube\" OR subject:\"chimurenga\" OR title:\"kwela\" OR title:\"Bhundu Boys\" OR title:\"Bulawayo Sweet Rhythms\" OR title:\"Shoshaloza\" OR ((collection:unlockedrecordings OR collection:78rpm) AND (title:\"Folklore De Madagascar\" OR title:\"South Africa\"))) AND -title:\"Bill Hayes\" AND -title:\"Zulu Wail\" AND -title:\"Zulu Babe\" AND -title:\"Zulu Sue\" AND -title:\"Homestead\" AND -subject:\"nature\" AND -subject:\"birds\" AND -creator:\"Media Monarchy\" AND -identifier:DailyDigest* AND -subject:\"podcast\" AND -title:\"Uprising\"",
+        "max_items": 8
       }
     ],
     "identifiers": [],
@@ -250,11 +262,11 @@
     "playback_mode": "shuffled",
     "queries": [
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"India\" OR subject:\"Hindustani\" OR subject:\"Carnatic\" OR subject:\"raga\")",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"India\" OR subject:\"Hindustani\" OR subject:\"Carnatic\" OR subject:\"raga\") AND -creator:\"www.VintageSense.com\" AND -identifier:*VintageSense* AND -title:\"Persian Market\" AND -identifier:AKetelbyFestival*",
         "max_items": 15
       },
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Japan\" OR subject:\"Japanese\" OR subject:\"China\" OR subject:\"Chinese\")",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Japan\" OR subject:\"Japanese\" OR subject:\"China\" OR subject:\"Chinese\") AND -title:\"Persian Market\" AND -identifier:AKetelbyFestival*",
         "max_items": 14
       },
       {
@@ -286,11 +298,11 @@
         "max_items": 12
       },
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:folksoundomy) AND (subject:\"Persian\" OR subject:\"Iranian\" OR subject:\"santur\" OR subject:\"radif\" OR title:\"Persian\" OR title:\"santur\") AND -title:\"Newsflash\" AND -title:\"Uprising\" AND -identifier:*Uprising* AND -title:\"Persian Market\" AND -title:\"Persian Rosebud\" AND -title:\"Lectures\" AND -subject:\"lecture\" AND -subject:\"archaeology\" AND -subject:\"news\" AND -subject:\"Quran\" AND -subject:\"classical\"",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Persian\" OR subject:\"Iranian\" OR subject:\"santur\" OR subject:\"radif\" OR title:\"Persian\" OR title:\"santur\") AND -title:\"Newsflash\" AND -title:\"Uprising\" AND -identifier:*Uprising* AND -title:\"Persian Market\" AND -title:\"Persian Garden\" AND -title:\"Persian Rosebud\" AND -title:\"Austin Artists\" AND -title:\"Colloquial Persian\" AND -identifier:50-languages-* AND -title:\"Lectures\" AND -subject:\"lecture\" AND -subject:\"language\" AND -subject:\"archaeology\" AND -subject:\"news\" AND -subject:\"Quran\" AND -subject:\"classical\"",
         "max_items": 10
       },
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Armenia\" OR subject:\"Armenian\" OR subject:\"Azerbaijan\" OR subject:\"Caucasus\" OR subject:\"Caucasian\" OR subject:\"Uzbek\" OR subject:\"Kazakh\" OR subject:\"Kyrgyz\" OR subject:\"Tajik\" OR subject:\"Mongolia\" OR subject:\"Mongolian\" OR subject:\"Central Asia\" OR subject:\"shashmaqam\") AND -subject:\"classical\" AND -title:\"Hungarian Dance\" AND -title:\"Marşı\" AND -title:\"Himno\" AND -title:\"Georgia Camp Meeting\"",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Armenia\" OR subject:\"Armenian\" OR subject:\"Azerbaijan\" OR subject:\"Caucasus\" OR subject:\"Caucasian\" OR subject:\"Uzbek\" OR subject:\"Kazakh\" OR subject:\"Kyrgyz\" OR subject:\"Tajik\" OR subject:\"Mongolia\" OR subject:\"Mongolian\" OR subject:\"Central Asia\" OR subject:\"shashmaqam\") AND -subject:\"classical\" AND -creator:\"Mary Lou Williams\" AND -title:\"Hungarian Dance\" AND -title:\"Marşı\" AND -title:\"Himno\" AND -title:\"Georgia Camp Meeting\"",
         "max_items": 10
       }
     ],
@@ -350,7 +362,7 @@
         "max_items": 5
       },
       {
-        "query": "(collection:fmradioarchive OR collection:opensource_audio) AND (subject:\"shortwave\" OR title:\"Shortwave\" OR title:\"BBC World Service\")",
+        "query": "(collection:fmradioarchive OR collection:opensource_audio) AND (subject:\"shortwave\" OR title:\"Shortwave\" OR title:\"BBC World Service\") AND -creator:\"Shortwave Dahlia\" AND -identifier:11-in-your-debt",
         "max_items": 5
       },
       {
@@ -476,7 +488,7 @@
     "tagline": "Spine-chilling radio horror and late-night UFO reports.",
     "description": "Turn down the lamps—if you dare! Spine-chilling radio macabre paired with dead-of-night flying-saucer reports from witnesses who swear they saw lights over the highway.",
     "playback_mode": "shuffled",
-    "query": "(collection:oldtimeradio AND (title:\"Lights Out\" OR title:\"Suspense\" OR title:\"Quiet Please\" OR subject:\"horror\")) OR ((collection:radioprograms OR collection:opensource_audio) AND (subject:\"UFO\" OR subject:\"paranormal\"))",
+    "query": "(collection:oldtimeradio AND (title:\"Lights Out\" OR title:\"Suspense\" OR title:\"Quiet Please\" OR subject:\"horror\")) OR ((collection:radioprograms OR collection:opensource_audio) AND (subject:\"UFO\" OR subject:\"paranormal\") AND -identifier:creationlightship_sample AND -title:\"Sample Healings\")",
     "identifiers": [],
     "max_items": 20,
     "max_tracks_per_item": 3,
@@ -540,9 +552,21 @@
     "tagline": "Delta slide guitars, mountain fiddles, and open-reel folk.",
     "description": "No studio polish, no second takes—just delta slide guitars, mountain fiddles, work songs, and front-porch harmonies preserved on open-reel tape.",
     "playback_mode": "shuffled",
-    "query": "(collection:folksoundomy OR collection:78rpm) AND (subject:\"blues\" OR subject:\"folk\" OR subject:\"bluegrass\" OR subject:\"appalachian\" OR subject:\"field recording\" OR creator:\"Lomax\")",
+    "queries": [
+      {
+        "query": "(collection:78rpm OR collection:georgeblood) AND (subject:\"blues\" OR subject:\"country blues\" OR subject:\"delta blues\" OR title:\"blues\") AND -subject:\"jazz\" AND -subject:\"swing\" AND -subject:\"foxtrot\" AND -subject:\"fox trot\" AND -subject:\"big band\" AND -subject:\"dance\" AND -subject:\"doo-wop\" AND -title:\"orchestra\" AND -title:\"Earth Angel\" AND -creator:\"Jazz Band\" AND -creator:\"Jazz Hounds\"",
+        "max_items": 16
+      },
+      {
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"old-time\" OR subject:\"old time\" OR subject:\"appalachian\" OR subject:\"bluegrass\" OR subject:\"hillbilly\" OR subject:\"string band\" OR subject:\"fiddle\" OR subject:\"american folk\" OR subject:\"folk music\") AND -collection:oldtimeradio AND -title:\"Old Time Radio\" AND -subject:\"classical\" AND -subject:\"opera\" AND -subject:\"jazz\" AND -subject:\"swing\" AND -subject:\"Hungarian\" AND -subject:\"French\" AND -subject:\"Irish\" AND -subject:\"polka\" AND -title:\"La Vie En Rose\" AND -identifier:DaniaHall",
+        "max_items": 12
+      },
+      {
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:opensource_audio) AND (creator:\"Lomax\" OR title:\"Lomax\" OR subject:\"Lomax\" OR title:\"Archive of Folk Song\" OR title:\"Archive of American Folk Song\" OR title:\"Folk Music of the United States\" OR title:\"Prison Songs\" OR (subject:\"field recording\" AND (subject:\"appalachian\" OR subject:\"delta blues\" OR subject:\"country blues\" OR subject:\"work song\" OR subject:\"american folk\" OR subject:\"bluegrass\"))) AND -subject:\"podcast\" AND -subject:\"lecture\" AND -title:\"interview\" AND -subject:\"erotica\" AND -subject:\"Africa\" AND -title:\"Africa\" AND -subject:\"India\" AND -title:\"India\" AND -subject:\"Italy\" AND -title:\"Italy\" AND -subject:\"France\" AND -title:\"France\" AND -subject:\"Spain\" AND -title:\"Spain\" AND -title:\"Rumania\" AND -title:\"Scotland\" AND -title:\"England\" AND -title:\"Hawaiian\"",
+        "max_items": 10
+      }
+    ],
     "identifiers": [],
-    "max_items": 35,
     "max_tracks_per_item": 2,
     "min_sec": 90,
     "max_sec": 900
@@ -686,11 +710,7 @@
     "queries": [
       {
         "query": "(collection:unlockedrecordings OR collection:vinyl_recycledrecords) AND (subject:\"educational\" OR subject:\"instructional\" OR subject:\"spoken word\" OR subject:\"dictation\" OR subject:\"self-help\" OR subject:\"novelty\" OR subject:\"sound effects\")",
-        "max_items": 22
-      },
-      {
-        "query": "collection:folksoundomy AND (subject:\"educational\" OR subject:\"instructional\" OR subject:\"PSA\" OR title:\"Instructional\") AND -subject:\"metal\" AND -subject:\"noise\"",
-        "max_items": 8
+        "max_items": 30
       }
     ],
     "identifiers": [],

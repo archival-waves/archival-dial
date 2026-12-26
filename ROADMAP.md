@@ -262,9 +262,21 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
 * **Pacific Shellac & First Voices: Hawaiian, Oceania & Indigenous Archives** · *Target Band: World Band & Global Shortwave (`shuffled`)*
   * *Sources:* `collection:78rpm`, `collection:georgeblood`, `collection:unlockedrecordings`, and `collection:folksoundomy` (golden-age Hawaiian steel guitar & slack-key 78s, Polynesian/Oceania recordings, and Indigenous/First Nations field tapes).
   * *Editorial Gap Filled:* Completes global World Band coverage alongside Latin, African, Asian, Middle Eastern, European, and slated Caribbean stations while tapping into one of the largest genres of the 78rpm shellac era.
+* **Future Split of `CH 10` (*Radio Sans Frontières*) into Two African Channels** · *Target Band: World Band & Global Shortwave (`shuffled`)*
+  * *Concept:* `CH 10` currently spans all five African musical regions in a single 5-query Pan-African channel. As the dial scales, split it into two dedicated frequencies so each tradition gets room to breathe:
+    1. **West & Central African Grooves** (Highlife, Afrobeat, Jùjú, Congolese Rumba & Soukous)
+    2. **Sahara, Horn & Southern Roots** (Tuareg/Gnawa/Berber desert strings, Manding kora, Ethio-jazz, Swahili taarab, Southern African kwela/mbaqanga, Zimbabwe jit & Madagascar)
 * **Sunday Morning Sanctuary: Gospel Quartets, Spirituals & Choral Shellac** · *Target Band: Roots, Shellac & Parlor Heritage (`shuffled`)*
   * *Sources:* `collection:78rpm`, `collection:georgeblood`, `collection:folksoundomy`, and `collection:unlockedrecordings` (golden-age Black gospel quartets, sanctified blues, Sacred Harp / shape-note singing, and vintage choral/liturgical recordings).
   * *Editorial Gap Filled:* Honors a foundational Sunday-morning AM/FM radio format and one of the deepest historical categories in Archive.org's 78rpm and folk holdings (can launch standalone or initially as a sub-query inside *Midnight Soul, Jump Blues & Doo-Wop*).
+
+### Discovered Archive.org Finds (Potential Future Homes)
+*Notable off-genre holdings surfaced while auditing `CH 24` (`collection:folksoundomy` bleed) that merit evaluation for existing or future stations:*
+* **Krautrock & German Underground:** `krautrock-maniac-full-archive` (e.g., *Changes (Germany)*, obscure 1970s krautrock/prog blog archive) — potential fit for `CH 27` (*Chrome Bias*) or a dedicated Euro-psych / kosmische underground station.
+* **1960s Vintage Indian / Bollywood Film Music:** `www.VintageSense.com-Vintage-Indian-Music-*` (e.g., `-34`, `-35`; 1960–61 Hindi playback/film songs featuring Lata Mangeshkar, Asha Bhosle, Mohammad Rafi, Talat Mahmood) — potential fit for `CH 11` (*Gramophone East*) or a dedicated Vintage Bollywood / South Asian Cinema Vinyl station (note: filenames are verbose and would benefit from title cleanup).
+* **Classic Electric Rock Bootlegs & Live Tapes:** `FleetwoodMac19700131`, `petergreen` (*Peter Green Splinter Group*), `byrdsinflight` (*The Byrds* alternate versions/live) — potential fit for `CH 03` (*Transatlantic Sessions*) or a dedicated Classic Rock Bootlegs & Outtakes channel.
+* **Russian Outsider Pop & Post-Soviet Underground:** `proroksunboy` (*Пророк Санбой*) — potential fit for `CH 27` (*Chrome Bias // Cassette Underground & WFMU Freeform*) or an international outsider/lo-fi cassette frequency.
+* **Modern Bedroom Indie & Spanish Indie/Garage Rock:** `HomeEp` (*The Orchestral Movement of 1932*), `blackink` (*Brendan Themes*), `MisayDay-belowTheGreen`, `packrat` (*Orquesta Arrecife*), `EloyYSusEspinas_597` (*Eloy Y Sus Espinas*), plus DIY/experimental archives like `die-or-d.i.y.-full-archive` — potential fit for a future DIY Netlabel / Bedroom Indie & Garage station (or selective inclusion in `CH 27`).
 
 ### Planned Band Reorganization (Scaling from 5 → 7 Bands — ✅ Shipped)
 As the dial expands from 23 stations toward 30+ across Waves 2 and 3, split the two broadest bands so browsing stays intuitive by era and mood:
