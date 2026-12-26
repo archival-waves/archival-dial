@@ -36,7 +36,7 @@
 | `--border-hover` | `#777777` | `#888888` | Interactive hover border |
 | `--divider` | `#242424` | `#e2e2de` | Hairline rules, dashed schedule dividers & unfilled progress track |
 | `--text` | `#eeeeee` | `#18181b` | Primary titles & active copy |
-| `--muted` | `#999999` | `#575757` | Subtitles, catalog IDs, durations & inactive metadata (WCAG AA >= 6.5:1) |
+| `--muted` | `#a8a8a8` | `#575757` | Subtitles, catalog IDs, durations & inactive metadata (WCAG AAA >= 7.0:1 on dark surfaces, >= 5.7:1 on active card) |
 | `--accent` | `#4ade80` | `#147236` | Active borders, `CH XX` prefix, timestamps, active progress bar & links (deepened in Light Mode for WCAG AA >= 5.2:1 contrast on `#e3f6ea`) |
 | `--active-bg` | `#183326` | `#e3f6ea` | Active station card & selected button fill |
 
