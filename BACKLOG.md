@@ -273,7 +273,7 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Populate `MediaMetadata.artwork` (`512×512` PNG) in `public/script.js` so mobile lock screens, macOS Now Playing, and CarPlay display the Archival Dial mark.
     - Update `document.title` dynamically while playing (e.g., `▶ CH 01 Front Row Live — Archival Dial`) and revert to the default title when stopped.
 
-- [ ] **P2-16 · Add Program Guide `[ Share ]` deep-link button & in-page `[ About ]` SPA drawer** (`Frontend / UX`)
+- [x] **P2-16 · Add Program Guide `[ Share ]` deep-link button & in-page `[ About ]` SPA drawer** (`Frontend / UX`)
   - **Context:** Station deep-links (`#station_id`) exist in `script.js` and an `#about` SPA drawer is noted in `ROADMAP.md`, but neither is surfaced in the UI yet.
   - **Acceptance Criteria:**
     - Add a `[ Share ]` / `[ Copy Link ]` control in the Program Guide that copies the current station's deep-link URL with accessible feedback.

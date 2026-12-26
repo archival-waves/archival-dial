@@ -37,7 +37,7 @@
     content="24/7 serverless retro internet radio powered by the Internet Archive. Synchronized live dial across archival stations."
   />
   <meta name="twitter:image" content="https://archival-waves.github.io/archival-dial/og-image.png" />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
   <script src="./script.js" defer></script>
 </head>
 <body>
@@ -182,7 +182,15 @@
 
       <div class="guide-panel">
         <div class="station-banner">
-          <h3 id="guide-station-title" class="guide-station-title">Loading Station Guide...</h3>
+          <div class="station-banner-head">
+            <h3 id="guide-station-title" class="guide-station-title">Loading Station Guide...</h3>
+            <button
+              id="share-station-btn"
+              class="bracket-btn share-btn"
+              type="button"
+              disabled
+            >Share</button>
+          </div>
           <p id="guide-station-promo" class="station-promo">
             Synchronizing broadcast schedule from the Internet Archive.
           </p>
@@ -224,6 +232,12 @@
   <footer class="site-footer">
     <p class="footer-copy">
       100% non-commercial archival broadcast &bull; Audio courtesy of archive.org &bull;
+      <button
+        id="about-btn"
+        type="button"
+        class="footer-about-btn"
+      >[About]</button>
+      &bull;
       <a
         href="https://archive.org/donate"
         target="_blank"
@@ -232,6 +246,71 @@
       >[Support the Internet Archive]</a>
     </p>
   </footer>
+
+  <dialog id="about-drawer" class="drawer" aria-labelledby="about-drawer-title">
+    <div class="drawer-inner">
+      <div class="drawer-header">
+        <h2 id="about-drawer-title" class="drawer-title">About Archival Dial</h2>
+        <button id="about-close-btn" class="bracket-btn" type="button">Close</button>
+      </div>
+      <div class="drawer-body">
+        <section class="drawer-section">
+          <h3>What It Is</h3>
+          <p>
+            Archival Dial is a free, non-commercial, 24/7 virtual radio network streaming live
+            concert tapes, 80s/90s FM hip-hop mixshows, rescued pre-1972 vinyl, global shortwave
+            captures, public radio vaults, Old Time Radio drama, and cultural ephemera directly
+            from the Internet Archive.
+          </p>
+        </section>
+
+        <section class="drawer-section">
+          <h3>How Synchronized Radio Works</h3>
+          <p>
+            Everyone tuned to the same station hears the exact same program at the exact same
+            moment&mdash;with zero streaming servers. Each week, a fresh broadcast schedule is
+            assembled from Internet Archive collections, and your browser aligns to the current
+            clock to jump straight to the live offset.
+          </p>
+          <p class="drawer-muted">
+            Want to hear a recording from the start? Select any [Archive] link in the Program
+            Guide or Recently Aired list to open the source item on archive.org.
+          </p>
+        </section>
+
+        <section class="drawer-section">
+          <h3>Zero Tracking &amp; Non-Commercial</h3>
+          <p>
+            No ads, no accounts, and no analytics or tracking cookies. Your appearance theme and
+            volume settings are stored locally in your browser.
+          </p>
+        </section>
+
+        <section class="drawer-section">
+          <h3>Attribution &amp; Support</h3>
+          <p class="drawer-muted">
+            All audio streams directly from archive.org and remains under the rights and licenses
+            of its respective creators, tapers, and collections. Archival Dial is an independent
+            community project and is not affiliated with the Internet Archive.
+          </p>
+          <div class="drawer-links">
+            <a
+              class="drawer-link"
+              href="https://archive.org/donate"
+              target="_blank"
+              rel="noopener noreferrer"
+            >[ Support the Internet Archive ]</a>
+            <a
+              class="drawer-link"
+              href="https://github.com/archival-waves/archival-dial"
+              target="_blank"
+              rel="noopener noreferrer"
+            >[ View Source ]</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
 
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <audio id="deck-a" preload="none" x-webkit-airplay="allow"></audio>

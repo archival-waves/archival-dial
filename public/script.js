@@ -26,6 +26,10 @@ const programGuide = document.getElementById("program-guide");
 
 const guideStationTitle = document.getElementById("guide-station-title");
 const guideStationPromo = document.getElementById("guide-station-promo");
+const shareStationBtn = document.getElementById("share-station-btn");
+const aboutBtn = document.getElementById("about-btn");
+const aboutDrawer = document.getElementById("about-drawer");
+const aboutCloseBtn = document.getElementById("about-close-btn");
 const playbackStateLabel = document.getElementById("playback-state-label");
 const activeTrackTitle = document.getElementById("active-track-title");
 const activeTrackMeta = document.getElementById("active-track-meta");
@@ -99,6 +103,7 @@ let audioSuspendTimerId = null;
 let retryTimerId = null;
 let gapBridgeTimerId = null;
 let announceTimerId = null;
+let shareResetTimerId = null;
 let liveTickerId = null;
 let userToggledUpNext = false;
 
@@ -844,10 +849,128 @@ function updateTransportButton() {
 
 // --- Program Guide & Schedule Rendering ---
 
+function resetShareButtonState() {
+    if (shareResetTimerId !== null) {
+        clearTimeout(shareResetTimerId);
+        shareResetTimerId = null;
+    }
+    if (!shareStationBtn) return;
+    delete shareStationBtn.dataset.copied;
+    shareStationBtn.textContent = "Share";
+}
+
 function renderStationBanner(channel) {
     if (!channel) return;
     guideStationTitle.textContent = `${channel.code} — ${channel.name}`;
     guideStationPromo.textContent = formatQuotedPromo(channel.description);
+    if (shareStationBtn) {
+        resetShareButtonState();
+        shareStationBtn.disabled = false;
+        shareStationBtn.setAttribute(
+            "aria-label",
+            `Copy share link for ${channel.code} — ${channel.name}`
+        );
+    }
+}
+
+async function copyTextToClipboard(text) {
+    if (
+        typeof navigator !== "undefined" &&
+        navigator.clipboard &&
+        typeof navigator.clipboard.writeText === "function"
+    ) {
+        await navigator.clipboard.writeText(text);
+        return true;
+    }
+
+    const tempInput = document.createElement("textarea");
+    tempInput.value = text;
+    tempInput.setAttribute("readonly", "");
+    tempInput.className = "sr-only";
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    let copied = false;
+    try {
+        copied = typeof document.execCommand === "function" && document.execCommand("copy");
+    } finally {
+        document.body.removeChild(tempInput);
+    }
+    return copied;
+}
+
+function initShareButton() {
+    if (!shareStationBtn) return;
+    shareStationBtn.addEventListener("click", async () => {
+        if (!currentChannel) return;
+        const shareUrl = resolveAssetUrl(`#${encodeURIComponent(currentChannel.id)}`);
+        try {
+            const copied = await copyTextToClipboard(shareUrl);
+            if (!copied) throw new Error("Clipboard copy unavailable");
+            resetShareButtonState();
+            shareStationBtn.dataset.copied = "true";
+            shareStationBtn.textContent = "Copied";
+            notifyScreenReader(
+                `Copied ${currentChannel.code} ${currentChannel.name} link to clipboard.`,
+                50
+            );
+            shareResetTimerId = window.setTimeout(() => {
+                resetShareButtonState();
+            }, 1800);
+        } catch {
+            notifyScreenReader("Unable to copy station link. Copy the URL from your address bar.", 50);
+        }
+    });
+}
+
+function openAboutDrawer({ updateHash = true } = {}) {
+    if (!aboutDrawer) return;
+    if (!aboutDrawer.open) {
+        if (typeof aboutDrawer.showModal === "function") {
+            aboutDrawer.showModal();
+        } else {
+            aboutDrawer.setAttribute("open", "");
+        }
+    }
+    if (updateHash && window.location && window.location.hash !== "#about") {
+        window.history.replaceState(null, "", "#about");
+    }
+}
+
+function closeAboutDrawer() {
+    if (!aboutDrawer || !aboutDrawer.open) return;
+    if (typeof aboutDrawer.close === "function") {
+        aboutDrawer.close();
+    } else {
+        aboutDrawer.removeAttribute("open");
+    }
+}
+
+function initAboutDrawer() {
+    if (!aboutDrawer) return;
+
+    if (aboutBtn) {
+        aboutBtn.addEventListener("click", () => {
+            openAboutDrawer({ updateHash: true });
+        });
+    }
+
+    if (aboutCloseBtn) {
+        aboutCloseBtn.addEventListener("click", () => {
+            closeAboutDrawer();
+        });
+    }
+
+    aboutDrawer.addEventListener("click", e => {
+        if (e.target === aboutDrawer) {
+            closeAboutDrawer();
+        }
+    });
+
+    aboutDrawer.addEventListener("close", () => {
+        if (window.location && window.location.hash === "#about" && currentChannel) {
+            syncChannelUrlHash(currentChannel);
+        }
+    });
 }
 
 function renderActiveTrackDetails(track) {
@@ -1826,6 +1949,14 @@ function resolveChannelFromHash() {
 }
 
 window.addEventListener("hashchange", () => {
+    const rawHash = window.location.hash.replace(/^#/, "").trim().toLowerCase();
+    if (rawHash === "about") {
+        openAboutDrawer({ updateHash: false });
+        return;
+    }
+    if (aboutDrawer && aboutDrawer.open) {
+        closeAboutDrawer();
+    }
     if (!channels.length) return;
     const target = resolveChannelFromHash();
     if (target && target.id !== currentChannel?.id) {
@@ -1933,8 +2064,13 @@ async function init() {
     initTheme();
     initVolumeControls();
     initResponsiveDrawer();
+    initShareButton();
+    initAboutDrawer();
     initMediaSession();
     updateTransportButton();
+
+    const shouldOpenAbout =
+        window.location && window.location.hash.replace(/^#/, "").trim().toLowerCase() === "about";
 
     try {
         const fetchOptions = { cache: "no-cache" };
@@ -1958,7 +2094,11 @@ async function init() {
 
         channels = validChannels;
         currentChannel = resolveChannelFromHash() || channels[0];
-        syncChannelUrlHash(currentChannel);
+        if (shouldOpenAbout) {
+            openAboutDrawer({ updateHash: false });
+        } else {
+            syncChannelUrlHash(currentChannel);
+        }
 
         renderCategoryBar();
         renderChannelGroups();

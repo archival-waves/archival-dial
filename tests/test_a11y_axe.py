@@ -110,6 +110,17 @@ class TestAccessibilityAxe(unittest.TestCase):
             open_disclosures,
         )
 
+    def test_desktop_about_drawer_open(self):
+        def open_about(page):
+            page.click("#about-btn")
+            page.wait_for_selector("#about-drawer[open]", timeout=5000)
+
+        self._run_axe_audit(
+            "desktop-about-drawer",
+            {"width": 1280, "height": 900},
+            open_about,
+        )
+
     def test_mobile_dark_theme(self):
         self._run_axe_audit("mobile-dark", {"width": 390, "height": 844})
 

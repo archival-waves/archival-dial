@@ -573,13 +573,34 @@ button[aria-current="true"],
   border-bottom: 1px solid var(--divider);
 }
 
+.station-banner-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
 .guide-station-title {
-  margin: 0 0 0.6rem;
+  margin: 0;
   font-size: 1.05rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text);
+}
+
+.share-btn {
+  font-size: 0.78rem;
+  padding: 0.3rem 0.55rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.share-btn[data-copied="true"] {
+  background: var(--active-bg);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .station-promo {
@@ -755,21 +776,136 @@ button[aria-current="true"],
   margin: 0;
 }
 
+.footer-about-btn,
 .footer-donate-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 24px;
   min-height: 24px;
+  background: transparent;
+  border: 0;
   color: var(--muted);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
   text-decoration: none;
   padding: 0.15rem 0.25rem;
   vertical-align: middle;
 }
 
+.footer-about-btn:hover,
 .footer-donate-link:hover {
   color: var(--accent);
   text-decoration: underline;
+}
+
+/* --- In-Page Slide-Over Drawer (<dialog>) --- */
+
+.drawer {
+  margin: 0 0 0 auto;
+  padding: 0;
+  width: min(460px, 100vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 100vw;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
+.drawer::backdrop {
+  background: rgba(0, 0, 0, 0.68);
+}
+
+[data-theme="light"] .drawer::backdrop {
+  background: rgba(24, 24, 27, 0.35);
+}
+
+.drawer-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.4rem;
+  border-bottom: 1px solid var(--divider);
+  background: var(--bg);
+}
+
+.drawer-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.35rem 1.4rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.drawer-section h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--divider);
+  padding-bottom: 0.35rem;
+}
+
+.drawer-section p {
+  margin: 0 0 0.65rem;
+  font-size: 0.84rem;
+  line-height: 1.58;
+  color: var(--text);
+}
+
+.drawer-section p:last-child {
+  margin-bottom: 0;
+}
+
+.drawer-muted {
+  color: var(--muted);
+}
+
+.drawer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-top: 0.25rem;
+}
+
+.drawer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.82rem;
+}
+
+.drawer-link:hover {
+  border-color: var(--accent);
+  background: var(--active-bg);
 }
 
 /* --- Responsive Mobile Layout (< 900px) --- */
@@ -809,6 +945,15 @@ button[aria-current="true"],
 
   .site-footer {
     padding: 1rem;
+  }
+
+  .drawer {
+    margin: auto 0 0 0;
+    width: 100vw;
+    height: 85dvh;
+    max-height: 85dvh;
+    border-left: 0;
+    border-top: 1px solid var(--border);
   }
 }
 
@@ -879,10 +1024,15 @@ button[aria-current="true"],
   button[aria-current="true"],
   button[aria-pressed="true"],
   .transport-btn[data-playing="true"],
+  .share-btn[data-copied="true"],
   .theme-option:has(input:checked) {
     border-color: Highlight;
     outline: 2px solid Highlight;
     outline-offset: -2px;
+  }
+
+  .drawer {
+    border-color: CanvasText;
   }
 
   .dial-region:focus,
