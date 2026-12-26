@@ -37,7 +37,7 @@
 | `--divider` | `#242424` | `#e2e2de` | Hairline rules, dashed schedule dividers & unfilled progress track |
 | `--text` | `#eeeeee` | `#18181b` | Primary titles & active copy |
 | `--muted` | `#999999` | `#575757` | Subtitles, catalog IDs, durations & inactive metadata (WCAG AA >= 6.5:1) |
-| `--accent` | `#4ade80` | `#15803d` | Active borders, `CH XX` prefix, timestamps, active progress bar & links (deepened in Light Mode for WCAG AA >= 4.9:1 contrast) |
+| `--accent` | `#4ade80` | `#147236` | Active borders, `CH XX` prefix, timestamps, active progress bar & links (deepened in Light Mode for WCAG AA >= 5.2:1 contrast on `#e3f6ea`) |
 | `--active-bg` | `#183326` | `#e3f6ea` | Active station card & selected button fill |
 
 - **Decorative Brackets (`[ ... ]`):** Rendered visually via CSS pseudo-elements with empty-string alt text and a 1-line legacy fallback so modern screen readers skip the punctuation while older browsers still render the brackets:
