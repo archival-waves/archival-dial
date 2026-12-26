@@ -37,7 +37,7 @@
     content="24/7 serverless retro internet radio powered by the Internet Archive. Synchronized live dial across archival stations."
   />
   <meta name="twitter:image" content="https://archival-waves.github.io/archival-dial/og-image.png" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
   <script src="./script.js" defer></script>
 </head>
 <body>
@@ -49,23 +49,22 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand">
-        <svg
-          class="brand-mark"
-          viewBox="0 0 64 64"
-          width="38"
-          height="38"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <rect class="brand-mark-bg" x="3" y="3" width="58" height="58" stroke-width="3" />
-          <polyline class="brand-mark-bracket" points="20,14 12,14 12,50 20,50" fill="none" stroke-width="3.8" stroke-linecap="square" stroke-linejoin="miter" />
-          <polyline class="brand-mark-bracket" points="44,14 52,14 52,50 44,50" fill="none" stroke-width="3.8" stroke-linecap="square" stroke-linejoin="miter" />
-          <polyline class="brand-mark-wave" points="18,34 23,34 28,20 36,44 41,29 46,29" fill="none" stroke-width="3.8" stroke-linecap="square" stroke-linejoin="bevel" />
-        </svg>
-        <div class="brand-text">
-          <h1>Archival Dial</h1>
-          <p class="brand-subtitle">24/7 Virtual Radio &bull; Internet Archive</p>
-        </div>
+        <h1 class="brand-title">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 52 44"
+            width="28"
+            height="24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <polyline class="brand-mark-bracket" points="14,4 6,4 6,40 14,40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter" />
+            <polyline class="brand-mark-bracket" points="38,4 46,4 46,40 38,40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter" />
+            <polyline class="brand-mark-wave" points="12,24 17,24 22,10 30,34 35,19 40,19" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="square" stroke-linejoin="bevel" />
+          </svg>
+          <span>Archival Dial</span>
+        </h1>
+        <p class="brand-subtitle">24/7 Virtual Radio &bull; Internet Archive</p>
       </div>
 
       <div class="controls">
