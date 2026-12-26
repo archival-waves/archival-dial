@@ -924,7 +924,11 @@ function renderRecentlyAired() {
         const stationEl = document.createElement("span");
         stationEl.className = "history-station";
         stationEl.textContent = entry.channelCode;
-        stationEl.setAttribute("title", `${entry.channelCode} — ${entry.channelName}`);
+
+        const stationNameSr = document.createElement("span");
+        stationNameSr.className = "sr-only";
+        stationNameSr.textContent = ` — ${entry.channelName}`;
+        stationEl.appendChild(stationNameSr);
 
         const trackEl = document.createElement("span");
         trackEl.className = "history-track";
@@ -1798,6 +1802,14 @@ function checkLivePlaybackDrift(reason = "wake") {
     if (reason === "online" && (isWaitingOnDeadNode || retryTimerId !== null)) {
         consecutiveErrors = 0;
         tuneTo(currentChannel, { updateHash: false, withTuningStatic: false });
+        return;
+    }
+
+    if (isTuningOrBridging && gapBridgeTimerId !== null) {
+        const bridgeSync = getSyncState(currentChannel);
+        if (bridgeSync && bridgeSync.index !== activeTrackIndex) {
+            tuneTo(currentChannel, { updateHash: false, withTuningStatic: false });
+        }
         return;
     }
 

@@ -12,7 +12,7 @@
 ## Product Decisions Log
 
 ### Locked-In Decisions
-1. **Launch Lineup Scale:** Launch with the full **22-station lineup** across all 5 Broadcast Bands below.
+1. **Launch Lineup Scale:** Launch with the full **23-station lineup** across all 5 Broadcast Bands below.
 2. **Sequential vs. Shuffled Programming:** Use **sequential playback** (`playback_mode: "sequential"`) on channels where album/concert order matters (e.g., *Front Row Live*, *Backroom Acoustic*, multi-part radio serials) and deterministic track shuffling (`"shuffled"`) on variety/crate channels.
 3. **Interstitials Timing:** Hold off on vintage commercials, PSAs, and station ID bumpers until **Phase 2**.
 4. **Station Promo Copy Placement:** Show **both** a short **preview subtitle (`tagline`)** directly on each station row in the dial and the **fuller radio-ad promo (`description`)** inside the Program Guide when tuned in.
@@ -32,7 +32,7 @@
 
 ---
 
-## Broadcast Bands & Launch Station Lineup (22 Stations)
+## Broadcast Bands & Launch Station Lineup (23 Stations)
 
 Every station includes its target Internet Archive sources, a short **Dial Tagline** (button subtitle), and a full **On-Air Promo** (Program Guide banner copy written in a radio announcer voice).
 

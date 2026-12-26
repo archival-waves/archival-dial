@@ -533,9 +533,27 @@ class TestManifestVerificationAndSync(unittest.TestCase):
             "http://archival-waves.github.io/archival-dial/channels.json",
             "https://localhost/channels.json",
             "https://127.0.0.1/channels.json",
+            "https://169.254.169.254/latest/meta-data/",
+            "https://10.0.0.5/channels.json",
+            "https://192.168.1.10/channels.json",
+            "https://[::1]/channels.json",
+            "https://metadata.internal/channels.json",
             "https://user:pass@archival-waves.github.io/channels.json",
         ):
-            self.assertFalse(bc.is_allowed_fallback_url(bad_url))
+            with self.subTest(bad_url=bad_url):
+                self.assertFalse(bc.is_allowed_fallback_url(bad_url))
+
+        handler = bc.FallbackHttpsRedirectHandler()
+        req = urllib.request.Request("https://archival-waves.github.io/archival-dial/channels.json")
+        with self.assertRaises(urllib.error.URLError):
+            handler.redirect_request(
+                req,
+                fp=None,
+                code=302,
+                msg="Found",
+                headers={},
+                newurl="https://169.254.169.254/latest/meta-data/",
+            )
 
         sample_data = [
             {

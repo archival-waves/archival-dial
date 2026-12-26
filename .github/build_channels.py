@@ -2,6 +2,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import fnmatch
 import hashlib
+import ipaddress
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -76,19 +77,25 @@ def _has_unsafe_path_segments(path_str):
     return ".." in segments or "." in segments
 
 
-def is_allowed_archive_url(raw_url, required_prefix=""):
+def _parse_safe_https_url(raw_url):
     if not isinstance(raw_url, str) or not raw_url.strip():
-        return False
+        return None
     if "\\" in raw_url or "\x00" in raw_url:
-        return False
+        return None
     try:
         parsed = urllib.parse.urlsplit(raw_url)
     except ValueError:
-        return False
-
+        return None
     if parsed.scheme != "https":
-        return False
+        return None
     if parsed.username is not None or parsed.password is not None:
+        return None
+    return parsed
+
+
+def is_allowed_archive_url(raw_url, required_prefix=""):
+    parsed = _parse_safe_https_url(raw_url)
+    if parsed is None:
         return False
 
     host = (parsed.hostname or "").lower()
@@ -154,22 +161,37 @@ def fetch_json(url):
 
 
 def is_allowed_fallback_url(raw_url):
-    if not isinstance(raw_url, str) or not raw_url.strip():
+    parsed = _parse_safe_https_url(raw_url)
+    if parsed is None:
         return False
-    if "\\" in raw_url or "\x00" in raw_url:
+    host = (parsed.hostname or "").lower().rstrip(".")
+    if not host or host == "localhost" or host.endswith((".localhost", ".local", ".internal")):
         return False
     try:
-        parsed = urllib.parse.urlsplit(raw_url)
+        ip = ipaddress.ip_address(host)
+        if (
+            ip.is_private
+            or ip.is_loopback
+            or ip.is_link_local
+            or ip.is_multicast
+            or ip.is_reserved
+            or ip.is_unspecified
+        ):
+            return False
     except ValueError:
-        return False
-    if parsed.scheme != "https":
-        return False
-    if parsed.username is not None or parsed.password is not None:
-        return False
-    host = (parsed.hostname or "").lower()
-    if not host or host in {"localhost", "127.0.0.1", "::1"}:
-        return False
+        pass
     return True
+
+
+class FallbackHttpsRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        resolved_url = urllib.parse.urljoin(req.full_url, newurl)
+        if not is_allowed_fallback_url(resolved_url):
+            raise urllib.error.URLError(f"Blocked fallback redirect to untrusted URL: {resolved_url}")
+        return super().redirect_request(req, fp, code, msg, headers, resolved_url)
+
+
+_FALLBACK_OPENER = urllib.request.build_opener(FallbackHttpsRedirectHandler)
 
 
 def fetch_fallback_manifest_json(url):
@@ -177,13 +199,53 @@ def fetch_fallback_manifest_json(url):
         raise ValueError(f"Blocked fallback URL: {url}")
 
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_SEC) as resp:
+    with _FALLBACK_OPENER.open(req, timeout=REQUEST_TIMEOUT_SEC) as resp:
         if not is_allowed_fallback_url(resp.geturl()):
             raise urllib.error.URLError(f"Blocked fallback redirect URL: {resp.geturl()}")
         raw = resp.read(MAX_RESPONSE_BYTES + 1)
         if len(raw) > MAX_RESPONSE_BYTES:
             raise ValueError(f"Fallback response exceeded {MAX_RESPONSE_BYTES} bytes: {url}")
         return json.loads(raw.decode("utf-8"))
+
+
+def _validate_track_entry(track, blocklist=None):
+    """Validates a manifest track dict and returns a normalized copy, or raises ValueError."""
+    if not isinstance(track, dict):
+        raise ValueError("track must be an object")
+
+    cleaned = {}
+    for key in ("title", "creator", "identifier"):
+        val = track.get(key)
+        if not isinstance(val, str) or not val.strip():
+            raise ValueError(f"missing '{key}'")
+        cleaned[key] = val.strip()
+
+    dur = track.get("duration")
+    if isinstance(dur, bool) or not isinstance(dur, (int, float)) or dur <= 0:
+        raise ValueError(f"invalid duration={dur}")
+
+    url = track.get("url")
+    source = track.get("source")
+    if not is_allowed_archive_url(url, required_prefix="/download/"):
+        raise ValueError(f"invalid media URL: {url}")
+    if not is_allowed_archive_url(source, required_prefix="/details/"):
+        raise ValueError(f"invalid source URL: {source}")
+
+    if blocklist is not None:
+        if cleaned["identifier"].lower() in blocklist["identifiers_lower"]:
+            raise ValueError(f"blocked identifier: {cleaned['identifier']}")
+        filename = urllib.parse.unquote(PurePosixPath(urllib.parse.urlsplit(url).path).name)
+        if _is_track_blocked(filename, cleaned["title"], blocklist):
+            raise ValueError(f"blocked track: {cleaned['title']}")
+
+    return {
+        "title": cleaned["title"],
+        "creator": cleaned["creator"],
+        "identifier": cleaned["identifier"],
+        "source": source,
+        "url": url,
+        "duration": round(float(dur), 2),
+    }
 
 
 def _extract_valid_fallback_tracks(raw_channels, blocklist):
@@ -201,38 +263,10 @@ def _extract_valid_fallback_tracks(raw_channels, blocklist):
 
         valid_tracks = []
         for t in tracks:
-            if not isinstance(t, dict):
+            try:
+                valid_tracks.append(_validate_track_entry(t, blocklist=blocklist))
+            except ValueError:
                 continue
-            title = str(t.get("title", "")).strip()
-            creator = str(t.get("creator", "")).strip()
-            identifier = str(t.get("identifier", "")).strip()
-            url = t.get("url")
-            source = t.get("source")
-            dur = t.get("duration")
-
-            if not title or not creator or not identifier:
-                continue
-            if identifier.lower() in blocklist["identifiers_lower"]:
-                continue
-            if isinstance(dur, bool) or not isinstance(dur, (int, float)) or dur <= 0:
-                continue
-            if not is_allowed_archive_url(url, required_prefix="/download/"):
-                continue
-            if not is_allowed_archive_url(source, required_prefix="/details/"):
-                continue
-
-            filename = urllib.parse.unquote(PurePosixPath(urllib.parse.urlsplit(url).path).name)
-            if _is_track_blocked(filename, title, blocklist):
-                continue
-
-            valid_tracks.append({
-                "title": title,
-                "creator": creator,
-                "identifier": identifier,
-                "source": source,
-                "url": url,
-                "duration": round(float(dur), 2),
-            })
 
         if valid_tracks:
             fallback_by_id[st_id] = valid_tracks
@@ -447,14 +481,16 @@ def load_and_validate_stations(path=STATIONS_PATH):
 
 def build_effective_query(query):
     """Wraps a station query with audio format, sample exclusion, and DRM/lending exclusion."""
-    clauses = [f"({query.strip()})"]
-    if "mediatype:" not in query:
+    q_clean = query.strip()
+    q_lower = q_clean.lower()
+    clauses = [f"({q_clean})"]
+    if "mediatype:" not in q_lower:
         clauses.append("(mediatype:audio OR mediatype:etree)")
-    if "format:" not in query:
+    if "format:" not in q_lower:
         clauses.append('(format:"VBR MP3" OR format:"MP3")')
-    if "samples_only" not in query:
+    if "samples_only" not in q_lower:
         clauses.append("-collection:samples_only")
-    if "access-restricted-item" not in query:
+    if "access-restricted-item" not in q_lower:
         clauses.append("-access-restricted-item:true")
     return " AND ".join(clauses)
 
@@ -894,22 +930,11 @@ def validate_manifest_data(data, stations):
 
         computed_total = 0.0
         for idx, track in enumerate(tracks, start=1):
-            if not isinstance(track, dict):
-                raise ValueError(f"Station '{ch['id']}' track #{idx} must be an object")
-            for tkey in ("title", "creator", "identifier"):
-                tval = track.get(tkey)
-                if not isinstance(tval, str) or not tval.strip():
-                    raise ValueError(f"Station '{ch['id']}' track #{idx} missing '{tkey}'")
-
-            dur = track.get("duration")
-            if isinstance(dur, bool) or not isinstance(dur, (int, float)) or dur <= 0:
-                raise ValueError(f"Station '{ch['id']}' track #{idx} has invalid duration={dur}")
-            computed_total += float(dur)
-
-            if not is_allowed_archive_url(track.get("url"), required_prefix="/download/"):
-                raise ValueError(f"Station '{ch['id']}' track #{idx} has invalid media URL: {track.get('url')}")
-            if not is_allowed_archive_url(track.get("source"), required_prefix="/details/"):
-                raise ValueError(f"Station '{ch['id']}' track #{idx} has invalid source URL: {track.get('source')}")
+            try:
+                normalized_track = _validate_track_entry(track)
+            except ValueError as exc:
+                raise ValueError(f"Station '{ch['id']}' track #{idx} {exc}") from exc
+            computed_total += normalized_track["duration"]
 
         if abs(computed_total - float(total_duration)) > 0.5:
             raise ValueError(

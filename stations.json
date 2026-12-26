@@ -8,7 +8,6 @@
     "tagline": "Raw soundboard concerts, funk grooves & crowd-roaring encores.",
     "description": "Skip the box-office line and step right up to the taper's stand! Twenty-four hours of raw soundboard electricity, horn-driven funk, jazz-fusion jams, and crowd-roaring encores straight from the Live Music Archive—no wristbands required!",
     "playback_mode": "sequential",
-    "query": "",
     "queries": [
       {
         "query": "collection:etree AND (description:\"soundboard\" OR description:\"SBD\")",
@@ -24,7 +23,6 @@
       }
     ],
     "identifiers": [],
-    "max_items": 12,
     "max_tracks_per_item": 8,
     "min_sec": 120,
     "max_sec": 1800
@@ -102,7 +100,6 @@
     "tagline": "Golden-era African highlife, Congolese rumba, and desert strings.",
     "description": "Broadcasting across continents at maximum wattage! Shimmering guitars from Kinshasa and Accra, desert strings, and unstoppable grooves from the golden era of African vinyl and reel-to-reel.",
     "playback_mode": "shuffled",
-    "query": "",
     "queries": [
       {
         "query": "(collection:unlockedrecordings OR collection:78rpm OR collection:georgeblood) AND (subject:\"Africa\" OR subject:\"African\" OR subject:\"highlife\" OR subject:\"Congo\" OR subject:\"Nigeria\" OR subject:\"Ghana\" OR subject:\"Ethiopia\" OR subject:\"Morocco\" OR subject:\"rumba\")",
@@ -114,7 +111,6 @@
       }
     ],
     "identifiers": [],
-    "max_items": 40,
     "max_tracks_per_item": 2,
     "min_sec": 90,
     "max_sec": 900
@@ -128,7 +124,6 @@
     "tagline": "Classical ragas, Shōwa Tokyo swing, and Asian 78s.",
     "description": "From morning ragas pressed on vintage Calcutta shellac to neon-lit Shōwa Tokyo swing—journey across Asia's richest recorded heritage without leaving your armchair.",
     "playback_mode": "shuffled",
-    "query": "",
     "queries": [
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"India\" OR subject:\"Hindustani\" OR subject:\"Carnatic\" OR subject:\"raga\")",
@@ -144,7 +139,6 @@
       }
     ],
     "identifiers": [],
-    "max_items": 40,
     "max_tracks_per_item": 2,
     "min_sec": 90,
     "max_sec": 1200
@@ -158,7 +152,6 @@
     "tagline": "Transoceanic shortwave captures, chimes, and global dispatches.",
     "description": "Bouncing off the ionosphere straight to your receiver! Catch real transoceanic dispatches, haunting station chimes, and international music broadcasts plucked live from the global ether.",
     "playback_mode": "shuffled",
-    "query": "",
     "queries": [
       {
         "query": "collection:shortwaveradioaudioarchive",
@@ -174,7 +167,6 @@
       }
     ],
     "identifiers": [],
-    "max_items": 25,
     "max_tracks_per_item": 2,
     "min_sec": 120,
     "max_sec": 5400
@@ -188,7 +180,6 @@
     "tagline": "Classic public radio interviews, arts, and audio documentaries.",
     "description": "Made possible by listeners like you—without a single tote-bag pledge break! Settle in for unhurried author interviews, street-level audio documentaries, and historic civic voices rescued from decades of public radio tape vaults.",
     "playback_mode": "shuffled",
-    "query": "",
     "queries": [
       {
         "query": "collection:pacificaradioarchives",
@@ -204,7 +195,6 @@
       }
     ],
     "identifiers": [],
-    "max_items": 25,
     "max_tracks_per_item": 2,
     "min_sec": 300,
     "max_sec": 7200
@@ -378,7 +368,6 @@
     "tagline": "Authentic 1980s store cassettes, organ lounge, and blue-light specials.",
     "description": "Cleanup on aisle seven! Float away on velvet department-store instrumentals, breezy electric organ, and authentic cassette loops rescued from 1989's finest fluorescent-lit shopping centers—blue-light specials included!",
     "playback_mode": "shuffled",
-    "query": "",
     "queries": [
       {
         "query": "collection:attentionkmartshoppers OR (title:\"Kmart\" AND (title:\"In-Store\" OR subject:\"Kmart\"))",
@@ -390,7 +379,6 @@
       }
     ],
     "identifiers": [],
-    "max_items": 25,
     "max_tracks_per_item": 3,
     "min_sec": 90,
     "max_sec": 7200
@@ -404,7 +392,6 @@
     "tagline": "Cold War spy numbers stations and Apollo mission loops.",
     "description": "Cold War spy ciphers counting in the static and live telemetry from Tranquility Base. Tune into the mysterious utility frequencies you were never meant to overhear.",
     "playback_mode": "shuffled",
-    "query": "",
     "queries": [
       {
         "query": "title:\"Conet Project\" OR subject:\"numbers stations\" OR subject:\"numbers station\"",
@@ -418,7 +405,6 @@
     "identifiers": [
       "ird059"
     ],
-    "max_items": 25,
     "max_tracks_per_item": 4,
     "min_sec": 60,
     "max_sec": 5400
@@ -432,7 +418,6 @@
     "tagline": "Atomic-age classroom LPs, industrial pep songs, and vintage PSAs.",
     "description": "Posture check, class! Earnest narrators, atomic-age safety drills, corporate pep songs, and instructional vinyl guaranteed to build a brighter, more productive you!",
     "playback_mode": "shuffled",
-    "query": "",
     "queries": [
       {
         "query": "(collection:unlockedrecordings OR collection:vinyl_recycledrecords) AND (subject:\"educational\" OR subject:\"instructional\" OR subject:\"spoken word\" OR subject:\"dictation\" OR subject:\"self-help\" OR subject:\"novelty\" OR subject:\"sound effects\")",
@@ -444,7 +429,6 @@
       }
     ],
     "identifiers": [],
-    "max_items": 30,
     "max_tracks_per_item": 2,
     "min_sec": 60,
     "max_sec": 3600
@@ -458,7 +442,6 @@
     "tagline": "Beatnik poetry tapes, candlelight pulp tales, and night trains.",
     "description": "Beatnik poets at the microphone, pulp tales read by candlelight, and the lonesome clatter of a midnight sleeper train—steady company for night owls, writers, and insomniacs everywhere.",
     "playback_mode": "shuffled",
-    "query": "",
     "queries": [
       {
         "query": "collection:naropa",
@@ -474,7 +457,6 @@
       }
     ],
     "identifiers": [],
-    "max_items": 25,
     "max_tracks_per_item": 2,
     "min_sec": 120,
     "max_sec": 5400

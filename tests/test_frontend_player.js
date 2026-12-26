@@ -548,6 +548,12 @@ const settleMicrotasks = async (ticks = 6) => {
     mockHistoryList.children[1].children.some(c => c.textContent && c.textContent.includes("Song Alpha")),
     "Second Recently Aired row is Song Alpha"
   );
+  assertTrue(
+    mockHistoryList.children[0].children.some(
+      c => c.className === "history-station" && c.children.some(sr => sr.className === "sr-only" && sr.textContent.includes("Front Row Live"))
+    ),
+    "Recently Aired station badge includes sr-only full station name"
+  );
 
   // 7. Sleep/wake wall-clock re-sync on visibilitychange (>5s drift) and pageshow (track rollover)
   fakeNowMs = 1_000_125_000; // 25s into Song Beta, while deckB is still at 0s (>5s drift)
@@ -586,6 +592,17 @@ const settleMicrotasks = async (ticks = 6) => {
   mockDeckB.dispatchEvent("loadedmetadata");
   await settleMicrotasks(4);
   assertEqual(elementsById.get("playback-state-label").textContent, "Now Playing", "online event recovers playback");
+
+  // Wake rollover while an active gap-bridge timer is waiting cancels stale bridge and snaps to next track
+  mockDeckB.dispatchEvent("ended"); // Song Alpha ends early at 10s, bridging ~90s until Song Beta
+  fakeNowMs = 1_000_315_000; // Device wakes up 15s into Song Beta (1000315 % 200 = 115s -> Song Beta @ 15s)
+  docTarget.dispatchEvent("visibilitychange");
+  assertEqual(mockDeckB.src, "https://archive.org/download/item_1/beta.mp3", "wake during bridge rolls over to Song Beta");
+  mockDeckB.duration = 100;
+  mockDeckB.readyState = 4;
+  mockDeckB.dispatchEvent("loadedmetadata");
+  await settleMicrotasks(4);
+  assertEqual(mockDeckB.currentTime, 15, "wake rollover seeks to 15s into Song Beta");
 
   // 9. Media Session surfing & AudioContext.suspend() on Stop
   mediaSessionHandlers.get("nexttrack")();

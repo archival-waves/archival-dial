@@ -229,6 +229,36 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
   - **Acceptance Criteria:**
     - Conduct an accessibility planning review covering WCAG 2.1.4 compliance (modifier keys, focus scoping, remap/disable toggle, and NVDA/JAWS/VoiceOver single-key navigation conflicts) before binding global shortcuts for transport, station surfing, and mute.
 
+- [x] **P2-10 · Harden `--fallback-url` redirect handling & private-network (SSRF) checks** (`Security`)
+  - **Context:** `fetch_fallback_manifest_json()` in `.github/build_channels.py` uses Python's default `urllib.request.urlopen()` redirect handler instead of a custom `HTTPRedirectHandler` (so intermediate redirect hops are followed before `resp.geturl()` is checked), and `is_allowed_fallback_url()` only blocks literal `localhost`/`127.0.0.1`/`::1` rather than all private, loopback, or link-local IP ranges.
+  - **Acceptance Criteria:**
+    - Route fallback manifest requests through a dedicated `FallbackHttpsRedirectHandler` that validates every redirect hop with `is_allowed_fallback_url()`.
+    - Reject private, loopback, link-local, and reserved IP literals via Python's `ipaddress` module, and add unit tests covering malicious fallback redirects and private IP literals.
+
+- [x] **P2-11 · Fix `forced-colors` focus outline, mobile empty-state grid wrap & Recently Aired SR labels** (`Accessibility / CSS`)
+  - **Context:**
+    - Inside `@media (forced-colors: active)` in `public/styles.css`, `.dial-region:focus-visible` and `.screen:focus-visible` use `var(--accent)` (a hex color) instead of the `Highlight` system color keyword (with inconsistent indentation).
+    - On `<= 480px` viewports, `.schedule-list li` and `.history-list li` switch to `display: grid; grid-template-columns: auto 1fr auto;`, squishing single-text-node `.schedule-empty` and `.history-empty` rows into the first `auto` column instead of spanning full width.
+    - `Recently Aired` rows rely on the `title` attribute on `CH XX` for the full station name (inaccessible to touch, keyboard-only, and many screen-reader users), and `#schedule-list` / `#recently-aired-list` lack distinguishing `aria-label`s.
+  - **Acceptance Criteria:**
+    - Use `Highlight` for all focus outlines inside `@media (forced-colors: active)` and fix indentation.
+    - Span `.schedule-empty` and `.history-empty` across `grid-column: 1 / -1` (or `display: block`) on `<= 480px`.
+    - Replace `title`-only station names in `Recently Aired` with `.sr-only` station text and add descriptive `aria-label`s to `#schedule-list` and `#recently-aired-list`.
+
+- [x] **P2-12 · Handle wake-from-sleep rollover during active gap-bridge timers** (`Bug / Concurrency`)
+  - **Context:** In `public/script.js`, `checkLivePlaybackDrift()` returns early whenever `isTuningOrBridging` is `true`. If a device sleeps while `bridgeUntilNextTrack()` (`gapBridgeTimerId`) is waiting for the next slot, OS timer throttling can delay the `setTimeout`, leaving the player stuck in `"Standing By For Next Program..."` on wake even though wall-clock time has already entered the next track.
+  - **Acceptance Criteria:**
+    - In `checkLivePlaybackDrift()`, detect when `gapBridgeTimerId !== null` and wall-clock `sync.index !== activeTrackIndex`, immediately cancelling the stale bridge timer and re-tuning cleanly to live time.
+    - Add a regression test in `tests/test_frontend_player.js` simulating wake rollover during an active gap bridge.
+
+- [x] **P2-13 · DRY manifest track/URL validators in `build_channels.py` & clean redundant `stations.json` fields** (`DRY / Pythonic`)
+  - **Context:**
+    - `_extract_valid_fallback_tracks()` and `validate_manifest_data()` in `.github/build_channels.py` duplicate track-schema/duration/URL checks, and `is_allowed_archive_url()` / `is_allowed_fallback_url()` duplicate HTTPS/credential/control-char parsing.
+    - Stations in `stations.json` using `"queries": [...]` still carry unused `"query": ""` and top-level `"max_items"` fields, and `README.md` / `ROADMAP.md` still mention `"22 launch stations"` in a few places despite 23 live channels.
+  - **Acceptance Criteria:**
+    - Extract shared `_parse_safe_https_url()` and `_validate_track_entry()` helpers in `.github/build_channels.py`, and use case-insensitive clause checks in `build_effective_query()`.
+    - Remove redundant `"query": ""` / unused top-level `"max_items"` on multi-query stations in `stations.json` (while keeping validation strict) and align station-count copy in `README.md` / `ROADMAP.md`.
+
 ---
 
 ## P3: Weekly Rotation, Dayparting & Build Resilience (Phase 4)

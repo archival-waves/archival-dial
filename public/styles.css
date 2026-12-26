@@ -803,6 +803,11 @@ button[aria-current="true"],
     align-items: center;
   }
 
+  .schedule-list li.schedule-empty,
+  .history-list li.history-empty {
+    display: block;
+  }
+
   .sched-track,
   .history-track {
     grid-column: 1 / -1;
@@ -854,17 +859,17 @@ button[aria-current="true"],
   }
 
   .dial-region:focus,
-.screen:focus {
-  outline: none;
-}
+  .screen:focus {
+    outline: none;
+  }
 
-.dial-region:focus-visible,
-.screen:focus-visible {
-  outline: 2px dashed var(--accent);
-  outline-offset: 4px;
-}
+  .dial-region:focus-visible,
+  .screen:focus-visible {
+    outline: 2px dashed Highlight;
+    outline-offset: 4px;
+  }
 
-button:focus-visible,
+  button:focus-visible,
   a:focus-visible,
   summary:focus-visible,
   .vol-slider:focus-visible,
