@@ -263,7 +263,7 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
 
 ## P3: Weekly Rotation, Dayparting & Build Resilience (Phase 4)
 
-- [ ] **P3-01 · Non-stale ISO-week seeded rotation ("Evergreen Sources, Rotating Tracks")** (`Pipeline`)
+- [x] **P3-01 · Non-stale ISO-week seeded rotation ("Evergreen Sources, Rotating Tracks")** (`Pipeline`)
   - **Context:** Pure `downloads desc` top-N queries repeat identical tracks weekly, and pinning the exact same 30% tracks every week would also grow stale for daily listeners.
   - **Acceptance Criteria:**
     - Support per-station rotation configs seeded by ISO year+week (`YYYY-WW` + `station_id`), anchoring station identity via curated series/collections that pick *different* episodes/concerts each week and sampling at most a small multi-week-cooldown slice (e.g., 10–15%) from any finite pinned "Hall of Fame" crate.

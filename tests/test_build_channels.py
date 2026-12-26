@@ -600,6 +600,7 @@ class TestManifestVerificationAndSync(unittest.TestCase):
                 {"query": "collection:second", "max_items": 2},
             ],
             "max_items": 10,
+            "rotation": {"pool_multiplier": 1},
         }
 
         def fake_search(q, rows=20):
@@ -610,9 +611,89 @@ class TestManifestVerificationAndSync(unittest.TestCase):
             return ["a2", "b1", "b2", "b3"]
 
         with mock.patch.object(bc, "search_archive", side_effect=fake_search):
-            resolved = bc.resolve_station_identifiers(station, EMPTY_BLOCKLIST)
+            resolved = bc.resolve_station_identifiers(station, EMPTY_BLOCKLIST, week_key="2026-W52")
 
         self.assertEqual(resolved, ["pinned_1", "a1", "a2", "b1", "b2"])
+
+    def test_iso_week_rotation_zero_overlap_and_pinned_cooldown(self):
+        search_pool = [f"item_{i:02d}" for i in range(1, 37)]
+        pinned_crate = [f"hof_{i:02d}" for i in range(1, 21)]
+        station = {
+            "id": "rotating_station",
+            "identifiers": pinned_crate,
+            "query": "collection:oldtimeradio",
+            "queries": [],
+            "max_items": 12,
+            "rotation": {
+                "pool_multiplier": 3,
+                "pinned_sample_ratio": 0.15,
+                "pinned_min": 1,
+            },
+        }
+
+        requested_rows = []
+
+        def fake_search(_q, rows=20):
+            requested_rows.append(rows)
+            return search_pool[:rows]
+
+        with mock.patch.object(bc, "search_archive", side_effect=fake_search):
+            w50 = bc.resolve_station_identifiers(station, EMPTY_BLOCKLIST, week_key="2026-W50")
+            w50_repeat = bc.resolve_station_identifiers(station, EMPTY_BLOCKLIST, week_key="2026-W50")
+            w51 = bc.resolve_station_identifiers(station, EMPTY_BLOCKLIST, week_key="2026-W51")
+            w52 = bc.resolve_station_identifiers(station, EMPTY_BLOCKLIST, week_key="2026-W52")
+
+        self.assertEqual(w50, w50_repeat, "same ISO week must be deterministic")
+        self.assertEqual(requested_rows[0], 36, "fetches 3x pool_multiplier rows")
+
+        # 15% of 20 pinned items = 3 pinned + 12 search items = 15 total per week
+        for wk in (w50, w51, w52):
+            pinned_in_wk = [x for x in wk if x.startswith("hof_")]
+            search_in_wk = [x for x in wk if x.startswith("item_")]
+            self.assertEqual(len(pinned_in_wk), 3)
+            self.assertEqual(len(search_in_wk), 12)
+
+        # Consecutive 3 weeks have zero overlap across search items AND pinned Hall of Fame items
+        self.assertTrue(set(w50).isdisjoint(set(w51)))
+        self.assertTrue(set(w51).isdisjoint(set(w52)))
+        self.assertTrue(set(w50).isdisjoint(set(w52)))
+
+        # Invalid ISO week strings are rejected
+        with self.assertRaises(ValueError):
+            bc.parse_iso_week_index("2026-52")
+        with self.assertRaises(ValueError):
+            bc.parse_iso_week_index("2026-W99")
+
+    def test_assemble_station_tracks_rotates_episodes_by_iso_week(self):
+        series_item = {
+            "metadata": {"creator": "OTR"},
+            "files": [
+                {"name": f"ep_{i:02d}.mp3", "format": "VBR MP3", "length": "1200", "title": f"Episode {i:02d}"}
+                for i in range(1, 25)
+            ],
+        }
+        station = {
+            "id": "noir_mystery",
+            "playback_mode": "shuffled",
+            "min_sec": 600.0,
+            "max_sec": 3600.0,
+            "max_tracks_per_item": 3,
+        }
+        w50_titles = [
+            t["title"]
+            for t in bc.assemble_station_tracks(
+                station, ["series_1"], {"series_1": series_item}, EMPTY_BLOCKLIST, week_key="2026-W50"
+            )
+        ]
+        w51_titles = [
+            t["title"]
+            for t in bc.assemble_station_tracks(
+                station, ["series_1"], {"series_1": series_item}, EMPTY_BLOCKLIST, week_key="2026-W51"
+            )
+        ]
+        self.assertEqual(len(w50_titles), 3)
+        self.assertEqual(len(w51_titles), 3)
+        self.assertNotEqual(w50_titles, w51_titles)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
 import fnmatch
 import hashlib
 import ipaddress
@@ -33,6 +34,11 @@ MAX_WORKERS = 4
 MIN_REQUEST_INTERVAL_SEC = 0.12
 MAX_HTTP_RETRIES = 3
 CACHE_TTL_SEC = 7 * 24 * 3600  # 7 days
+DEFAULT_ROTATION_POOL_MULTIPLIER = 3
+MAX_SEARCH_POOL_ROWS = 150
+DEFAULT_PINNED_SAMPLE_RATIO = 0.15
+DEFAULT_PINNED_MIN = 1
+ISO_WEEK_RE = re.compile(r"^(\d{4})-W(\d{2})$")
 
 DERIVATIVE_SUFFIX_RE = re.compile(r"_(?:vbr|\d+kb(?:ps)?)$", re.IGNORECASE)
 LEADING_TRACK_NUM_RE = re.compile(r"^\s*\d{1,3}\s*[-._)\]]+\s*(?=[A-Za-z])")
@@ -58,6 +64,64 @@ CACHED_FILE_KEYS = (
 
 _rate_lock = threading.Lock()
 _last_request_ts = 0.0
+
+
+def get_iso_week_key(dt=None):
+    """Returns canonical UTC ISO year-week string (e.g. '2026-W52')."""
+    if dt is None:
+        dt = datetime.now(timezone.utc)
+    iso = dt.isocalendar()
+    return f"{iso.year:04d}-W{iso.week:02d}"
+
+
+def parse_iso_week_index(week_key):
+    """Validates 'YYYY-Www' and returns a monotonic integer week index."""
+    match = ISO_WEEK_RE.match(str(week_key or "").strip())
+    if not match:
+        raise ValueError(f"Invalid ISO week '{week_key}' (expected YYYY-Www, e.g. 2026-W52)")
+    year = int(match.group(1))
+    week = int(match.group(2))
+    if not (1 <= week <= 53):
+        raise ValueError(f"Invalid ISO week number '{week}' in '{week_key}'")
+    return year * 53 + week
+
+
+def _stable_offset(seed_text, modulo):
+    if modulo <= 1:
+        return 0
+    digest = hashlib.sha256(seed_text.encode("utf-8")).digest()
+    return int.from_bytes(digest[:4], "big") % modulo
+
+
+def select_rotated_slice(candidates, limit, week_key, seed_key, stride=DEFAULT_ROTATION_POOL_MULTIPLIER):
+    """Selects up to `limit` unique items using a deterministic multi-week rotating stride.
+
+    Each week takes every `stride`-th candidate starting at a week-derived offset so
+    consecutive weeks have zero overlap whenever the candidate pool is large enough,
+    while preserving an even mix of top-ranked and deeper-cut items every week.
+    """
+    if limit <= 0 or not candidates:
+        return []
+
+    effective_stride = max(1, int(stride))
+    week_idx = parse_iso_week_index(week_key)
+    base_offset = (week_idx + _stable_offset(seed_key, effective_stride)) % effective_stride
+
+    selected = []
+    seen = set()
+
+    for pass_num in range(effective_stride):
+        offset = (base_offset + pass_num) % effective_stride
+        for item in candidates[offset::effective_stride]:
+            low = item.lower()
+            if low in seen:
+                continue
+            seen.add(low)
+            selected.append(item)
+            if len(selected) >= limit:
+                return selected
+
+    return selected
 
 
 def _pace_request():
@@ -458,6 +522,28 @@ def load_and_validate_stations(path=STATIONS_PATH):
         if not isinstance(max_tracks_per_item, int) or max_tracks_per_item < 1:
             raise ValueError(f"Station '{st_id}' has invalid max_tracks_per_item={max_tracks_per_item}")
 
+        raw_rotation = st.get("rotation")
+        if raw_rotation is None:
+            raw_rotation = {}
+        if not isinstance(raw_rotation, dict):
+            raise ValueError(f"Station '{st_id}' field 'rotation' must be an object")
+
+        pool_multiplier = raw_rotation.get("pool_multiplier", DEFAULT_ROTATION_POOL_MULTIPLIER)
+        if isinstance(pool_multiplier, bool) or not isinstance(pool_multiplier, int) or not (1 <= pool_multiplier <= 10):
+            raise ValueError(f"Station '{st_id}' rotation.pool_multiplier must be an int in [1, 10]")
+
+        pinned_sample_ratio = raw_rotation.get("pinned_sample_ratio", DEFAULT_PINNED_SAMPLE_RATIO)
+        if (
+            isinstance(pinned_sample_ratio, bool)
+            or not isinstance(pinned_sample_ratio, (int, float))
+            or not (0.0 < float(pinned_sample_ratio) <= 1.0)
+        ):
+            raise ValueError(f"Station '{st_id}' rotation.pinned_sample_ratio must be in (0, 1]")
+
+        pinned_min = raw_rotation.get("pinned_min", DEFAULT_PINNED_MIN)
+        if isinstance(pinned_min, bool) or not isinstance(pinned_min, int) or pinned_min < 0:
+            raise ValueError(f"Station '{st_id}' rotation.pinned_min must be a non-negative int")
+
         validated.append({
             "id": st_id,
             "code": code,
@@ -474,6 +560,11 @@ def load_and_validate_stations(path=STATIONS_PATH):
             "max_tracks_per_item": max_tracks_per_item,
             "min_sec": float(min_sec),
             "max_sec": float(max_sec),
+            "rotation": {
+                "pool_multiplier": pool_multiplier,
+                "pinned_sample_ratio": float(pinned_sample_ratio),
+                "pinned_min": pinned_min,
+            },
         })
 
     return validated
@@ -821,7 +912,15 @@ def write_json_atomic(output_path, payload):
         raise
 
 
-def resolve_station_identifiers(station, blocklist):
+def resolve_station_identifiers(station, blocklist, week_key=None):
+    if week_key is None:
+        week_key = get_iso_week_key()
+
+    rotation = station.get("rotation") or {}
+    pool_multiplier = int(rotation.get("pool_multiplier", DEFAULT_ROTATION_POOL_MULTIPLIER))
+    pinned_sample_ratio = float(rotation.get("pinned_sample_ratio", DEFAULT_PINNED_SAMPLE_RATIO))
+    pinned_min = int(rotation.get("pinned_min", DEFAULT_PINNED_MIN))
+
     seen = set()
     ordered = []
 
@@ -837,24 +936,72 @@ def resolve_station_identifiers(station, blocklist):
             if limit is not None and added >= limit:
                 break
 
-    _add_ids(station["identifiers"])
+    # Sample pinned "Hall of Fame" identifiers with multi-week cooldown when a crate has multiple items
+    pinned_candidates = [
+        pid for pid in station["identifiers"]
+        if pid.lower() not in blocklist["identifiers_lower"]
+    ]
+    if pinned_candidates:
+        has_search = bool(station.get("queries") or station.get("query"))
+        if has_search and len(pinned_candidates) > pinned_min:
+            pinned_quota = max(pinned_min, round(len(pinned_candidates) * pinned_sample_ratio))
+            pinned_stride = max(2, round(1.0 / pinned_sample_ratio)) if pinned_sample_ratio < 1.0 else 1
+            chosen_pinned = select_rotated_slice(
+                pinned_candidates,
+                limit=pinned_quota,
+                week_key=week_key,
+                seed_key=f"{station['id']}:pinned",
+                stride=pinned_stride,
+            )
+            _add_ids(chosen_pinned)
+        else:
+            _add_ids(pinned_candidates)
 
     if station.get("queries"):
-        for q_entry in station["queries"]:
+        for q_idx, q_entry in enumerate(station["queries"]):
+            target_items = q_entry["max_items"]
+            pool_rows = min(target_items * pool_multiplier, MAX_SEARCH_POOL_ROWS)
             try:
-                searched = search_archive(q_entry["query"], rows=q_entry["max_items"])
+                searched = search_archive(q_entry["query"], rows=pool_rows)
             except Exception as exc:
                 print(f"Sub-query failed for station {station['id']}: {exc}")
                 continue
-            _add_ids(searched, limit=q_entry["max_items"])
+            filtered = [
+                fid for fid in searched
+                if fid.lower() not in seen and fid.lower() not in blocklist["identifiers_lower"]
+            ]
+            rotated = select_rotated_slice(
+                filtered,
+                limit=target_items,
+                week_key=week_key,
+                seed_key=f"{station['id']}:q{q_idx}",
+                stride=pool_multiplier,
+            )
+            _add_ids(rotated, limit=target_items)
     elif station["query"]:
-        searched = search_archive(station["query"], rows=station["max_items"])
-        _add_ids(searched, limit=station["max_items"])
+        target_items = station["max_items"]
+        pool_rows = min(target_items * pool_multiplier, MAX_SEARCH_POOL_ROWS)
+        searched = search_archive(station["query"], rows=pool_rows)
+        filtered = [
+            fid for fid in searched
+            if fid.lower() not in seen and fid.lower() not in blocklist["identifiers_lower"]
+        ]
+        rotated = select_rotated_slice(
+            filtered,
+            limit=target_items,
+            week_key=week_key,
+            seed_key=f"{station['id']}:q0",
+            stride=pool_multiplier,
+        )
+        _add_ids(rotated, limit=target_items)
 
     return ordered
 
 
-def assemble_station_tracks(station, ids, metadata_by_id, blocklist):
+def assemble_station_tracks(station, ids, metadata_by_id, blocklist, week_key=None):
+    if week_key is None:
+        week_key = get_iso_week_key()
+
     mode = station["playback_mode"]
     item_blocks = []
 
@@ -873,17 +1020,17 @@ def assemble_station_tracks(station, ids, metadata_by_id, blocklist):
             continue
 
         if mode == "shuffled":
-            random.Random(identifier).shuffle(item_tracks)
+            random.Random(f"{week_key}:{identifier}").shuffle(item_tracks)
 
         item_blocks.append(item_tracks[: station["max_tracks_per_item"]])
 
     if mode == "sequential":
-        # Deterministically order concert/show blocks while keeping tracks inside each block sequential
-        random.Random(station["id"]).shuffle(item_blocks)
+        # Deterministically rotate concert/show block order each week while keeping tracks inside each block sequential
+        random.Random(f"{week_key}:{station['id']}").shuffle(item_blocks)
         return [track for block in item_blocks for track in block]
 
     tracks = [track for block in item_blocks for track in block]
-    random.Random(station["id"]).shuffle(tracks)
+    random.Random(f"{week_key}:{station['id']}").shuffle(tracks)
     return tracks
 
 
@@ -962,8 +1109,11 @@ def build_manifest(
     output_path=OUTPUT_PATH,
     cache_dir=CACHE_DIR,
     fallback_url=None,
+    week_key=None,
 ):
     started_at = time.monotonic()
+    week_key = week_key or get_iso_week_key()
+    parse_iso_week_index(week_key)
     blocklist = load_and_validate_blocklist(blocklist_path)
     stations = load_and_validate_stations(stations_path)
     prune_expired_cache(cache_dir)
@@ -977,7 +1127,7 @@ def build_manifest(
     station_identifiers = {}
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         future_to_station = {
-            pool.submit(resolve_station_identifiers, st, blocklist): st["id"]
+            pool.submit(resolve_station_identifiers, st, blocklist, week_key): st["id"]
             for st in stations
         }
         for future in as_completed(future_to_station):
@@ -1021,7 +1171,7 @@ def build_manifest(
     fallback_count = 0
     for st in stations:
         ids = station_identifiers.get(st["id"], [])
-        tracks = assemble_station_tracks(st, ids, metadata_by_id, blocklist)
+        tracks = assemble_station_tracks(st, ids, metadata_by_id, blocklist, week_key=week_key)
 
         if not tracks:
             prior_tracks = fallback_tracks_by_id.get(st["id"])
@@ -1058,7 +1208,7 @@ def build_manifest(
     elapsed = time.monotonic() - started_at
     fallback_note = f", {fallback_count} fallback" if fallback_count else ""
     print(
-        f"Built {len(channels)}/{len(stations)} stations -> {output_path} "
+        f"Built {len(channels)}/{len(stations)} stations (week={week_key}) -> {output_path} "
         f"in {elapsed:.1f}s (metadata: {cache_hits} cached, {network_fetches} fetched{fallback_note})"
     )
 
@@ -1079,6 +1229,11 @@ def main(argv=None):
         "--fallback-url",
         default=None,
         help="Optional deployed channels.json HTTPS URL to preserve last-known-good stations on API failure.",
+    )
+    parser.add_argument(
+        "--week",
+        default=None,
+        help="Optional ISO year-week seed (YYYY-Www, e.g. 2026-W52) for deterministic weekly rotation.",
     )
     parser.add_argument(
         "--output",
@@ -1116,6 +1271,7 @@ def main(argv=None):
         blocklist_path=args.blocklist,
         output_path=args.output,
         fallback_url=args.fallback_url,
+        week_key=args.week,
     )
 
 
