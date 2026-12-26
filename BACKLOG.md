@@ -279,11 +279,24 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Add a `[ Share ]` / `[ Copy Link ]` control in the Program Guide that copies the current station's deep-link URL with accessible feedback.
     - Add an in-page `#about` drawer/dialog explaining the zero-server wall-clock sync model, zero-tracking ethos, and Internet Archive attribution without interrupting live `<audio>` playback.
 
-- [ ] **P2-17 · Refresh README presentation, live UI screenshots & align 28-station / 7-band doc copy** (`Branding / Docs`)
+- [ ] **P2-17 · Refresh README presentation, live UI screenshots & align 32-station / 7-band doc copy** (`Branding / Docs`)
   - **Context:** `README.md` lacks a logo header and UI screenshots, the older reference mockups (`current-UI-*.jpeg`) still show `ARCHIVE DIAL` / `archive.org/dial`, and `ROADMAP.md` still mentions 22/23 stations and 5 bands in several places.
   - **Acceptance Criteria:**
-    - Add the finalized logo lockup and fresh Dark/Light screenshots of the live 28-station `Archival Dial` UI to `README.md`.
-    - Update outdated station/band counts in `ROADMAP.md` to match the live 28-station / 7-band lineup.
+    - Add the finalized logo lockup and fresh Dark/Light screenshots of the live 32-station `Archival Dial` UI to `README.md`.
+    - Update outdated station/band counts in `ROADMAP.md` to match the live 32-station / 7-band lineup.
+
+- [ ] **P2-18 · Design, branding & usability polish pass (`[AD]` logo, Up Next truncation, state clarity, sticky/mobile header & band counts)** (`Design / Branding / UX`)
+  - **Context:** Live 32-station UI review (Desktop Dark/Light + 390px Mobile) identified branding and usability rough edges:
+    - The current `[⚡]` zigzag mark feels generic at `16px`–`24px` and `public/og-image.png` still says `28 STATIONS`; replace with a custom `[AD]` bracket-pulse monogram and regenerate the full icon/OG asset suite.
+    - In the Program Guide `Up Next` list, long titles ellipsize the `[MM:SS]` duration badge itself (`[16:3...`).
+    - When audio is stopped, the selected station card still lights up in full phosphor green alongside a contradictory `ON AIR NOW (AUDIO STOPPED)` label, and `[ ▶ Play ]` has the same visual weight as secondary buttons.
+    - Scrolling down the 32-station list pushes header transport controls off-screen; on 390px mobile, controls wrap onto 3 rows (~30% of viewport height) and band pills wrap across multiple lines without station counts.
+  - **Acceptance Criteria:**
+    - Finalize and ship the `[AD]` bracket-pulse brand mark across `public/index.html`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, and `og-image.png` (updating station count to `32 STATIONS`).
+    - Render `Up Next` track durations in a dedicated `flex-shrink: 0` element so only title/creator text truncates.
+    - Distinguish **selected/stopped** (`AIRING NOW • TUNER OFF` + neutral highlight) from **actively playing** (`● ON AIR` + phosphor green accent) and elevate `[ ▶ Play ]` as the primary CTA when stopped.
+    - Make transport controls reachable while scrolling all 32 stations (sticky header and/or `Prev`/`Next` station buttons in the Program Guide) and tighten mobile header controls to ≤2 rows.
+    - Add subtle station counts to Broadcast Bands (or section header) and make the mobile band bar horizontally scrollable.
 
 ---
 

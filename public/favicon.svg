@@ -1,13 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <style>
     .bracket { stroke: #eeeeee; }
-    .wave { stroke: #4ade80; }
+    .glyph { stroke: #4ade80; }
     @media (prefers-color-scheme: light) {
       .bracket { stroke: #18181b; }
-      .wave { stroke: #147236; }
+      .glyph { stroke: #147236; }
     }
   </style>
-  <polyline class="bracket" points="18,10 8,10 8,54 18,54" fill="none" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
-  <polyline class="bracket" points="46,10 56,10 56,54 46,54" fill="none" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
-  <polyline class="wave" points="15,34 21,34 27,17 37,47 43,29 49,29" fill="none" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="bevel"/>
+  <polyline class="bracket" points="16,8 6,8 6,56 16,56" fill="none" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <polyline class="bracket" points="48,8 58,8 58,56 48,56" fill="none" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <polyline class="glyph" points="14,32 22,12 30,32" fill="none" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <line class="glyph" x1="17" y1="26" x2="27" y2="26" stroke-width="4.4" stroke-linecap="square"/>
+  <path class="glyph" d="M35,32 L42,32 C47,32 49,35.5 49,42 C49,48.5 47,52 42,52 L35,52 Z" fill="none" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
 </svg>
