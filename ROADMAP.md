@@ -157,7 +157,10 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
   * *Context:* While 17 `vinyl_recycledrecords` LPs already surface organically via `collection:unlockedrecordings` on `CH 04`–`CH 06`, mainstream genre filters currently skip Recycled Records' deeper production/library music cues, industrial LPs, vanity private-press oddities, and novelty albums.
   * *Plan:* Add explicit `collection:vinyl_recycledrecords` clauses targeting library/background music on `CH 20` and industrial/novelty/private-press curiosities on `CH 22` rather than creating a redundant vinyl station that overlaps `CH 04`.
 
-### Wave 2 New Channel Candidates (23 → 27 Stations)
+### Wave 2 New Channel Candidates (23 → 28 Stations, Bundled with 5 → 7 Band Reorg)
+* **Transatlantic Sessions: BBC & Classic FM Live** · *Target Band: Band 1 (`sequential`)*
+  * *Sources:* `collection:fmradioarchive` via multi-query split: BBC Radio 1 / Paris Theatre / Peel Sessions (`subject:"BBC" OR title:"BBC" OR title:"Paris Theatre" OR title:"Peel"`) + classic US live FM rock broadcasts (`title:"King Biscuit" OR title:"WNEW" OR title:"KSAN" OR title:"WLIR" OR title:"KBFH"`).
+  * *Editorial Gap Filled:* Captures historic 1960s–80s live studio and festival FM simulcasts (Pink Floyd, Bowie, Led Zeppelin, Elton John, Kinks, Joni Mitchell, Sade) without crowding `CH 01`'s funky jam-band `etree` soundboards or drowning out `CH 08`'s shortwave DX captures.
 * **Empty Bottle & Basement Tape: Underground Club Live** · *Target Band: Band 1 (`sequential`)*
   * *Sources:* `collection:aadamjacobs` (nearly 10,000 secretly recorded live indie, punk, post-rock, noise-rock, and experimental club sets from Chicago venues) + live indie/rock radio studio sessions from `collection:freemusicarchive`.
   * *Editorial Gap Filled:* `CH 01` (`etree` jam/rock soundboards) and `CH 02` (`etree` acoustic/bluegrass) have `0` DIY punk, indie, or post-rock club recordings.

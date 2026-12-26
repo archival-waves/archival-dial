@@ -5,10 +5,24 @@
     "name": "Front Row Live (Live Music Archive)",
     "category": "Live Stages, Mixshow Tapes & Rescued Vinyl",
     "short_category": "Live Stages & Vinyl",
-    "tagline": "Raw soundboard concerts & crowd-roaring encores, 24/7.",
-    "description": "Skip the box-office line and step right up to the taper's stand! Twenty-four hours of raw soundboard electricity, crowd-roaring encores, and lightning-in-a-bottle concerts straight from the Live Music Archive—no wristbands required!",
+    "tagline": "Raw soundboard concerts, funk grooves & crowd-roaring encores.",
+    "description": "Skip the box-office line and step right up to the taper's stand! Twenty-four hours of raw soundboard electricity, horn-driven funk, jazz-fusion jams, and crowd-roaring encores straight from the Live Music Archive—no wristbands required!",
     "playback_mode": "sequential",
-    "query": "collection:etree AND (description:\"soundboard\" OR description:\"SBD\")",
+    "query": "",
+    "queries": [
+      {
+        "query": "collection:etree AND (description:\"soundboard\" OR description:\"SBD\")",
+        "max_items": 5
+      },
+      {
+        "query": "collection:etree AND (subject:\"funk\" OR subject:\"brass\" OR subject:\"soul\" OR subject:\"afrobeat\")",
+        "max_items": 4
+      },
+      {
+        "query": "collection:etree AND (subject:\"jazz\" OR subject:\"fusion\" OR subject:\"groove\")",
+        "max_items": 3
+      }
+    ],
     "identifiers": [],
     "max_items": 12,
     "max_tracks_per_item": 8,
