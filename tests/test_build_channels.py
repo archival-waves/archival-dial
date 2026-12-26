@@ -571,6 +571,31 @@ class TestManifestVerificationAndSync(unittest.TestCase):
         self.assertEqual(len(failures), 1)
         self.assertIn("Dead Node Track", failures[0])
 
+    def test_multi_query_resolution_balances_quotas_and_deduplicates(self):
+        station = {
+            "id": "multi_q",
+            "identifiers": ["pinned_1"],
+            "query": "",
+            "queries": [
+                {"query": "collection:first", "max_items": 2},
+                {"query": "collection:flaky", "max_items": 2},
+                {"query": "collection:second", "max_items": 2},
+            ],
+            "max_items": 10,
+        }
+
+        def fake_search(q, rows=20):
+            if "first" in q:
+                return ["pinned_1", "a1", "a2", "a3"]
+            if "flaky" in q:
+                raise TimeoutError("temporary search timeout")
+            return ["a2", "b1", "b2", "b3"]
+
+        with mock.patch.object(bc, "search_archive", side_effect=fake_search):
+            resolved = bc.resolve_station_identifiers(station, EMPTY_BLOCKLIST)
+
+        self.assertEqual(resolved, ["pinned_1", "a1", "a2", "b1", "b2"])
+
 
 if __name__ == "__main__":
     unittest.main()

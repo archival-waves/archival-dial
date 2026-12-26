@@ -375,6 +375,24 @@ def load_and_validate_stations(path=STATIONS_PATH):
             raise ValueError(f"Station '{st_id}' field 'query' must be a string")
         query = query.strip()
 
+        raw_queries = st.get("queries", [])
+        if raw_queries is None:
+            raw_queries = []
+        if not isinstance(raw_queries, list):
+            raise ValueError(f"Station '{st_id}' field 'queries' must be a list of query objects")
+
+        queries = []
+        for q_idx, q_entry in enumerate(raw_queries, start=1):
+            if not isinstance(q_entry, dict):
+                raise ValueError(f"Station '{st_id}' queries[{q_idx}] must be an object")
+            q_str = q_entry.get("query")
+            if not isinstance(q_str, str) or not q_str.strip():
+                raise ValueError(f"Station '{st_id}' queries[{q_idx}] missing non-empty 'query'")
+            q_max = q_entry.get("max_items", 10)
+            if isinstance(q_max, bool) or not isinstance(q_max, int) or q_max < 1:
+                raise ValueError(f"Station '{st_id}' queries[{q_idx}] has invalid max_items={q_max}")
+            queries.append({"query": q_str.strip(), "max_items": q_max})
+
         identifiers = st.get("identifiers", [])
         if identifiers is None:
             identifiers = []
@@ -384,8 +402,10 @@ def load_and_validate_stations(path=STATIONS_PATH):
             raise ValueError(f"Station '{st_id}' field 'identifiers' must be a list of non-empty strings")
         identifiers = [i.strip() for i in identifiers]
 
-        if not query and not identifiers:
-            raise ValueError(f"Station '{st_id}' must specify at least one of 'query' or 'identifiers'")
+        if not query and not queries and not identifiers:
+            raise ValueError(
+                f"Station '{st_id}' must specify at least one of 'query', 'queries', or 'identifiers'"
+            )
 
         min_sec = st.get("min_sec")
         max_sec = st.get("max_sec")
@@ -414,6 +434,7 @@ def load_and_validate_stations(path=STATIONS_PATH):
             "description": st["description"].strip(),
             "playback_mode": mode,
             "query": query,
+            "queries": queries,
             "identifiers": identifiers,
             "max_items": max_items,
             "max_tracks_per_item": max_tracks_per_item,
@@ -768,21 +789,31 @@ def resolve_station_identifiers(station, blocklist):
     seen = set()
     ordered = []
 
-    for pinned_id in station["identifiers"]:
-        low = pinned_id.lower()
-        if low not in seen and low not in blocklist["identifiers_lower"]:
-            seen.add(low)
-            ordered.append(pinned_id)
-
-    if station["query"]:
-        searched = search_archive(station["query"], rows=station["max_items"])
-        for found_id in searched:
+    def _add_ids(candidates, limit=None):
+        added = 0
+        for found_id in candidates:
             low = found_id.lower()
-            if low not in seen and low not in blocklist["identifiers_lower"]:
-                seen.add(low)
-                ordered.append(found_id)
-                if len(ordered) >= len(station["identifiers"]) + station["max_items"]:
-                    break
+            if low in seen or low in blocklist["identifiers_lower"]:
+                continue
+            seen.add(low)
+            ordered.append(found_id)
+            added += 1
+            if limit is not None and added >= limit:
+                break
+
+    _add_ids(station["identifiers"])
+
+    if station.get("queries"):
+        for q_entry in station["queries"]:
+            try:
+                searched = search_archive(q_entry["query"], rows=q_entry["max_items"])
+            except Exception as exc:
+                print(f"Sub-query failed for station {station['id']}: {exc}")
+                continue
+            _add_ids(searched, limit=q_entry["max_items"])
+    elif station["query"]:
+        searched = search_archive(station["query"], rows=station["max_items"])
+        _add_ids(searched, limit=station["max_items"])
 
     return ordered
 
