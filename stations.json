@@ -4,7 +4,7 @@
     "code": "CH 01",
     "name": "Front Row Live (Live Music Archive)",
     "category": "Live Stages, Mixshow Tapes & Rescued Vinyl",
-    "short_category": "Live Stages & Vinyl",
+    "short_category": "Live & Vinyl",
     "tagline": "Raw soundboard concerts, funk grooves & crowd-roaring encores.",
     "description": "Skip the box-office line and step right up to the taper's stand! Twenty-four hours of raw soundboard electricity, horn-driven funk, jazz-fusion jams, and crowd-roaring encores straight from the Live Music Archive—no wristbands required!",
     "playback_mode": "sequential",
@@ -32,7 +32,7 @@
     "code": "CH 02",
     "name": "Backroom Acoustic & Club Tapes",
     "category": "Live Stages, Mixshow Tapes & Rescued Vinyl",
-    "short_category": "Live Stages & Vinyl",
+    "short_category": "Live & Vinyl",
     "tagline": "Intimate club sets, wooden stages, and two-mic tapers.",
     "description": "Pull up a wooden chair in the back booth, folks. Clinking glasses, creaking stages, and intimate live performances captured on two microphones and a prayer.",
     "playback_mode": "sequential",
@@ -44,11 +44,59 @@
     "max_sec": 1200
   },
   {
-    "id": "boombox_cipher",
+    "id": "transatlantic_sessions",
     "code": "CH 03",
+    "name": "Transatlantic Sessions: BBC & Classic FM Live",
+    "category": "Live Stages, Mixshow Tapes & Rescued Vinyl",
+    "short_category": "Live & Vinyl",
+    "tagline": "Vintage BBC Radio 1, Paris Theatre & classic FM live rock broadcasts.",
+    "description": "Direct from the BBC Paris Theatre in London and late-night FM transmitters across the Atlantic! Classic 1960s–80s live studio sessions, festival simulcasts, and historic rock broadcasts captured straight off the air.",
+    "playback_mode": "sequential",
+    "queries": [
+      {
+        "query": "collection:fmradioarchive AND (subject:\"BBC\" OR title:\"BBC\" OR title:\"Paris Theatre\" OR title:\"Peel\")",
+        "max_items": 7
+      },
+      {
+        "query": "collection:fmradioarchive AND (title:\"King Biscuit\" OR title:\"WNEW\" OR title:\"KSAN\" OR title:\"WLIR\" OR title:\"KBFH\")",
+        "max_items": 5
+      }
+    ],
+    "identifiers": [],
+    "max_tracks_per_item": 6,
+    "min_sec": 120,
+    "max_sec": 3600
+  },
+  {
+    "id": "empty_bottle_underground",
+    "code": "CH 04",
+    "name": "Empty Bottle & Basement Tape: Underground Club Live",
+    "category": "Live Stages, Mixshow Tapes & Rescued Vinyl",
+    "short_category": "Live & Vinyl",
+    "tagline": "Chicago indie, punk, post-rock & DIY club tapers straight from the floor.",
+    "description": "Smuggled out of sticky-floored Chicago clubs and late-night radio basements! Raw 1980s–2000s indie, punk, post-rock, and experimental live sets recorded right from the crowd.",
+    "playback_mode": "sequential",
+    "queries": [
+      {
+        "query": "collection:aadamjacobs",
+        "max_items": 9
+      },
+      {
+        "query": "collection:freemusicarchive AND (title:\"Live at WFMU\" OR title:\"Live at\" OR subject:\"live\")",
+        "max_items": 4
+      }
+    ],
+    "identifiers": [],
+    "max_tracks_per_item": 6,
+    "min_sec": 90,
+    "max_sec": 1800
+  },
+  {
+    "id": "boombox_cipher",
+    "code": "CH 05",
     "name": "Boombox & Cipher: 80s/90s Hip-Hop Radio Archive",
     "category": "Live Stages, Mixshow Tapes & Rescued Vinyl",
-    "short_category": "Live Stages & Vinyl",
+    "short_category": "Live & Vinyl",
     "tagline": "Uncut 80s/90s FM mixshows, dubs, and 2 AM freestyles.",
     "description": "Press record on your dual-deck boombox before the tape flips! Uncut 80s and 90s mixshows, legendary 2 AM studio freestyles, and white-label promos recorded straight off college, pirate, and city FM airwaves!",
     "playback_mode": "shuffled",
@@ -61,10 +109,10 @@
   },
   {
     "id": "unlocked_vault",
-    "code": "CH 04",
+    "code": "CH 06",
     "name": "The Unlocked Vault (Orphaned Pre-1972 LPs & 45s)",
     "category": "Live Stages, Mixshow Tapes & Rescued Vinyl",
-    "short_category": "Live Stages & Vinyl",
+    "short_category": "Live & Vinyl",
     "tagline": "Out-of-print pre-1972 45s and private-press vinyl gems.",
     "description": "Locked in dusty record-store basements for half a century and rescued from oblivion! Out-of-print 45s, private-press curiosities, and forgotten vinyl treasures you won't find on any algorithm—spinning free once again!",
     "playback_mode": "shuffled",
@@ -77,10 +125,10 @@
   },
   {
     "id": "tropico_shellac",
-    "code": "CH 05",
+    "code": "CH 07",
     "name": "Trópico Shellac: Havana to Buenos Aires",
     "category": "World Band & Global Shortwave",
-    "short_category": "World Shortwave",
+    "short_category": "World",
     "tagline": "Vintage son, mambo, tango, and samba on warm shellac.",
     "description": "Warm tropical nights, crackling shellac, and brass that cuts right through the humidity! From old Havana dancehalls to midnight cafés in Buenos Aires and Rio—keep your dial locked to Trópico!",
     "playback_mode": "shuffled",
@@ -93,10 +141,10 @@
   },
   {
     "id": "radio_sans_frontieres",
-    "code": "CH 06",
+    "code": "CH 08",
     "name": "Radio Sans Frontières: Highlife, Rumba & Sahara",
     "category": "World Band & Global Shortwave",
-    "short_category": "World Shortwave",
+    "short_category": "World",
     "tagline": "Golden-era African highlife, Congolese rumba, and desert strings.",
     "description": "Broadcasting across continents at maximum wattage! Shimmering guitars from Kinshasa and Accra, desert strings, and unstoppable grooves from the golden era of African vinyl and reel-to-reel.",
     "playback_mode": "shuffled",
@@ -117,10 +165,10 @@
   },
   {
     "id": "gramophone_east",
-    "code": "CH 07",
+    "code": "CH 09",
     "name": "Gramophone East: Raga, Kayō & Silk Road",
     "category": "World Band & Global Shortwave",
-    "short_category": "World Shortwave",
+    "short_category": "World",
     "tagline": "Classical ragas, Shōwa Tokyo swing, and Asian 78s.",
     "description": "From morning ragas pressed on vintage Calcutta shellac to neon-lit Shōwa Tokyo swing—journey across Asia's richest recorded heritage without leaving your armchair.",
     "playback_mode": "shuffled",
@@ -145,10 +193,10 @@
   },
   {
     "id": "world_shortwave_dx",
-    "code": "CH 08",
+    "code": "CH 10",
     "name": "World Shortwave DX & Global Airwaves",
     "category": "World Band & Global Shortwave",
-    "short_category": "World Shortwave",
+    "short_category": "World",
     "tagline": "Transoceanic shortwave captures, chimes, and global dispatches.",
     "description": "Bouncing off the ionosphere straight to your receiver! Catch real transoceanic dispatches, haunting station chimes, and international music broadcasts plucked live from the global ether.",
     "playback_mode": "shuffled",
@@ -173,10 +221,10 @@
   },
   {
     "id": "public_radio_chronicles",
-    "code": "CH 09",
+    "code": "CH 11",
     "name": "Public Radio Chronicles: Voices, Arts & Documentaries",
-    "category": "Public Radio, Old Time Drama & Spoken Airwaves",
-    "short_category": "Public & OTR",
+    "category": "Public Radio & Broadcast Airwaves",
+    "short_category": "Public & FM",
     "tagline": "Classic public radio interviews, arts, and audio documentaries.",
     "description": "Made possible by listeners like you—without a single tote-bag pledge break! Settle in for unhurried author interviews, street-level audio documentaries, and historic civic voices rescued from decades of public radio tape vaults.",
     "playback_mode": "shuffled",
@@ -201,10 +249,10 @@
   },
   {
     "id": "left_of_the_dial",
-    "code": "CH 10",
+    "code": "CH 12",
     "name": "Left of the Dial: Community & Freeform Public FM",
-    "category": "Public Radio, Old Time Drama & Spoken Airwaves",
-    "short_category": "Public & OTR",
+    "category": "Public Radio & Broadcast Airwaves",
+    "short_category": "Public & FM",
     "tagline": "Independent community radio, arts specials, and civic dispatch.",
     "description": "Spin your tuner below ninety-two megahertz where the corporate towers fade out! Fearless neighborhood reporting, midnight arts features, and volunteer-powered community radio broadcasting from the basement to the block.",
     "playback_mode": "shuffled",
@@ -216,11 +264,27 @@
     "max_sec": 7200
   },
   {
+    "id": "terrestrial_airchecks",
+    "code": "CH 13",
+    "name": "Terrestrial Time Capsule: 1960s–80s AM/FM Airchecks",
+    "category": "Public Radio & Broadcast Airwaves",
+    "short_category": "Public & FM",
+    "tagline": "Uncut boss-jock Top-40, progressive FM, station jingles & local weather.",
+    "description": "Roll down the windows and crank the dash AM/FM! Uncut off-the-air terrestrial radio recordings from the 1960s through the 80s—complete with fast-talking boss jocks, station jingles, weather breaks, and local commercials baked right into the tape.",
+    "playback_mode": "shuffled",
+    "query": "collection:airchecks AND (date:[1960 TO 1989] OR subject:\"Top 40\" OR title:\"WABC\" OR title:\"KHJ\" OR title:\"WLS\" OR title:\"KSAN\" OR title:\"KMET\" OR title:\"WCBS\") AND -title:\"Opie\" AND -title:\"Stern\" AND -identifier:oa20* AND -subject:\"podcast\"",
+    "identifiers": [],
+    "max_items": 25,
+    "max_tracks_per_item": 2,
+    "min_sec": 900,
+    "max_sec": 7200
+  },
+  {
     "id": "noir_mystery",
-    "code": "CH 11",
+    "code": "CH 14",
     "name": "Late Night Noir & Mystery",
-    "category": "Public Radio, Old Time Drama & Spoken Airwaves",
-    "short_category": "Public & OTR",
+    "category": "Golden Age Radio Theater",
+    "short_category": "Radio Drama",
     "tagline": "Hardboiled gumshoes, alibis, and murder after midnight.",
     "description": "Wet pavement, a shadow in the frosted glass, and a .38 in the desk drawer. Pour yourself something strong and check the deadbolt—it's non-stop gumshoes, alibis, and murder after midnight!",
     "playback_mode": "shuffled",
@@ -233,10 +297,10 @@
   },
   {
     "id": "atomic_age_scifi",
-    "code": "CH 12",
+    "code": "CH 15",
     "name": "Atomic Age Sci-Fi",
-    "category": "Public Radio, Old Time Drama & Spoken Airwaves",
-    "short_category": "Public & OTR",
+    "category": "Golden Age Radio Theater",
+    "short_category": "Radio Drama",
     "tagline": "Silver rockets, Martian colonies, and golden-age sci-fi drama.",
     "description": "Ten... nine... ignition! Thrill to silver rockets, Martian outposts, and tomorrow's strangest frontiers—adapted from the masters of golden-age science fiction!",
     "playback_mode": "shuffled",
@@ -249,10 +313,10 @@
   },
   {
     "id": "midnight_horror",
-    "code": "CH 13",
+    "code": "CH 16",
     "name": "Midnight Horror & The Unexplained",
-    "category": "Public Radio, Old Time Drama & Spoken Airwaves",
-    "short_category": "Public & OTR",
+    "category": "Golden Age Radio Theater",
+    "short_category": "Radio Drama",
     "tagline": "Spine-chilling radio horror and late-night UFO reports.",
     "description": "Turn down the lamps—if you dare! Spine-chilling radio macabre paired with dead-of-night flying-saucer reports from witnesses who swear they saw lights over the highway.",
     "playback_mode": "shuffled",
@@ -265,10 +329,10 @@
   },
   {
     "id": "golden_age_comedy",
-    "code": "CH 14",
+    "code": "CH 17",
     "name": "Golden Age Comedy & Variety",
-    "category": "Public Radio, Old Time Drama & Spoken Airwaves",
-    "short_category": "Public & OTR",
+    "category": "Golden Age Radio Theater",
+    "short_category": "Radio Drama",
     "tagline": "Network radio gag writers, orchestra breaks, and studio laughs.",
     "description": "Recorded live before studio audience B! Fast-talking Vaudeville pros, big-band curtain calls, and classic living-room laughs from network radio's brightest stars.",
     "playback_mode": "shuffled",
@@ -281,10 +345,10 @@
   },
   {
     "id": "1930s_jazz",
-    "code": "CH 15",
+    "code": "CH 18",
     "name": "1920s–40s Jazz, Swing & Ballroom Shellac",
-    "category": "Archival & Underground Music",
-    "short_category": "Archival Music",
+    "category": "Roots, Shellac & Parlor Heritage",
+    "short_category": "Roots",
     "tagline": "Red-hot 78rpm horns, smoky vocals, and ballroom swing.",
     "description": "Dropped onto a fresh steel needle at seventy-eight revolutions per minute! Red-hot horns, velvet vocals, and Harlem ballroom swing just the way it leaped out of a walnut console.",
     "playback_mode": "shuffled",
@@ -297,10 +361,10 @@
   },
   {
     "id": "wax_cylinder_parlor",
-    "code": "CH 16",
+    "code": "CH 19",
     "name": "Wax Cylinder & Ragtime Parlor (1895–1925)",
-    "category": "Archival & Underground Music",
-    "short_category": "Archival Music",
+    "category": "Roots, Shellac & Parlor Heritage",
+    "short_category": "Roots",
     "tagline": "Edison cylinders, ragtime pianos, and acoustic-horn pioneers.",
     "description": "Wind up the mainspring and travel back over a century to the dawn of recorded sound! Ragtime pianos, marching brass, and voices captured through an acoustic horn before microphones existed.",
     "playback_mode": "shuffled",
@@ -313,10 +377,10 @@
   },
   {
     "id": "backporch_folk_blues",
-    "code": "CH 17",
+    "code": "CH 20",
     "name": "Backporch Folk, Blues & Field Tapes",
-    "category": "Archival & Underground Music",
-    "short_category": "Archival Music",
+    "category": "Roots, Shellac & Parlor Heritage",
+    "short_category": "Roots",
     "tagline": "Delta slide guitars, mountain fiddles, and open-reel folk.",
     "description": "No studio polish, no second takes—just delta slide guitars, mountain fiddles, work songs, and front-porch harmonies preserved on open-reel tape.",
     "playback_mode": "shuffled",
@@ -329,10 +393,10 @@
   },
   {
     "id": "ambient_netlabels",
-    "code": "CH 18",
+    "code": "CH 21",
     "name": "Underground Ambient & Netlabel Drift",
-    "category": "Archival & Underground Music",
-    "short_category": "Archival Music",
+    "category": "Electronic, Club & Cassette Underground",
+    "short_category": "Underground",
     "tagline": "Deep-space synth washes, dub chords, and early-web netlabels.",
     "description": "Turn down the noise of modern life. Deep-space synth washes, hypnotic dub chords, and subterranean netlabel transmissions from the independent corners of the early web.",
     "playback_mode": "shuffled",
@@ -345,10 +409,10 @@
   },
   {
     "id": "tracker_demoscene",
-    "code": "CH 19",
+    "code": "CH 22",
     "name": "Tracker.MOD // Demoscene & Chiptune FM",
-    "category": "Archival & Underground Music",
-    "short_category": "Archival Music",
+    "category": "Electronic, Club & Cassette Underground",
+    "short_category": "Underground",
     "tagline": "Amiga trackers, demoscene anthems, and 8-bit silicon soul.",
     "description": "Sixteen channels of pure silicon soul! Demoscene anthems, crispy chiptunes, and late-night bedroom electronica engineered in sixty-four kilobytes or less.",
     "playback_mode": "shuffled",
@@ -360,32 +424,77 @@
     "max_sec": 900
   },
   {
+    "id": "chrome_bias_underground",
+    "code": "CH 23",
+    "name": "Chrome Bias // Cassette Underground & WFMU Freeform",
+    "category": "Electronic, Club & Cassette Underground",
+    "short_category": "Underground",
+    "tagline": "Home-dubbed C-90s, outsider tape culture, and WFMU freeform oddities.",
+    "description": "Crank the bias switch to Type II chrome! Home-dubbed underground cassettes, Moog curiosities, outsider folk, and fearless freeform transmissions straight from the Scab Cassette Archive and WFMU vaults.",
+    "playback_mode": "shuffled",
+    "queries": [
+      {
+        "query": "collection:freemusicarchive AND (title:\"WFMU\" OR creator:\"WFMU\" OR description:\"WFMU\")",
+        "max_items": 14
+      },
+      {
+        "query": "(collection:netlabels OR collection:audio_music) AND (subject:\"cassette\" OR subject:\"outsider\" OR subject:\"freeform\" OR subject:\"plunderphonics\")",
+        "max_items": 12
+      }
+    ],
+    "identifiers": [
+      "scabcassettearchive"
+    ],
+    "max_tracks_per_item": 3,
+    "min_sec": 90,
+    "max_sec": 3600
+  },
+  {
+    "id": "vapor_vault",
+    "code": "CH 24",
+    "name": "Dead Mall & Late-Night Signal // The Vapor Vault",
+    "category": "Electronic, Club & Cassette Underground",
+    "short_category": "Underground",
+    "tagline": "Deleted Bandcamp vaporwave, mallsoft, signalwave & late-night haze.",
+    "description": "Neon reflections in an empty food court at 3 AM. Preserved vaporwave, mallsoft, broken-transmission signalwave, and retro weather-channel plunderphonics rescued from vanished corners of the web.",
+    "playback_mode": "shuffled",
+    "query": "collection:vaporwave AND -collection:attentionkmartshoppers",
+    "identifiers": [],
+    "max_items": 30,
+    "max_tracks_per_item": 2,
+    "min_sec": 90,
+    "max_sec": 1800
+  },
+  {
     "id": "attention_shoppers",
-    "code": "CH 20",
+    "code": "CH 25",
     "name": "Attention Shoppers! (Retail & Mall Muzak)",
     "category": "Ephemera, Oddities & Soundscapes",
     "short_category": "Ephemera",
-    "tagline": "Authentic 1980s store cassettes, organ lounge, and blue-light specials.",
-    "description": "Cleanup on aisle seven! Float away on velvet department-store instrumentals, breezy electric organ, and authentic cassette loops rescued from 1989's finest fluorescent-lit shopping centers—blue-light specials included!",
+    "tagline": "Authentic 1980s store cassettes, Muzak reels, and blue-light specials.",
+    "description": "Cleanup on aisle seven! Float away on genuine mid-century Muzak broadcast reels, velvet department-store instrumentals, and authentic cassette loops rescued from 1989's finest fluorescent-lit shopping centers—blue-light specials included!",
     "playback_mode": "shuffled",
     "queries": [
       {
         "query": "collection:attentionkmartshoppers OR (title:\"Kmart\" AND (title:\"In-Store\" OR subject:\"Kmart\"))",
-        "max_items": 14
+        "max_items": 12
       },
       {
         "query": "(collection:unlockedrecordings OR collection:vinyl_recycledrecords) AND (subject:\"easy listening\" OR subject:\"background music\" OR subject:\"lounge\" OR subject:\"muzak\")",
-        "max_items": 14
+        "max_items": 12
       }
     ],
-    "identifiers": [],
+    "identifiers": [
+      "MuzakTranscriptions6331",
+      "MuzakBroadcastReels"
+    ],
     "max_tracks_per_item": 3,
     "min_sec": 90,
     "max_sec": 7200
   },
   {
     "id": "mission_control_ether",
-    "code": "CH 21",
+    "code": "CH 26",
     "name": "Mission Control, Numbers & The Ether",
     "category": "Ephemera, Oddities & Soundscapes",
     "short_category": "Ephemera",
@@ -411,7 +520,7 @@
   },
   {
     "id": "midcentury_classroom",
-    "code": "CH 22",
+    "code": "CH 27",
     "name": "Mid-Century Classroom, Industrial & Self-Help Vinyl",
     "category": "Ephemera, Oddities & Soundscapes",
     "short_category": "Ephemera",
@@ -435,7 +544,7 @@
   },
   {
     "id": "disembodied_poetics",
-    "code": "CH 23",
+    "code": "CH 28",
     "name": "Disembodied Poetics, Pulp & Night Trains",
     "category": "Ephemera, Oddities & Soundscapes",
     "short_category": "Ephemera",

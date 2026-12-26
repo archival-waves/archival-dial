@@ -149,7 +149,7 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
 
 ## Planned Curation Expansion (Existing Station Upgrades & Wave 2 Channels)
 
-### Existing Station Source Upgrades
+### Existing Station Source Upgrades (✅ Shipped)
 * **Muzak & Associated Transcriptions (`MuzakTranscriptions6331`, `MuzakBroadcastReels`) → Fold into `CH 20` (*Attention Shoppers! Retail & Mall Muzak*):**
   * *Context:* `CH 20` currently pulls 1980s/90s Kmart in-store cassettes (`collection:attentionkmartshoppers`) and `unlockedrecordings` easy-listening LPs, with `0` authentic Muzak transcription items.
   * *Plan:* Add `MuzakTranscriptions6331` and `MuzakBroadcastReels` (1930s–1970s reel-to-reel Muzak broadcast masters and mid-century environmental background music) directly to `CH 20` so it spans genuine mid-century Muzak reels alongside late-20th-century retail store tapes.
@@ -157,7 +157,7 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
   * *Context:* While 17 `vinyl_recycledrecords` LPs already surface organically via `collection:unlockedrecordings` on `CH 04`–`CH 06`, mainstream genre filters currently skip Recycled Records' deeper production/library music cues, industrial LPs, vanity private-press oddities, and novelty albums.
   * *Plan:* Add explicit `collection:vinyl_recycledrecords` clauses targeting library/background music on `CH 20` and industrial/novelty/private-press curiosities on `CH 22` rather than creating a redundant vinyl station that overlaps `CH 04`.
 
-### Wave 2 New Channel Candidates (23 → 28 Stations, Bundled with 5 → 7 Band Reorg)
+### Wave 2 New Channel Candidates (23 → 28 Stations, Bundled with 5 → 7 Band Reorg — ✅ Shipped)
 * **Transatlantic Sessions: BBC & Classic FM Live** · *Target Band: Band 1 (`sequential`)*
   * *Sources:* `collection:fmradioarchive` via multi-query split: BBC Radio 1 / Paris Theatre / Peel Sessions (`subject:"BBC" OR title:"BBC" OR title:"Paris Theatre" OR title:"Peel"`) + classic US live FM rock broadcasts (`title:"King Biscuit" OR title:"WNEW" OR title:"KSAN" OR title:"WLIR" OR title:"KBFH"`).
   * *Editorial Gap Filled:* Captures historic 1960s–80s live studio and festival FM simulcasts (Pink Floyd, Bowie, Led Zeppelin, Elton John, Kinks, Joni Mitchell, Sade) without crowding `CH 01`'s funky jam-band `etree` soundboards or drowning out `CH 08`'s shortwave DX captures.
@@ -215,7 +215,7 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
   * *Sources:* `collection:librivoxaudio`, `collection:naropa`, `collection:pacificaradioarchives`, and `collection:opensource_audio` (classic 20th-century lectures, symposiums, and public-domain literature).
   * *Editorial Gap Filled:* Surfaces long-form intellectual lectures and classic audiobooks distinct from civic news (`CH 09`–`CH 10`) and Beat/pulp night radio (`CH 23`).
 
-### Planned Band Reorganization (Scaling from 5 → 7 Bands)
+### Planned Band Reorganization (Scaling from 5 → 7 Bands — ✅ Shipped)
 As the dial expands from 23 stations toward 30+ across Waves 2 and 3, split the two broadest bands so browsing stays intuitive by era and mood:
 
 1. **Split Band 4 (*Archival & Underground Music*) into two bands:**

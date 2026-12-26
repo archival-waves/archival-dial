@@ -27,11 +27,13 @@ Archival Dial separates **offline station curation** from **deterministic client
 
 | Band | Stations |
 | :--- | :--- |
-| **Live Stages, Mixshow Tapes & Rescued Vinyl** | `CH 01` Front Row Live (Live Music Archive) · `CH 02` Backroom Acoustic & Club Tapes · `CH 03` Boombox & Cipher: 80s/90s Hip-Hop Radio Archive · `CH 04` The Unlocked Vault (Orphaned Pre-1972 LPs & 45s) |
-| **World Band & Global Shortwave** | `CH 05` Trópico Shellac: Havana to Buenos Aires · `CH 06` Radio Sans Frontières: Highlife, Rumba & Sahara · `CH 07` Gramophone East: Raga, Kayō & Silk Road · `CH 08` World Shortwave DX & Global Airwaves |
-| **Public Radio, Old Time Drama & Spoken Airwaves** | `CH 09` Public Radio Chronicles · `CH 10` Left of the Dial: Community & Freeform Public FM · `CH 11` Late Night Noir & Mystery · `CH 12` Atomic Age Sci-Fi · `CH 13` Midnight Horror & The Unexplained · `CH 14` Golden Age Comedy & Variety |
-| **Archival & Underground Music** | `CH 15` 1920s–40s Jazz, Swing & Ballroom Shellac · `CH 16` Wax Cylinder & Ragtime Parlor (1895–1925) · `CH 17` Backporch Folk, Blues & Field Tapes · `CH 18` Underground Ambient & Netlabel Drift · `CH 19` Tracker.MOD // Demoscene & Chiptune FM |
-| **Ephemera, Oddities & Soundscapes** | `CH 20` Attention Shoppers! (Retail & Mall Muzak) · `CH 21` Mission Control, Numbers & The Ether · `CH 22` Mid-Century Classroom, Industrial & Self-Help Vinyl · `CH 23` Disembodied Poetics, Pulp & Night Trains |
+| **Live Stages, Mixshow Tapes & Rescued Vinyl** | `CH 01` Front Row Live (Live Music Archive) · `CH 02` Backroom Acoustic & Club Tapes · `CH 03` Transatlantic Sessions: BBC & Classic FM Live · `CH 04` Empty Bottle & Basement Tape: Underground Club Live · `CH 05` Boombox & Cipher: 80s/90s Hip-Hop Radio Archive · `CH 06` The Unlocked Vault (Orphaned Pre-1972 LPs & 45s) |
+| **World Band & Global Shortwave** | `CH 07` Trópico Shellac: Havana to Buenos Aires · `CH 08` Radio Sans Frontières: Highlife, Rumba & Sahara · `CH 09` Gramophone East: Raga, Kayō & Silk Road · `CH 10` World Shortwave DX & Global Airwaves |
+| **Public Radio & Broadcast Airwaves** | `CH 11` Public Radio Chronicles · `CH 12` Left of the Dial: Community & Freeform Public FM · `CH 13` Terrestrial Time Capsule: 1960s–80s AM/FM Airchecks |
+| **Golden Age Radio Theater** | `CH 14` Late Night Noir & Mystery · `CH 15` Atomic Age Sci-Fi · `CH 16` Midnight Horror & The Unexplained · `CH 17` Golden Age Comedy & Variety |
+| **Roots, Shellac & Parlor Heritage** | `CH 18` 1920s–40s Jazz, Swing & Ballroom Shellac · `CH 19` Wax Cylinder & Ragtime Parlor (1895–1925) · `CH 20` Backporch Folk, Blues & Field Tapes |
+| **Electronic, Club & Cassette Underground** | `CH 21` Underground Ambient & Netlabel Drift · `CH 22` Tracker.MOD // Demoscene & Chiptune FM · `CH 23` Chrome Bias // Cassette Underground & WFMU Freeform · `CH 24` Dead Mall & Late-Night Signal // The Vapor Vault |
+| **Ephemera, Oddities & Soundscapes** | `CH 25` Attention Shoppers! (Retail & Mall Muzak) · `CH 26` Mission Control, Numbers & The Ether · `CH 27` Mid-Century Classroom, Industrial & Self-Help Vinyl · `CH 28` Disembodied Poetics, Pulp & Night Trains |
 
 You can deep-link directly to any station via URL hash (for example, [`#front_row_live`](https://archival-waves.github.io/archival-dial/#front_row_live), [`#boombox_cipher`](https://archival-waves.github.io/archival-dial/#boombox_cipher), or [`#noir_mystery`](https://archival-waves.github.io/archival-dial/#noir_mystery)).
 
