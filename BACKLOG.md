@@ -303,3 +303,22 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
   - **Acceptance Criteria:**
     - Support sequential multi-track "Full Show / Concert Hall" blocks (especially for `collection:etree` concerts and multi-part radio serials) so gapless live sets play in order rather than isolated shuffled tracks.
     - Explore trimming/padding channel loops close to `86400s` (24 hours) or defining daypart sub-schedules (Morning / Daytime / Late Night).
+
+- [ ] **P3-04 · Audit Archive.org source depth for Latin dance/regional, World Band & international public radio** (`Curation / Research`)
+  - **Context:** Non-English genres (*vallenato*, *cumbia*, *merengue*, *mariachi*, *maqam*, Central Asian & Southeast Asian transfers) and international public broadcasters (CBC Canada, ABC Australia, Radio Australia, RNZ, BBC docs) often have uneven `subject:` metadata on Archive.org.
+  - **Acceptance Criteria:**
+    - Probe Archive.org search queries (combining English genre terms, country keywords, and native-language/title clauses) and verify playable MP3 counts and metadata cleanliness for each target pool before authoring `stations.json` changes.
+    - Document findings to confirm whether *Regional Latin* (mariachi, ranchera, vallenato, Andean) has sufficient depth for a standalone station or should launch as a sub-query inside *Vintage Latin Vinyl*.
+
+- [ ] **P3-05 · Upgrade `CH 07`, `CH 09`, `CH 10` & `CH 11` with balanced regional & international public radio quotas** (`Curation`)
+  - **Context:** `CH 07` uses a single unsplit query, `CH 09` omits Southeast Asia, and `CH 11` is ~95% US-centric despite rich Canadian (CBC) and Australian (ABC) public-radio holdings on Archive.org.
+  - **Acceptance Criteria:**
+    - Convert `CH 07` (*Trópico Shellac*) to balanced `queries` across son, bolero, tango, samba/choro, and mambo.
+    - Add Southeast Asian archival recordings to `CH 09` (*Gramophone East*) once Middle East/Arabic/Turkish/Central Asian pools move to their own station.
+    - Add CBC (Canada), ABC (Australia), and BBC documentary/feature clauses to `CH 11` (*Public Radio Chronicles*), Radio Australia / RCI to `CH 10` (*World Shortwave DX*), and evaluate CBC *Brave New Waves* sessions for `CH 03` / `CH 04`.
+
+- [ ] **P3-06 · Launch Wave 3 World Band & Latin expansion channels** (`Curation`)
+  - **Context:** Following the `P3-04` source audit, expand the World Band to cover classic post-shellac Latin dance, regional Latin traditions, Arabic/Middle Eastern & Central Asian music, and Continental European heritage.
+  - **Acceptance Criteria:**
+    - Add verified `stations.json` definitions (with dial `tagline`, radio-ad `description`, and balanced `queries`) for *Vintage Latin Vinyl (Salsa, Cumbia & Merengue)*, *Cantina & Cordillera (Mariachi, Ranchera, Vallenato & Regional Latin)*, *Maqam & Silk Road (Arabic, Persian, Turkish & Central Asian)*, and *Continental Shellac (Chanson, Klezmer, Rebetiko, Fado & European Folk)*.
+    - Verify every new station passes `build_channels.py --verify` with multi-hour unrestricted schedules.

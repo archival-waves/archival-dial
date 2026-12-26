@@ -176,6 +176,17 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
   * *Sources:* `collection:the-vapor-vault` (preservation archive for deleted Bandcamp vaporwave, mallsoft, signalwave/broken-transmission, and plunderphonics releases).
   * *Editorial Gap Filled:* Signalwave, mallsoft, and retro commercial/weather-channel plunderphonics fit the virtual late-night dial aesthetic naturally, while giving them a dedicated frequency preserves the strict mid-century/1980s historical authenticity of `CH 20` (*Attention Shoppers!*).
 
+### Planned Existing Station Source Upgrades (Wave 3)
+* **`CH 07` (*Trópico Shellac: Havana to Buenos Aires*) → Balanced Multi-Query Quotas:**
+  * *Context:* `CH 07` currently runs a single monolithic query where popular 78rpm tango and Cuban mambo crowd out samba, bolero, and son, while leaving no room for 1950s–70s tropical dance vinyl or regional Latin genres.
+  * *Plan:* Split `CH 07` into balanced `queries` focused strictly on golden-age shellac & ballroom (Cuban son, bolero, tango, samba/choro, mambo) while spinning out 1950s–70s Latin dance vinyl and regional/national genres into dedicated Wave 3 stations below.
+* **`CH 09` (*Gramophone East*) → Add Southeast Asia (South, East & Southeast Asia):**
+  * *Context:* `CH 09` currently splits its quota across South Asia, East Asia, and Middle East/Arabic/Turkish/Persian, leaving Southeast Asia (Indonesian gamelan/kroncong, Thai/Lao molam & luk thung, Vietnamese, Cambodian, Filipino transfers) unrepresented.
+  * *Plan:* Once Arabic, Persian, Turkish, and Central Asian holdings move to their own *Maqam & Silk Road* station, reassign `CH 09`'s third sub-query quota to Southeast Asian archival recordings (`78rpm`, `unlockedrecordings`, `folksoundomy`).
+* **`CH 10` (*World Shortwave DX*) & `CH 11` (*Public Radio Chronicles*) → International Public Broadcasters (Canada, Australia, UK & Beyond):**
+  * *Context:* `CH 11` and `CH 12` are currently ~95% US-centric (`pacificaradioarchives`, `studsterkel`, `KPFA`/`WBAI`).
+  * *Plan:* Add balanced `queries` sub-clauses to `CH 11` for **CBC Radio** (Canada — *Ideas*, *Morningside*, *As It Happens*, CBC docs), **ABC Australia** (*Radio National*, *Late Night Live*, Australian public-radio vaults), and **BBC** non-music features; add **Radio Australia** and **Radio Canada International (RCI)** to `CH 10`; and audit **CBC *Brave New Waves*** live studio sessions for `CH 03` / `CH 04`.
+
 ### Wave 3 Channel Candidates (Classic Dial & Archive Gaps)
 *Further expansion candidates filling classic broadcast formats and major untapped Internet Archive collections:*
 
@@ -200,9 +211,18 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
 * **Kingston to London: Ska, Rocksteady, Dub & Sound System** · *Target Band: World Band & Global Shortwave (`shuffled`)*
   * *Sources:* `collection:unlockedrecordings` and `collection:78rpm` (calypso, mento, ska, rocksteady 45s) + `collection:netlabels` (deep dub/reggae netlabel catalog).
   * *Editorial Gap Filled:* Adds Caribbean and Jamaican roots/dub culture alongside the existing Latin (`CH 05`), African (`CH 06`), and Asian (`CH 07`) World Band stations.
+* **Salsa, Cumbia & Merengue: Vintage Latin Vinyl** · *Target Band: World Band & Global Shortwave (`shuffled`)*
+  * *Sources:* `collection:unlockedrecordings`, `collection:vinyl_recycledrecords`, `collection:folksoundomy`, and `collection:78rpm` (1950s–70s salsa, Colombian & Peruvian cumbia, Dominican merengue, guaracha, boogaloo, and Puerto Rican plena/bomba).
+  * *Editorial Gap Filled:* Captures the huge post-shellac body of classic Latin dance vinyl without causing era/vibe whiplash inside `CH 07`'s 1920s–50s *Trópico Shellac*.
+* **Cantina & Cordillera: Mariachi, Ranchera, Vallenato & Regional Latin** · *Target Band: World Band & Global Shortwave (`shuffled`)*
+  * *Sources:* `collection:78rpm`, `collection:georgeblood`, `collection:unlockedrecordings`, and `collection:folksoundomy` (Mexican mariachi, ranchera, corrido, norteño, son jarocho; Colombian vallenato; Andean huayno; Brazilian forró/regional folk).
+  * *Editorial Gap Filled:* Gives regional and national Latin American traditions their own dedicated home (or, if non-Mexican regional tags like *vallenato* prove sparse on Archive.org, launches initially as a balanced sub-query inside *Vintage Latin Vinyl* until source depth warrants splitting).
+* **Maqam & Silk Road: Arabic, Persian, Turkish & Central Asian Archives** · *Target Band: World Band & Global Shortwave (`shuffled`)*
+  * *Sources:* `collection:78rpm`, `collection:georgeblood`, `collection:unlockedrecordings`, `collection:folksoundomy`, and `collection:opensource_audio` (classical Arabic *tarab*, Levantine & Maghreb/Andalusian oud, Turkish *sanat*/Anatolian folk, Persian *radif*, and Central Asian *shashmaqam*/Uzbek/Kazakh/Mongolian field tapes).
+  * *Editorial Gap Filled:* Pulls Arabic, Persian, and Turkish recordings out of `CH 09` and adds Central Asia so both traditions get full schedules rather than a small slice of *Gramophone East*.
 * **Continental Shellac: Chanson, Klezmer, Rebetiko & European Folk** · *Target Band: World Band & Global Shortwave (`shuffled`)*
-  * *Sources:* `collection:mayrent` (Mayrent Collection of Yiddish/Klezmer 78s), `collection:78rpm`, and `collection:georgeblood` (French musette/chanson, Italian Neapolitan, Greek rebetiko, Irish/Scottish trad).
-  * *Editorial Gap Filled:* Rounds out the World Band by adding European and Mediterranean archival recordings.
+  * *Sources:* `collection:mayrent` (Mayrent Collection of Yiddish/Klezmer 78s), `collection:78rpm`, `collection:georgeblood`, and `collection:unlockedrecordings` (French musette/chanson, Italian Neapolitan, Greek rebetiko, Portuguese fado, Spanish flamenco, Balkan brass, Irish/Scottish/Nordic trad).
+  * *Editorial Gap Filled:* Rounds out the World Band with Continental European and Mediterranean archival recordings.
 * **Barn Dance & Honky-Tonk: Vintage Country & Western Swing** · *Target Band: Roots, Shellac & Classical Heritage (`shuffled`)*
   * *Sources:* `collection:78rpm`, `collection:georgeblood`, and `collection:unlockedrecordings` (1920s–1960s honky-tonk, western swing, hillbilly 78s, and *Grand Ole Opry* / *WLS Barn Dance* transcriptions).
   * *Editorial Gap Filled:* Gives classic country and western swing a dedicated home separate from `CH 17`'s Delta blues and Lomax folk field tapes.
