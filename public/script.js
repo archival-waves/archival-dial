@@ -7,6 +7,14 @@ const decks = [deckA, deckB];
 const playStopBtn = document.getElementById("play-stop-btn");
 const playStopIcon = document.getElementById("play-stop-icon");
 const playStopLabel = document.getElementById("play-stop-label");
+const prevStationBtn = document.getElementById("prev-station-btn");
+const nextStationBtn = document.getElementById("next-station-btn");
+const playerBar = document.getElementById("player-bar");
+const playerProgress = document.getElementById("player-progress");
+const playerProgressFill = document.getElementById("player-progress-fill");
+const playerStatusText = document.getElementById("player-status-text");
+const playerTrackInfo = document.getElementById("player-track-info");
+const playerTime = document.getElementById("player-time");
 const muteBtn = document.getElementById("mute-btn");
 const volumeBox = document.getElementById("volume-box");
 const volumeSlider = document.getElementById("volume-slider");
@@ -839,8 +847,86 @@ function updateTransportButton() {
         playStopIcon.textContent = "\u25B6";
         playStopLabel.textContent = "Play";
     }
+    updateActiveStationCards();
+    updatePlayerBar();
     updateMediaSessionPlaybackState();
     updateDocumentTitle();
+}
+
+function updatePlayerBar() {
+    if (playerBar) {
+        if (isPlaying) {
+            playerBar.dataset.playing = "true";
+        } else {
+            delete playerBar.dataset.playing;
+        }
+    }
+
+    if (playerStatusText) {
+        if (isPlaying && isTuningOrBridging) {
+            playerStatusText.textContent = "Tuning";
+        } else if (isPlaying) {
+            playerStatusText.textContent = "On Air";
+        } else {
+            playerStatusText.textContent = "Tuner Off";
+        }
+    }
+
+    if (!currentChannel) {
+        if (playerTrackInfo) {
+            playerTrackInfo.textContent = "Select any station or press Play to tune in live.";
+        }
+        if (playerTime) {
+            playerTime.textContent = "--:-- / --:--";
+        }
+        if (playerProgress) {
+            playerProgress.setAttribute("aria-valuenow", "0");
+        }
+        if (playerProgressFill) {
+            playerProgressFill.setAttribute("width", "0");
+        }
+        return;
+    }
+
+    const sync = getSyncState(currentChannel);
+    if (!sync) {
+        if (playerTrackInfo) {
+            playerTrackInfo.textContent = `${currentChannel.code} · Schedule unavailable`;
+        }
+        if (playerTime) {
+            playerTime.textContent = "--:-- / --:--";
+        }
+        if (playerProgress) {
+            playerProgress.setAttribute("aria-valuenow", "0");
+        }
+        if (playerProgressFill) {
+            playerProgressFill.setAttribute("width", "0");
+        }
+        return;
+    }
+
+    const trackLine = `${currentChannel.code} \u00B7 ${formatTrackLabel(sync.track)}`;
+    if (playerTrackInfo && playerTrackInfo.textContent !== trackLine) {
+        playerTrackInfo.textContent = trackLine;
+    }
+
+    const timeLabel = `${formatDuration(sync.offset)} / ${formatDuration(sync.track.duration)}`;
+    if (playerTime && playerTime.textContent !== timeLabel) {
+        playerTime.textContent = timeLabel;
+    }
+
+    const ratio = sync.track.duration > 0
+        ? Math.max(0, Math.min(1, sync.offset / sync.track.duration))
+        : 0;
+    const widthVal = String(Math.round(ratio * 1000));
+    const pctVal = String(Math.round(ratio * 100));
+
+    if (playerProgressFill && playerProgressFill.getAttribute("width") !== widthVal) {
+        playerProgressFill.setAttribute("width", widthVal);
+    }
+    if (playerProgress && playerProgress.getAttribute("aria-valuenow") !== pctVal) {
+        playerProgress.setAttribute("aria-valuenow", pctVal);
+    }
 }
 
 // --- Program Guide & Schedule Rendering ---
@@ -1019,7 +1105,13 @@ function renderActiveTrackDetails(track) {
 function setProgramGuideState(channel, stateLabelText, track, announceText = null, announceDelayMs = 200) {
     renderStationBanner(channel);
     playbackStateLabel.textContent = stateLabelText;
+    if (isPlaying && !isTuningOrBridging) {
+        playbackStateLabel.dataset.live = "true";
+    } else {
+        delete playbackStateLabel.dataset.live;
+    }
     renderActiveTrackDetails(track);
+    updatePlayerBar();
     updateMediaSessionMetadata(channel, track);
 
     if (announceText) {
@@ -1060,16 +1152,13 @@ function renderSchedule(channel) {
 
         const trackWrap = document.createElement("span");
         trackWrap.className = "sched-track";
-
-        const titleSpan = document.createElement("span");
-        titleSpan.textContent = `${formatTrackLabel(nextTrack)} `;
+        trackWrap.textContent = formatTrackLabel(nextTrack);
 
         const durSpan = document.createElement("span");
         durSpan.className = "sched-dur";
         durSpan.textContent = `[${formatDuration(nextTrack.duration)}]`;
 
-        trackWrap.append(titleSpan, durSpan);
-        li.append(idxEl, timeEl, trackWrap);
+        li.append(idxEl, timeEl, trackWrap, durSpan);
 
         const sourceLink = createSourceLink(nextTrack);
         if (sourceLink) {
@@ -1336,7 +1425,7 @@ function stopPlayback(announceMessage = null) {
         const sync = getSyncState(currentChannel);
         setProgramGuideState(
             currentChannel,
-            "On Air Now (Audio Stopped)",
+            "Airing Now \u2022 Tuner Off",
             sync ? sync.track : null,
             announceMessage
         );
@@ -1560,9 +1649,9 @@ function tuneTo(channel, { updateHash = true, withTuningStatic = true } = {}) {
         clearStandbyPreload();
         setProgramGuideState(
             channel,
-            "On Air Now (Audio Stopped)",
+            "Airing Now \u2022 Tuner Off",
             initialSync.track,
-            `${channel.code} ${channel.name}. On air now: ${formatTrackLabel(initialSync.track)}. Press Play to listen.`,
+            `${channel.code} ${channel.name}. Airing now: ${formatTrackLabel(initialSync.track)}. Press Play to listen.`,
             150
         );
         return;
@@ -1728,7 +1817,19 @@ playStopBtn.addEventListener("click", () => {
     }
 });
 
-// --- Dial Rendering & Multi-Channel Live Preview Updates ---
+if (prevStationBtn) {
+    prevStationBtn.addEventListener("click", () => {
+        stepChannel(-1);
+    });
+}
+
+if (nextStationBtn) {
+    nextStationBtn.addEventListener("click", () => {
+        stepChannel(1);
+    });
+}
+
+// --- Dial Rendering & Active Track Progress Updates ---
 
 function setSingleSelectCurrent(btn, isCurrent) {
     if (isCurrent) {
@@ -1746,22 +1847,26 @@ function updateCategoryBarButtons() {
 
 function renderCategoryBar() {
     categoryBar.replaceChildren();
+    const countsByBand = new Map();
     const shortCategories = [];
-    const seen = new Set();
     for (const ch of channels) {
-        if (!seen.has(ch.shortCategory)) {
-            seen.add(ch.shortCategory);
+        if (!countsByBand.has(ch.shortCategory)) {
+            countsByBand.set(ch.shortCategory, 0);
             shortCategories.push(ch.shortCategory);
         }
+        countsByBand.set(ch.shortCategory, countsByBand.get(ch.shortCategory) + 1);
     }
 
     const filters = ["All", ...shortCategories];
     filters.forEach(filterLabel => {
+        const count = filterLabel === "All"
+            ? channels.length
+            : (countsByBand.get(filterLabel) || 0);
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "bracket-btn";
         btn.dataset.filter = filterLabel;
-        btn.textContent = filterLabel;
+        btn.textContent = `${filterLabel} (${count})`;
         setSingleSelectCurrent(btn, filterLabel === activeBandFilter);
         btn.addEventListener("click", () => {
             if (activeBandFilter === filterLabel) return;
@@ -1769,13 +1874,10 @@ function renderCategoryBar() {
             updateCategoryBarButtons();
             renderChannelGroups();
 
-            const matchCount = filterLabel === "All"
-                ? channels.length
-                : channels.filter(ch => ch.shortCategory === filterLabel).length;
-            const countWord = matchCount === 1 ? "station" : "stations";
+            const countWord = count === 1 ? "station" : "stations";
             const announcement = filterLabel === "All"
-                ? `Showing all ${matchCount} ${countWord}.`
-                : `Showing ${matchCount} ${countWord} in ${filterLabel}.`;
+                ? `Showing all ${count} ${countWord}.`
+                : `Showing ${count} ${countWord} in ${filterLabel}.`;
             notifyScreenReader(announcement, 100);
         });
         categoryBar.appendChild(btn);
@@ -1786,6 +1888,9 @@ function createStationCard(channel) {
     const article = document.createElement("article");
     article.className = "station-card";
     article.dataset.id = channel.id;
+
+    const headingRow = document.createElement("div");
+    headingRow.className = "station-heading-row";
 
     const heading = document.createElement("h4");
     heading.className = "station-heading";
@@ -1809,100 +1914,30 @@ function createStationCard(channel) {
     });
     heading.appendChild(btn);
 
+    const onAirBadge = document.createElement("span");
+    onAirBadge.className = "station-on-air-badge";
+    onAirBadge.setAttribute("aria-hidden", "true");
+    onAirBadge.textContent = "\u25CF On Air";
+
+    headingRow.append(heading, onAirBadge);
+
     const tagline = document.createElement("p");
     tagline.className = "station-tagline";
     tagline.textContent = channel.tagline;
 
-    const liveRow = document.createElement("div");
-    liveRow.className = "station-live-row";
-
-    const onAirWrap = document.createElement("span");
-    onAirWrap.className = "station-on-air";
-
-    const onAirPrefix = document.createElement("span");
-    onAirPrefix.className = "on-air-prefix";
-    onAirPrefix.textContent = "On Air: ";
-
-    const onAirTrack = document.createElement("span");
-    onAirTrack.className = "on-air-track";
-
-    onAirWrap.append(onAirPrefix, onAirTrack);
-
-    const timeSpan = document.createElement("span");
-    timeSpan.className = "station-time";
-
-    liveRow.append(onAirWrap, timeSpan);
-
-    const progressWrap = document.createElement("div");
-    progressWrap.className = "station-progress";
-    progressWrap.setAttribute("aria-hidden", "true");
-
-    const svgNs = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(svgNs, "svg");
-    svg.setAttribute("class", "station-progress-svg");
-    svg.setAttribute("viewBox", "0 0 1000 3");
-    svg.setAttribute("preserveAspectRatio", "none");
-
-    const rect = document.createElementNS(svgNs, "rect");
-    rect.setAttribute("class", "station-progress-fill");
-    rect.setAttribute("x", "0");
-    rect.setAttribute("y", "0");
-    rect.setAttribute("width", "0");
-    rect.setAttribute("height", "3");
-
-    svg.appendChild(rect);
-    progressWrap.appendChild(svg);
-
-    article.append(heading, tagline, liveRow, progressWrap);
+    article.append(headingRow, tagline);
 
     cardRefsById.set(channel.id, {
         channel,
         article,
         btn,
-        onAirTrack,
-        timeSpan,
-        progressRect: rect,
     });
 
-    updateSingleCardPreview(channel.id);
     return article;
 }
 
-function updateSingleCardPreview(channelId) {
-    const ref = cardRefsById.get(channelId);
-    if (!ref) return;
-
-    const sync = getSyncState(ref.channel);
-    if (!sync) {
-        ref.onAirTrack.textContent = "Schedule unavailable";
-        ref.timeSpan.textContent = "--:-- / --:--";
-        ref.progressRect.setAttribute("width", "0");
-        return;
-    }
-
-    const trackLabel = formatTrackLabel(sync.track);
-    if (ref.onAirTrack.textContent !== trackLabel) {
-        ref.onAirTrack.textContent = trackLabel;
-    }
-
-    const timeLabel = `${formatDuration(sync.offset)} / ${formatDuration(sync.track.duration)}`;
-    if (ref.timeSpan.textContent !== timeLabel) {
-        ref.timeSpan.textContent = timeLabel;
-    }
-
-    const ratio = sync.track.duration > 0
-        ? Math.max(0, Math.min(1, sync.offset / sync.track.duration))
-        : 0;
-    const widthVal = String(Math.round(ratio * 1000));
-    if (ref.progressRect.getAttribute("width") !== widthVal) {
-        ref.progressRect.setAttribute("width", widthVal);
-    }
-}
-
 function refreshAllLivePreviews() {
-    cardRefsById.forEach((_, channelId) => {
-        updateSingleCardPreview(channelId);
-    });
+    updatePlayerBar();
 
     if (!currentChannel) return;
     const sync = getSyncState(currentChannel);
@@ -1957,6 +1992,11 @@ function updateActiveStationCards() {
             ref.article.dataset.active = "true";
         } else {
             delete ref.article.dataset.active;
+        }
+        if (isActive && isPlaying) {
+            ref.article.dataset.playing = "true";
+        } else {
+            delete ref.article.dataset.playing;
         }
         setSingleSelectCurrent(ref.btn, isActive);
     });
@@ -2126,17 +2166,20 @@ async function init() {
         const initialSync = getSyncState(currentChannel);
         setProgramGuideState(
             currentChannel,
-            "On Air Now (Audio Stopped)",
+            "Airing Now \u2022 Tuner Off",
             initialSync ? initialSync.track : null,
             null
         );
         renderSchedule(currentChannel);
+        updatePlayerBar();
 
         stopLivePreviewTicker();
         startLivePreviewTicker();
     } catch (err) {
         console.error("Failed to load channels.json:", err);
         playStopBtn.disabled = true;
+        if (prevStationBtn) prevStationBtn.disabled = true;
+        if (nextStationBtn) nextStationBtn.disabled = true;
         guideStationTitle.textContent = "Station Guide Unavailable";
         guideStationPromo.textContent = "Unable to load broadcast manifest. Please refresh shortly.";
         playbackStateLabel.textContent = "Offline";

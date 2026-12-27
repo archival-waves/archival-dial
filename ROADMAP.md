@@ -25,11 +25,11 @@
 11. **Visual Direction (Extended Minimal Monospace UI — Dark & Light):** Clean, zero-asset 100% monospace 2-column broadcast interface extending the existing prototype's token system (reference mockups: `current-UI-dark.jpeg` and `current-UI-light.jpeg`), with Concept C's Archival Folio aesthetic available as a potential future CSS theme.
 12. **Phase 1 Transport & Header Scope:** Replace `"Power / Tune In"` terminology with universal **`▶ Play` / `■ Stop`** controls (plus mute, volume bar, and Dark/Light theme toggle) in Phase 1; defer **`Scan Dial`** and the **stateful status lamp (`OFF AIR` → `TUNING…` → `● ON AIR`)** to Phase 2+.
 13. **Approved Phase 1 UI Specification (`P1-10`):** Stretched heading-button cards, `popover="auto"` Dark/Light/System theme picker, static `Mute` + `aria-pressed`, dynamic `Play`/`Stop`, visible `<h2>` section headings, and `ariaNotify()` with progressive `aria-live` fallback.
+14. **Streamlined Dial & Sticky Bottom Player Bar (`P2-18` / `P2-22`, Option B):** Simplify station cards to 2 lines (station name + short `tagline`, removing per-channel `On Air` lines and progress bars), declutter the top header to brand + Theme picker, and dock a single-row sticky bottom `<section aria-label="Audio Player">` topped by one live `role="progressbar"` for the active track—with `Skip to Audio Player`, `scroll-padding-bottom`, `@media (max-height: 500px)` static fallback, and the `VOL` slider hidden on mobile screens (keeping `Mute` visible).
 
 ### Open Decisions to Finalize (Later Phases)
-1. **UI Streamlining & Active Progress Bar Placement (`P2-18` / `P2-22`):** Review mockups comparing a compact dial (station name + short `tagline` only, removing per-channel `On Air` lines and progress bars) with a single live progress bar placed either inside the Program Guide (`ON AIR NOW`) or inside a sticky header/footer player bar.
-2. **Weekly Rotation Strategy (Phase 4):** Finalize per-station rotation profiles so stations keep their signature identity without repeating fixed tracks week after week.
-3. **Offline Open-Weight DJ Personas & Station Opt-In (Phase 5):** Audition `Kokoro-82M` voice personas, `ffmpeg` vintage broadcast EQ warmth, break frequency (`every_n_tracks`), and per-station opt-in rules before enabling synthesized DJ hosts across the dial.
+1. **Weekly Rotation Strategy (Phase 4):** Finalize per-station rotation profiles so stations keep their signature identity without repeating fixed tracks week after week.
+2. **Offline Open-Weight DJ Personas & Station Opt-In (Phase 5):** Audition `Kokoro-82M` voice personas, `ffmpeg` vintage broadcast EQ warmth, break frequency (`every_n_tracks`), and per-station opt-in rules before enabling synthesized DJ hosts across the dial.
 
 ---
 

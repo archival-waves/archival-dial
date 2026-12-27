@@ -290,6 +290,14 @@ const mockDeckB = reg("deck-b", new FakeAudioElement("deck-b"));
 reg("play-stop-btn", new FakeElement("button"));
 reg("play-stop-icon", new FakeElement("span"));
 reg("play-stop-label", new FakeElement("span"));
+const mockPrevStationBtn = reg("prev-station-btn", new FakeElement("button"));
+const mockNextStationBtn = reg("next-station-btn", new FakeElement("button"));
+const mockPlayerBar = reg("player-bar", new FakeElement("section"));
+const mockPlayerProgress = reg("player-progress", new FakeElement("div"));
+const mockPlayerProgressFill = reg("player-progress-fill", new FakeElement("rect"));
+const mockPlayerStatusText = reg("player-status-text", new FakeElement("span"));
+const mockPlayerTrackInfo = reg("player-track-info", new FakeElement("span"));
+const mockPlayerTime = reg("player-time", new FakeElement("span"));
 reg("mute-btn", new FakeElement("button"));
 reg("volume-box", new FakeElement("div"));
 reg("volume-slider", new FakeElement("input"));
@@ -492,6 +500,14 @@ const settleMicrotasks = async (ticks = 6) => {
   // check schedule list length = 1 upcoming row (Song Beta only, traversal tracks rejected!)
   assertEqual(elementsById.get("schedule-list").children.length, 1, "all 3 traversal tracks rejected");
 
+  // 2b. Sticky bottom player bar initializes with active track progress (50 / 100s = 50%) & compact cards
+  assertEqual(mockPlayerStatusText.textContent, "Tuner Off", "player bar starts in Tuner Off state");
+  assertEqual(mockPlayerProgress.getAttribute("aria-valuenow"), "50", "single progress bar reflects 50% offset");
+  assertEqual(mockPlayerProgressFill.getAttribute("width"), "500", "SVG progress fill width is 500/1000");
+  assertEqual(mockPlayerTime.textContent, "00:50 / 01:40", "player bar displays elapsed/total duration");
+  assertTrue(mockPlayerTrackInfo.textContent.includes("CH 01"), "player bar shows active channel code");
+  assertTrue(mockPlayerTrackInfo.textContent.includes("Song Alpha"), "player bar shows active track title");
+
   // 3. Legacy theme menu fallback manages aria-expanded & outside-click dismissal
   assertEqual(mockThemeBtn.getAttribute("aria-expanded"), "false", "initial aria-expanded false");
   mockThemeBtn.dispatchEvent("click");
@@ -604,12 +620,18 @@ const settleMicrotasks = async (ticks = 6) => {
   await settleMicrotasks(4);
   assertEqual(mockDeckB.currentTime, 15, "wake rollover seeks to 15s into Song Beta");
 
-  // 9. Media Session surfing & AudioContext.suspend() on Stop
+  // 9. Media Session & dock Prev/Next surfing + AudioContext.suspend() on Stop
+  mockNextStationBtn.dispatchEvent("click");
+  assertEqual(globalThis.window.location.hash, "#ch_two", "Next button surfed to #ch_two");
+  mockPrevStationBtn.dispatchEvent("click");
+  assertEqual(globalThis.window.location.hash, "#ch_one", "Prev button surfed back to #ch_one");
   mediaSessionHandlers.get("nexttrack")();
   assertEqual(globalThis.window.location.hash, "#ch_two", "surfed to #ch_two");
+  assertEqual(mockPlayerBar.dataset.playing, "true", "player bar marks playing state");
   mediaSessionHandlers.get("pause")();
   flushTimersUpTo(250);
   assertEqual(mediaSession.playbackState, "paused", "MediaSession paused");
+  assertEqual(mockPlayerStatusText.textContent, "Tuner Off", "player bar resets to Tuner Off on stop");
   assertTrue(lastAudioCtx && lastAudioCtx.suspendCalls >= 1, "AudioContext suspended when stopped");
   assertEqual(lastAudioCtx.state, "suspended", "AudioContext state is suspended");
 

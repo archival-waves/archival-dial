@@ -285,7 +285,7 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Add the finalized logo lockup and fresh Dark/Light screenshots of the live 32-station `Archival Dial` UI to `README.md`.
     - Update outdated station/band counts in `ROADMAP.md` to match the live 32-station / 7-band lineup.
 
-- [ ] **P2-18 · Design, branding & usability polish pass (`[AD]` logo, Up Next truncation, state clarity, sticky/mobile header & band counts)** (`Design / Branding / UX`)
+- [x] **P2-18 · Design, branding & usability polish pass (`[AD]` logo, Up Next truncation, state clarity, sticky/mobile header & band counts)** (`Design / Branding / UX`)
   - **Context:** Live 32-station UI review (Desktop Dark/Light + 390px Mobile) identified branding and usability rough edges:
     - The current `[⚡]` zigzag mark feels generic at `16px`–`24px` and `public/og-image.png` still says `28 STATIONS`; replace with a custom `[AD]` bracket-pulse monogram and regenerate the full icon/OG asset suite.
     - In the Program Guide `Up Next` list, long titles ellipsize the `[MM:SS]` duration badge itself (`[16:3...`).
@@ -326,14 +326,16 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Add `aria-haspopup="dialog"` and `aria-controls="about-drawer"` on `#about-btn`, focus `#about-close-btn` when opening `#about-drawer`, and restore focus to `#about-btn` on close.
     - Replace `<h4>` inside `<summary>` with `<span class="section-subhead">` (or place headings outside `<details>`) and verify zero regressions with `tests/test_a11y_axe.py`.
 
-- [ ] **P2-22 · Streamline station dial to compact cards & single active-track progress bar** (`Design / Frontend / UX`)
-  - **Context:** At 32 stations, rendering an `On Air` track line, elapsed/total timestamp, and ticking progress bar on every station card creates vertical bloat (~4–5 cards visible per screen), visual noise from 31 inactive progress bars, and unnecessary 1 Hz DOM updates across all 32 cards—while the currently playing track in the Program Guide has no progress bar. Supersedes `P1-03` and pairs with open `P2-18` polish work.
+- [x] **P2-22 · Streamline station dial to compact cards & sticky bottom player bar (Option B)** (`Design / Frontend / UX`)
+  - **Context:** At 32 stations, rendering an `On Air` track line, elapsed/total timestamp, and ticking progress bar on every station card creates vertical bloat (~4–5 cards visible per screen), visual noise from 31 inactive progress bars, and unnecessary 1 Hz DOM updates across all 32 cards—while the currently playing track has no progress bar. Supersedes `P1-03` and incorporates the remaining layout/usability polish items from `P2-18`.
+  - **Locked Decisions:**
+    - **Option B (Sticky Bottom Player Bar):** Minimal top header (`[AD]` logo + `[ Theme ]` only); docked full-width bottom `<section id="player-bar" aria-label="Audio Player">` topped by a single full-width live progress bar (`role="progressbar"`, no `aria-live`), with `[ ▶ Play / ■ Stop ]`, `[ ◄ ]` / `[ ► ]` station surfing, status + active track + `MM:SS / MM:SS`, `[ Mute ]`, and desktop `VOL` meter.
+    - **Accessible Stickiness:** Add `Skip to Audio Player` skip link, `scroll-padding-bottom` + footer bottom clearance (WCAG 2.4.11 Focus Not Obscured), `@media (max-height: 500px)` static fallback (WCAG 1.4.10 Reflow), `>= 44×44px` mobile touch targets, and `forced-colors` rules.
+    - **Hide Mobile Volume Slider:** Hide `.volume-box` on mobile/coarse-pointer screens (`<= 640px` / touch `< 900px`) where iOS Safari ignores `audio.volume` anyway, while keeping `[ Mute ]` visible so the mobile bar stays a clean single row.
   - **Acceptance Criteria:**
-    - Review layout mockups before coding to choose placement for the single active-track progress bar (inside Program Guide `ON AIR NOW` vs. a sticky header/footer player bar).
-    - Simplify station cards in `#channel-list` to show only station number/name and short `tagline` (removing per-channel `On Air` track titles, timestamps, and progress bars).
-    - Render a single live progress bar + elapsed/total duration (`MM:SS / MM:SS`) for the track currently selected/playing, with full `forced-colors` and accessible semantics.
-    - Simplify the 1 Hz visual ticker in `public/script.js` to update only the active track's progress bar/timestamp (and refresh the Program Guide on track rollover) instead of mutating 32 station cards every second.
-    - Update `README.md` feature copy and Dark/Light screenshots once shipped.
+    - Simplify station cards in `#channel-list` to show only station number/name, short `tagline`, and an active `● ON AIR` badge when playing; distinguish selected/stopped state from actively playing state.
+    - Render the single live progress bar + elapsed/total duration in `#player-bar` and simplify the 1 Hz ticker in `public/script.js` to update only the active track.
+    - Fix `Up Next` duration truncation (`flex-shrink: 0`), add station counts to Broadcast Bands with horizontal mobile scrolling, and verify with `tests/test_frontend.py` + `tests/test_a11y_axe.py`.
 
 ---
 

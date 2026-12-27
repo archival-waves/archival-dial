@@ -41,13 +41,14 @@
     content="24/7 serverless retro internet radio powered by the Internet Archive. Synchronized live dial across archival stations."
   />
   <meta name="twitter:image" content="https://archival-waves.github.io/archival-dial/og-image.png" />
-  <link rel="stylesheet" href="./styles.css?v=4" />
-  <script src="./script.js?v=2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=5" />
+  <script src="./script.js?v=3" defer></script>
 </head>
 <body>
   <div class="skip-links">
     <a class="skip-link" href="#program-guide">Skip to Program Guide</a>
     <a class="skip-link" href="#channel-list">Skip to Radio Stations</a>
+    <a class="skip-link" href="#player-bar">Skip to Audio Player</a>
   </div>
 
   <header class="site-header">
@@ -74,51 +75,6 @@
       </div>
 
       <div class="controls">
-        <button
-          id="play-stop-btn"
-          class="bracket-btn transport-btn"
-          type="button"
-        ><span id="play-stop-icon" class="transport-icon" aria-hidden="true">&#9654;</span> <span id="play-stop-label">Play</span></button>
-
-        <button
-          id="mute-btn"
-          class="bracket-btn"
-          type="button"
-          aria-pressed="false"
-        >Mute</button>
-
-        <div id="volume-box" class="volume-box">
-          <label class="vol-label" for="volume-slider">Vol</label>
-          <div class="vol-meter-wrap">
-            <div class="vol-meter" aria-hidden="true">
-              <span class="vol-bracket">[</span>
-              <span class="vol-segments" id="vol-segments">
-                <span class="vol-seg" data-filled="true"></span>
-                <span class="vol-seg" data-filled="true"></span>
-                <span class="vol-seg" data-filled="true"></span>
-                <span class="vol-seg" data-filled="true"></span>
-                <span class="vol-seg" data-filled="true"></span>
-                <span class="vol-seg" data-filled="true"></span>
-                <span class="vol-seg" data-filled="true"></span>
-                <span class="vol-seg" data-filled="true"></span>
-                <span class="vol-seg" data-filled="false"></span>
-                <span class="vol-seg" data-filled="false"></span>
-              </span>
-              <span class="vol-bracket">]</span>
-            </div>
-            <input
-              type="range"
-              id="volume-slider"
-              class="vol-slider"
-              min="0"
-              max="100"
-              step="5"
-              value="75"
-            />
-          </div>
-          <output id="volume-readout" class="vol-readout" for="volume-slider">75%</output>
-        </div>
-
         <div class="theme-picker-wrap">
           <button
             id="theme-btn"
@@ -203,7 +159,7 @@
         </div>
 
         <div class="now-playing-section">
-          <h4 id="playback-state-label" class="section-subhead">On Air Now (Audio Stopped)</h4>
+          <h4 id="playback-state-label" class="section-subhead">Airing Now &bull; Tuner Off</h4>
           <div id="now-playing" class="now-playing">
             <div id="active-track-title" class="active-track-title">
               Press Play or select any station card to tune in live.
@@ -254,6 +210,112 @@
       >[Support the Internet Archive]</a>
     </p>
   </footer>
+
+  <section id="player-bar" class="player-bar" aria-label="Audio Player" tabindex="-1">
+    <div
+      id="player-progress"
+      class="player-progress"
+      role="progressbar"
+      aria-label="Current track progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <svg
+        class="player-progress-svg"
+        viewBox="0 0 1000 3"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <rect
+          id="player-progress-fill"
+          class="player-progress-fill"
+          x="0"
+          y="0"
+          width="0"
+          height="3"
+        ></rect>
+      </svg>
+    </div>
+
+    <div class="player-bar-inner">
+      <div class="player-transport">
+        <button
+          id="play-stop-btn"
+          class="bracket-btn transport-btn"
+          type="button"
+        ><span id="play-stop-icon" class="transport-icon" aria-hidden="true">&#9654;</span> <span id="play-stop-label">Play</span></button>
+
+        <button
+          id="prev-station-btn"
+          class="bracket-btn step-btn"
+          type="button"
+          aria-label="Previous station"
+        ><span aria-hidden="true">&#9664;</span></button>
+
+        <button
+          id="next-station-btn"
+          class="bracket-btn step-btn"
+          type="button"
+          aria-label="Next station"
+        ><span aria-hidden="true">&#9654;</span></button>
+      </div>
+
+      <div class="player-now-playing">
+        <span id="player-status" class="player-status">
+          <span class="player-status-dot" aria-hidden="true"></span>
+          <span id="player-status-text">Tuner Off</span>
+        </span>
+        <span id="player-track-info" class="player-track-info">
+          Select any station or press Play to tune in live.
+        </span>
+      </div>
+
+      <span id="player-time" class="player-time">--:-- / --:--</span>
+
+      <div class="player-audio-controls">
+        <button
+          id="mute-btn"
+          class="bracket-btn"
+          type="button"
+          aria-pressed="false"
+        >Mute</button>
+
+        <div id="volume-box" class="volume-box">
+          <label class="vol-label" for="volume-slider">Vol</label>
+          <div class="vol-meter-wrap">
+            <div class="vol-meter" aria-hidden="true">
+              <span class="vol-bracket">[</span>
+              <span class="vol-segments" id="vol-segments">
+                <span class="vol-seg" data-filled="true"></span>
+                <span class="vol-seg" data-filled="true"></span>
+                <span class="vol-seg" data-filled="true"></span>
+                <span class="vol-seg" data-filled="true"></span>
+                <span class="vol-seg" data-filled="true"></span>
+                <span class="vol-seg" data-filled="true"></span>
+                <span class="vol-seg" data-filled="true"></span>
+                <span class="vol-seg" data-filled="true"></span>
+                <span class="vol-seg" data-filled="false"></span>
+                <span class="vol-seg" data-filled="false"></span>
+              </span>
+              <span class="vol-bracket">]</span>
+            </div>
+            <input
+              type="range"
+              id="volume-slider"
+              class="vol-slider"
+              min="0"
+              max="100"
+              step="5"
+              value="75"
+            />
+          </div>
+          <output id="volume-readout" class="vol-readout" for="volume-slider">75%</output>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <dialog id="about-drawer" class="drawer" aria-labelledby="about-drawer-title">
     <div class="drawer-inner">
