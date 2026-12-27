@@ -183,13 +183,18 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Curate reusable interstitial pools on Archive.org (vintage radio ads, mid-century PSAs, shortwave chimes/IDs).
     - Allow stations to opt into interstitials (`interstitial_pool`, `every_n_tracks: 3`) during manifest build, marking interstitial items in `channels.json` (`"type": "bumper"`) so the UI can badge them (`[Station Break]`).
 
-- [ ] **P2-02 · Web Audio broadcast compressor / loudness leveling** (`Audio`)
+- [ ] **P2-02 · Web Audio broadcast compressor / loudness leveling** (`Audio` · *Shelved / Deferred*)
   - **Context:** Archival transfers from 1920s–2020s vary wildly in RMS loudness and peak levels.
+  - **Research & Deferral Note:**
+    - **CORS probe (passed):** Probed track 1 across all 32 stations with `Origin: https://archival-waves.github.io` and `Range: bytes=0-1023`; 31/31 reachable stations returned `Access-Control-Allow-Origin: *` on both the `archive.org` `302` redirect and the final `206` storage-node response (`ia*.us.archive.org`, `dn*.ca.archive.org`, `dn*.us.archive.org`). No CORS preflight or CSP changes are needed.
+    - **Mobile/Safari blocker:** `audioCtx.createMediaElementSource()` permanently detaches an `<audio>` element from the native OS media pipeline (cannot be unbound without a separate `<audio>` element). On iOS Safari this risks background/lock-screen `AudioContext` suspension, hardware silent-switch muting (without `navigator.audioSession.type = "playback"` on iOS 16.4+), and broken native AirPlay handoff.
+    - **DSP caveat & future path:** `DynamicsCompressorNode` provides real-time peak/dynamics leveling rather than offline LUFS normalization. Shelved to protect mobile listening; if revisited after higher-priority work, use either desktop-only Web Audio (keeping iOS on native `<audio>`) or opt-in DSP via a separate deck pair, plus a CORS-error fallback.
   - **Acceptance Criteria:**
     - Verify CORS behavior (`crossorigin="anonymous"`) across Archive.org download redirects (`archive.org/download/...` -> `ia*.us.archive.org`).
     - Route `<audio>` through `MediaElementAudioSourceNode -> DynamicsCompressorNode -> GainNode -> destination` with gentle broadcast limiting, falling back cleanly to direct `<audio>` playback if CORS blocks Web Audio routing on any file.
 
-- [ ] **P2-03 · Optional "AM Radio / Warmth" EQ & crackle toggle** (`Audio / UX`)
+- [ ] **P2-03 · Optional "AM Radio / Warmth" EQ & crackle toggle** (`Audio / UX` · *Shelved / Deferred*)
+  - **Research & Deferral Note:** Shelved alongside `P2-02` due to the same `MediaElementAudioSourceNode` iOS Safari background/AirPlay risk; revisit if/when Web Audio DSP is picked back up.
   - **Acceptance Criteria:**
     - Add an optional toggle button (`Hi-Fi` / `AM Warmth`) inserting a warm bandpass/lowpass filter and subtle background vinyl/tube floor when enabled.
 

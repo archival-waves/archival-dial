@@ -1111,7 +1111,7 @@ button[aria-current="true"]:not(.station-btn),
 
 @media (max-width: 640px), (pointer: coarse) and (max-width: 899px) {
   html {
-    scroll-padding-bottom: 8.25rem;
+    scroll-padding-bottom: calc(8.25rem + env(safe-area-inset-bottom, 0px));
   }
 
   .volume-box {

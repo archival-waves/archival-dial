@@ -141,6 +141,9 @@ function writeStorage(key, value) {
 // --- Theme Management (Dark / Light / System) ---
 
 const systemLightQuery = window.matchMedia("(prefers-color-scheme: light)");
+const reducedMotionQuery = typeof window.matchMedia === "function"
+    ? window.matchMedia("(prefers-reduced-motion: reduce)")
+    : null;
 
 function formatThemeLabel(mode) {
     if (mode === "light") return "Light";
@@ -804,17 +807,40 @@ function startPlaybackFromGesture(channel = currentChannel) {
     tuneTo(channel);
 }
 
-function stepChannel(direction) {
-    if (!channels.length) return;
+function getVisibleChannels() {
+    if (activeBandFilter === "All") return channels;
+    const filtered = channels.filter(ch => ch.shortCategory === activeBandFilter);
+    return filtered.length ? filtered : channels;
+}
+
+function scrollStationCardIntoView(channelId) {
+    if (document.hidden || !channelId) return;
+    const ref = cardRefsById.get(channelId);
+    const card = ref && ref.article;
+    if (!card || typeof card.scrollIntoView !== "function") return;
+    const behavior = reducedMotionQuery && reducedMotionQuery.matches ? "auto" : "smooth";
+    card.scrollIntoView({ block: "nearest", behavior });
+}
+
+function stepChannel(direction, { scrollIntoView = false } = {}) {
+    const list = getVisibleChannels();
+    if (!list.length) return;
     const currentIdx = currentChannel
-        ? channels.findIndex(ch => ch.id === currentChannel.id)
+        ? list.findIndex(ch => ch.id === currentChannel.id)
         : -1;
-    const baseIdx = currentIdx >= 0 ? currentIdx : 0;
-    const nextIdx = ((baseIdx + direction) % channels.length + channels.length) % channels.length;
-    const targetChannel = channels[nextIdx];
+    let nextIdx;
+    if (currentIdx < 0) {
+        nextIdx = direction >= 0 ? 0 : list.length - 1;
+    } else {
+        nextIdx = ((currentIdx + direction) % list.length + list.length) % list.length;
+    }
+    const targetChannel = list[nextIdx];
     if (!targetChannel) return;
 
     startPlaybackFromGesture(targetChannel);
+    if (scrollIntoView) {
+        scrollStationCardIntoView(targetChannel.id);
+    }
 }
 
 function initMediaSession() {
@@ -1856,13 +1882,13 @@ playStopBtn.addEventListener("click", () => {
 
 if (prevStationBtn) {
     prevStationBtn.addEventListener("click", () => {
-        stepChannel(-1);
+        stepChannel(-1, { scrollIntoView: true });
     });
 }
 
 if (nextStationBtn) {
     nextStationBtn.addEventListener("click", () => {
-        stepChannel(1);
+        stepChannel(1, { scrollIntoView: true });
     });
 }
 

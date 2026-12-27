@@ -160,6 +160,7 @@ class FakeElement extends FakeEventTarget {
     this.open = true;
     this.hidden = false;
     this.parentNode = null;
+    this.scrollIntoViewCalls = [];
   }
   setAttribute(k, v) { this.attributes.set(k, String(v)); }
   getAttribute(k) { return this.attributes.has(k) ? this.attributes.get(k) : null; }
@@ -200,6 +201,9 @@ class FakeElement extends FakeEventTarget {
   querySelector() { return new FakeElement("summary"); }
   querySelectorAll() { return this.children.filter(c => c.tagName === "BUTTON"); }
   focus() {}
+  scrollIntoView(opts) {
+    this.scrollIntoViewCalls.push(opts);
+  }
 }
 
 class FakeAudioElement extends FakeElement {
@@ -632,20 +636,45 @@ const settleMicrotasks = async (ticks = 6) => {
   await settleMicrotasks(4);
   assertEqual(mockDeckB.currentTime, 15, "wake rollover seeks to 15s into Song Beta");
 
-  // 9. Media Session & dock Prev/Next surfing + AudioContext.suspend() on Stop
-  mockNextStationBtn.dispatchEvent("click");
-  assertEqual(globalThis.window.location.hash, "#ch_two", "Next button surfed to #ch_two");
-  mockPrevStationBtn.dispatchEvent("click");
-  assertEqual(globalThis.window.location.hash, "#ch_one", "Prev button surfed back to #ch_one");
-  mediaSessionHandlers.get("nexttrack")();
-  assertEqual(globalThis.window.location.hash, "#ch_two", "surfed to #ch_two");
-  assertEqual(mockPlayerBar.dataset.playing, "true", "player bar marks playing state");
+  // 9. Filtered-band wrapping, scrollIntoView on dock Prev/Next, Media Session & AudioContext.suspend() on Stop
   const findAllByClass = (node, cls, out = []) => {
     if (!node) return out;
     if (node.className && node.className.split(" ").includes(cls)) out.push(node);
     for (const c of node.children || []) findAllByClass(c, cls, out);
     return out;
   };
+
+  // While OTR filter is active (only #ch_two visible), Next jumps into #ch_two and stays within OTR
+  mockNextStationBtn.dispatchEvent("click");
+  assertEqual(globalThis.window.location.hash, "#ch_two", "Next button enters visible OTR band (#ch_two)");
+  const chTwoCardOtr = findAllByClass(elementsById.get("channel-groups"), "station-card")
+    .find(card => card.dataset.id === "ch_two");
+  assertTrue(Boolean(chTwoCardOtr), "ch_two station card rendered under OTR filter");
+  assertEqual(chTwoCardOtr.scrollIntoViewCalls.length, 1, "Next button scrolls newly active card into view");
+  assertEqual(chTwoCardOtr.scrollIntoViewCalls[0].block, "nearest", "scrollIntoView uses block: nearest");
+  assertEqual(chTwoCardOtr.scrollIntoViewCalls[0].behavior, "smooth", "scrollIntoView uses smooth when reduced-motion is off");
+
+  mockPrevStationBtn.dispatchEvent("click");
+  assertEqual(globalThis.window.location.hash, "#ch_two", "Prev button wraps within filtered OTR band");
+
+  // Reset filter to All and verify full-dial stepping + scrollIntoView
+  const allFilterBtn = mockCategoryBar.children.find(b => b.dataset.filter === "All");
+  assertTrue(Boolean(allFilterBtn), "All band filter button rendered");
+  allFilterBtn.dispatchEvent("click");
+
+  mockPrevStationBtn.dispatchEvent("click");
+  assertEqual(globalThis.window.location.hash, "#ch_one", "Prev button surfed back to #ch_one under All filter");
+  const chOneCard = findAllByClass(elementsById.get("channel-groups"), "station-card")
+    .find(card => card.dataset.id === "ch_one");
+  assertTrue(Boolean(chOneCard), "ch_one station card rendered under All filter");
+  assertEqual(chOneCard.scrollIntoViewCalls.length, 1, "Prev button scrolls ch_one card into view");
+
+  mediaSessionHandlers.get("nexttrack")();
+  assertEqual(globalThis.window.location.hash, "#ch_two", "MediaSession nexttrack surfed to #ch_two");
+  const chTwoCardAll = findAllByClass(elementsById.get("channel-groups"), "station-card")
+    .find(card => card.dataset.id === "ch_two");
+  assertEqual(chTwoCardAll.scrollIntoViewCalls.length, 0, "MediaSession step does not hijack page scroll");
+  assertEqual(mockPlayerBar.dataset.playing, "true", "player bar marks playing state");
   const activeOnAirSr = findAllByClass(elementsById.get("channel-groups"), "station-on-air-sr");
   assertTrue(
     activeOnAirSr.some(el => el.textContent === ", On Air"),
