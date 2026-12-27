@@ -1110,35 +1110,40 @@ button[aria-current="true"]:not(.station-btn),
 }
 
 @media (max-width: 640px), (pointer: coarse) and (max-width: 899px) {
+  html {
+    scroll-padding-bottom: 8.25rem;
+  }
+
   .volume-box {
     display: none;
   }
 
   .player-bar-inner {
     flex-wrap: wrap;
-    padding: 0.5rem 0.85rem;
-    row-gap: 0.45rem;
+    padding: 0.75rem 1rem 1.15rem;
+    row-gap: 0.65rem;
     column-gap: 0.5rem;
   }
 
   .player-now-playing {
     order: 1;
-    flex: 1 1 calc(100% - 6.5rem);
-  }
-
-  .player-time {
-    order: 2;
-    font-size: 0.75rem;
+    flex: 1 0 100%;
   }
 
   .player-transport {
-    order: 3;
+    order: 2;
     gap: 0.5rem;
   }
 
   .player-audio-controls {
+    order: 3;
+    margin-left: 0;
+  }
+
+  .player-time {
     order: 4;
     margin-left: auto;
+    font-size: 0.78rem;
   }
 
   .dock-icon-btn::before,
@@ -1199,7 +1204,7 @@ button[aria-current="true"]:not(.station-btn),
   }
 
   .site-footer {
-    padding-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(8.25rem + env(safe-area-inset-bottom, 0px));
   }
 }
 
