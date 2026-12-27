@@ -675,6 +675,34 @@ function formatTrackLabel(track) {
         : track.title;
 }
 
+function formatSpokenChannelCode(code) {
+    return String(code || "").replace(/^CH\s+/i, "Channel ");
+}
+
+function createChannelCodeNode(code, className = "ch-code") {
+    const span = document.createElement("span");
+    if (className) {
+        span.className = className;
+    }
+    const raw = String(code || "").trim();
+    const match = raw.match(/^(CH)(\s+.+)$/i);
+    if (!match) {
+        span.textContent = raw;
+        return span;
+    }
+
+    const visualAbbr = document.createElement("span");
+    visualAbbr.setAttribute("aria-hidden", "true");
+    visualAbbr.textContent = match[1];
+
+    const srWord = document.createElement("span");
+    srWord.className = "sr-only";
+    srWord.textContent = "Channel";
+
+    span.append(visualAbbr, srWord, document.createTextNode(match[2]));
+    return span;
+}
+
 function formatQuotedPromo(description) {
     if (!description) return "";
     if (description.startsWith('"') && description.endsWith('"')) {
@@ -905,9 +933,13 @@ function updatePlayerBar() {
         return;
     }
 
-    const trackLine = `${currentChannel.code} \u00B7 ${formatTrackLabel(sync.track)}`;
-    if (playerTrackInfo && playerTrackInfo.textContent !== trackLine) {
-        playerTrackInfo.textContent = trackLine;
+    const trackLineKey = `${currentChannel.code} \u00B7 ${formatTrackLabel(sync.track)}`;
+    if (playerTrackInfo && playerTrackInfo.dataset.trackLine !== trackLineKey) {
+        playerTrackInfo.dataset.trackLine = trackLineKey;
+        playerTrackInfo.replaceChildren(
+            createChannelCodeNode(currentChannel.code, ""),
+            document.createTextNode(` \u00B7 ${formatTrackLabel(sync.track)}`)
+        );
     }
 
     const timeLabel = `${formatDuration(sync.offset)} / ${formatDuration(sync.track.duration)}`;
@@ -943,14 +975,17 @@ function resetShareButtonState() {
 
 function renderStationBanner(channel) {
     if (!channel) return;
-    guideStationTitle.textContent = `${channel.code} — ${channel.name}`;
+    guideStationTitle.replaceChildren(
+        createChannelCodeNode(channel.code, ""),
+        document.createTextNode(` — ${channel.name}`)
+    );
     guideStationPromo.textContent = formatQuotedPromo(channel.description);
     if (shareStationBtn) {
         resetShareButtonState();
         shareStationBtn.disabled = false;
         shareStationBtn.setAttribute(
             "aria-label",
-            `Copy share link for ${channel.code} — ${channel.name}`
+            `Copy share link for ${formatSpokenChannelCode(channel.code)} — ${channel.name}`
         );
     }
 }
@@ -992,7 +1027,7 @@ function initShareButton() {
             shareStationBtn.dataset.copied = "true";
             shareStationBtn.textContent = "Copied";
             notifyScreenReader(
-                `Copied ${currentChannel.code} ${currentChannel.name} link to clipboard.`,
+                `Copied ${formatSpokenChannelCode(currentChannel.code)} ${currentChannel.name} link to clipboard.`,
                 50
             );
             shareResetTimerId = window.setTimeout(() => {
@@ -1194,7 +1229,7 @@ function renderRecentlyAired() {
 
         const stationEl = document.createElement("span");
         stationEl.className = "history-station";
-        stationEl.textContent = entry.channelCode;
+        stationEl.appendChild(createChannelCodeNode(entry.channelCode, ""));
 
         const stationNameSr = document.createElement("span");
         stationNameSr.className = "sr-only";
@@ -1482,7 +1517,7 @@ function bridgeUntilNextTrack(
             channel,
             stateLabel || "Standing By For Next Program...",
             nextTrack,
-            announceText || `${channel.code} ${channel.name}. Standing by for ${formatTrackLabel(nextTrack)}.`,
+            announceText || `${formatSpokenChannelCode(channel.code)} ${channel.name}. Standing by for ${formatTrackLabel(nextTrack)}.`,
             300
         );
     }
@@ -1560,7 +1595,7 @@ function startActiveDeckFromMetadata(channel, initialSync, { withTuningStatic = 
                 channel,
                 "Now Playing",
                 freshSync.track,
-                `${channel.code} ${channel.name}. Now playing: ${formatTrackLabel(freshSync.track)}.`,
+                `${formatSpokenChannelCode(channel.code)} ${channel.name}. Now playing: ${formatTrackLabel(freshSync.track)}.`,
                 120
             );
             maybePreloadNextTrack();
@@ -1640,7 +1675,7 @@ function tuneTo(channel, { updateHash = true, withTuningStatic = true } = {}) {
 
     const initialSync = getSyncState(channel);
     if (!initialSync) {
-        stopPlayback(`${channel.code} ${channel.name} schedule unavailable.`);
+        stopPlayback(`${formatSpokenChannelCode(channel.code)} ${channel.name} schedule unavailable.`);
         playbackStateLabel.textContent = "Schedule Unavailable";
         return;
     }
@@ -1651,7 +1686,7 @@ function tuneTo(channel, { updateHash = true, withTuningStatic = true } = {}) {
             channel,
             "Airing Now \u2022 Tuner Off",
             initialSync.track,
-            `${channel.code} ${channel.name}. Airing now: ${formatTrackLabel(initialSync.track)}. Press Play to listen.`,
+            `${formatSpokenChannelCode(channel.code)} ${channel.name}. Airing now: ${formatTrackLabel(initialSync.track)}. Press Play to listen.`,
             150
         );
         return;
@@ -1677,7 +1712,7 @@ function tuneTo(channel, { updateHash = true, withTuningStatic = true } = {}) {
             channel,
             "Tuning Stream...",
             initialSync.track,
-            `${channel.code} ${channel.name}. Tuning stream: ${formatTrackLabel(initialSync.track)}.`,
+            `${formatSpokenChannelCode(channel.code)} ${channel.name}. Tuning stream: ${formatTrackLabel(initialSync.track)}.`,
             450
         );
         startStatic(BASE_STATIC_GAIN);
@@ -1900,11 +1935,12 @@ function createStationCard(channel) {
     btn.className = "station-btn";
     btn.dataset.id = channel.id;
 
-    const codeSpan = document.createElement("span");
-    codeSpan.className = "ch-code";
-    codeSpan.textContent = channel.code;
+    const codeSpan = createChannelCodeNode(channel.code, "ch-code");
 
-    btn.append(codeSpan, document.createTextNode(` — ${channel.name}`));
+    const onAirSr = document.createElement("span");
+    onAirSr.className = "sr-only station-on-air-sr";
+
+    btn.append(codeSpan, document.createTextNode(` — ${channel.name}`), onAirSr);
     btn.addEventListener("click", () => {
         const alreadyActiveAndPlaying = isPlaying && currentChannel?.id === channel.id && !isTuningOrBridging;
         if (alreadyActiveAndPlaying) {
@@ -1931,6 +1967,7 @@ function createStationCard(channel) {
         channel,
         article,
         btn,
+        onAirSr,
     });
 
     return article;
@@ -1988,15 +2025,19 @@ function renderChannelGroups() {
 function updateActiveStationCards() {
     cardRefsById.forEach(ref => {
         const isActive = ref.channel.id === currentChannel?.id;
+        const isOnAir = isActive && isPlaying;
         if (isActive) {
             ref.article.dataset.active = "true";
         } else {
             delete ref.article.dataset.active;
         }
-        if (isActive && isPlaying) {
+        if (isOnAir) {
             ref.article.dataset.playing = "true";
         } else {
             delete ref.article.dataset.playing;
+        }
+        if (ref.onAirSr) {
+            ref.onAirSr.textContent = isOnAir ? ", On Air" : "";
         }
         setSingleSelectCurrent(ref.btn, isActive);
     });

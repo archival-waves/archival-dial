@@ -500,13 +500,22 @@ const settleMicrotasks = async (ticks = 6) => {
   // check schedule list length = 1 upcoming row (Song Beta only, traversal tracks rejected!)
   assertEqual(elementsById.get("schedule-list").children.length, 1, "all 3 traversal tracks rejected");
 
-  // 2b. Sticky bottom player bar initializes with active track progress (50 / 100s = 50%) & compact cards
+  // 2b. Sticky bottom player bar initializes with active track progress (50 / 100s = 50%) & spoken Channel codes
   assertEqual(mockPlayerStatusText.textContent, "Tuner Off", "player bar starts in Tuner Off state");
   assertEqual(mockPlayerProgress.getAttribute("aria-valuenow"), "50", "single progress bar reflects 50% offset");
   assertEqual(mockPlayerProgressFill.getAttribute("width"), "500", "SVG progress fill width is 500/1000");
   assertEqual(mockPlayerTime.textContent, "00:50 / 01:40", "player bar displays elapsed/total duration");
-  assertTrue(mockPlayerTrackInfo.textContent.includes("CH 01"), "player bar shows active channel code");
-  assertTrue(mockPlayerTrackInfo.textContent.includes("Song Alpha"), "player bar shows active track title");
+  assertTrue(mockPlayerTrackInfo.dataset.trackLine.includes("CH 01"), "player bar tracks active channel code");
+  assertTrue(mockPlayerTrackInfo.dataset.trackLine.includes("Song Alpha"), "player bar tracks active song title");
+  const playerCodeNode = mockPlayerTrackInfo.children[0];
+  assertTrue(
+    playerCodeNode && playerCodeNode.children.some(c => c.getAttribute("aria-hidden") === "true" && c.textContent === "CH"),
+    "CH abbreviation is aria-hidden for screen readers"
+  );
+  assertTrue(
+    playerCodeNode && playerCodeNode.children.some(c => c.className === "sr-only" && c.textContent === "Channel"),
+    "sr-only Channel label is provided for screen readers"
+  );
 
   // 3. Legacy theme menu fallback manages aria-expanded & outside-click dismissal
   assertEqual(mockThemeBtn.getAttribute("aria-expanded"), "false", "initial aria-expanded false");
@@ -628,10 +637,25 @@ const settleMicrotasks = async (ticks = 6) => {
   mediaSessionHandlers.get("nexttrack")();
   assertEqual(globalThis.window.location.hash, "#ch_two", "surfed to #ch_two");
   assertEqual(mockPlayerBar.dataset.playing, "true", "player bar marks playing state");
+  const findAllByClass = (node, cls, out = []) => {
+    if (!node) return out;
+    if (node.className && node.className.split(" ").includes(cls)) out.push(node);
+    for (const c of node.children || []) findAllByClass(c, cls, out);
+    return out;
+  };
+  const activeOnAirSr = findAllByClass(elementsById.get("channel-groups"), "station-on-air-sr");
+  assertTrue(
+    activeOnAirSr.some(el => el.textContent === ", On Air"),
+    "active playing channel card exposes On Air to screen readers"
+  );
   mediaSessionHandlers.get("pause")();
   flushTimersUpTo(250);
   assertEqual(mediaSession.playbackState, "paused", "MediaSession paused");
   assertEqual(mockPlayerStatusText.textContent, "Tuner Off", "player bar resets to Tuner Off on stop");
+  assertTrue(
+    findAllByClass(elementsById.get("channel-groups"), "station-on-air-sr").every(el => el.textContent === ""),
+    "stopped channel cards clear screen-reader On Air status"
+  );
   assertTrue(lastAudioCtx && lastAudioCtx.suspendCalls >= 1, "AudioContext suspended when stopped");
   assertEqual(lastAudioCtx.state, "suspended", "AudioContext state is suspended");
 
