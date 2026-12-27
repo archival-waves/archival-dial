@@ -383,3 +383,12 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
   - **Acceptance Criteria:**
     - Add verified `stations.json` definitions (with dial `tagline`, radio-ad `description`, and balanced `queries`) for *Vintage Latin Vinyl (Salsa, Cumbia & Merengue)*, *Cantina & Cordillera (Mariachi, Ranchera, Vallenato & Regional Latin)*, *Maqam & Silk Road (Arabic, Persian, Turkish & Central Asian)*, and *Continental Shellac (Chanson, Klezmer, Rebetiko, Fado & European Folk)*.
     - Verify every new station passes `build_channels.py --verify` with multi-hour unrestricted schedules.
+
+- [ ] **P3-07 · Scope separate offline subagent audio-tagging & curation catalog project** (`Curation / Research / Tooling`)
+  - **Context:** Broad Archive.org collections (`78rpm`, `unlockedrecordings`, `folksoundomy`, `opensource_audio`, `netlabels`) have uneven or inaccurate `subject` metadata, causing off-topic bleed on keyword-carved stations. While third parties cannot directly edit `subject` tags on Archive.org items they don't own, an offline multi-agent review pipeline can produce a verified, cleanly tagged local catalog (and optionally publish an open tag dataset / Archive.org Lists for the community).
+  - **Planned 2-Stage Pipeline:**
+    - **Stage 1 (Metadata & Filename Triage):** Fan out subagents over cached item metadata (`title`, `creator`, `description`, `subject`, `collection`, track filenames) to assign clean taxonomy tags, flag misclassified items for `blocklist.json` or rehoming to a better station, and isolate ambiguous items.
+    - **Stage 2 (Audio Spot-Checking):** For ambiguous items only (e.g., `"Track 01"` / `"Unknown"`), fetch a 15–30s HTTP `Range` slice from the middle of the MP3 and classify genre, language, era, and music-vs-spoken-word using a multimodal audio model.
+  - **Acceptance Criteria:**
+    - Define catalog schema (`catalog.json` / SQLite) and taxonomy tags, plus how `build_channels.py` consumes verified pools while remaining 100% serverless/$0 at runtime.
+    - Prototype on 1–2 highest-bleed stations first to measure precision improvement and token/runtime cost before scaling across the dial.

@@ -12,7 +12,7 @@
 ## Product Decisions Log
 
 ### Locked-In Decisions
-1. **Lineup Scale:** Initially launched with **23 stations across 5 Broadcast Bands** and subsequently expanded in Waves 2 & 3 to the current **32 stations across 7 Broadcast Bands** (see [stations.json](stations.json) and [README.md](README.md)).
+1. **Lineup Scale:** Initially launched with **23 stations across 5 Broadcast Bands**, expanded in Waves 2 & 3 to 32 stations across 7 bands, and subsequently tightened to **30 stations across 7 Broadcast Bands** (merging classic Latin into *Trópico & Salsa* and public/community radio into *Public Radio & Freeform FM* to eliminate off-topic bleed; see [stations.json](stations.json) and [README.md](README.md)).
 2. **Sequential vs. Shuffled Programming:** Use **sequential playback** (`playback_mode: "sequential"`) on channels where album/concert order matters (e.g., *Front Row Live*, *Backroom Acoustic*, multi-part radio serials) and deterministic track shuffling (`"shuffled"`) on variety/crate channels.
 3. **Interstitials Timing:** Hold off on vintage commercials, PSAs, and station ID bumpers until **Phase 2**.
 4. **Station Promo Copy Placement:** Show **both** a short **preview subtitle (`tagline`)** directly on each station row in the dial and the **fuller radio-ad promo (`description`)** inside the Program Guide when tuned in.
@@ -336,6 +336,7 @@ As the dial expands from 23 stations toward 30+ across Waves 2 and 3, split the 
 
 - **Non-Stale Weekly Rotation ("Evergreen Sources, Rotating Tracks"):** Support per-station rotation profiles seeded by ISO week (`YYYY-WW`)—anchoring quality via curated *series/collections* (so different episodes/concerts air each week) and multi-week cooldown sampling from any pinned "Hall of Fame" crate rather than repeating the same fixed 30% tracks every week.
 - **Last-Known-Good Station Fallback & 24-Hour Cycle Fitting:** Preserve a station's previous healthy manifest entry if an Archive.org search query temporarily errors during a Sunday build, and explore optional 24-hour / dayparted schedule alignment.
+- **Offline Subagent Audio-Tagging & Verified Curation Catalog (`P3-07`, Separate Tooling Project):** Build an offline 2-stage subagent auditor (Stage 1 metadata/filename triage + Stage 2 15–30s HTTP `Range` audio spot-checks on ambiguous items) to produce a clean, verified tag catalog that replaces fragile boolean keyword heuristics on noisy Archive.org collections and can optionally be published as an open community dataset.
 
 ---
 
