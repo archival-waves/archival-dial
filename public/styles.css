@@ -801,7 +801,7 @@ button[aria-current="true"]:not(.station-btn),
 
 .player-progress {
   width: 100%;
-  height: 3px;
+  height: 5px;
   background: var(--divider);
   overflow: hidden;
 }
@@ -809,7 +809,7 @@ button[aria-current="true"]:not(.station-btn),
 .player-progress-svg {
   display: block;
   width: 100%;
-  height: 3px;
+  height: 5px;
 }
 
 .player-progress-fill {
@@ -818,6 +818,11 @@ button[aria-current="true"]:not(.station-btn),
 
 .player-bar[data-playing="true"] .player-progress-fill {
   fill: var(--accent);
+}
+
+.dock-svg {
+  display: none;
+  flex-shrink: 0;
 }
 
 .player-bar-inner {
@@ -1128,6 +1133,7 @@ button[aria-current="true"]:not(.station-btn),
 
   .player-transport {
     order: 3;
+    gap: 0.5rem;
   }
 
   .player-audio-controls {
@@ -1135,14 +1141,57 @@ button[aria-current="true"]:not(.station-btn),
     margin-left: auto;
   }
 
-  .player-transport button,
-  .player-audio-controls button {
-    min-height: 44px;
-    min-width: 44px;
-    padding: 0.45rem 0.6rem;
+  .dock-icon-btn::before,
+  .dock-icon-btn::after {
+    content: none;
+  }
+
+  .dock-icon-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .dock-icon-btn .transport-icon,
+  .dock-icon-btn .dock-text-abbr {
+    display: none;
+  }
+
+  .dock-icon-btn .dock-btn-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .dock-icon-btn .dock-svg {
+    display: block;
+  }
+
+  .transport-btn .icon-stop,
+  .transport-btn[data-playing="true"] .icon-play {
+    display: none;
+  }
+
+  .transport-btn[data-playing="true"] .icon-stop {
+    display: block;
+  }
+
+  #mute-btn .icon-vol-muted,
+  #mute-btn[aria-pressed="true"] .icon-vol-on {
+    display: none;
+  }
+
+  #mute-btn[aria-pressed="true"] .icon-vol-muted {
+    display: block;
   }
 
   .player-status {
@@ -1218,7 +1267,7 @@ button[aria-current="true"]:not(.station-btn),
   }
 
   .player-progress {
-    height: 5px;
+    height: 6px;
     border: 1px solid CanvasText;
     forced-color-adjust: none;
   }

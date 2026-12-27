@@ -942,12 +942,14 @@ function updatePlayerBar() {
         );
     }
 
-    const timeLabel = `${formatDuration(sync.offset)} / ${formatDuration(sync.track.duration)}`;
+    const timeLabel = isPlaying
+        ? `${formatDuration(sync.offset)} / ${formatDuration(sync.track.duration)}`
+        : `--:-- / ${formatDuration(sync.track.duration)}`;
     if (playerTime && playerTime.textContent !== timeLabel) {
         playerTime.textContent = timeLabel;
     }
 
-    const ratio = sync.track.duration > 0
+    const ratio = isPlaying && sync.track.duration > 0
         ? Math.max(0, Math.min(1, sync.offset / sync.track.duration))
         : 0;
     const widthVal = String(Math.round(ratio * 1000));

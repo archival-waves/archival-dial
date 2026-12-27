@@ -500,11 +500,11 @@ const settleMicrotasks = async (ticks = 6) => {
   // check schedule list length = 1 upcoming row (Song Beta only, traversal tracks rejected!)
   assertEqual(elementsById.get("schedule-list").children.length, 1, "all 3 traversal tracks rejected");
 
-  // 2b. Sticky bottom player bar initializes with active track progress (50 / 100s = 50%) & spoken Channel codes
+  // 2b. Sticky bottom player bar stays at 0% until playback starts, with spoken Channel codes
   assertEqual(mockPlayerStatusText.textContent, "Tuner Off", "player bar starts in Tuner Off state");
-  assertEqual(mockPlayerProgress.getAttribute("aria-valuenow"), "50", "single progress bar reflects 50% offset");
-  assertEqual(mockPlayerProgressFill.getAttribute("width"), "500", "SVG progress fill width is 500/1000");
-  assertEqual(mockPlayerTime.textContent, "00:50 / 01:40", "player bar displays elapsed/total duration");
+  assertEqual(mockPlayerProgress.getAttribute("aria-valuenow"), "0", "progress bar is empty (0%) while stopped");
+  assertEqual(mockPlayerProgressFill.getAttribute("width"), "0", "SVG progress fill width is 0 while stopped");
+  assertEqual(mockPlayerTime.textContent, "--:-- / 01:40", "player bar shows --:-- / total duration while stopped");
   assertTrue(mockPlayerTrackInfo.dataset.trackLine.includes("CH 01"), "player bar tracks active channel code");
   assertTrue(mockPlayerTrackInfo.dataset.trackLine.includes("Song Alpha"), "player bar tracks active song title");
   const playerCodeNode = mockPlayerTrackInfo.children[0];
@@ -543,6 +543,9 @@ const settleMicrotasks = async (ticks = 6) => {
   await settleMicrotasks(4);
   assertEqual(mockDeckA.currentTime, 50, "seeks to 50s live offset");
   assertEqual(mediaSession.playbackState, "playing", "MediaSession playing");
+  assertEqual(mockPlayerProgress.getAttribute("aria-valuenow"), "50", "progress bar jumps to 50% once playing");
+  assertEqual(mockPlayerProgressFill.getAttribute("width"), "500", "SVG progress fill width is 500/1000 once playing");
+  assertEqual(mockPlayerTime.textContent, "00:50 / 01:40", "player bar shows live elapsed/total once playing");
 
   fakeNowMs = 1_000_085_000;
   mockDeckA.currentTime = 85;
