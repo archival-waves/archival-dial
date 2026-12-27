@@ -135,7 +135,7 @@
     "playback_mode": "shuffled",
     "query": "collection:unlockedrecordings AND (subject:\"lounge\" OR subject:\"exotica\" OR subject:\"soul\" OR subject:\"garage\" OR subject:\"rock\" OR subject:\"jazz\" OR subject:\"pop\")",
     "identifiers": [],
-    "max_items": 45,
+    "max_items": 85,
     "max_tracks_per_item": 2,
     "target_duration_sec": 86400,
     "min_sec": 90,
@@ -153,19 +153,19 @@
     "queries": [
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"bolero\" OR subject:\"son cubano\" OR subject:\"guaracha\" OR subject:\"Cuba\" OR subject:\"Cuban\") AND -creator:\"Ravel\" AND -title:\"Ravel\" AND -subject:\"tango\" AND -subject:\"samba\" AND -creator:\"Music Minus One\" AND -title:\"Music Minus One\" AND -creator:\"Snooky Lanson\" AND -creator:\"Bob Stanley\" AND -title:\"Stereo Spectacular\" AND -title:\"African\"",
-        "max_items": 12
+        "max_items": 24
       },
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"tango\" OR title:\"tango\") AND -subject:\"classical\" AND -creator:\"Szeryng\" AND -subject:\"Polish\" AND -subject:\"German\" AND -title:\"Avant De Mourir\"",
-        "max_items": 11
+        "max_items": 22
       },
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"samba\" OR subject:\"choro\" OR subject:\"bossa nova\" OR subject:\"maxixe\" OR title:\"samba\" OR title:\"choro\") AND -creator:\"Music Minus One\" AND -title:\"Music Minus One\" AND -title:\"Stereo Spectacular\"",
-        "max_items": 11
+        "max_items": 22
       },
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"mambo\" OR subject:\"cha-cha\" OR subject:\"rumba\") AND -creator:\"Music Minus One\" AND -title:\"Music Minus One\" AND -title:\"Stereo Spectacular\"",
-        "max_items": 11
+        "max_items": 22
       }
     ],
     "identifiers": [],
@@ -310,19 +310,19 @@
     "queries": [
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Arabic\" OR subject:\"Arab\" OR subject:\"Egypt\" OR subject:\"Egyptian\" OR subject:\"Lebanon\" OR subject:\"Lebanese\" OR subject:\"Syria\" OR subject:\"maqam\" OR (subject:\"oud\" AND (subject:\"Arabic\" OR subject:\"Middle East\"))) AND -identifier:78T-LIST-* AND -subject:\"Dutch\" AND -subject:\"Nederlands\" AND -title:\"Austin Artists\" AND -subject:\"Quran\" AND -subject:\"Islam\" AND -subject:\"language\"",
-        "max_items": 12
+        "max_items": 22
       },
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Turkish\" OR subject:\"Istanbul\" OR subject:\"Anatolian\") AND -creator:\"Mozart\" AND -title:\"Mozart\" AND -title:\"Turkish March\" AND -title:\"Turkey in the Straw\" AND -subject:\"classical\"",
-        "max_items": 12
+        "max_items": 22
       },
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Persian\" OR subject:\"Iranian\" OR subject:\"santur\" OR subject:\"radif\" OR title:\"Persian\" OR title:\"santur\") AND -title:\"Newsflash\" AND -title:\"Uprising\" AND -identifier:*Uprising* AND -title:\"Persian Market\" AND -title:\"Persian Garden\" AND -title:\"Persian Rosebud\" AND -title:\"Austin Artists\" AND -title:\"Colloquial Persian\" AND -identifier:50-languages-* AND -title:\"Lectures\" AND -subject:\"lecture\" AND -subject:\"language\" AND -subject:\"archaeology\" AND -subject:\"news\" AND -subject:\"Quran\" AND -subject:\"classical\"",
-        "max_items": 10
+        "max_items": 20
       },
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Armenia\" OR subject:\"Armenian\" OR subject:\"Azerbaijan\" OR subject:\"Caucasus\" OR subject:\"Caucasian\" OR subject:\"Uzbek\" OR subject:\"Kazakh\" OR subject:\"Kyrgyz\" OR subject:\"Tajik\" OR subject:\"Mongolia\" OR subject:\"Mongolian\" OR subject:\"Central Asia\" OR subject:\"shashmaqam\") AND -subject:\"classical\" AND -creator:\"Mary Lou Williams\" AND -title:\"Hungarian Dance\" AND -title:\"Marşı\" AND -title:\"Himno\" AND -title:\"Georgia Camp Meeting\"",
-        "max_items": 10
+        "max_items": 20
       }
     ],
     "identifiers": [],
