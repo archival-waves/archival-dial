@@ -39,6 +39,7 @@ DEFAULT_ROTATION_POOL_MULTIPLIER = 3
 MAX_SEARCH_POOL_ROWS = 150
 DEFAULT_PINNED_SAMPLE_RATIO = 0.15
 DEFAULT_PINNED_MIN = 1
+DEFAULT_BACKFILL_TRACKS_PER_ITEM = 10
 ISO_WEEK_RE = re.compile(r"^(\d{4})-W(\d{2})$")
 
 DERIVATIVE_SUFFIX_RE = re.compile(r"_(?:vbr|\d+kb(?:ps)?)$", re.IGNORECASE)
@@ -548,6 +549,43 @@ def load_and_validate_stations(path=STATIONS_PATH):
         if isinstance(max_tracks_per_item, bool) or not isinstance(max_tracks_per_item, int) or max_tracks_per_item < 1:
             raise ValueError(f"Station '{st_id}' has invalid max_tracks_per_item={max_tracks_per_item}")
 
+        full_item_blocks = st.get("full_item_blocks", False)
+        if not isinstance(full_item_blocks, bool):
+            raise ValueError(f"Station '{st_id}' field 'full_item_blocks' must be a boolean")
+        if full_item_blocks and mode != "sequential":
+            raise ValueError(f"Station '{st_id}' cannot enable 'full_item_blocks' when playback_mode='{mode}'")
+
+        max_block_sec = st.get("max_block_sec")
+        if max_block_sec is not None:
+            if (
+                isinstance(max_block_sec, bool)
+                or not isinstance(max_block_sec, (int, float))
+                or float(max_block_sec) < float(min_sec)
+            ):
+                raise ValueError(f"Station '{st_id}' has invalid max_block_sec={max_block_sec}")
+            max_block_sec = float(max_block_sec)
+
+        target_duration_sec = st.get("target_duration_sec")
+        if target_duration_sec is not None:
+            if (
+                isinstance(target_duration_sec, bool)
+                or not isinstance(target_duration_sec, (int, float))
+                or float(target_duration_sec) < float(min_sec)
+            ):
+                raise ValueError(f"Station '{st_id}' has invalid target_duration_sec={target_duration_sec}")
+            target_duration_sec = float(target_duration_sec)
+
+        max_backfill_tracks_per_item = st.get("max_backfill_tracks_per_item")
+        if max_backfill_tracks_per_item is not None:
+            if (
+                isinstance(max_backfill_tracks_per_item, bool)
+                or not isinstance(max_backfill_tracks_per_item, int)
+                or max_backfill_tracks_per_item < max_tracks_per_item
+            ):
+                raise ValueError(
+                    f"Station '{st_id}' has invalid max_backfill_tracks_per_item={max_backfill_tracks_per_item}"
+                )
+
         raw_rotation = st.get("rotation")
         if raw_rotation is None:
             raw_rotation = {}
@@ -584,6 +622,10 @@ def load_and_validate_stations(path=STATIONS_PATH):
             "identifiers": identifiers,
             "max_items": max_items,
             "max_tracks_per_item": max_tracks_per_item,
+            "full_item_blocks": full_item_blocks,
+            "max_block_sec": max_block_sec,
+            "target_duration_sec": target_duration_sec,
+            "max_backfill_tracks_per_item": max_backfill_tracks_per_item,
             "min_sec": float(min_sec),
             "max_sec": float(max_sec),
             "rotation": {
@@ -1016,12 +1058,109 @@ def resolve_station_identifiers(station, blocklist, week_key=None):
     return ordered
 
 
+def _slice_sequential_block(item_tracks, full_item_blocks, max_tracks_per_item, max_block_sec):
+    """Returns a sequential track block, preserving full concerts when full_item_blocks is enabled."""
+    if not item_tracks:
+        return []
+    if not full_item_blocks:
+        return item_tracks[:max_tracks_per_item]
+    if max_block_sec is None:
+        return list(item_tracks)
+
+    block = []
+    block_dur = 0.0
+    for track in item_tracks:
+        dur = track["duration"]
+        if block and block_dur + dur > max_block_sec:
+            break
+        block.append(track)
+        block_dur += dur
+    return block
+
+
+def fit_sequential_blocks_to_target(item_blocks, target_duration_sec):
+    """Selects whole sequential blocks closest to target_duration_sec without splitting a block."""
+    if not item_blocks or not target_duration_sec:
+        return [track for block in item_blocks for track in block]
+
+    selected_blocks = []
+    total = 0.0
+    remaining = list(item_blocks)
+
+    while remaining:
+        block = remaining.pop(0)
+        block_dur = sum(t["duration"] for t in block)
+        if not selected_blocks:
+            selected_blocks.append(block)
+            total += block_dur
+            if total >= target_duration_sec:
+                break
+            continue
+
+        if total + block_dur <= target_duration_sec:
+            selected_blocks.append(block)
+            total += block_dur
+            continue
+
+        # Adding this block crosses target_duration_sec; check if this or a later whole block
+        # lands strictly closer to the target than stopping here.
+        candidates = [block] + remaining
+        best_block = min(
+            candidates,
+            key=lambda blk: abs((total + sum(t["duration"] for t in blk)) - target_duration_sec),
+        )
+        best_dur = sum(t["duration"] for t in best_block)
+        if abs((total + best_dur) - target_duration_sec) < abs(total - target_duration_sec):
+            selected_blocks.append(best_block)
+        break
+
+    return [track for block in selected_blocks for track in block]
+
+
+def fit_shuffled_tracks_to_target(tracks, target_duration_sec):
+    """Trims a shuffled track list to fit cleanly near target_duration_sec."""
+    if not tracks or not target_duration_sec:
+        return list(tracks)
+
+    total_all = sum(t["duration"] for t in tracks)
+    if total_all <= target_duration_sec:
+        return list(tracks)
+
+    selected = []
+    remaining = []
+    total = 0.0
+
+    for track in tracks:
+        dur = track["duration"]
+        if not selected or total + dur <= target_duration_sec:
+            selected.append(track)
+            total += dur
+        else:
+            remaining.append(track)
+
+    if total < target_duration_sec and remaining:
+        best_track = min(remaining, key=lambda t: abs((total + t["duration"]) - target_duration_sec))
+        if abs((total + best_track["duration"]) - target_duration_sec) < abs(total - target_duration_sec):
+            selected.append(best_track)
+
+    return selected
+
+
 def assemble_station_tracks(station, ids, metadata_by_id, blocklist, week_key=None):
     if week_key is None:
         week_key = get_iso_week_key()
 
     mode = station["playback_mode"]
+    max_tracks_per_item = station["max_tracks_per_item"]
+    full_item_blocks = bool(station.get("full_item_blocks", False))
+    max_block_sec = station.get("max_block_sec")
+    target_duration_sec = station.get("target_duration_sec")
+    backfill_cap = station.get("max_backfill_tracks_per_item")
+    if backfill_cap is None:
+        backfill_cap = max(max_tracks_per_item, DEFAULT_BACKFILL_TRACKS_PER_ITEM)
+
     item_blocks = []
+    overflow_queues = []
 
     for identifier in ids:
         data = metadata_by_id.get(identifier)
@@ -1037,18 +1176,51 @@ def assemble_station_tracks(station, ids, metadata_by_id, blocklist, week_key=No
         if not item_tracks:
             continue
 
-        if mode == "shuffled":
-            random.Random(f"{week_key}:{identifier}").shuffle(item_tracks)
+        if mode == "sequential":
+            block = _slice_sequential_block(
+                item_tracks,
+                full_item_blocks=full_item_blocks,
+                max_tracks_per_item=max_tracks_per_item,
+                max_block_sec=max_block_sec,
+            )
+            if block:
+                item_blocks.append(block)
+            continue
 
-        item_blocks.append(item_tracks[: station["max_tracks_per_item"]])
+        random.Random(f"{week_key}:{identifier}").shuffle(item_tracks)
+        item_blocks.append(item_tracks[:max_tracks_per_item])
+        if target_duration_sec and len(item_tracks) > max_tracks_per_item:
+            extra = item_tracks[max_tracks_per_item:backfill_cap]
+            if extra:
+                overflow_queues.append(extra)
 
     if mode == "sequential":
         # Deterministically rotate concert/show block order each week while keeping tracks inside each block sequential
         random.Random(f"{week_key}:{station['id']}").shuffle(item_blocks)
+        if target_duration_sec:
+            return fit_sequential_blocks_to_target(item_blocks, target_duration_sec)
         return [track for block in item_blocks for track in block]
 
     tracks = [track for block in item_blocks for track in block]
+    if target_duration_sec:
+        total = sum(t["duration"] for t in tracks)
+        if total < target_duration_sec and overflow_queues:
+            random.Random(f"{week_key}:{station['id']}:backfill").shuffle(overflow_queues)
+            while total < target_duration_sec and overflow_queues:
+                next_queues = []
+                for queue in overflow_queues:
+                    if total >= target_duration_sec:
+                        break
+                    track = queue.pop(0)
+                    tracks.append(track)
+                    total += track["duration"]
+                    if queue:
+                        next_queues.append(queue)
+                overflow_queues = next_queues
+
     random.Random(f"{week_key}:{station['id']}").shuffle(tracks)
+    if target_duration_sec:
+        return fit_shuffled_tracks_to_target(tracks, target_duration_sec)
     return tracks
 
 

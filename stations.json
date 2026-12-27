@@ -24,6 +24,9 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 8,
+    "full_item_blocks": true,
+    "max_block_sec": 10800,
+    "target_duration_sec": 86400,
     "min_sec": 120,
     "max_sec": 1800
   },
@@ -40,6 +43,9 @@
     "identifiers": [],
     "max_items": 10,
     "max_tracks_per_item": 6,
+    "full_item_blocks": true,
+    "max_block_sec": 10800,
+    "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 1200
   },
@@ -64,6 +70,9 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 6,
+    "full_item_blocks": true,
+    "max_block_sec": 10800,
+    "target_duration_sec": 86400,
     "min_sec": 120,
     "max_sec": 3600
   },
@@ -92,6 +101,9 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 6,
+    "full_item_blocks": true,
+    "max_block_sec": 10800,
+    "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 1800
   },
@@ -108,6 +120,7 @@
     "identifiers": [],
     "max_items": 25,
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 180,
     "max_sec": 7200
   },
@@ -124,6 +137,7 @@
     "identifiers": [],
     "max_items": 45,
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 600
   },
@@ -156,6 +170,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 480
   },
@@ -184,6 +199,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 600
   },
@@ -212,6 +228,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 600
   },
@@ -248,6 +265,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 900
   },
@@ -276,6 +294,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 1200
   },
@@ -308,6 +327,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 1200
   },
@@ -340,6 +360,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 600
   },
@@ -372,6 +393,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 120,
     "max_sec": 5400
   },
@@ -412,6 +434,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 300,
     "max_sec": 7200
   },
@@ -428,6 +451,7 @@
     "identifiers": [],
     "max_items": 25,
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 300,
     "max_sec": 7200
   },
@@ -444,6 +468,7 @@
     "identifiers": [],
     "max_items": 25,
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 900,
     "max_sec": 7200
   },
@@ -460,6 +485,7 @@
     "identifiers": [],
     "max_items": 20,
     "max_tracks_per_item": 3,
+    "target_duration_sec": 86400,
     "min_sec": 600,
     "max_sec": 3600
   },
@@ -476,6 +502,7 @@
     "identifiers": [],
     "max_items": 20,
     "max_tracks_per_item": 3,
+    "target_duration_sec": 86400,
     "min_sec": 600,
     "max_sec": 3600
   },
@@ -492,6 +519,7 @@
     "identifiers": [],
     "max_items": 20,
     "max_tracks_per_item": 3,
+    "target_duration_sec": 86400,
     "min_sec": 600,
     "max_sec": 4500
   },
@@ -508,6 +536,7 @@
     "identifiers": [],
     "max_items": 20,
     "max_tracks_per_item": 3,
+    "target_duration_sec": 86400,
     "min_sec": 600,
     "max_sec": 3600
   },
@@ -524,6 +553,7 @@
     "identifiers": [],
     "max_items": 35,
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 480
   },
@@ -540,6 +570,7 @@
     "identifiers": [],
     "max_items": 45,
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 60,
     "max_sec": 420
   },
@@ -568,6 +599,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 900
   },
@@ -584,6 +616,7 @@
     "identifiers": [],
     "max_items": 25,
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 120,
     "max_sec": 1800
   },
@@ -600,6 +633,7 @@
     "identifiers": [],
     "max_items": 30,
     "max_tracks_per_item": 3,
+    "target_duration_sec": 86400,
     "min_sec": 60,
     "max_sec": 900
   },
@@ -626,6 +660,7 @@
       "scabcassettearchive"
     ],
     "max_tracks_per_item": 3,
+    "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 3600
   },
@@ -642,6 +677,7 @@
     "identifiers": [],
     "max_items": 30,
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 1800
   },
@@ -669,6 +705,7 @@
       "MuzakBroadcastReels"
     ],
     "max_tracks_per_item": 3,
+    "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 7200
   },
@@ -695,6 +732,7 @@
       "ird059"
     ],
     "max_tracks_per_item": 4,
+    "target_duration_sec": 86400,
     "min_sec": 60,
     "max_sec": 5400
   },
@@ -715,6 +753,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 60,
     "max_sec": 3600
   },
@@ -743,6 +782,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
+    "target_duration_sec": 86400,
     "min_sec": 120,
     "max_sec": 5400
   }

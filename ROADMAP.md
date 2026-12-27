@@ -27,8 +27,9 @@
 13. **Approved Phase 1 UI Specification (`P1-10`):** Stretched heading-button cards, `popover="auto"` Dark/Light/System theme picker, static `Mute` + `aria-pressed`, dynamic `Play`/`Stop`, visible `<h2>` section headings, and `ariaNotify()` with progressive `aria-live` fallback.
 
 ### Open Decisions to Finalize (Later Phases)
-1. **Weekly Rotation Strategy (Phase 4):** Finalize per-station rotation profiles so stations keep their signature identity without repeating fixed tracks week after week.
-2. **Offline Open-Weight DJ Personas & Station Opt-In (Phase 5):** Audition `Kokoro-82M` voice personas, `ffmpeg` vintage broadcast EQ warmth, break frequency (`every_n_tracks`), and per-station opt-in rules before enabling synthesized DJ hosts across the dial.
+1. **UI Streamlining & Active Progress Bar Placement (`P2-18` / `P2-22`):** Review mockups comparing a compact dial (station name + short `tagline` only, removing per-channel `On Air` lines and progress bars) with a single live progress bar placed either inside the Program Guide (`ON AIR NOW`) or inside a sticky header/footer player bar.
+2. **Weekly Rotation Strategy (Phase 4):** Finalize per-station rotation profiles so stations keep their signature identity without repeating fixed tracks week after week.
+3. **Offline Open-Weight DJ Personas & Station Opt-In (Phase 5):** Audition `Kokoro-82M` voice personas, `ffmpeg` vintage broadcast EQ warmth, break frequency (`every_n_tracks`), and per-station opt-in rules before enabling synthesized DJ hosts across the dial.
 
 ---
 
@@ -313,7 +314,7 @@ As the dial expands from 23 stations toward 30+ across Waves 2 and 3, split the 
 *Goal: Eliminate inter-track static on continuous listening, light up the multi-channel guide, and let listeners look up past setlists without leaving the live stream.*
 
 - **Dual-Deck Gapless Track Transitions:** Unlock two reusable `<audio>` decks (`deckA` / `deckB`) on the initial `"Tune In"` user gesture (preserving iOS/Android background autoplay permissions) and keep `preload="none"` until ~15–20s before `ended` (protecting cellular data on 80–150 MB archival MP3s). Pre-resolve Archive.org redirects and buffer the upcoming track on the standby deck, swapping instantaneously with **no white-noise static on same-channel transitions** (reserving tuning static strictly for manual channel changes and unexpected network stalls).
-- **Multi-Channel Live EPG, Status Lamp & "Scan Dial" Mode:** Display what is *currently airing right now* with a live progress bar on every station row simultaneously, add the stateful receiver status indicator (`OFF AIR` → `TUNING…` → `● ON AIR`), and add a car-stereo **`SCAN`** button that previews stations across the dial until stopped.
+- **Streamlined Dial, Single Active Progress Bar, Status Lamp & "Scan Dial" Mode (`P2-18` / `P2-22` / `P2-06`):** Simplify the 32-station dial to compact cards (station name + short `tagline` only) with a single live progress bar for the track currently playing, add the stateful receiver status indicator (`OFF AIR` → `TUNING…` → `● ON AIR`), and add a car-stereo **`SCAN`** button that previews stations across the dial until stopped.
 - **7-Day Rolling "Broadcast Log" (Past Setlist Drawer):** Retain `[previous_manifest, current_manifest]` with `effectiveFrom` timestamps (auto-pruning entries older than **7 days** on each weekly deploy) so an in-page SPA drawer can deterministically reconstruct and search any station's timestamped setlist over the past week with `[Archive]` links—zero database required.
 - **Interstitials, Bumpers & Vintage Commercials:** Interleave 15–60s public-domain vintage radio ads, PSAs, and shortwave chimes between programs where appropriate.
 

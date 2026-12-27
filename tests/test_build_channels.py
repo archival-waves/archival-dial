@@ -797,6 +797,136 @@ class TestManifestVerificationAndSync(unittest.TestCase):
                 bc.is_allowed_fallback_url("https://archival-waves.github.io/channels.json", resolve_dns=True)
             )
 
+    def test_full_item_blocks_preserves_complete_concerts_and_respects_max_block_sec(self):
+        concert_a = {
+            "metadata": {"creator": "Band A"},
+            "files": [
+                {"name": f"d1t{i:02d}.mp3", "format": "VBR MP3", "length": "300", "title": f"Song A{i:02d}"}
+                for i in range(1, 13)
+            ],
+        }
+        concert_b = {
+            "metadata": {"creator": "Band B"},
+            "files": [
+                {"name": f"d1t{i:02d}.mp3", "format": "VBR MP3", "length": "600", "title": f"Song B{i:02d}"}
+                for i in range(1, 9)
+            ],
+        }
+        station = {
+            "id": "front_row_live",
+            "playback_mode": "sequential",
+            "min_sec": 60.0,
+            "max_sec": 1800.0,
+            "max_tracks_per_item": 4,
+            "full_item_blocks": True,
+            "max_block_sec": 3600.0,
+        }
+        tracks = bc.assemble_station_tracks(
+            station,
+            ["concert_a", "concert_b"],
+            {"concert_a": concert_a, "concert_b": concert_b},
+            EMPTY_BLOCKLIST,
+            week_key="2026-W52",
+        )
+        # concert_a has 12 x 300s = 3600s (all 12 kept despite max_tracks_per_item=4)
+        # concert_b has 8 x 600s = 4800s -> capped at 6 tracks (3600s) by max_block_sec
+        a_tracks = [t["title"] for t in tracks if t["identifier"] == "concert_a"]
+        b_tracks = [t["title"] for t in tracks if t["identifier"] == "concert_b"]
+        self.assertEqual(a_tracks, [f"Song A{i:02d}" for i in range(1, 13)])
+        self.assertEqual(b_tracks, [f"Song B{i:02d}" for i in range(1, 7)])
+
+    def test_fit_sequential_blocks_never_splits_concert_and_fits_target(self):
+        block_1 = [{"title": "A1", "duration": 2000.0}, {"title": "A2", "duration": 2000.0}]  # 4000s
+        block_2 = [{"title": "B1", "duration": 3000.0}, {"title": "B2", "duration": 3000.0}]  # 6000s
+        block_3 = [{"title": "C1", "duration": 1000.0}, {"title": "C2", "duration": 1500.0}]  # 2500s
+
+        # Target 6400s: block_1 (4000s) + block_3 (2500s) = 6500s (delta 100s) beats block_1 + block_2 (10000s)
+        fitted = bc.fit_sequential_blocks_to_target([block_1, block_2, block_3], 6400.0)
+        self.assertEqual([t["title"] for t in fitted], ["A1", "A2", "C1", "C2"])
+
+    def test_shuffled_target_duration_backfills_round_robin_and_trims_to_cycle(self):
+        item_1 = {
+            "metadata": {"creator": "Artist 1"},
+            "files": [
+                {"name": f"a_{i:02d}.mp3", "format": "VBR MP3", "length": "300", "title": f"A{i:02d}"}
+                for i in range(1, 9)
+            ],
+        }
+        item_2 = {
+            "metadata": {"creator": "Artist 2"},
+            "files": [
+                {"name": f"b_{i:02d}.mp3", "format": "VBR MP3", "length": "300", "title": f"B{i:02d}"}
+                for i in range(1, 9)
+            ],
+        }
+        station = {
+            "id": "shellac_test",
+            "playback_mode": "shuffled",
+            "min_sec": 60.0,
+            "max_sec": 600.0,
+            "max_tracks_per_item": 2,
+            "max_backfill_tracks_per_item": 6,
+            "target_duration_sec": 3000.0,  # 10 tracks of 300s (base pass only gives 4)
+        }
+        tracks = bc.assemble_station_tracks(
+            station,
+            ["item_1", "item_2"],
+            {"item_1": item_1, "item_2": item_2},
+            EMPTY_BLOCKLIST,
+            week_key="2026-W52",
+        )
+        self.assertEqual(len(tracks), 10)
+        self.assertEqual(sum(t["duration"] for t in tracks), 3000.0)
+        # Round-robin backfill keeps item representation balanced (5 from each item)
+        self.assertEqual(sum(1 for t in tracks if t["identifier"] == "item_1"), 5)
+        self.assertEqual(sum(1 for t in tracks if t["identifier"] == "item_2"), 5)
+
+        # Oversized station trims cleanly to target_duration_sec
+        trim_station = dict(station, target_duration_sec=900.0)
+        trimmed = bc.assemble_station_tracks(
+            trim_station,
+            ["item_1", "item_2"],
+            {"item_1": item_1, "item_2": item_2},
+            EMPTY_BLOCKLIST,
+            week_key="2026-W52",
+        )
+        self.assertEqual(sum(t["duration"] for t in trimmed), 900.0)
+
+    def test_load_and_validate_stations_validates_cycle_and_block_fields(self):
+        base_station = {
+            "id": "demo",
+            "code": "CH 01",
+            "name": "Demo Station",
+            "category": "Band",
+            "short_category": "Band",
+            "tagline": "Tag",
+            "description": "Desc",
+            "playback_mode": "shuffled",
+            "identifiers": ["item_1"],
+            "min_sec": 60,
+            "max_sec": 600,
+            "max_items": 10,
+            "max_tracks_per_item": 2,
+        }
+        bad_cases = [
+            {"full_item_blocks": True},  # disallowed on shuffled
+            {"full_item_blocks": "yes"},
+            {"max_block_sec": True},
+            {"max_block_sec": 30},  # < min_sec
+            {"target_duration_sec": True},
+            {"target_duration_sec": 30},  # < min_sec
+            {"max_backfill_tracks_per_item": True},
+            {"max_backfill_tracks_per_item": 1},  # < max_tracks_per_item
+        ]
+        for patch in bad_cases:
+            with self.subTest(patch=patch), tempfile.TemporaryDirectory() as tmp:
+                stations_path = Path(tmp) / "stations.json"
+                bad_station = dict(base_station, **patch)
+                bc.write_json_atomic(stations_path, [bad_station])
+                with self.assertRaises(ValueError):
+                    bc.load_and_validate_stations(stations_path)
+
+
 
 if __name__ == "__main__":
     unittest.main()

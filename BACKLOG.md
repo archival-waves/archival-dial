@@ -326,6 +326,15 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Add `aria-haspopup="dialog"` and `aria-controls="about-drawer"` on `#about-btn`, focus `#about-close-btn` when opening `#about-drawer`, and restore focus to `#about-btn` on close.
     - Replace `<h4>` inside `<summary>` with `<span class="section-subhead">` (or place headings outside `<details>`) and verify zero regressions with `tests/test_a11y_axe.py`.
 
+- [ ] **P2-22 · Streamline station dial to compact cards & single active-track progress bar** (`Design / Frontend / UX`)
+  - **Context:** At 32 stations, rendering an `On Air` track line, elapsed/total timestamp, and ticking progress bar on every station card creates vertical bloat (~4–5 cards visible per screen), visual noise from 31 inactive progress bars, and unnecessary 1 Hz DOM updates across all 32 cards—while the currently playing track in the Program Guide has no progress bar. Supersedes `P1-03` and pairs with open `P2-18` polish work.
+  - **Acceptance Criteria:**
+    - Review layout mockups before coding to choose placement for the single active-track progress bar (inside Program Guide `ON AIR NOW` vs. a sticky header/footer player bar).
+    - Simplify station cards in `#channel-list` to show only station number/name and short `tagline` (removing per-channel `On Air` track titles, timestamps, and progress bars).
+    - Render a single live progress bar + elapsed/total duration (`MM:SS / MM:SS`) for the track currently selected/playing, with full `forced-colors` and accessible semantics.
+    - Simplify the 1 Hz visual ticker in `public/script.js` to update only the active track's progress bar/timestamp (and refresh the Program Guide on track rollover) instead of mutating 32 station cards every second.
+    - Update `README.md` feature copy and Dark/Light screenshots once shipped.
+
 ---
 
 ## P3: Weekly Rotation, Dayparting & Build Resilience (Phase 4)
@@ -340,10 +349,13 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Add HTTP timeouts, retry with backoff, and a polite `User-Agent` header to Archive.org API requests in `build_channels.py`.
     - Optionally fetch existing deployed `channels.json` before building so if Archive.org's search API times out on one station during a Sunday cron job, the last-known-good station schedule is preserved rather than dropping the channel.
 
-- [ ] **P3-03 · 24-hour cycle fitting, dayparting & full-concert sequential blocks** (`Pipeline / Frontend`)
+- [x] **P3-03 · 24-hour cycle fitting & full-concert sequential blocks** (`Pipeline`)
   - **Acceptance Criteria:**
-    - Support sequential multi-track "Full Show / Concert Hall" blocks (especially for `collection:etree` concerts and multi-part radio serials) so gapless live sets play in order rather than isolated shuffled tracks.
-    - Explore trimming/padding channel loops close to `86400s` (24 hours) or defining daypart sub-schedules (Morning / Daytime / Late Night).
+    - Support full uncut sequential "Full Show / Concert Hall" blocks (`full_item_blocks: true` + `max_block_sec` cap on `CH 01`–`CH 04`) so gapless live sets play complete opener-to-encore order without mid-concert truncation or splitting blocks at cycle boundaries.
+    - Support `target_duration_sec` (`86400s` / 24h) cycle fitting in `.github/build_channels.py`: round-robin backfill from already-fetched multi-track items (capped by `max_backfill_tracks_per_item`) on short-track stations and closest-fit trimming on oversized schedules.
+  - **Follow-up Notes:**
+    - Optional time-of-day **dayparting** (Morning / Daytime / Late Night) is deferred to a future phase pending discussion of global UTC sync vs. station home-timezone semantics.
+    - Three single-side 78rpm/45rpm stations remain under 4 hours after round-robin backfill (`CH 06` *The Unlocked Vault* at `2.63h`, `CH 07` *Trópico Shellac* at `2.51h`, and `CH 12` *Maqam & Silk Road* at `3.38h`) because individual Archive.org items typically hold only 1–2 sides; revisit later to decide whether to increase their `max_items` quotas in `stations.json` to lengthen their cycles.
 
 - [x] **P3-04 · Audit Archive.org source depth for Latin dance/regional, World Band & international public radio** (`Curation / Research`)
   - **Context:** Non-English genres (*vallenato*, *cumbia*, *merengue*, *mariachi*, *maqam*, Central Asian & Southeast Asian transfers) and international public broadcasters (CBC Canada, ABC Australia, Radio Australia, RNZ, BBC docs) often have uneven `subject:` metadata on Archive.org.
