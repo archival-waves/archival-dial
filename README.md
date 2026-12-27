@@ -101,6 +101,9 @@ python3 -m unittest discover -s tests -v
 
 # Node.js player sync, dual-deck & wake-recovery tests
 node --test tests/test_frontend_player.js
+
+# Optional: Playwright + axe-core WCAG accessibility audit (requires .venv)
+.venv/bin/python -m unittest tests/test_a11y_axe.py -v
 ```
 
 ---
