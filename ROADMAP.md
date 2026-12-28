@@ -34,7 +34,7 @@
 
 ---
 
-## Original Launch Lineup (23 Stations → Expanded to 32 Stations Across 7 Bands)
+## Original Launch Lineup (23 Stations → 30 Stations Across 7 Bands)
 
 Every station includes its target Internet Archive sources, a short **Dial Tagline** (button subtitle), and a full **On-Air Promo** (Program Guide banner copy written in a radio announcer voice).
 
@@ -301,7 +301,7 @@ As the dial expands from 23 stations toward 30+ across Waves 2 and 3, split the 
 ---
 
 ### Phase 1 — Declarative Config, Launch Lineup & Selected Visual Design (✅ Completed)
-*Goal: Launch the initial 23-station lineup across 5 bands with fast builds, sequential concert support, dual promo copy, and the chosen visual design (since expanded to 32 stations across 7 bands in Waves 2 & 3).*
+*Goal: Launch the initial 23-station lineup across 5 bands with fast builds, sequential concert support, dual promo copy, and the chosen visual design (since expanded and consolidated to 30 stations across 7 bands).*
 
 - **Declarative `stations.json` & Owner-Reviewed `blocklist.json`:** Separate station definitions (`id`, `name`, `category`, `tagline`, `description`, `playback_mode`, `query`, `identifiers`, `min_sec`, `max_sec`) from Python builder logic, backed by fast pre-build schema validation.
 - **Fast, Polite Parallel Manifest Builder:** Use bounded concurrency (e.g., 4 workers + polite request pacing) and metadata caching (`actions/cache`) so building the full station lineup completes in under a minute without straining Archive.org.
@@ -315,7 +315,7 @@ As the dial expands from 23 stations toward 30+ across Waves 2 and 3, split the 
 *Goal: Eliminate inter-track static on continuous listening, light up the multi-channel guide, and let listeners look up past setlists without leaving the live stream.*
 
 - **Dual-Deck Gapless Track Transitions:** Unlock two reusable `<audio>` decks (`deckA` / `deckB`) on the initial `"Tune In"` user gesture (preserving iOS/Android background autoplay permissions) and keep `preload="none"` until ~15–20s before `ended` (protecting cellular data on 80–150 MB archival MP3s). Pre-resolve Archive.org redirects and buffer the upcoming track on the standby deck, swapping instantaneously with **no white-noise static on same-channel transitions** (reserving tuning static strictly for manual channel changes and unexpected network stalls).
-- **Streamlined Dial, Single Active Progress Bar, Status Lamp & "Scan Dial" Mode (`P2-18` / `P2-22` / `P2-06`):** Simplify the 32-station dial to compact cards (station name + short `tagline` only) with a single live progress bar for the track currently playing, add the stateful receiver status indicator (`OFF AIR` → `TUNING…` → `● ON AIR`), and add a car-stereo **`SCAN`** button that previews stations across the dial until stopped.
+- **Streamlined Dial, Single Active Progress Bar, Status Lamp & "Scan Dial" Mode (`P2-18` / `P2-22` / `P2-06`):** Simplify the 30-station dial to compact cards (station name + short `tagline` only) with a single live progress bar for the track currently playing, add the stateful receiver status indicator (`OFF AIR` → `TUNING…` → `● ON AIR`), and add a car-stereo **`SCAN`** button that previews stations across the dial until stopped.
 - **7-Day Rolling "Broadcast Log" (Past Setlist Drawer):** Retain `[previous_manifest, current_manifest]` with `effectiveFrom` timestamps (auto-pruning entries older than **7 days** on each weekly deploy) so an in-page SPA drawer can deterministically reconstruct and search any station's timestamped setlist over the past week with `[Archive]` links—zero database required.
 - **Interstitials, Bumpers & Vintage Commercials:** Interleave 15–60s public-domain vintage radio ads, PSAs, and shortwave chimes between programs where appropriate.
 

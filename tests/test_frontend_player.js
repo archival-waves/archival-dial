@@ -317,6 +317,7 @@ const boxGuide = reg("program-guide", new FakeElement("section"));
 boxMain.append(boxBands, reg("channel-list", new FakeElement("section")), boxGuide);
 reg("guide-station-title", new FakeElement("h3"));
 reg("guide-station-promo", new FakeElement("p"));
+const mockShareBtn = reg("share-station-btn", new FakeElement("button"));
 reg("playback-state-label", new FakeElement("h4"));
 reg("active-track-title", new FakeElement("div"));
 reg("active-track-meta", new FakeElement("div"));
@@ -436,8 +437,17 @@ const storageMap = new Map([["archiveDial.volume", "65"]]);
 const docTarget = new FakeEventTarget();
 const winTarget = new FakeEventTarget();
 
+let lastCopiedText = "";
 Object.defineProperty(globalThis, "navigator", {
-  value: { mediaSession },
+  value: {
+    mediaSession,
+    clipboard: {
+      writeText: text => {
+        lastCopiedText = String(text);
+        return Promise.resolve();
+      },
+    },
+  },
   configurable: true,
   writable: true,
 });
@@ -507,8 +517,30 @@ const settleMicrotasks = async (ticks = 6) => {
   // 2b. Sticky bottom player bar stays at 0% until playback starts, with spoken Channel codes
   assertEqual(mockPlayerStatusText.textContent, "Tuner Off", "player bar starts in Tuner Off state");
   assertEqual(mockPlayerProgress.getAttribute("aria-valuenow"), "0", "progress bar is empty (0%) while stopped");
+  assertEqual(mockPlayerProgress.getAttribute("aria-valuetext"), "Tuner off", "progress bar aria-valuetext says Tuner off while stopped");
   assertEqual(mockPlayerProgressFill.getAttribute("width"), "0", "SVG progress fill width is 0 while stopped");
   assertEqual(mockPlayerTime.textContent, "--:-- / 01:40", "player bar shows --:-- / total duration while stopped");
+
+  // 2c. Share button keeps accessible name aligned with visible Share/Copied label (WCAG 2.5.3)
+  assertEqual(mockShareBtn.textContent, "Share", "share button initially displays Share");
+  assertTrue(
+    (mockShareBtn.getAttribute("aria-label") || "").startsWith("Share link for Channel 01"),
+    "share button aria-label starts with Share and uses spoken Channel code"
+  );
+  mockShareBtn.dispatchEvent("click");
+  await settleMicrotasks(4);
+  assertEqual(mockShareBtn.textContent, "Copied", "share button displays Copied after click");
+  assertTrue(
+    (mockShareBtn.getAttribute("aria-label") || "").startsWith("Copied link for Channel 01"),
+    "share button aria-label updates to Copied when visible text changes"
+  );
+  assertTrue(lastCopiedText.includes("#ch_one"), "share button copied station deep-link");
+  flushTimersUpTo(2000);
+  assertEqual(mockShareBtn.textContent, "Share", "share button resets visible text to Share");
+  assertTrue(
+    (mockShareBtn.getAttribute("aria-label") || "").startsWith("Share link for Channel 01"),
+    "share button resets aria-label back to Share"
+  );
   assertTrue(mockPlayerTrackInfo.dataset.trackLine.includes("CH 01"), "player bar tracks active channel code");
   assertTrue(mockPlayerTrackInfo.dataset.trackLine.includes("Song Alpha"), "player bar tracks active song title");
   const playerCodeNode = mockPlayerTrackInfo.children[0];
@@ -548,6 +580,7 @@ const settleMicrotasks = async (ticks = 6) => {
   assertEqual(mockDeckA.currentTime, 50, "seeks to 50s live offset");
   assertEqual(mediaSession.playbackState, "playing", "MediaSession playing");
   assertEqual(mockPlayerProgress.getAttribute("aria-valuenow"), "50", "progress bar jumps to 50% once playing");
+  assertEqual(mockPlayerProgress.getAttribute("aria-valuetext"), "00:50 of 01:40 (50%)", "progress bar aria-valuetext reports elapsed, total, and percent");
   assertEqual(mockPlayerProgressFill.getAttribute("width"), "500", "SVG progress fill width is 500/1000 once playing");
   assertEqual(mockPlayerTime.textContent, "00:50 / 01:40", "player bar shows live elapsed/total once playing");
 
@@ -606,10 +639,22 @@ const settleMicrotasks = async (ticks = 6) => {
   // 8. Unattended dead-node recovery bridges to next slot instead of halting, and online retries immediately
   for (let attempt = 1; attempt <= 4; attempt++) {
     mockDeckB.dispatchEvent("error");
+    if (attempt === 1) {
+      flushTimersUpTo(250);
+      assertTrue(
+        mockSrAnnouncer.textContent.startsWith("Channel 01 signal lost."),
+        "error retry announces spoken Channel code instead of raw CH"
+      );
+    }
     if (attempt <= 3) {
       flushTimersUpTo(attempt * 3000 + 50);
     }
   }
+  flushTimersUpTo(350);
+  assertTrue(
+    mockSrAnnouncer.textContent.startsWith("Channel 01 stream unavailable."),
+    "unattended standby announces spoken Channel code instead of raw CH"
+  );
   assertEqual(
     elementsById.get("playback-state-label").textContent,
     "Signal Unavailable — Standing By For Next Program...",

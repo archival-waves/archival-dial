@@ -907,6 +907,23 @@ function updateTransportButton() {
     updateDocumentTitle();
 }
 
+function resetPlayerBarDisplay(message, valueText = "Tuner off") {
+    if (playerTrackInfo) {
+        delete playerTrackInfo.dataset.trackLine;
+        playerTrackInfo.textContent = message;
+    }
+    if (playerTime) {
+        playerTime.textContent = "--:-- / --:--";
+    }
+    if (playerProgress) {
+        playerProgress.setAttribute("aria-valuenow", "0");
+        playerProgress.setAttribute("aria-valuetext", valueText);
+    }
+    if (playerProgressFill) {
+        playerProgressFill.setAttribute("width", "0");
+    }
+}
+
 function updatePlayerBar() {
     if (playerBar) {
         if (isPlaying) {
@@ -927,35 +944,13 @@ function updatePlayerBar() {
     }
 
     if (!currentChannel) {
-        if (playerTrackInfo) {
-            playerTrackInfo.textContent = "Select any station or press Play to tune in live.";
-        }
-        if (playerTime) {
-            playerTime.textContent = "--:-- / --:--";
-        }
-        if (playerProgress) {
-            playerProgress.setAttribute("aria-valuenow", "0");
-        }
-        if (playerProgressFill) {
-            playerProgressFill.setAttribute("width", "0");
-        }
+        resetPlayerBarDisplay("Select any station or press Play to tune in live.", "Tuner off");
         return;
     }
 
     const sync = getSyncState(currentChannel);
     if (!sync) {
-        if (playerTrackInfo) {
-            playerTrackInfo.textContent = `${currentChannel.code} · Schedule unavailable`;
-        }
-        if (playerTime) {
-            playerTime.textContent = "--:-- / --:--";
-        }
-        if (playerProgress) {
-            playerProgress.setAttribute("aria-valuenow", "0");
-        }
-        if (playerProgressFill) {
-            playerProgressFill.setAttribute("width", "0");
-        }
+        resetPlayerBarDisplay(`${currentChannel.code} \u00B7 Schedule unavailable`, "Schedule unavailable");
         return;
     }
 
@@ -968,9 +963,11 @@ function updatePlayerBar() {
         );
     }
 
+    const elapsedLabel = formatDuration(sync.offset);
+    const totalLabel = formatDuration(sync.track.duration);
     const timeLabel = isPlaying
-        ? `${formatDuration(sync.offset)} / ${formatDuration(sync.track.duration)}`
-        : `--:-- / ${formatDuration(sync.track.duration)}`;
+        ? `${elapsedLabel} / ${totalLabel}`
+        : `--:-- / ${totalLabel}`;
     if (playerTime && playerTime.textContent !== timeLabel) {
         playerTime.textContent = timeLabel;
     }
@@ -980,18 +977,32 @@ function updatePlayerBar() {
         : 0;
     const widthVal = String(Math.round(ratio * 1000));
     const pctVal = String(Math.round(ratio * 100));
+    const valueText = isPlaying
+        ? `${elapsedLabel} of ${totalLabel} (${pctVal}%)`
+        : "Tuner off";
 
     if (playerProgressFill && playerProgressFill.getAttribute("width") !== widthVal) {
         playerProgressFill.setAttribute("width", widthVal);
     }
-    if (playerProgress && playerProgress.getAttribute("aria-valuenow") !== pctVal) {
-        playerProgress.setAttribute("aria-valuenow", pctVal);
+    if (playerProgress) {
+        if (playerProgress.getAttribute("aria-valuenow") !== pctVal) {
+            playerProgress.setAttribute("aria-valuenow", pctVal);
+        }
+        if (playerProgress.getAttribute("aria-valuetext") !== valueText) {
+            playerProgress.setAttribute("aria-valuetext", valueText);
+        }
     }
 }
 
 // --- Program Guide & Schedule Rendering ---
 
-function resetShareButtonState() {
+function getShareButtonAriaLabel(channel, copied = false) {
+    if (!channel) return copied ? "Copied station link" : "Share station link";
+    const action = copied ? "Copied" : "Share";
+    return `${action} link for ${formatSpokenChannelCode(channel.code)} — ${channel.name}`;
+}
+
+function resetShareButtonState(channel = currentChannel) {
     if (shareResetTimerId !== null) {
         clearTimeout(shareResetTimerId);
         shareResetTimerId = null;
@@ -999,6 +1010,9 @@ function resetShareButtonState() {
     if (!shareStationBtn) return;
     delete shareStationBtn.dataset.copied;
     shareStationBtn.textContent = "Share";
+    if (channel) {
+        shareStationBtn.setAttribute("aria-label", getShareButtonAriaLabel(channel, false));
+    }
 }
 
 function renderStationBanner(channel) {
@@ -1009,12 +1023,8 @@ function renderStationBanner(channel) {
     );
     guideStationPromo.textContent = formatQuotedPromo(channel.description);
     if (shareStationBtn) {
-        resetShareButtonState();
+        resetShareButtonState(channel);
         shareStationBtn.disabled = false;
-        shareStationBtn.setAttribute(
-            "aria-label",
-            `Copy share link for ${formatSpokenChannelCode(channel.code)} — ${channel.name}`
-        );
     }
 }
 
@@ -1051,15 +1061,16 @@ function initShareButton() {
         try {
             const copied = await copyTextToClipboard(shareUrl);
             if (!copied) throw new Error("Clipboard copy unavailable");
-            resetShareButtonState();
+            resetShareButtonState(currentChannel);
             shareStationBtn.dataset.copied = "true";
             shareStationBtn.textContent = "Copied";
+            shareStationBtn.setAttribute("aria-label", getShareButtonAriaLabel(currentChannel, true));
             notifyScreenReader(
                 `Copied ${formatSpokenChannelCode(currentChannel.code)} ${currentChannel.name} link to clipboard.`,
                 50
             );
             shareResetTimerId = window.setTimeout(() => {
-                resetShareButtonState();
+                resetShareButtonState(currentChannel);
             }, 1800);
         } catch {
             notifyScreenReader("Unable to copy station link. Copy the URL from your address bar.", 50);
@@ -1100,16 +1111,20 @@ function openAboutDrawer({ updateHash = true } = {}) {
     }
 }
 
+function handleAboutDrawerClosed() {
+    if (window.location && window.location.hash === "#about" && currentChannel) {
+        syncChannelUrlHash(currentChannel);
+    }
+    restoreAboutDrawerFocus();
+}
+
 function closeAboutDrawer() {
     if (!aboutDrawer || !aboutDrawer.open) return;
     if (typeof aboutDrawer.close === "function") {
         aboutDrawer.close();
     } else {
         aboutDrawer.removeAttribute("open");
-        if (window.location && window.location.hash === "#about" && currentChannel) {
-            syncChannelUrlHash(currentChannel);
-        }
-        restoreAboutDrawerFocus();
+        handleAboutDrawerClosed();
     }
 }
 
@@ -1134,12 +1149,7 @@ function initAboutDrawer() {
         }
     });
 
-    aboutDrawer.addEventListener("close", () => {
-        if (window.location && window.location.hash === "#about" && currentChannel) {
-            syncChannelUrlHash(currentChannel);
-        }
-        restoreAboutDrawerFocus();
-    });
+    aboutDrawer.addEventListener("close", handleAboutDrawerClosed);
 }
 
 function renderActiveTrackDetails(track) {
@@ -1787,10 +1797,11 @@ function handleActiveDeckError() {
 
     if (consecutiveErrors > MAX_RETRIES) {
         const failedChannel = currentChannel;
+        const spokenFailedCode = formatSpokenChannelCode(failedChannel.code);
         consecutiveFailedSlots += 1;
 
         if (consecutiveFailedSlots >= MAX_FAILED_SLOTS || failedChannel.tracks.length <= 1) {
-            stopPlayback(`${failedChannel.code} ${failedChannel.name} stream unavailable. Select another station.`);
+            stopPlayback(`${spokenFailedCode} ${failedChannel.name} stream unavailable. Select another station.`);
             playbackStateLabel.textContent = "Stream Unavailable — Try Another Station";
             return;
         }
@@ -1798,7 +1809,7 @@ function handleActiveDeckError() {
         consecutiveErrors = 0;
         const sync = getSyncState(failedChannel);
         if (!sync) {
-            stopPlayback(`${failedChannel.code} ${failedChannel.name} schedule unavailable.`);
+            stopPlayback(`${spokenFailedCode} ${failedChannel.name} schedule unavailable.`);
             playbackStateLabel.textContent = "Schedule Unavailable";
             return;
         }
@@ -1807,13 +1818,14 @@ function handleActiveDeckError() {
             silent: true,
             preserveStandby: true,
             stateLabel: "Signal Unavailable — Standing By For Next Program...",
-            announceText: `${failedChannel.code} stream unavailable. Standing by for next program.`,
+            announceText: `${spokenFailedCode} stream unavailable. Standing by for next program.`,
             isDeadNodeWait: true,
         });
         return;
     }
 
     const retryChannel = currentChannel;
+    const spokenRetryCode = formatSpokenChannelCode(retryChannel.code);
     const delayMs = consecutiveErrors * 3000;
     const sync = getSyncState(retryChannel);
     isTuningOrBridging = true;
@@ -1823,7 +1835,7 @@ function handleActiveDeckError() {
         retryChannel,
         `Signal Lost — Re-Acquiring (${consecutiveErrors}/${MAX_RETRIES})...`,
         sync ? sync.track : null,
-        `${retryChannel.code} signal lost. Re-acquiring attempt ${consecutiveErrors} of ${MAX_RETRIES}.`,
+        `${spokenRetryCode} signal lost. Re-acquiring attempt ${consecutiveErrors} of ${MAX_RETRIES}.`,
         200
     );
 

@@ -1055,7 +1055,7 @@ def write_json_atomic(output_path, payload):
         raise
 
 
-def resolve_station_identifiers(station, blocklist, week_key=None):
+def resolve_station_identifiers(station, blocklist, week_key=None, cache_dir=CACHE_DIR):
     if week_key is None:
         week_key = get_iso_week_key()
 
@@ -1108,6 +1108,17 @@ def resolve_station_identifiers(station, blocklist, week_key=None):
     is_multi_query = len(query_entries) > 1
     max_per_creator = station.get("max_items_per_creator")
     creator_counts = {}
+    if max_per_creator is not None and ordered:
+        for pid in ordered:
+            try:
+                payload, _ = fetch_item_metadata(pid, cache_dir=cache_dir)
+            except Exception:
+                continue
+            meta = payload.get("metadata") if isinstance(payload, dict) else None
+            if isinstance(meta, dict):
+                ckey = normalize_creator_key(meta.get("creator"))
+                if ckey:
+                    creator_counts[ckey] = creator_counts.get(ckey, 0) + 1
 
     for q_idx, q_entry in enumerate(query_entries):
         target_items = q_entry["max_items"]
@@ -1420,7 +1431,7 @@ def build_manifest(
     station_identifiers = {}
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         future_to_station = {
-            pool.submit(resolve_station_identifiers, st, blocklist, week_key): st["id"]
+            pool.submit(resolve_station_identifiers, st, blocklist, week_key, cache_dir): st["id"]
             for st in stations
         }
         for future in as_completed(future_to_station):

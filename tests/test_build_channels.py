@@ -967,6 +967,39 @@ class TestManifestVerificationAndSync(unittest.TestCase):
         self.assertEqual(len(resolved), 5)
         self.assertIn("lf1", resolved[3:])
 
+    def test_max_items_per_creator_counts_pinned_identifiers(self):
+        station = {
+            "id": "pinned_plus_search",
+            "identifiers": ["pinned_gd"],
+            "query": "collection:etree",
+            "queries": [],
+            "max_items": 2,
+            "max_items_per_creator": 1,
+            "rotation": {"pool_multiplier": 1},
+        }
+
+        def fake_fetch_meta(identifier, cache_dir=None):
+            self.assertEqual(identifier, "pinned_gd")
+            return ({"metadata": {"creator": "The Grateful Dead"}, "files": []}, True)
+
+        def fake_search(_q, rows=20, include_creators=False):
+            self.assertTrue(include_creators)
+            return [
+                {"identifier": "gd_dup", "creator": "Grateful Dead"},
+                {"identifier": "phish1", "creator": "Phish"},
+                {"identifier": "moe1", "creator": "moe."},
+            ]
+
+        with (
+            mock.patch.object(bc, "fetch_item_metadata", side_effect=fake_fetch_meta) as mocked_meta,
+            mock.patch.object(bc, "search_archive", side_effect=fake_search),
+        ):
+            resolved = bc.resolve_station_identifiers(station, EMPTY_BLOCKLIST, week_key="2026-W52")
+
+        mocked_meta.assert_called_once()
+        # pinned_gd already used Grateful Dead's quota (1), so search skips gd_dup and selects phish1 + moe1
+        self.assertEqual(resolved, ["pinned_gd", "phish1", "moe1"])
+
 
 
 if __name__ == "__main__":

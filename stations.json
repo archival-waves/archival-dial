@@ -466,7 +466,7 @@
         "max_items": 15
       },
       {
-        "query": "collection:airchecks AND -collection:fmradioarchive AND (title:\"KROQ\" OR subject:\"KROQ\" OR title:\"WBCN\" OR subject:\"WBCN\" OR title:\"WMMS\" OR subject:\"WMMS\" OR title:\"WNEW\" OR title:\"KSAN\" OR title:\"KMET\" OR title:\"WLIR\" OR title:\"WXRT\") AND -title:\"Opie\" AND -title:\"Stern\" AND -identifier:oa20* AND -subject:\"podcast\" AND -title:\"Podcast\" AND -title:\"200\" AND -title:\"201\" AND -title:\"202\" AND -title:\"2008\" AND -title:\"2011\" AND -title:\"2012\" AND -title:\"2013\" AND -title:\"2014\" AND -title:\"2015\" AND -title:\"2016\" AND -title:\"2017\" AND -title:\"2018\" AND -title:\"2019\" AND -title:\"2020\" AND -title:\"2021\" AND -title:\"2022\" AND -title:\"2023\" AND -title:\"2024\" AND -title:\"2025\"",
+        "query": "collection:airchecks AND -collection:fmradioarchive AND (title:\"KROQ\" OR subject:\"KROQ\" OR title:\"WBCN\" OR subject:\"WBCN\" OR title:\"WMMS\" OR subject:\"WMMS\" OR title:\"WNEW\" OR title:\"KSAN\" OR title:\"KMET\" OR title:\"WLIR\" OR title:\"WXRT\") AND -title:\"Opie\" AND -title:\"Stern\" AND -identifier:oa20* AND -subject:\"podcast\" AND -title:\"Podcast\" AND -date:[2000 TO 2029] AND -title:200* AND -title:201* AND -title:202*",
         "max_items": 10
       }
     ],
