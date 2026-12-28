@@ -378,7 +378,7 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
 - [x] **P3-03 · 24-hour cycle fitting & full-concert sequential blocks** (`Pipeline`)
   - **Acceptance Criteria:**
     - Support full uncut sequential "Full Show / Concert Hall" blocks (`full_item_blocks: true` + `max_block_sec` cap on `CH 01`–`CH 04`) so gapless live sets play complete opener-to-encore order without mid-concert truncation or splitting blocks at cycle boundaries.
-    - Support `target_duration_sec` (`86400s` / 24h) cycle fitting in `.github/build_channels.py`: round-robin backfill from already-fetched multi-track items (capped by `max_backfill_tracks_per_item`) on short-track stations and closest-fit trimming on oversized schedules.
+    - Support `target_duration_sec` (`86400s` / 24h originally; later updated to `104400s` / 29h so daily schedules precess by 5h/day) cycle fitting in `.github/build_channels.py`: round-robin backfill from already-fetched multi-track items (capped by `max_backfill_tracks_per_item`) on short-track stations and closest-fit trimming on oversized schedules.
   - **Follow-up Notes:**
     - Optional time-of-day **dayparting** (Morning / Daytime / Late Night) is deferred to a future phase pending discussion of global UTC sync vs. station home-timezone semantics.
     - Bumped `max_items` quotas for `CH 06` (`4.73h`), `CH 07` (`4.81h`), and `CH 12` (`6.34h`) and raised `MAX_SEARCH_POOL_ROWS` to `300` so all 32 stations now run 4h–24h cycles while preserving 3-week rotation. (Minor future curation cleanup: `CH 12`'s `title:"Persian"` clause picks up a few 1920s/40s Western jazz/orchestral tracks like *Persian Rug* / *Persian Moon* / *Dances of the Persian Slaves*.)

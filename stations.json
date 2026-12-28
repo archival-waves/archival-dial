@@ -11,11 +11,11 @@
     "queries": [
       {
         "query": "collection:etree AND (collection:PhilLeshandFriends OR collection:DeadAndCompany OR collection:Furthur OR collection:StringCheeseIncident OR collection:UmphreysMcGee OR collection:DiscoBiscuits OR collection:WidespreadPanic OR collection:moe OR collection:DerekTrucksBand OR collection:TedeschiTrucksBand OR collection:GovtMule OR collection:KVHW OR collection:LittleFeat OR collection:GratefulDead OR description:\"soundboard\" OR description:\"SBD\")",
-        "max_items": 4
+        "max_items": 5
       },
       {
         "query": "collection:etree AND (collection:Galactic OR collection:Lettuce OR collection:Soulive OR collection:MedeskiMartinandWood OR collection:KarlDensonsTinyUniverse OR collection:Antibalas OR subject:\"funk\" OR subject:\"brass\" OR subject:\"soul\" OR subject:\"afrobeat\")",
-        "max_items": 4
+        "max_items": 5
       },
       {
         "query": "(collection:etree OR collection:fmradioarchive) AND (title:\"WWOZ\" OR description:\"WWOZ\" OR subject:\"WWOZ\" OR title:\"Jazz Fest\" OR title:\"Jazz & Heritage\") AND -identifier:fm-radio-archive-music-broadcast-collection",
@@ -34,7 +34,7 @@
     },
     "full_item_blocks": true,
     "max_block_sec": 10800,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 120,
     "max_sec": 1800
   },
@@ -69,7 +69,7 @@
     },
     "full_item_blocks": true,
     "max_block_sec": 10800,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 90,
     "max_sec": 1200
   },
@@ -99,7 +99,7 @@
     },
     "full_item_blocks": true,
     "max_block_sec": 10800,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 120,
     "max_sec": 3600
   },
@@ -134,7 +134,7 @@
     },
     "full_item_blocks": true,
     "max_block_sec": 10800,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 90,
     "max_sec": 1800
   },
@@ -155,7 +155,7 @@
     "rotation": {
       "pool_multiplier": 6
     },
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 180,
     "max_sec": 7200
   },
@@ -175,7 +175,7 @@
     "rotation": {
       "pool_multiplier": 6
     },
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 90,
     "max_sec": 600
   },
@@ -212,7 +212,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 90,
     "max_sec": 600
   },
@@ -241,7 +241,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 90,
     "max_sec": 600
   },
@@ -278,7 +278,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 90,
     "max_sec": 900
   },
@@ -307,7 +307,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 90,
     "max_sec": 1200
   },
@@ -340,7 +340,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 90,
     "max_sec": 1200
   },
@@ -373,7 +373,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 90,
     "max_sec": 600
   },
@@ -406,7 +406,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 120,
     "max_sec": 5400
   },
@@ -447,7 +447,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 300,
     "max_sec": 7200
   },
@@ -476,7 +476,7 @@
     "rotation": {
       "pool_multiplier": 6
     },
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 900,
     "max_sec": 7200
   },
@@ -496,7 +496,7 @@
     "rotation": {
       "pool_multiplier": 6
     },
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 600,
     "max_sec": 3600
   },
@@ -516,7 +516,7 @@
     "rotation": {
       "pool_multiplier": 6
     },
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 600,
     "max_sec": 3600
   },
@@ -536,7 +536,7 @@
     "rotation": {
       "pool_multiplier": 6
     },
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 600,
     "max_sec": 4500
   },
@@ -556,7 +556,7 @@
     "rotation": {
       "pool_multiplier": 6
     },
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 600,
     "max_sec": 3600
   },
@@ -576,7 +576,7 @@
     "rotation": {
       "pool_multiplier": 6
     },
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 90,
     "max_sec": 480
   },
@@ -596,7 +596,7 @@
     "rotation": {
       "pool_multiplier": 6
     },
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 60,
     "max_sec": 420
   },
@@ -625,7 +625,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 90,
     "max_sec": 900
   },
@@ -645,7 +645,7 @@
     "rotation": {
       "pool_multiplier": 6
     },
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 120,
     "max_sec": 1800
   },
@@ -665,7 +665,7 @@
     "rotation": {
       "pool_multiplier": 6
     },
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 60,
     "max_sec": 900
   },
@@ -681,18 +681,18 @@
     "queries": [
       {
         "query": "collection:freemusicarchive AND (title:\"WFMU\" OR creator:\"WFMU\" OR description:\"WFMU\") AND -identifier:Live_at_WFMU_on_the_Cherry_Blossom_Clinic* AND -identifier:Live_at_WFMU_on_The_Cherry_Blossom_Clinic* AND -identifier:Power_Child_FMA_Sampler*",
-        "max_items": 14
+        "max_items": 17
       },
       {
         "query": "(collection:netlabels OR collection:audio_music) AND (subject:\"cassette\" OR subject:\"outsider\" OR subject:\"freeform\" OR subject:\"plunderphonics\") AND -identifier:live_at_ATP-1996",
-        "max_items": 12
+        "max_items": 15
       }
     ],
     "identifiers": [
       "scabcassettearchive"
     ],
     "max_tracks_per_item": 3,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 90,
     "max_sec": 3600
   },
@@ -712,7 +712,7 @@
     "rotation": {
       "pool_multiplier": 6
     },
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 90,
     "max_sec": 1800
   },
@@ -740,7 +740,7 @@
       "MuzakBroadcastReels"
     ],
     "max_tracks_per_item": 3,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 90,
     "max_sec": 7200
   },
@@ -760,14 +760,14 @@
       },
       {
         "query": "(creator:\"NASA\" OR collection:nasa) AND (title:\"Apollo\" OR title:\"Mission Control\" OR subject:\"Apollo\")",
-        "max_items": 16
+        "max_items": 20
       }
     ],
     "identifiers": [
       "ird059"
     ],
     "max_tracks_per_item": 4,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 60,
     "max_sec": 5400
   },
@@ -788,7 +788,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 60,
     "max_sec": 3600
   },
@@ -817,7 +817,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
-    "target_duration_sec": 86400,
+    "target_duration_sec": 104400,
     "min_sec": 120,
     "max_sec": 5400
   }
