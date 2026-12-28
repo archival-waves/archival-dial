@@ -3186,7 +3186,7 @@
     "tagline": "Vintage BBC Radio 1, Paris Theatre & classic FM live rock broadcasts.",
     "description": "Direct from the BBC Paris Theatre in London and late-night FM transmitters across the Atlantic! Classic 1960s\u201380s live studio sessions, festival simulcasts, and historic rock broadcasts captured straight off the air.",
     "playbackMode": "sequential",
-    "totalDuration": 55664.12,
+    "totalDuration": 57448.48,
     "tracks": [
       {
         "title": "Highway Star",
@@ -3373,108 +3373,124 @@
         "duration": 172.85
       },
       {
-        "title": "01 Anything That's Rock 'N' Roll",
-        "creator": "WBCN",
-        "identifier": "tom-petty-1978-boston-paradise-theater-wbcn",
-        "source": "https://archive.org/details/tom-petty-1978-boston-paradise-theater-wbcn",
-        "url": "https://archive.org/download/tom-petty-1978-boston-paradise-theater-wbcn/01%20Anything%20That%27s%20Rock%20%27N%27%20Roll.mp3",
-        "duration": 225.7
+        "title": "Fire On High",
+        "creator": "Electric Light Orchestra",
+        "identifier": "electric-light-orchestra-winterland-sf-1976-ksan",
+        "source": "https://archive.org/details/electric-light-orchestra-winterland-sf-1976-ksan",
+        "url": "https://archive.org/download/electric-light-orchestra-winterland-sf-1976-ksan/01.%20Fire%20On%20High.mp3",
+        "duration": 350.41
       },
       {
-        "title": "02 Fooled Again (I Don't Like It)",
-        "creator": "WBCN",
-        "identifier": "tom-petty-1978-boston-paradise-theater-wbcn",
-        "source": "https://archive.org/details/tom-petty-1978-boston-paradise-theater-wbcn",
-        "url": "https://archive.org/download/tom-petty-1978-boston-paradise-theater-wbcn/02%20Fooled%20Again%20%28I%20Don%27t%20Like%20It%29.mp3",
-        "duration": 336.8
+        "title": "Poker",
+        "creator": "Electric Light Orchestra",
+        "identifier": "electric-light-orchestra-winterland-sf-1976-ksan",
+        "source": "https://archive.org/details/electric-light-orchestra-winterland-sf-1976-ksan",
+        "url": "https://archive.org/download/electric-light-orchestra-winterland-sf-1976-ksan/02.%20Poker.mp3",
+        "duration": 234.32
       },
       {
-        "title": "03 I Need To Know",
-        "creator": "WBCN",
-        "identifier": "tom-petty-1978-boston-paradise-theater-wbcn",
-        "source": "https://archive.org/details/tom-petty-1978-boston-paradise-theater-wbcn",
-        "url": "https://archive.org/download/tom-petty-1978-boston-paradise-theater-wbcn/03%20I%20Need%20To%20Know.mp3",
-        "duration": 148.27
+        "title": "Nightrider",
+        "creator": "Electric Light Orchestra",
+        "identifier": "electric-light-orchestra-winterland-sf-1976-ksan",
+        "source": "https://archive.org/details/electric-light-orchestra-winterland-sf-1976-ksan",
+        "url": "https://archive.org/download/electric-light-orchestra-winterland-sf-1976-ksan/03.%20Nightrider.mp3",
+        "duration": 281.39
       },
       {
-        "title": "04 Don't Bring Me Down",
-        "creator": "WBCN",
-        "identifier": "tom-petty-1978-boston-paradise-theater-wbcn",
-        "source": "https://archive.org/details/tom-petty-1978-boston-paradise-theater-wbcn",
-        "url": "https://archive.org/download/tom-petty-1978-boston-paradise-theater-wbcn/04%20Don%27t%20Bring%20Me%20Down.mp3",
-        "duration": 272.82
+        "title": "Flight Of The Bumblebee",
+        "creator": "Electric Light Orchestra",
+        "identifier": "electric-light-orchestra-winterland-sf-1976-ksan",
+        "source": "https://archive.org/details/electric-light-orchestra-winterland-sf-1976-ksan",
+        "url": "https://archive.org/download/electric-light-orchestra-winterland-sf-1976-ksan/04.%20Flight%20Of%20The%20Bumblebee.mp3",
+        "duration": 295.99
       },
       {
-        "title": "05 You're Gonna Get It",
-        "creator": "WBCN",
-        "identifier": "tom-petty-1978-boston-paradise-theater-wbcn",
-        "source": "https://archive.org/details/tom-petty-1978-boston-paradise-theater-wbcn",
-        "url": "https://archive.org/download/tom-petty-1978-boston-paradise-theater-wbcn/05%20You%27re%20Gonna%20Get%20It.mp3",
-        "duration": 234.11
+        "title": "Showdown",
+        "creator": "Electric Light Orchestra",
+        "identifier": "electric-light-orchestra-winterland-sf-1976-ksan",
+        "source": "https://archive.org/details/electric-light-orchestra-winterland-sf-1976-ksan",
+        "url": "https://archive.org/download/electric-light-orchestra-winterland-sf-1976-ksan/05.%20Showdown.mp3",
+        "duration": 270.45
       },
       {
-        "title": "06 Breakdown",
-        "creator": "WBCN",
-        "identifier": "tom-petty-1978-boston-paradise-theater-wbcn",
-        "source": "https://archive.org/details/tom-petty-1978-boston-paradise-theater-wbcn",
-        "url": "https://archive.org/download/tom-petty-1978-boston-paradise-theater-wbcn/06%20Breakdown.mp3",
-        "duration": 373.89
+        "title": "Eldorado > Can't Get It Out Of My Head",
+        "creator": "Electric Light Orchestra",
+        "identifier": "electric-light-orchestra-winterland-sf-1976-ksan",
+        "source": "https://archive.org/details/electric-light-orchestra-winterland-sf-1976-ksan",
+        "url": "https://archive.org/download/electric-light-orchestra-winterland-sf-1976-ksan/06.%20Eldorado-Can%27t%20Get%20It%20Out%20Of%20My%20Head.mp3",
+        "duration": 365.27
       },
       {
-        "title": "07 American Girl",
-        "creator": "WBCN",
-        "identifier": "tom-petty-1978-boston-paradise-theater-wbcn",
-        "source": "https://archive.org/details/tom-petty-1978-boston-paradise-theater-wbcn",
-        "url": "https://archive.org/download/tom-petty-1978-boston-paradise-theater-wbcn/07%20American%20Girl.mp3",
-        "duration": 254.56
+        "title": "Poor Boy",
+        "creator": "Electric Light Orchestra",
+        "identifier": "electric-light-orchestra-winterland-sf-1976-ksan",
+        "source": "https://archive.org/details/electric-light-orchestra-winterland-sf-1976-ksan",
+        "url": "https://archive.org/download/electric-light-orchestra-winterland-sf-1976-ksan/07.%20Poor%20Boy.mp3",
+        "duration": 159.45
       },
       {
-        "title": "08 Strangered In The Night",
-        "creator": "WBCN",
-        "identifier": "tom-petty-1978-boston-paradise-theater-wbcn",
-        "source": "https://archive.org/details/tom-petty-1978-boston-paradise-theater-wbcn",
-        "url": "https://archive.org/download/tom-petty-1978-boston-paradise-theater-wbcn/08%20Strangered%20In%20The%20Night.mp3",
-        "duration": 269.79
+        "title": "Illusions In G Major",
+        "creator": "Electric Light Orchestra",
+        "identifier": "electric-light-orchestra-winterland-sf-1976-ksan",
+        "source": "https://archive.org/details/electric-light-orchestra-winterland-sf-1976-ksan",
+        "url": "https://archive.org/download/electric-light-orchestra-winterland-sf-1976-ksan/08.%20Illusion%20In%20G%20Major.mp3",
+        "duration": 143.86
       },
       {
-        "title": "09 Too Much Ain't Enough",
-        "creator": "WBCN",
-        "identifier": "tom-petty-1978-boston-paradise-theater-wbcn",
-        "source": "https://archive.org/details/tom-petty-1978-boston-paradise-theater-wbcn",
-        "url": "https://archive.org/download/tom-petty-1978-boston-paradise-theater-wbcn/09%20Too%20Much%20Ain%27t%20Enough.mp3",
-        "duration": 298.97
+        "title": "Eldorado Part 2",
+        "creator": "Electric Light Orchestra",
+        "identifier": "electric-light-orchestra-winterland-sf-1976-ksan",
+        "source": "https://archive.org/details/electric-light-orchestra-winterland-sf-1976-ksan",
+        "url": "https://archive.org/download/electric-light-orchestra-winterland-sf-1976-ksan/09.%20Eldorado%20Part%202.mp3",
+        "duration": 303.31
       },
       {
-        "title": "10 Shout",
-        "creator": "WBCN",
-        "identifier": "tom-petty-1978-boston-paradise-theater-wbcn",
-        "source": "https://archive.org/details/tom-petty-1978-boston-paradise-theater-wbcn",
-        "url": "https://archive.org/download/tom-petty-1978-boston-paradise-theater-wbcn/10%20Shout.mp3",
-        "duration": 453.96
+        "title": "Violin Solo",
+        "creator": "Electric Light Orchestra",
+        "identifier": "electric-light-orchestra-winterland-sf-1976-ksan",
+        "source": "https://archive.org/details/electric-light-orchestra-winterland-sf-1976-ksan",
+        "url": "https://archive.org/download/electric-light-orchestra-winterland-sf-1976-ksan/10.%20Violin%20Solo.mp3",
+        "duration": 389.33
       },
       {
-        "title": "11 I Fought The Law",
-        "creator": "WBCN",
-        "identifier": "tom-petty-1978-boston-paradise-theater-wbcn",
-        "source": "https://archive.org/details/tom-petty-1978-boston-paradise-theater-wbcn",
-        "url": "https://archive.org/download/tom-petty-1978-boston-paradise-theater-wbcn/11%20I%20Fought%20The%20Law.mp3",
-        "duration": 152.19
+        "title": "Strange Magic",
+        "creator": "KSAN",
+        "identifier": "electric-light-orchestra-winterland-sf-1976-ksan",
+        "source": "https://archive.org/details/electric-light-orchestra-winterland-sf-1976-ksan",
+        "url": "https://archive.org/download/electric-light-orchestra-winterland-sf-1976-ksan/11.%20Strange%20Magic.mp3",
+        "duration": 293.49
       },
       {
-        "title": "12 Route 66",
-        "creator": "WBCN",
-        "identifier": "tom-petty-1978-boston-paradise-theater-wbcn",
-        "source": "https://archive.org/details/tom-petty-1978-boston-paradise-theater-wbcn",
-        "url": "https://archive.org/download/tom-petty-1978-boston-paradise-theater-wbcn/12%20Route%2066.mp3",
-        "duration": 280.58
+        "title": "10538 Overture > Do Ya",
+        "creator": "KSAN",
+        "identifier": "electric-light-orchestra-winterland-sf-1976-ksan",
+        "source": "https://archive.org/details/electric-light-orchestra-winterland-sf-1976-ksan",
+        "url": "https://archive.org/download/electric-light-orchestra-winterland-sf-1976-ksan/12.%2010538%20Overture-Do%20Ya.mp3",
+        "duration": 319.76
       },
       {
-        "title": "13 I'm A King Bee",
-        "creator": "WBCN",
-        "identifier": "tom-petty-1978-boston-paradise-theater-wbcn",
-        "source": "https://archive.org/details/tom-petty-1978-boston-paradise-theater-wbcn",
-        "url": "https://archive.org/download/tom-petty-1978-boston-paradise-theater-wbcn/13%20I%27m%20A%20King%20Bee.mp3",
-        "duration": 334.68
+        "title": "Evil Woman",
+        "creator": "KSAN",
+        "identifier": "electric-light-orchestra-winterland-sf-1976-ksan",
+        "source": "https://archive.org/details/electric-light-orchestra-winterland-sf-1976-ksan",
+        "url": "https://archive.org/download/electric-light-orchestra-winterland-sf-1976-ksan/13.%20Evil%20Woman.mp3",
+        "duration": 281.97
+      },
+      {
+        "title": "Ma Ma Ma Belle",
+        "creator": "KSAN",
+        "identifier": "electric-light-orchestra-winterland-sf-1976-ksan",
+        "source": "https://archive.org/details/electric-light-orchestra-winterland-sf-1976-ksan",
+        "url": "https://archive.org/download/electric-light-orchestra-winterland-sf-1976-ksan/14.%20Ma%20Ma%20Ma%20Belle.mp3",
+        "duration": 275.75
+      },
+      {
+        "title": "Roll Over Beethoven",
+        "creator": "KSAN",
+        "identifier": "electric-light-orchestra-winterland-sf-1976-ksan",
+        "source": "https://archive.org/details/electric-light-orchestra-winterland-sf-1976-ksan",
+        "url": "https://archive.org/download/electric-light-orchestra-winterland-sf-1976-ksan/15.%20Roll%20Over%20Beethoven.mp3",
+        "duration": 380.42
       },
       {
         "title": "03 Siberian Khatru",
@@ -3637,92 +3653,124 @@
         "duration": 394.84
       },
       {
-        "title": "01 South City Midnight Lady",
-        "creator": "WLIR",
-        "identifier": "doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "source": "https://archive.org/details/doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "url": "https://archive.org/download/doobie-brothers-1973-wlir-ultrasonic-studios-ny/01%20South%20City%20Midnight%20Lady.mp3",
-        "duration": 357.15
+        "title": "Big Country",
+        "creator": "Talking Heads",
+        "identifier": "talkingheadsboardinghousesfksan1978",
+        "source": "https://archive.org/details/talkingheadsboardinghousesfksan1978",
+        "url": "https://archive.org/download/talkingheadsboardinghousesfksan1978/1%20-%20Talking%20Heads%20-%20Big%20Country.mp3",
+        "duration": 318.62
       },
       {
-        "title": "03 Clear as the Driven Snow",
-        "creator": "WLIR",
-        "identifier": "doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "source": "https://archive.org/details/doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "url": "https://archive.org/download/doobie-brothers-1973-wlir-ultrasonic-studios-ny/03%20Clear%20as%20the%20Driven%20Snow.mp3",
-        "duration": 330.37
+        "title": "Warning Sign",
+        "creator": "Talking Heads",
+        "identifier": "talkingheadsboardinghousesfksan1978",
+        "source": "https://archive.org/details/talkingheadsboardinghousesfksan1978",
+        "url": "https://archive.org/download/talkingheadsboardinghousesfksan1978/2%20-%20Talking%20Heads%20-%20Warning%20Sign.mp3",
+        "duration": 270.5
       },
       {
-        "title": "04 Long Train Running",
-        "creator": "WLIR",
-        "identifier": "doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "source": "https://archive.org/details/doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "url": "https://archive.org/download/doobie-brothers-1973-wlir-ultrasonic-studios-ny/04%20Long%20Train%20Running.mp3",
-        "duration": 287.97
+        "title": "The Book I Read",
+        "creator": "KSAN",
+        "identifier": "talkingheadsboardinghousesfksan1978",
+        "source": "https://archive.org/details/talkingheadsboardinghousesfksan1978",
+        "url": "https://archive.org/download/talkingheadsboardinghousesfksan1978/3%20-%20Talking%20Heads%20-%20The%20Book%20I%20Read.mp3",
+        "duration": 322.27
       },
       {
-        "title": "05 Listen to the Music",
-        "creator": "WLIR",
-        "identifier": "doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "source": "https://archive.org/details/doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "url": "https://archive.org/download/doobie-brothers-1973-wlir-ultrasonic-studios-ny/05%20Listen%20to%20the%20Music.mp3",
-        "duration": 240.8
+        "title": "Stay Hungry",
+        "creator": "KSAN",
+        "identifier": "talkingheadsboardinghousesfksan1978",
+        "source": "https://archive.org/details/talkingheadsboardinghousesfksan1978",
+        "url": "https://archive.org/download/talkingheadsboardinghousesfksan1978/4%20-%20Talking%20Heads%20-%20Stay%20Hungry.mp3",
+        "duration": 187.25
       },
       {
-        "title": "06 China Grove",
-        "creator": "WLIR",
-        "identifier": "doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "source": "https://archive.org/details/doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "url": "https://archive.org/download/doobie-brothers-1973-wlir-ultrasonic-studios-ny/06%20China%20Grove.mp3",
-        "duration": 200.18
+        "title": "Artists Only",
+        "creator": "KSAN",
+        "identifier": "talkingheadsboardinghousesfksan1978",
+        "source": "https://archive.org/details/talkingheadsboardinghousesfksan1978",
+        "url": "https://archive.org/download/talkingheadsboardinghousesfksan1978/5%20-%20Talking%20Heads%20-%20Artists%20Only.mp3",
+        "duration": 309.94
       },
       {
-        "title": "07 Rockin' Down the Highway",
-        "creator": "WLIR",
-        "identifier": "doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "source": "https://archive.org/details/doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "url": "https://archive.org/download/doobie-brothers-1973-wlir-ultrasonic-studios-ny/07%20Rockin%27%20Down%20the%20Highway.mp3",
-        "duration": 194.53
+        "title": "Girls",
+        "creator": "KSAN",
+        "identifier": "talkingheadsboardinghousesfksan1978",
+        "source": "https://archive.org/details/talkingheadsboardinghousesfksan1978",
+        "url": "https://archive.org/download/talkingheadsboardinghousesfksan1978/6%20-%20Talking%20Heads%20-%20Girls.mp3",
+        "duration": 232.93
       },
       {
-        "title": "08 Tuning",
-        "creator": "WLIR",
-        "identifier": "doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "source": "https://archive.org/details/doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "url": "https://archive.org/download/doobie-brothers-1973-wlir-ultrasonic-studios-ny/08%20Tuning.mp3",
-        "duration": 122.62
+        "title": "The Good Thing",
+        "creator": "KSAN",
+        "identifier": "talkingheadsboardinghousesfksan1978",
+        "source": "https://archive.org/details/talkingheadsboardinghousesfksan1978",
+        "url": "https://archive.org/download/talkingheadsboardinghousesfksan1978/7%20-%20Talking%20Heads%20-%20The%20Good%20Thing.mp3",
+        "duration": 190.62
       },
       {
-        "title": "09 Disciple",
-        "creator": "WLIR",
-        "identifier": "doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "source": "https://archive.org/details/doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "url": "https://archive.org/download/doobie-brothers-1973-wlir-ultrasonic-studios-ny/09%20Disciple.mp3",
-        "duration": 172.83
+        "title": "Love, Buildings on Fire",
+        "creator": "KSAN",
+        "identifier": "talkingheadsboardinghousesfksan1978",
+        "source": "https://archive.org/details/talkingheadsboardinghousesfksan1978",
+        "url": "https://archive.org/download/talkingheadsboardinghousesfksan1978/8%20-%20Talking%20Heads%20-%20Love%2C%20Buildings%20on%20Fire.mp3",
+        "duration": 213.76
       },
       {
-        "title": "10 Jesus is Just Alright-Disciple",
-        "creator": "WLIR",
-        "identifier": "doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "source": "https://archive.org/details/doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "url": "https://archive.org/download/doobie-brothers-1973-wlir-ultrasonic-studios-ny/10%20Jesus%20is%20Just%20Alright-Disciple.mp3",
-        "duration": 752.88
+        "title": "Electricity",
+        "creator": "KSAN",
+        "identifier": "talkingheadsboardinghousesfksan1978",
+        "source": "https://archive.org/details/talkingheadsboardinghousesfksan1978",
+        "url": "https://archive.org/download/talkingheadsboardinghousesfksan1978/9%20-%20Talking%20Heads%20-%20Electricity.mp3",
+        "duration": 213.08
       },
       {
-        "title": "11 Tuning",
-        "creator": "WLIR",
-        "identifier": "doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "source": "https://archive.org/details/doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "url": "https://archive.org/download/doobie-brothers-1973-wlir-ultrasonic-studios-ny/11%20Tuning.mp3",
-        "duration": 129.83
+        "title": "Found a Job",
+        "creator": "Talking Heads",
+        "identifier": "talkingheadsboardinghousesfksan1978",
+        "source": "https://archive.org/details/talkingheadsboardinghousesfksan1978",
+        "url": "https://archive.org/download/talkingheadsboardinghousesfksan1978/10%20-%20Talking%20Heads%20-%20Found%20a%20Job.mp3",
+        "duration": 308.19
       },
       {
-        "title": "12 Without You (fades out)",
-        "creator": "WLIR",
-        "identifier": "doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "source": "https://archive.org/details/doobie-brothers-1973-wlir-ultrasonic-studios-ny",
-        "url": "https://archive.org/download/doobie-brothers-1973-wlir-ultrasonic-studios-ny/12%20Without%20You%20%28fades%20out%29.mp3",
-        "duration": 413.23
+        "title": "New Feeling, Pulled Up",
+        "creator": "Talking Heads",
+        "identifier": "talkingheadsboardinghousesfksan1978",
+        "source": "https://archive.org/details/talkingheadsboardinghousesfksan1978",
+        "url": "https://archive.org/download/talkingheadsboardinghousesfksan1978/11%20-%20Talking%20Heads%20-%20New%20Feeling%2C%20Pulled%20Up.mp3",
+        "duration": 429.06
+      },
+      {
+        "title": "Psycho Killer",
+        "creator": "Talking Heads",
+        "identifier": "talkingheadsboardinghousesfksan1978",
+        "source": "https://archive.org/details/talkingheadsboardinghousesfksan1978",
+        "url": "https://archive.org/download/talkingheadsboardinghousesfksan1978/12%20-%20Talking%20Heads%20-%20Psycho%20Killer.mp3",
+        "duration": 412.19
+      },
+      {
+        "title": "Take Me to the River",
+        "creator": "Talking Heads",
+        "identifier": "talkingheadsboardinghousesfksan1978",
+        "source": "https://archive.org/details/talkingheadsboardinghousesfksan1978",
+        "url": "https://archive.org/download/talkingheadsboardinghousesfksan1978/13%20-%20Talking%20Heads%20-%20Take%20Me%20to%20the%20River.mp3",
+        "duration": 344.58
+      },
+      {
+        "title": "I'm Not in Love",
+        "creator": "Talking Heads",
+        "identifier": "talkingheadsboardinghousesfksan1978",
+        "source": "https://archive.org/details/talkingheadsboardinghousesfksan1978",
+        "url": "https://archive.org/download/talkingheadsboardinghousesfksan1978/14%20-%20Talking%20Heads%20-%20I%27m%20Not%20in%20Love.mp3",
+        "duration": 297.72
+      },
+      {
+        "title": "No Compassion",
+        "creator": "Talking Heads",
+        "identifier": "talkingheadsboardinghousesfksan1978",
+        "source": "https://archive.org/details/talkingheadsboardinghousesfksan1978",
+        "url": "https://archive.org/download/talkingheadsboardinghousesfksan1978/15%20-%20Talking%20Heads%20-%20No%20Compassion.mp3",
+        "duration": 295.5
       },
       {
         "title": "01 Back Door Man",
@@ -3981,124 +4029,84 @@
         "duration": 349.28
       },
       {
-        "title": "Bound To Fall",
-        "creator": "Mcguinn, Clark & Hillman",
-        "identifier": "byrds-1978-reunion-boarding-house-ksan-sf",
-        "source": "https://archive.org/details/byrds-1978-reunion-boarding-house-ksan-sf",
-        "url": "https://archive.org/download/byrds-1978-reunion-boarding-house-ksan-sf/01.Bound%20To%20Fall.mp3",
-        "duration": 157.0
+        "title": "Wind of Change",
+        "creator": "Peter Frampton",
+        "identifier": "peterframptonksanrecordplant3241975",
+        "source": "https://archive.org/details/peterframptonksanrecordplant3241975",
+        "url": "https://archive.org/download/peterframptonksanrecordplant3241975/00_PF1975-02-24t%20%2001_unknown.mp3",
+        "duration": 197.38
       },
       {
-        "title": "It Doesn't Matter",
-        "creator": "Mcguinn, Clark & Hillman",
-        "identifier": "byrds-1978-reunion-boarding-house-ksan-sf",
-        "source": "https://archive.org/details/byrds-1978-reunion-boarding-house-ksan-sf",
-        "url": "https://archive.org/download/byrds-1978-reunion-boarding-house-ksan-sf/02.It%20Doesn%27t%20Matter.mp3",
-        "duration": 151.48
+        "title": "Baby, I Love Your Way",
+        "creator": "Peter Frampton",
+        "identifier": "peterframptonksanrecordplant3241975",
+        "source": "https://archive.org/details/peterframptonksanrecordplant3241975",
+        "url": "https://archive.org/download/peterframptonksanrecordplant3241975/00_PF1975-02-24t%20%2002_unknown.mp3",
+        "duration": 291.5
       },
       {
-        "title": "Ballad Of Easy Rider",
-        "creator": "Mcguinn, Clark & Hillman",
-        "identifier": "byrds-1978-reunion-boarding-house-ksan-sf",
-        "source": "https://archive.org/details/byrds-1978-reunion-boarding-house-ksan-sf",
-        "url": "https://archive.org/download/byrds-1978-reunion-boarding-house-ksan-sf/03.Ballad%20Of%20Easy%20Rider.mp3",
-        "duration": 131.53
+        "title": "Baby (Somethin's Happening)",
+        "creator": "Peter Frampton",
+        "identifier": "peterframptonksanrecordplant3241975",
+        "source": "https://archive.org/details/peterframptonksanrecordplant3241975",
+        "url": "https://archive.org/download/peterframptonksanrecordplant3241975/00_PF1975-02-24t%20%2003_unknown.mp3",
+        "duration": 284.14
       },
       {
-        "title": "Jolly Roger",
-        "creator": "Mcguinn, Clark & Hillman",
-        "identifier": "byrds-1978-reunion-boarding-house-ksan-sf",
-        "source": "https://archive.org/details/byrds-1978-reunion-boarding-house-ksan-sf",
-        "url": "https://archive.org/download/byrds-1978-reunion-boarding-house-ksan-sf/04.Jolly%20Roger.mp3",
-        "duration": 175.99
+        "title": "Day's Dawning",
+        "creator": "Peter Frampton",
+        "identifier": "peterframptonksanrecordplant3241975",
+        "source": "https://archive.org/details/peterframptonksanrecordplant3241975",
+        "url": "https://archive.org/download/peterframptonksanrecordplant3241975/00_PF1975-02-24t%20%2004_unknown.mp3",
+        "duration": 231.47
       },
       {
-        "title": "Chestnut Mare",
-        "creator": "Mcguinn, Clark & Hillman",
-        "identifier": "byrds-1978-reunion-boarding-house-ksan-sf",
-        "source": "https://archive.org/details/byrds-1978-reunion-boarding-house-ksan-sf",
-        "url": "https://archive.org/download/byrds-1978-reunion-boarding-house-ksan-sf/06.Chestnut%20Mare.mp3",
-        "duration": 345.55
+        "title": "Lines on My Face",
+        "creator": "Peter Frampton",
+        "identifier": "peterframptonksanrecordplant3241975",
+        "source": "https://archive.org/details/peterframptonksanrecordplant3241975",
+        "url": "https://archive.org/download/peterframptonksanrecordplant3241975/00_PF1975-02-24t%20%2005_unknown.mp3",
+        "duration": 393.98
       },
       {
-        "title": "Crazy Ladies",
-        "creator": "Mcguinn, Clark & Hillman",
-        "identifier": "byrds-1978-reunion-boarding-house-ksan-sf",
-        "source": "https://archive.org/details/byrds-1978-reunion-boarding-house-ksan-sf",
-        "url": "https://archive.org/download/byrds-1978-reunion-boarding-house-ksan-sf/07.Crazy%20Ladies.mp3",
-        "duration": 234.11
+        "title": "Doobie Wah",
+        "creator": "Peter Frampton",
+        "identifier": "peterframptonksanrecordplant3241975",
+        "source": "https://archive.org/details/peterframptonksanrecordplant3241975",
+        "url": "https://archive.org/download/peterframptonksanrecordplant3241975/00_PF1975-02-24t%20%2006_unknown.mp3",
+        "duration": 301.93
       },
       {
-        "title": "Train Leaves Here This Morning",
-        "creator": "Mcguinn, Clark & Hillman",
-        "identifier": "byrds-1978-reunion-boarding-house-ksan-sf",
-        "source": "https://archive.org/details/byrds-1978-reunion-boarding-house-ksan-sf",
-        "url": "https://archive.org/download/byrds-1978-reunion-boarding-house-ksan-sf/08.Train%20Leaves%20Here%20This%20Morning.mp3",
-        "duration": 269.74
+        "title": "It's a Plain Shame",
+        "creator": "Peter Frampton",
+        "identifier": "peterframptonksanrecordplant3241975",
+        "source": "https://archive.org/details/peterframptonksanrecordplant3241975",
+        "url": "https://archive.org/download/peterframptonksanrecordplant3241975/00_PF1975-02-24t%20%2007_unknown.mp3",
+        "duration": 228.94
       },
       {
-        "title": "Mr. Tambourine Man",
-        "creator": "Mcguinn, Clark & Hillman",
-        "identifier": "byrds-1978-reunion-boarding-house-ksan-sf",
-        "source": "https://archive.org/details/byrds-1978-reunion-boarding-house-ksan-sf",
-        "url": "https://archive.org/download/byrds-1978-reunion-boarding-house-ksan-sf/10.Mr.%20Tambourine%20Man.mp3",
-        "duration": 368.04
+        "title": "I Wanna Go to the Sun",
+        "creator": "Peter Frampton",
+        "identifier": "peterframptonksanrecordplant3241975",
+        "source": "https://archive.org/details/peterframptonksanrecordplant3241975",
+        "url": "https://archive.org/download/peterframptonksanrecordplant3241975/00_PF1975-02-24t%20%2008_unknown.mp3",
+        "duration": 404.2
       },
       {
-        "title": "You Ain't Going Nowhere",
-        "creator": "KSAN",
-        "identifier": "byrds-1978-reunion-boarding-house-ksan-sf",
-        "source": "https://archive.org/details/byrds-1978-reunion-boarding-house-ksan-sf",
-        "url": "https://archive.org/download/byrds-1978-reunion-boarding-house-ksan-sf/12.You%20Ain%27t%20Going%20Nowhere.mp3",
-        "duration": 268.07
+        "title": "I Give You Money",
+        "creator": "Peter Frampton",
+        "identifier": "peterframptonksanrecordplant3241975",
+        "source": "https://archive.org/details/peterframptonksanrecordplant3241975",
+        "url": "https://archive.org/download/peterframptonksanrecordplant3241975/00_PF1975-02-24t%20%2009_unknown.mp3",
+        "duration": 318.57
       },
       {
-        "title": "Turn, Turn, Turn",
-        "creator": "KSAN",
-        "identifier": "byrds-1978-reunion-boarding-house-ksan-sf",
-        "source": "https://archive.org/details/byrds-1978-reunion-boarding-house-ksan-sf",
-        "url": "https://archive.org/download/byrds-1978-reunion-boarding-house-ksan-sf/13.Turn%2C%20Turn%2C%20Turn.mp3",
-        "duration": 170.08
-      },
-      {
-        "title": "Knockin' On Heaven's Door",
-        "creator": "KSAN",
-        "identifier": "byrds-1978-reunion-boarding-house-ksan-sf",
-        "source": "https://archive.org/details/byrds-1978-reunion-boarding-house-ksan-sf",
-        "url": "https://archive.org/download/byrds-1978-reunion-boarding-house-ksan-sf/14.Knockin%27%20On%20Heaven%27s%20Door.mp3",
-        "duration": 318.2
-      },
-      {
-        "title": "Bye Bye Baby",
-        "creator": "KSAN",
-        "identifier": "byrds-1978-reunion-boarding-house-ksan-sf",
-        "source": "https://archive.org/details/byrds-1978-reunion-boarding-house-ksan-sf",
-        "url": "https://archive.org/download/byrds-1978-reunion-boarding-house-ksan-sf/15.Bye%20Bye%20Baby.mp3",
-        "duration": 232.41
-      },
-      {
-        "title": "So You Want To Be A Rock 'n' Roll Star",
-        "creator": "KSAN",
-        "identifier": "byrds-1978-reunion-boarding-house-ksan-sf",
-        "source": "https://archive.org/details/byrds-1978-reunion-boarding-house-ksan-sf",
-        "url": "https://archive.org/download/byrds-1978-reunion-boarding-house-ksan-sf/16.So%20You%20Want%20To%20Be%20A%20Rock%20%27n%27%20Roll%20Star.mp3",
-        "duration": 158.2
-      },
-      {
-        "title": "Eight Miles High",
-        "creator": "KSAN",
-        "identifier": "byrds-1978-reunion-boarding-house-ksan-sf",
-        "source": "https://archive.org/details/byrds-1978-reunion-boarding-house-ksan-sf",
-        "url": "https://archive.org/download/byrds-1978-reunion-boarding-house-ksan-sf/19.Eight%20Miles%20High.mp3",
-        "duration": 264.96
-      },
-      {
-        "title": "I'll Feel A Whole Lot Better",
-        "creator": "KSAN",
-        "identifier": "byrds-1978-reunion-boarding-house-ksan-sf",
-        "source": "https://archive.org/details/byrds-1978-reunion-boarding-house-ksan-sf",
-        "url": "https://archive.org/download/byrds-1978-reunion-boarding-house-ksan-sf/20.I%27ll%20Feel%20A%20Whole%20Lot%20Better.mp3",
-        "duration": 204.51
+        "title": "Do You Feel Like We Do",
+        "creator": "Peter Frampton",
+        "identifier": "peterframptonksanrecordplant3241975",
+        "source": "https://archive.org/details/peterframptonksanrecordplant3241975",
+        "url": "https://archive.org/download/peterframptonksanrecordplant3241975/00_PF1975-02-24t%20%2010_unknown.mp3",
+        "duration": 729.45
       },
       {
         "title": "01 Live And Let Live",
@@ -14382,167 +14390,23 @@
     "tagline": "Uncut boss-jock Top-40, progressive FM, station jingles & local weather.",
     "description": "Roll down the windows and crank the dash AM/FM! Uncut off-the-air terrestrial radio recordings from the 1960s through the 80s\u2014complete with fast-talking boss jocks, station jingles, weather breaks, and local commercials baked right into the tape.",
     "playbackMode": "shuffled",
-    "totalDuration": 86727.91,
+    "totalDuration": 86043.21,
     "tracks": [
       {
-        "title": "1982-05-18 WEEI b Russ Dana & Hillary Stevens (news)",
-        "creator": "WEEI",
-        "identifier": "1982-05-18-weei-boston-russ-dana-hillary-stevens-news",
-        "source": "https://archive.org/details/1982-05-18-weei-boston-russ-dana-hillary-stevens-news",
-        "url": "https://archive.org/download/1982-05-18-weei-boston-russ-dana-hillary-stevens-news/1982-05-18%20WEEI%20b%20Russ%20Dana%20%26%20Hillary%20Stevens%20%28news%29.mp3",
-        "duration": 2808.97
+        "title": "WLIR 92.7 Garden City, NY - 14 May 1987",
+        "creator": "Robert Zerwekh",
+        "identifier": "wlir-92.7-garden-city-ny-1982-to-1987",
+        "source": "https://archive.org/details/wlir-92.7-garden-city-ny-1982-to-1987",
+        "url": "https://archive.org/download/wlir-92.7-garden-city-ny-1982-to-1987/WLIR%2092.7%20Garden%20City%2C%20NY%20-%2014%20May%201987.mp3",
+        "duration": 2739.95
       },
       {
-        "title": "0003 AFVN Sunday September 5th 1971",
-        "creator": "AFVN",
-        "identifier": "0001-afvn-sunday-september-5th-1971",
-        "source": "https://archive.org/details/0001-afvn-sunday-september-5th-1971",
-        "url": "https://archive.org/download/0001-afvn-sunday-september-5th-1971/AFVN%20Sunday%20September%205th%201971/WAV/0003%20AFVN%20Sunday%20September%205th%201971.mp3",
-        "duration": 3388.46
-      },
-      {
-        "title": "Robert W. Morgan, KHJ Los Angeles, CA October 2, 1970 Pt.2 (Unscoped)",
-        "creator": "California Airchecks",
-        "identifier": "robert-w.-morgan-khj-los-angeles-ca-october-2-1970-unscoped",
-        "source": "https://archive.org/details/robert-w.-morgan-khj-los-angeles-ca-october-2-1970-unscoped",
-        "url": "https://archive.org/download/robert-w.-morgan-khj-los-angeles-ca-october-2-1970-unscoped/Robert%20W.%20Morgan%2C%20KHJ%20Los%20Angeles%2C%20CA%20October%202%2C%201970%20Pt.2%20%28Unscoped%29.mp3",
-        "duration": 2508.49
-      },
-      {
-        "title": "KYA San Francisco 06-14-71 (1)",
-        "creator": "Dave Stone",
-        "identifier": "KYA_San_Francisco_06-14-71",
-        "source": "https://archive.org/details/KYA_San_Francisco_06-14-71",
-        "url": "https://archive.org/download/KYA_San_Francisco_06-14-71/KYA%20San%20Francisco%2006-14-71%20%281%29.mp3",
-        "duration": 3835.1
-      },
-      {
-        "title": "1983 06 13 KFI AM Los Angeles Steve LaBeau Part 2",
-        "creator": "Bob White Aircheck",
-        "identifier": "1983_06_13_KFI_AM_Los_Angeles_Steve_LaBeau",
-        "source": "https://archive.org/details/1983_06_13_KFI_AM_Los_Angeles_Steve_LaBeau",
-        "url": "https://archive.org/download/1983_06_13_KFI_AM_Los_Angeles_Steve_LaBeau/1983_06_13_KFI_AM_Los_Angeles_Steve_LaBeau_Part%202.mp3",
-        "duration": 2751.06
-      },
-      {
-        "title": "KYA San Francisco 09-10-68 (3)",
-        "creator": "Tom Campbelll, Chris Edwards",
-        "identifier": "KYA_San_Francisco_09-10-68",
-        "source": "https://archive.org/details/KYA_San_Francisco_09-10-68",
-        "url": "https://archive.org/download/KYA_San_Francisco_09-10-68/KYA%20San%20Francisco%2009-10-68%20%283%29.mp3",
-        "duration": 4218.93
-      },
-      {
-        "title": "Robert W. Morgan, KHJ Los Angeles, CA October 2, 1970 Pt.1 (Unscoped)",
-        "creator": "California Airchecks",
-        "identifier": "robert-w.-morgan-khj-los-angeles-ca-october-2-1970-unscoped",
-        "source": "https://archive.org/details/robert-w.-morgan-khj-los-angeles-ca-october-2-1970-unscoped",
-        "url": "https://archive.org/download/robert-w.-morgan-khj-los-angeles-ca-october-2-1970-unscoped/Robert%20W.%20Morgan%2C%20KHJ%20Los%20Angeles%2C%20CA%20October%202%2C%201970%20Pt.1%20%28Unscoped%29.mp3",
-        "duration": 4101.67
-      },
-      {
-        "title": "KYA San Francisco 11-30-68 (2)",
-        "creator": "Chris Edwards",
-        "identifier": "KYA_San_Francisco_11-30-68",
-        "source": "https://archive.org/details/KYA_San_Francisco_11-30-68",
-        "url": "https://archive.org/download/KYA_San_Francisco_11-30-68/KYA%20San%20Francisco%2011-30-68%20%282%29.mp3",
-        "duration": 5716.02
-      },
-      {
-        "title": "1982-05-18 WEEI a Russ Dana & Jazz at Noon",
-        "creator": "WEEI",
-        "identifier": "1982-05-18-weei-boston-russ-dana-hillary-stevens-news",
-        "source": "https://archive.org/details/1982-05-18-weei-boston-russ-dana-hillary-stevens-news",
-        "url": "https://archive.org/download/1982-05-18-weei-boston-russ-dana-hillary-stevens-news/1982-05-18%20WEEI%20a%20Russ%20Dana%20%26%20Jazz%20at%20Noon.mp3",
-        "duration": 2337.59
-      },
-      {
-        "title": "KYA San Francisco 09-10-68 (4)",
-        "creator": "Tom Campbell",
-        "identifier": "KYA_San_Francisco_09-10-68",
-        "source": "https://archive.org/details/KYA_San_Francisco_09-10-68",
-        "url": "https://archive.org/download/KYA_San_Francisco_09-10-68/KYA%20San%20Francisco%2009-10-68%20%284%29.mp3",
-        "duration": 1633.84
-      },
-      {
-        "title": "KLLC Alice @ 97.3",
-        "creator": "Breakfast - January 2004",
-        "identifier": "wcbs-101.1-new-york-broadway-bill-lee-20-nov-2007",
-        "source": "https://archive.org/details/wcbs-101.1-new-york-broadway-bill-lee-20-nov-2007",
-        "url": "https://archive.org/download/wcbs-101.1-new-york-broadway-bill-lee-20-nov-2007/KLLC%20-%20Alice%20973%20-%20Breakfast%20with%20Sarah%20and%20No%20Name%20-%20January%202004.mp3",
-        "duration": 3969.25
-      },
-      {
-        "title": "Radio Caroline 1966 Tony Blackbrn and 10-27-87 Unscoped",
-        "creator": "Unknown",
-        "identifier": "radio-caroline-1966-tony-blackburn-unscoped-copy",
-        "source": "https://archive.org/details/radio-caroline-1966-tony-blackburn-unscoped-copy",
-        "url": "https://archive.org/download/radio-caroline-1966-tony-blackburn-unscoped-copy/Radio%20Caroline%201966%20Tony%20Blackbrn%20and%2010-27-87%20Unscoped.mp3",
-        "duration": 3585.72
-      },
-      {
-        "title": "KYA San Francisco 09-22-67 (3)",
-        "creator": "Sean O' Callaghan",
-        "identifier": "KYA_San_Francisco_09-22-67",
-        "source": "https://archive.org/details/KYA_San_Francisco_09-22-67",
-        "url": "https://archive.org/download/KYA_San_Francisco_09-22-67/KYA%20San%20Francisco%2009-22-67%20%283%29.mp3",
-        "duration": 3247.14
-      },
-      {
-        "title": "1983-10-13 KRTH Part 1 Dean Goss",
-        "creator": "Bob White Aircheck",
-        "identifier": "1983-10-13-krth-LA-8.3-earthquake-broadcast",
-        "source": "https://archive.org/details/1983-10-13-krth-LA-8.3-earthquake-broadcast",
-        "url": "https://archive.org/download/1983-10-13-krth-LA-8.3-earthquake-broadcast/1983-10-13%20KRTH%20Part%201%20Dean%20Goss.mp3",
-        "duration": 2005.61
-      },
-      {
-        "title": "1983 06 13 KRTH FM 101 Los Angeles CA Dean Goss Part 2",
-        "creator": "KRTH",
-        "identifier": "1983-06-13-krth-fm-101-los-angeles-ca-dean-goss-KEarth-101",
-        "source": "https://archive.org/details/1983-06-13-krth-fm-101-los-angeles-ca-dean-goss-KEarth-101",
-        "url": "https://archive.org/download/1983-06-13-krth-fm-101-los-angeles-ca-dean-goss-KEarth-101/1983_06_13_KRTH_FM_101_Los_Angeles_CA_Dean_Goss_Part%202.mp3",
-        "duration": 2755.87
-      },
-      {
-        "title": "KFRC-FM San Francisco 01-01-74",
-        "creator": "(Automated)",
-        "identifier": "KFRC-FM_San_Francisco_01-01-74",
-        "source": "https://archive.org/details/KFRC-FM_San_Francisco_01-01-74",
-        "url": "https://archive.org/download/KFRC-FM_San_Francisco_01-01-74/KFRC-FM%20San%20Francisco%2001-01-74%20%281%29.mp3",
-        "duration": 5799.18
-      },
-      {
-        "title": "WPOW Power 96 PowerMix - Lazaro Mendez 8PM-9PM (August, 1988)",
-        "creator": "Radio WPOW",
-        "identifier": "80s-pop-airchecks",
-        "source": "https://archive.org/details/80s-pop-airchecks",
-        "url": "https://archive.org/download/80s-pop-airchecks/WPOW%20Power%2096%20-%20Lazaro%20Mendez%208PM-9PM%20%28August%2C%201988%29.mp3",
-        "duration": 3778.3
-      },
-      {
-        "title": "1983 06 13 KRTH FM 101 Los Angeles CA Dean Goss Part 1",
-        "creator": "KRTH",
-        "identifier": "1983-06-13-krth-fm-101-los-angeles-ca-dean-goss-KEarth-101",
-        "source": "https://archive.org/details/1983-06-13-krth-fm-101-los-angeles-ca-dean-goss-KEarth-101",
-        "url": "https://archive.org/download/1983-06-13-krth-fm-101-los-angeles-ca-dean-goss-KEarth-101/1983_06_13_KRTH_FM_101_Los_Angeles_CA_Dean_Goss_Part%201.mp3",
-        "duration": 2791.03
-      },
-      {
-        "title": "1983 06 13 KFI AM Los Angeles Steve LaBeau Part 1",
-        "creator": "Bob White Aircheck",
-        "identifier": "1983_06_13_KFI_AM_Los_Angeles_Steve_LaBeau",
-        "source": "https://archive.org/details/1983_06_13_KFI_AM_Los_Angeles_Steve_LaBeau",
-        "url": "https://archive.org/download/1983_06_13_KFI_AM_Los_Angeles_Steve_LaBeau/1983_06_13_KFI_AM_Los_Angeles_Steve_LaBeau_Part%201.mp3",
-        "duration": 2851.66
-      },
-      {
-        "title": "KGBS Los Angeles 05-22-70 (1)",
-        "creator": "Bill Thompson",
-        "identifier": "KGBS_Los_Angeles_05-22-70",
-        "source": "https://archive.org/details/KGBS_Los_Angeles_05-22-70",
-        "url": "https://archive.org/download/KGBS_Los_Angeles_05-22-70/KGBS%20Los%20Angeles%2005-22-70%20%281%29.mp3",
-        "duration": 1904.06
+        "title": "AT40 1 4 86 5B",
+        "creator": "American Top 40 Airchecks",
+        "identifier": "AT40-01-04-1986-861-1",
+        "source": "https://archive.org/details/AT40-01-04-1986-861-1",
+        "url": "https://archive.org/download/AT40-01-04-1986-861-1/AT40_1_4_86_5B.mp3",
+        "duration": 1649.0
       },
       {
         "title": "0001 AFVN Sunday September 5th 1971",
@@ -14553,6 +14417,158 @@
         "duration": 4155.28
       },
       {
+        "title": "WCBS-FM 1991-10-06 1920 Don K Reed - Doo-wop Shop 281 Unscoped 3 of 4",
+        "creator": "WCBS-FM 1991-10-06 1920 Don K Reed - Doo-wop Shop 281 Unscoped 3 of 4",
+        "identifier": "wcbs-fm-1991-12-01-2008-don-k-reed-doo-wop-shop-230-unscoped-1-of-3",
+        "source": "https://archive.org/details/wcbs-fm-1991-12-01-2008-don-k-reed-doo-wop-shop-230-unscoped-1-of-3",
+        "url": "https://archive.org/download/wcbs-fm-1991-12-01-2008-don-k-reed-doo-wop-shop-230-unscoped-1-of-3/WCBS-FM%201991-10-06%201920%20Don%20K%20Reed%20-%20Doo-wop%20Shop%20281%20Unscoped/WCBS-FM%201991-10-06%201920%20Don%20K%20Reed%20-%20Doo-wop%20Shop%20281%20Unscoped%203%20of%204.mp3",
+        "duration": 4093.88
+      },
+      {
+        "title": "WNEW-FM New York 1975-xx-xx Alison Steele - the nightbird repaired",
+        "creator": "various",
+        "identifier": "wnew-fm-new-york-1975-xx-xx-alison-steele-the-nightbird-repaired",
+        "source": "https://archive.org/details/wnew-fm-new-york-1975-xx-xx-alison-steele-the-nightbird-repaired",
+        "url": "https://archive.org/download/wnew-fm-new-york-1975-xx-xx-alison-steele-the-nightbird-repaired/WNEW-FM%20New%20York%201975-xx-xx%20Alison%20Steele%20-%20the%20nightbird%20repaired.mp3",
+        "duration": 1271.69
+      },
+      {
+        "title": "WRKS 98.7 New York - Barry Mayo (August, 1981)",
+        "creator": "Radio WRKS",
+        "identifier": "80s-pop-airchecks",
+        "source": "https://archive.org/details/80s-pop-airchecks",
+        "url": "https://archive.org/download/80s-pop-airchecks/WRKS%20New%20York%20-%20Barry%20Mayo%20%28August%2C%201981%29.mp3",
+        "duration": 2747.59
+      },
+      {
+        "title": "1983 06 13 KRTH FM 101 Los Angeles CA Dean Goss Part 1",
+        "creator": "KRTH",
+        "identifier": "1983-06-13-krth-fm-101-los-angeles-ca-dean-goss-KEarth-101",
+        "source": "https://archive.org/details/1983-06-13-krth-fm-101-los-angeles-ca-dean-goss-KEarth-101",
+        "url": "https://archive.org/download/1983-06-13-krth-fm-101-los-angeles-ca-dean-goss-KEarth-101/1983_06_13_KRTH_FM_101_Los_Angeles_CA_Dean_Goss_Part%201.mp3",
+        "duration": 2791.03
+      },
+      {
+        "title": "0003 AFVN Sunday September 5th 1971",
+        "creator": "AFVN",
+        "identifier": "0001-afvn-sunday-september-5th-1971",
+        "source": "https://archive.org/details/0001-afvn-sunday-september-5th-1971",
+        "url": "https://archive.org/download/0001-afvn-sunday-september-5th-1971/AFVN%20Sunday%20September%205th%201971/WAV/0003%20AFVN%20Sunday%20September%205th%201971.mp3",
+        "duration": 3388.46
+      },
+      {
+        "title": "WBCN Maxann Sartori May 3, 1974",
+        "creator": "WBCN",
+        "identifier": "wbcn-maxann-sartori-may-3-1974",
+        "source": "https://archive.org/details/wbcn-maxann-sartori-may-3-1974",
+        "url": "https://archive.org/download/wbcn-maxann-sartori-may-3-1974/WBCN%20%20Maxann%20Sartori%20%20May%203%2C%201974.mp3",
+        "duration": 2770.0
+      },
+      {
+        "title": "WPOW Power 96 PowerMix - Lazaro Mendez 8PM-9PM (August, 1988)",
+        "creator": "Radio WPOW",
+        "identifier": "80s-pop-airchecks",
+        "source": "https://archive.org/details/80s-pop-airchecks",
+        "url": "https://archive.org/download/80s-pop-airchecks/WPOW%20Power%2096%20-%20Lazaro%20Mendez%208PM-9PM%20%28August%2C%201988%29.mp3",
+        "duration": 3778.3
+      },
+      {
+        "title": "KLLC Alice @ 97.3",
+        "creator": "Breakfast - January 2004",
+        "identifier": "wcbs-101.1-new-york-broadway-bill-lee-20-nov-2007",
+        "source": "https://archive.org/details/wcbs-101.1-new-york-broadway-bill-lee-20-nov-2007",
+        "url": "https://archive.org/download/wcbs-101.1-new-york-broadway-bill-lee-20-nov-2007/KLLC%20-%20Alice%20973%20-%20Breakfast%20with%20Sarah%20and%20No%20Name%20-%20January%202004.mp3",
+        "duration": 3969.25
+      },
+      {
+        "title": "WNEW FM / 1976 02 25 / Scott Muni - YouTube",
+        "creator": "Unknown",
+        "identifier": "wnew-fm-scott-muni-1-71-unscoped",
+        "source": "https://archive.org/details/wnew-fm-scott-muni-1-71-unscoped",
+        "url": "https://archive.org/download/wnew-fm-scott-muni-1-71-unscoped/WNEW%20FM%20%201976%2002%2025%20%20Scott%20Muni.mp3",
+        "duration": 3641.35
+      },
+      {
+        "title": "KYA San Francisco 09-22-67 (3)",
+        "creator": "Sean O' Callaghan",
+        "identifier": "KYA_San_Francisco_09-22-67",
+        "source": "https://archive.org/details/KYA_San_Francisco_09-22-67",
+        "url": "https://archive.org/download/KYA_San_Francisco_09-22-67/KYA%20San%20Francisco%2009-22-67%20%283%29.mp3",
+        "duration": 3247.14
+      },
+      {
+        "title": "KMET 11/11/1972 KFWB Day Gary Owens",
+        "creator": "KMET Los Angeles",
+        "identifier": "KMET111172KFWBDayGaryOwens",
+        "source": "https://archive.org/details/KMET111172KFWBDayGaryOwens",
+        "url": "https://archive.org/download/KMET111172KFWBDayGaryOwens/KMET%20111172%20KFWB%20Day%20Gary%20Owens.mp3",
+        "duration": 3820.96
+      },
+      {
+        "title": "WNEW-FM Scott Muni 1-71 Unscoped",
+        "creator": "Unknown",
+        "identifier": "wnew-fm-scott-muni-1-71-unscoped",
+        "source": "https://archive.org/details/wnew-fm-scott-muni-1-71-unscoped",
+        "url": "https://archive.org/download/wnew-fm-scott-muni-1-71-unscoped/WNEW-FM%20Scott%20Muni%201-71%20Unscoped.mp3",
+        "duration": 1757.28
+      },
+      {
+        "title": "KSAN San Mateo CA 062722 1929 classic rock part 3",
+        "creator": "MarkTime42",
+        "identifier": "ksan-san-mateo-ca-062722-1929-classic-rock-part-1",
+        "source": "https://archive.org/details/ksan-san-mateo-ca-062722-1929-classic-rock-part-1",
+        "url": "https://archive.org/download/ksan-san-mateo-ca-062722-1929-classic-rock-part-1/KSAN%20San%20Mateo%20CA%20062722%201929%20classic%20rock%20%20part%203.MP3",
+        "duration": 3599.36
+      },
+      {
+        "title": "1983-10-13 KRTH Part 2 Earthquake",
+        "creator": "Bob White Aircheck",
+        "identifier": "1983-10-13-krth-LA-8.3-earthquake-broadcast",
+        "source": "https://archive.org/details/1983-10-13-krth-LA-8.3-earthquake-broadcast",
+        "url": "https://archive.org/download/1983-10-13-krth-LA-8.3-earthquake-broadcast/1983-10-13%20KRTH%20Part%202%20Earthquake.mp3",
+        "duration": 2038.15
+      },
+      {
+        "title": "KOIT San Francisco 93.3 FM",
+        "creator": "Radio",
+        "identifier": "RadioKOITCountry93.3FMRecorded8291971",
+        "source": "https://archive.org/details/RadioKOITCountry93.3FMRecorded8291971",
+        "url": "https://archive.org/download/RadioKOITCountry93.3FMRecorded8291971/Radio%20-%20KOIT%20Country%2093.3%20FM%20Recorded%208-29-1971.mp3",
+        "duration": 2943.73
+      },
+      {
+        "title": "1983-10-13 KRTH Part 1 Dean Goss",
+        "creator": "Bob White Aircheck",
+        "identifier": "1983-10-13-krth-LA-8.3-earthquake-broadcast",
+        "source": "https://archive.org/details/1983-10-13-krth-LA-8.3-earthquake-broadcast",
+        "url": "https://archive.org/download/1983-10-13-krth-LA-8.3-earthquake-broadcast/1983-10-13%20KRTH%20Part%201%20Dean%20Goss.mp3",
+        "duration": 2005.61
+      },
+      {
+        "title": "mixer in track 01",
+        "creator": "Artist",
+        "identifier": "aircheck-wbcn-stuff",
+        "source": "https://archive.org/details/aircheck-wbcn-stuff",
+        "url": "https://archive.org/download/aircheck-wbcn-stuff/Aircheck%20-%20WBCN%2010-89%20Vernon%20Reed%20and%20Corey%20Glover%20in%20studio%20with%20Ken%20Shelton%20II.mp3",
+        "duration": 1065.75
+      },
+      {
+        "title": "027-KEZX 14-B.mp3",
+        "creator": "Smooth Jazz Airchecks",
+        "identifier": "012kezx6b",
+        "source": "https://archive.org/details/012kezx6b",
+        "url": "https://archive.org/download/012kezx6b/027-KEZX%2014-B.mp3",
+        "duration": 2748.04
+      },
+      {
+        "title": "056-Breeze 28-B",
+        "creator": "Smooth Jazz Airchecks",
+        "identifier": "TheBreezeNetworkKLTHSt.LouisMO",
+        "source": "https://archive.org/details/TheBreezeNetworkKLTHSt.LouisMO",
+        "url": "https://archive.org/download/TheBreezeNetworkKLTHSt.LouisMO/056-breeze28-b.mp3",
+        "duration": 2742.21
+      },
+      {
         "title": "Lenny Green - 16/3/06",
         "creator": "WKRS Kiss 98.7 New York",
         "identifier": "wcbs-101.1-new-york-broadway-bill-lee-20-nov-2007",
@@ -14561,12 +14577,12 @@
         "duration": 4790.28
       },
       {
-        "title": "Radio Caroline 1966 Tony Blackburn Unscoped - Copy",
-        "creator": "Unknown",
-        "identifier": "radio-caroline-1966-tony-blackburn-unscoped-copy",
-        "source": "https://archive.org/details/radio-caroline-1966-tony-blackburn-unscoped-copy",
-        "url": "https://archive.org/download/radio-caroline-1966-tony-blackburn-unscoped-copy/Radio%20Caroline%201966%20Tony%20Blackburn%20Unscoped%20%20-%20Copy.mp3",
-        "duration": 1787.79
+        "title": "Alison Steele, WNEW-FM New York, NY October 18, 1982 (Unscoped)",
+        "creator": "New York Airchecks",
+        "identifier": "alison-steele-wnew-fm-new-york-ny-october-18-1982-unscoped",
+        "source": "https://archive.org/details/alison-steele-wnew-fm-new-york-ny-october-18-1982-unscoped",
+        "url": "https://archive.org/download/alison-steele-wnew-fm-new-york-ny-october-18-1982-unscoped/Alison%20Steele%2C%20WNEW-FM%20New%20York%2C%20NY%20October%2018%2C%201982%20%28Unscoped%29.mp3",
+        "duration": 2994.44
       },
       {
         "title": "Casey Kasem, AFRTS Casey's Top 40 August 31, 1996 (Restored Unscoped)",
@@ -14577,20 +14593,36 @@
         "duration": 4350.62
       },
       {
-        "title": "KYA San Francisco 06-14-71 (2)",
-        "creator": "Dave Stone",
-        "identifier": "KYA_San_Francisco_06-14-71",
-        "source": "https://archive.org/details/KYA_San_Francisco_06-14-71",
-        "url": "https://archive.org/download/KYA_San_Francisco_06-14-71/KYA%20San%20Francisco%2006-14-71%20%282%29.mp3",
-        "duration": 3846.11
+        "title": "WCBS-FM 1991-11-10 1900 Don K Reed - Doo-wop Shop 257 Unscoped 4 of 4",
+        "creator": "WCBS-FM 1991-11-10 1900 Don K Reed - Doo-wop Shop 257 Unscoped 4 of 4",
+        "identifier": "wcbs-fm-1991-12-01-2008-don-k-reed-doo-wop-shop-230-unscoped-1-of-3",
+        "source": "https://archive.org/details/wcbs-fm-1991-12-01-2008-don-k-reed-doo-wop-shop-230-unscoped-1-of-3",
+        "url": "https://archive.org/download/wcbs-fm-1991-12-01-2008-don-k-reed-doo-wop-shop-230-unscoped-1-of-3/WCBS-FM%201991-11-10%201900%20Don%20K%20Reed%20-%20Doo-wop%20Shop%20257%20Unscoped/WCBS-FM%201991-11-10%201900%20Don%20K%20Reed%20-%20Doo-wop%20Shop%20257%20Unscoped%204%20of%204.mp3",
+        "duration": 3697.21
       },
       {
-        "title": "XERB Rosarito BC Mex 10-17-67",
-        "creator": "Wolfman Jack",
-        "identifier": "XERB_Rosarito_BC_Mexico_10-17-67",
-        "source": "https://archive.org/details/XERB_Rosarito_BC_Mexico_10-17-67",
-        "url": "https://archive.org/download/XERB_Rosarito_BC_Mexico_10-17-67/XERB%20Rosarito%20BC%20Mexico%2010-17-67%20%281%29.mp3",
-        "duration": 1809.88
+        "title": "KSAN San Mateo CA 062722 1929 classic rock part 2",
+        "creator": "MarkTime42",
+        "identifier": "ksan-san-mateo-ca-062722-1929-classic-rock-part-1",
+        "source": "https://archive.org/details/ksan-san-mateo-ca-062722-1929-classic-rock-part-1",
+        "url": "https://archive.org/download/ksan-san-mateo-ca-062722-1929-classic-rock-part-1/KSAN%20San%20Mateo%20CA%20062722%201929%20classic%20rock%20%20part%202.MP3",
+        "duration": 3599.36
+      },
+      {
+        "title": "023-KEZX 12-B.mp3",
+        "creator": "Smooth Jazz Airchecks",
+        "identifier": "012kezx6b",
+        "source": "https://archive.org/details/012kezx6b",
+        "url": "https://archive.org/download/012kezx6b/023-KEZX%2012-B.mp3",
+        "duration": 2746.14
+      },
+      {
+        "title": "WBCN Boston Radio Comedy (1980s) Part 38",
+        "creator": "Unknown",
+        "identifier": "aircheck-wbcn-stuff",
+        "source": "https://archive.org/details/aircheck-wbcn-stuff",
+        "url": "https://archive.org/download/aircheck-wbcn-stuff/WBCN%20Boston%20Radio%20Comedy%20%281980s%29%20Part%2038.mp3",
+        "duration": 901.15
       }
     ]
   },

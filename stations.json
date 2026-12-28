@@ -88,7 +88,7 @@
         "max_items": 6
       },
       {
-        "query": "collection:fmradioarchive AND (title:\"King Biscuit\" OR title:\"WNEW\" OR title:\"KSAN\" OR title:\"WLIR\" OR title:\"KBFH\" OR title:\"WBCN\" OR title:\"WMMR\" OR title:\"WXRT\" OR title:\"WMMS\" OR title:\"WPLJ\" OR title:\"KMET\" OR title:\"KFOG\" OR title:\"WHFS\" OR title:\"Westwood One\" OR title:\"Superstar Concert\" OR title:\"Record Plant\" OR title:\"Ultrasonic\" OR title:\"Sigma Sound\" OR title:\"Ebbetts Field\" OR title:\"Capitol Theatre\" OR title:\"Winterland\") AND -title:\"aircheck\" AND -subject:\"aircheck\" AND -title:\"interview\"",
+        "query": "collection:fmradioarchive AND (title:\"King Biscuit\" OR title:\"WNEW\" OR title:\"KSAN\" OR title:\"WLIR\" OR title:\"KBFH\" OR title:\"WBCN\" OR creator:\"WBCN\" OR title:\"WMMR\" OR title:\"WXRT\" OR title:\"WMMS\" OR title:\"WPLJ\" OR title:\"KMET\" OR title:\"KFOG\" OR title:\"WHFS\" OR title:\"Westwood One\" OR title:\"Superstar Concert\" OR title:\"Record Plant\" OR title:\"Ultrasonic\" OR title:\"Sigma Sound\" OR title:\"Ebbetts Field\" OR title:\"Capitol Theatre\" OR title:\"Winterland\") AND -title:\"aircheck\" AND -subject:\"aircheck\" AND -title:\"interview\"",
         "max_items": 6
       }
     ],
@@ -460,10 +460,19 @@
     "tagline": "Uncut boss-jock Top-40, progressive FM, station jingles & local weather.",
     "description": "Roll down the windows and crank the dash AM/FM! Uncut off-the-air terrestrial radio recordings from the 1960s through the 80s—complete with fast-talking boss jocks, station jingles, weather breaks, and local commercials baked right into the tape.",
     "playback_mode": "shuffled",
-    "query": "collection:airchecks AND (date:[1960 TO 1989] OR subject:\"Top 40\" OR title:\"WABC\" OR title:\"KHJ\" OR title:\"WLS\" OR title:\"KSAN\" OR title:\"KMET\" OR title:\"WCBS\") AND -title:\"Opie\" AND -title:\"Stern\" AND -identifier:oa20* AND -subject:\"podcast\" AND -identifier:radiomoscow* AND -title:\"RadioMoscow\" AND -identifier:jack-fm-ny-thumb",
+    "queries": [
+      {
+        "query": "collection:airchecks AND -collection:fmradioarchive AND (date:[1960 TO 1989] OR subject:\"Top 40\" OR title:\"WABC\" OR title:\"KHJ\" OR title:\"WLS\" OR title:\"WCBS\") AND -title:\"Opie\" AND -title:\"Stern\" AND -identifier:oa20* AND -subject:\"podcast\" AND -title:\"Podcast\" AND -identifier:radiomoscow* AND -title:\"RadioMoscow\" AND -identifier:jack-fm-ny-thumb",
+        "max_items": 15
+      },
+      {
+        "query": "collection:airchecks AND -collection:fmradioarchive AND (title:\"KROQ\" OR subject:\"KROQ\" OR title:\"WBCN\" OR subject:\"WBCN\" OR title:\"WMMS\" OR subject:\"WMMS\" OR title:\"WNEW\" OR title:\"KSAN\" OR title:\"KMET\" OR title:\"WLIR\" OR title:\"WXRT\") AND -title:\"Opie\" AND -title:\"Stern\" AND -identifier:oa20* AND -subject:\"podcast\" AND -title:\"Podcast\" AND -title:\"200\" AND -title:\"201\" AND -title:\"202\" AND -title:\"2008\" AND -title:\"2011\" AND -title:\"2012\" AND -title:\"2013\" AND -title:\"2014\" AND -title:\"2015\" AND -title:\"2016\" AND -title:\"2017\" AND -title:\"2018\" AND -title:\"2019\" AND -title:\"2020\" AND -title:\"2021\" AND -title:\"2022\" AND -title:\"2023\" AND -title:\"2024\" AND -title:\"2025\"",
+        "max_items": 10
+      }
+    ],
     "identifiers": [],
-    "max_items": 25,
     "max_tracks_per_item": 2,
+    "max_items_per_creator": 2,
     "rotation": {
       "pool_multiplier": 6
     },
