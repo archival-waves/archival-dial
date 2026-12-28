@@ -342,6 +342,26 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Render the single live progress bar + elapsed/total duration in `#player-bar` and simplify the 1 Hz ticker in `public/script.js` to update only the active track.
     - Fix `Up Next` duration truncation (`flex-shrink: 0`), add station counts to Broadcast Bands with horizontal mobile scrolling, and verify with `tests/test_frontend.py` + `tests/test_a11y_axe.py`.
 
+- [ ] **P2-23 · Fix `Share`/`Copied` label-in-name drift, spoken error codes & progressbar `aria-valuetext`** (`Accessibility`)
+  - **Context:**
+    - In `public/script.js`, `#share-station-btn` switches visible text from `Share` to `Copied` while keeping `aria-label="Copy share link for ..."` (WCAG 2.5.3 Label in Name mismatch during copied state).
+    - `handleActiveDeckError()` in `public/script.js` announces raw `${failedChannel.code}` / `${retryChannel.code}` (`"CH 01"`) instead of `formatSpokenChannelCode(...)` (`"Channel 01"`), unlike `tuneTo()` and `bridgeUntilNextTrack()`.
+    - `#player-progress` (`role="progressbar"`) exposes only numeric `aria-valuenow` without human-readable `aria-valuetext` (e.g., `"04:12 of 10:00 (42%)"` or `"Tuner off"`).
+  - **Acceptance Criteria:**
+    - Update `#share-station-btn`'s accessible name alongside its `Copied` state (and restore on reset).
+    - Use `formatSpokenChannelCode()` consistently in all `handleActiveDeckError()` screen-reader announcements.
+    - Set `aria-valuetext` on `#player-progress` inside `updatePlayerBar()` and verify with `tests/test_a11y_axe.py`.
+
+- [ ] **P2-24 · DRY frontend player-bar/drawer helpers, modernize SR-only CSS & tighten `CH 15` date filter** (`DRY / Best Practices`)
+  - **Context:**
+    - `updatePlayerBar()` in `public/script.js` duplicates the 4-element reset block (`playerTrackInfo`, `playerTime`, `playerProgress`, `playerProgressFill`) across the `!currentChannel` and `!sync` guards; `closeAboutDrawer()` and the `#about-drawer` `close` listener duplicate `#about` hash restoration + `restoreAboutDrawerFocus()`.
+    - `public/styles.css` repeats the 10-line `.sr-only` clip rules on `.dock-icon-btn .dock-btn-label` inside the mobile media query and uses deprecated `clip: rect(0, 0, 0, 0)` without `clip-path: inset(50%)`.
+    - `CH 15` Slice 2 in `stations.json` uses quoted exact-token exclusions (`-title:"200"`, `-title:"201"`, `-title:"202"`) plus 15 individual year clauses instead of a Lucene date range/wildcard (`-date:[2000 TO 2029] AND -title:200* AND -title:201* AND -title:202*`), allowing 2000–2007/2022 date-coded airchecks through.
+  - **Acceptance Criteria:**
+    - Extract `resetPlayerBarDisplay(message)` and `handleAboutDrawerClosed()` helpers in `public/script.js`.
+    - Add `clip-path: inset(50%)` alongside `.sr-only` and consolidate mobile SR-only label rules in `public/styles.css`.
+    - Replace `CH 15`'s year-exclusion list in `stations.json` with `-date:[2000 TO 2029] AND -title:200* AND -title:201* AND -title:202*` and align stale `"32 stations"` counts in `ROADMAP.md` to `"30 stations"`.
+
 ---
 
 ## P3: Weekly Rotation, Dayparting & Build Resilience (Phase 4)
@@ -392,3 +412,8 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
   - **Acceptance Criteria:**
     - Define catalog schema (`catalog.json` / SQLite) and taxonomy tags, plus how `build_channels.py` consumes verified pools while remaining 100% serverless/$0 at runtime.
     - Prototype on 1–2 highest-bleed stations first to measure precision improvement and token/runtime cost before scaling across the dial.
+
+- [ ] **P3-08 · Include pinned `identifiers` in `max_items_per_creator` diversity tracking** (`Pipeline / Best Practices`)
+  - **Context:** In `.github/build_channels.py`, `resolve_station_identifiers()` tracks `creator_counts` across search sub-queries, but pinned `identifiers` do not carry creator metadata until `fetch_item_metadata()`. No station using `max_items_per_creator` currently defines pinned `identifiers`, so there is no live impact today, but combining both in the future could allow a pinned artist to exceed the cap.
+  - **Acceptance Criteria:**
+    - If a station enables both `identifiers` and `max_items_per_creator`, seed `creator_counts` from cached/fetched pinned item metadata (or enforce the cap during `assemble_station_tracks()`) with a unit test in `tests/test_build_channels.py`.
