@@ -209,12 +209,11 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Unlock two reusable `<audio>` decks (`deckA` / `deckB`) on the initial `"Tune In"` tap (preserving iOS/Android background autoplay blessing) while keeping `preload="none"` outside the ~15–20s pre-buffer window to conserve cellular data on large archival MP3s.
     - Swap decks seamlessly at track end with **no tuning static** on same-channel transitions (reserving static strictly for manual channel switches and genuine stalls).
 
-- [ ] **P2-06 · Rolling 7-day "Broadcast Log" drawer, `SCAN` dial seeker & stateful `ON AIR` lamp** (`Pipeline / Frontend`)
-  - **Context:** Listeners want to look up a track they heard days ago without a backend database or leaving the single-page live stream.
+- [ ] **P2-06 · Rolling 7-day "Broadcast Log" drawer** (`Pipeline / Frontend`)
+  - **Context:** Listeners want to look up a track they heard days ago without a backend database or leaving the single-page live stream. *(Scope narrowed: the car-stereo `SCAN` button was dropped in favor of existing `◄ CH` / `CH ►` + Media Session controls to avoid Archive.org buffering lag and mobile dock clutter, and the stateful tuner status indicator was already delivered across `#player-bar`, `#program-guide`, and active station cards in `P2-22`.)*
   - **Acceptance Criteria:**
     - Preserve `[previous_manifest, current_manifest]` with `effectiveFrom` UTC timestamps during builds, automatically pruning snapshots older than **7 days**.
-    - Add an in-page SPA "Broadcast Log" drawer allowing listeners to pick any station + date/time block within the past 7 days to view the deterministically reconstructed setlist and `[Archive]` links without interrupting audio.
-    - Add a car-stereo `SCAN` button that previews stations across the dial for ~6 seconds each until stopped.
+    - Add an in-page SPA "Broadcast Log" slide-over drawer (`<dialog>`) allowing listeners to pick any station + day within the past 7 days to view the deterministically reconstructed setlist and `[Archive]` links without interrupting audio.
 
 - [x] **P2-07 · Sleep/wake wall-clock re-sync, AirPlay metadata & unattended dead-node recovery** (`Frontend / Mobile`)
   - **Acceptance Criteria:**

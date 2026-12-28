@@ -1143,11 +1143,24 @@ function initAboutDrawer() {
         });
     }
 
-    aboutDrawer.addEventListener("click", e => {
-        if (e.target === aboutDrawer) {
-            closeAboutDrawer();
-        }
-    });
+    const supportsClosedBy =
+        typeof window.HTMLDialogElement === "function" &&
+        "closedBy" in window.HTMLDialogElement.prototype;
+
+    if (!supportsClosedBy) {
+        aboutDrawer.addEventListener("click", e => {
+            if (e.target !== aboutDrawer) return;
+            const rect = aboutDrawer.getBoundingClientRect();
+            const isInsideDialog =
+                rect.top <= e.clientY &&
+                e.clientY <= rect.top + rect.height &&
+                rect.left <= e.clientX &&
+                e.clientX <= rect.left + rect.width;
+            if (!isInsideDialog) {
+                closeAboutDrawer();
+            }
+        });
+    }
 
     aboutDrawer.addEventListener("close", handleAboutDrawerClosed);
 }
