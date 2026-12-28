@@ -10,20 +10,28 @@
     "playback_mode": "sequential",
     "queries": [
       {
-        "query": "collection:etree AND (description:\"soundboard\" OR description:\"SBD\")",
-        "max_items": 5
-      },
-      {
-        "query": "collection:etree AND (subject:\"funk\" OR subject:\"brass\" OR subject:\"soul\" OR subject:\"afrobeat\")",
+        "query": "collection:etree AND (collection:PhilLeshandFriends OR collection:DeadAndCompany OR collection:Furthur OR collection:StringCheeseIncident OR collection:UmphreysMcGee OR collection:DiscoBiscuits OR collection:WidespreadPanic OR collection:moe OR collection:DerekTrucksBand OR collection:TedeschiTrucksBand OR collection:GovtMule OR collection:KVHW OR collection:LittleFeat OR collection:GratefulDead OR description:\"soundboard\" OR description:\"SBD\")",
         "max_items": 4
       },
       {
+        "query": "collection:etree AND (collection:Galactic OR collection:Lettuce OR collection:Soulive OR collection:MedeskiMartinandWood OR collection:KarlDensonsTinyUniverse OR collection:Antibalas OR subject:\"funk\" OR subject:\"brass\" OR subject:\"soul\" OR subject:\"afrobeat\")",
+        "max_items": 4
+      },
+      {
+        "query": "(collection:etree OR collection:fmradioarchive) AND (title:\"WWOZ\" OR description:\"WWOZ\" OR subject:\"WWOZ\" OR title:\"Jazz Fest\" OR title:\"Jazz & Heritage\") AND -identifier:fm-radio-archive-music-broadcast-collection",
+        "max_items": 2
+      },
+      {
         "query": "collection:etree AND (subject:\"jazz\" OR subject:\"fusion\" OR subject:\"groove\")",
-        "max_items": 3
+        "max_items": 2
       }
     ],
     "identifiers": [],
     "max_tracks_per_item": 8,
+    "max_items_per_creator": 1,
+    "rotation": {
+      "pool_multiplier": 8
+    },
     "full_item_blocks": true,
     "max_block_sec": 10800,
     "target_duration_sec": 86400,
@@ -39,10 +47,26 @@
     "tagline": "Intimate club sets, wooden stages, and two-mic tapers.",
     "description": "Pull up a wooden chair in the back booth, folks. Clinking glasses, creaking stages, and intimate live performances captured on two microphones and a prayer.",
     "playback_mode": "sequential",
-    "query": "((collection:etree AND (subject:\"acoustic\" OR subject:\"folk\" OR subject:\"bluegrass\" OR subject:\"singer-songwriter\")) OR (collection:fmradioarchive AND (subject:\"acoustic\" OR title:\"acoustic\"))) AND -identifier:ISD2009-03-08*",
+    "queries": [
+      {
+        "query": "collection:etree AND (subject:\"bluegrass\" OR subject:\"string band\" OR collection:YonderMountainStringBand OR collection:RailroadEarth OR collection:LeftoverSalmon OR collection:KellerWilliams OR collection:BelaFleckandtheFlecktones OR collection:HotButteredRum OR subject:\"acoustic\") AND -identifier:ISD2009-03-08*",
+        "max_items": 4
+      },
+      {
+        "query": "collection:etree AND (collection:ElliottSmith OR collection:MountainGoats OR collection:WarrenZevon OR subject:\"singer-songwriter\" OR subject:\"folk\") AND -identifier:ISD2009-03-08*",
+        "max_items": 4
+      },
+      {
+        "query": "(collection:fmradioarchive OR collection:etree) AND (title:\"World Cafe\" OR title:\"Mountain Stage\" OR title:\"eTown\" OR title:\"Daytrotter\" OR title:\"KEXP\" OR title:\"KCRW\" OR (collection:fmradioarchive AND (subject:\"acoustic\" OR title:\"acoustic\"))) AND -identifier:ISD2009-03-08*",
+        "max_items": 3
+      }
+    ],
     "identifiers": [],
-    "max_items": 10,
     "max_tracks_per_item": 6,
+    "max_items_per_creator": 1,
+    "rotation": {
+      "pool_multiplier": 8
+    },
     "full_item_blocks": true,
     "max_block_sec": 10800,
     "target_duration_sec": 86400,
@@ -61,15 +85,18 @@
     "queries": [
       {
         "query": "collection:fmradioarchive AND (subject:\"BBC\" OR title:\"BBC\" OR title:\"Paris Theatre\" OR title:\"Peel\")",
-        "max_items": 7
+        "max_items": 6
       },
       {
-        "query": "collection:fmradioarchive AND (title:\"King Biscuit\" OR title:\"WNEW\" OR title:\"KSAN\" OR title:\"WLIR\" OR title:\"KBFH\")",
-        "max_items": 5
+        "query": "collection:fmradioarchive AND (title:\"King Biscuit\" OR title:\"WNEW\" OR title:\"KSAN\" OR title:\"WLIR\" OR title:\"KBFH\" OR title:\"WBCN\" OR title:\"WMMR\" OR title:\"WXRT\" OR title:\"WMMS\" OR title:\"WPLJ\" OR title:\"KMET\" OR title:\"KFOG\" OR title:\"WHFS\" OR title:\"Westwood One\" OR title:\"Superstar Concert\" OR title:\"Record Plant\" OR title:\"Ultrasonic\" OR title:\"Sigma Sound\" OR title:\"Ebbetts Field\" OR title:\"Capitol Theatre\" OR title:\"Winterland\") AND -title:\"aircheck\" AND -subject:\"aircheck\" AND -title:\"interview\"",
+        "max_items": 6
       }
     ],
     "identifiers": [],
     "max_tracks_per_item": 6,
+    "rotation": {
+      "pool_multiplier": 8
+    },
     "full_item_blocks": true,
     "max_block_sec": 10800,
     "target_duration_sec": 86400,
@@ -101,6 +128,10 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 6,
+    "max_items_per_creator": 1,
+    "rotation": {
+      "pool_multiplier": 8
+    },
     "full_item_blocks": true,
     "max_block_sec": 10800,
     "target_duration_sec": 86400,
@@ -120,6 +151,10 @@
     "identifiers": [],
     "max_items": 25,
     "max_tracks_per_item": 2,
+    "max_items_per_creator": 2,
+    "rotation": {
+      "pool_multiplier": 6
+    },
     "target_duration_sec": 86400,
     "min_sec": 180,
     "max_sec": 7200
@@ -137,6 +172,9 @@
     "identifiers": [],
     "max_items": 85,
     "max_tracks_per_item": 2,
+    "rotation": {
+      "pool_multiplier": 6
+    },
     "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 600
@@ -426,6 +464,9 @@
     "identifiers": [],
     "max_items": 25,
     "max_tracks_per_item": 2,
+    "rotation": {
+      "pool_multiplier": 6
+    },
     "target_duration_sec": 86400,
     "min_sec": 900,
     "max_sec": 7200
@@ -443,6 +484,9 @@
     "identifiers": [],
     "max_items": 20,
     "max_tracks_per_item": 3,
+    "rotation": {
+      "pool_multiplier": 6
+    },
     "target_duration_sec": 86400,
     "min_sec": 600,
     "max_sec": 3600
@@ -460,6 +504,9 @@
     "identifiers": [],
     "max_items": 20,
     "max_tracks_per_item": 3,
+    "rotation": {
+      "pool_multiplier": 6
+    },
     "target_duration_sec": 86400,
     "min_sec": 600,
     "max_sec": 3600
@@ -477,6 +524,9 @@
     "identifiers": [],
     "max_items": 20,
     "max_tracks_per_item": 3,
+    "rotation": {
+      "pool_multiplier": 6
+    },
     "target_duration_sec": 86400,
     "min_sec": 600,
     "max_sec": 4500
@@ -494,6 +544,9 @@
     "identifiers": [],
     "max_items": 20,
     "max_tracks_per_item": 3,
+    "rotation": {
+      "pool_multiplier": 6
+    },
     "target_duration_sec": 86400,
     "min_sec": 600,
     "max_sec": 3600
@@ -511,6 +564,9 @@
     "identifiers": [],
     "max_items": 35,
     "max_tracks_per_item": 2,
+    "rotation": {
+      "pool_multiplier": 6
+    },
     "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 480
@@ -528,6 +584,9 @@
     "identifiers": [],
     "max_items": 45,
     "max_tracks_per_item": 2,
+    "rotation": {
+      "pool_multiplier": 6
+    },
     "target_duration_sec": 86400,
     "min_sec": 60,
     "max_sec": 420
@@ -574,6 +633,9 @@
     "identifiers": [],
     "max_items": 25,
     "max_tracks_per_item": 2,
+    "rotation": {
+      "pool_multiplier": 6
+    },
     "target_duration_sec": 86400,
     "min_sec": 120,
     "max_sec": 1800
@@ -591,6 +653,9 @@
     "identifiers": [],
     "max_items": 30,
     "max_tracks_per_item": 3,
+    "rotation": {
+      "pool_multiplier": 6
+    },
     "target_duration_sec": 86400,
     "min_sec": 60,
     "max_sec": 900
@@ -635,6 +700,9 @@
     "identifiers": [],
     "max_items": 30,
     "max_tracks_per_item": 2,
+    "rotation": {
+      "pool_multiplier": 6
+    },
     "target_duration_sec": 86400,
     "min_sec": 90,
     "max_sec": 1800

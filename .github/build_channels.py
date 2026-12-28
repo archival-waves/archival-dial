@@ -50,6 +50,17 @@ DISC_IN_NAME_RE = re.compile(r"(?:^|[._\-\s])(?:disc|cd|d)\s*(\d{1,2})(?=[t._\-\
 TRACK_IN_NAME_RE = re.compile(r"(?:d\d{1,2}t|track\s*|^)(\d{1,3})(?=[._\-\s)]|$)", re.IGNORECASE)
 RETRYABLE_HTTP_CODES = {408, 429, 500, 502, 503, 504}
 VALID_PLAYBACK_MODES = {"sequential", "shuffled"}
+GENERIC_CREATOR_KEYS = {
+    "",
+    "unknown",
+    "unknown artist",
+    "various",
+    "various artists",
+    "anonymous",
+    "none",
+    "n a",
+}
+CREATOR_NON_ALNUM_RE = re.compile(r"[^a-z0-9]+")
 CACHED_FILE_KEYS = (
     "name",
     "original",
@@ -95,12 +106,36 @@ def _stable_offset(seed_text, modulo):
     return int.from_bytes(digest[:4], "big") % modulo
 
 
-def select_rotated_slice(candidates, limit, week_key, seed_key, stride=DEFAULT_ROTATION_POOL_MULTIPLIER):
+def normalize_creator_key(raw_creator):
+    """Returns a normalized creator key for diversity capping, or None for generic/unknown labels."""
+    text = normalize_creator(raw_creator).lower()
+    text = CREATOR_NON_ALNUM_RE.sub(" ", text).strip()
+    if text.startswith("the "):
+        text = text[4:].strip()
+    if text in GENERIC_CREATOR_KEYS:
+        return None
+    return text
+
+
+def select_rotated_slice(
+    candidates,
+    limit,
+    week_key,
+    seed_key,
+    stride=DEFAULT_ROTATION_POOL_MULTIPLIER,
+    creator_by_id=None,
+    max_per_creator=None,
+    creator_counts=None,
+):
     """Selects up to `limit` unique items using a deterministic multi-week rotating stride.
 
     Each week takes every `stride`-th candidate starting at a week-derived offset so
     consecutive weeks have zero overlap whenever the candidate pool is large enough,
     while preserving an even mix of top-ranked and deeper-cut items every week.
+
+    When `max_per_creator` and `creator_by_id` are provided, caps how many items share
+    the same normalized creator (soft-falling back to skipped candidates if needed so
+    stations never starve).
     """
     if limit <= 0 or not candidates:
         return []
@@ -109,7 +144,9 @@ def select_rotated_slice(candidates, limit, week_key, seed_key, stride=DEFAULT_R
     week_idx = parse_iso_week_index(week_key)
     base_offset = (week_idx + _stable_offset(seed_key, effective_stride)) % effective_stride
 
+    counts = creator_counts if creator_counts is not None else {}
     selected = []
+    overflow = []
     seen = set()
 
     for pass_num in range(effective_stride):
@@ -119,9 +156,26 @@ def select_rotated_slice(candidates, limit, week_key, seed_key, stride=DEFAULT_R
             if low in seen:
                 continue
             seen.add(low)
+
+            creator_key = None
+            if max_per_creator is not None and creator_by_id:
+                creator_key = creator_by_id.get(low)
+                if creator_key and counts.get(creator_key, 0) >= max_per_creator:
+                    overflow.append((item, creator_key))
+                    continue
+
             selected.append(item)
+            if creator_key:
+                counts[creator_key] = counts.get(creator_key, 0) + 1
             if len(selected) >= limit:
                 return selected
+
+    for item, creator_key in overflow:
+        selected.append(item)
+        if creator_key:
+            counts[creator_key] = counts.get(creator_key, 0) + 1
+        if len(selected) >= limit:
+            break
 
     return selected
 
@@ -586,6 +640,11 @@ def load_and_validate_stations(path=STATIONS_PATH):
                     f"Station '{st_id}' has invalid max_backfill_tracks_per_item={max_backfill_tracks_per_item}"
                 )
 
+        max_items_per_creator = st.get("max_items_per_creator")
+        if max_items_per_creator is not None:
+            if isinstance(max_items_per_creator, bool) or not isinstance(max_items_per_creator, int) or max_items_per_creator < 1:
+                raise ValueError(f"Station '{st_id}' has invalid max_items_per_creator={max_items_per_creator}")
+
         raw_rotation = st.get("rotation")
         if raw_rotation is None:
             raw_rotation = {}
@@ -626,6 +685,7 @@ def load_and_validate_stations(path=STATIONS_PATH):
             "max_block_sec": max_block_sec,
             "target_duration_sec": target_duration_sec,
             "max_backfill_tracks_per_item": max_backfill_tracks_per_item,
+            "max_items_per_creator": max_items_per_creator,
             "min_sec": float(min_sec),
             "max_sec": float(max_sec),
             "rotation": {
@@ -654,21 +714,36 @@ def build_effective_query(query):
     return " AND ".join(clauses)
 
 
-def search_archive(query, rows=20):
-    """Returns a list of Archive.org identifiers matching a Lucene query."""
+def search_archive(query, rows=20, include_creators=False):
+    """Returns Archive.org identifiers (or (identifier, creator) dicts when include_creators=True)."""
     effective_query = build_effective_query(query)
-    params = urllib.parse.urlencode({
-        "q": effective_query,
-        "fl[]": "identifier",
-        "sort[]": "downloads desc",
-        "rows": rows,
-        "output": "json",
-    })
+    fields = ["identifier", "creator"] if include_creators else ["identifier"]
+    params = urllib.parse.urlencode(
+        {
+            "q": effective_query,
+            "fl[]": fields,
+            "sort[]": "downloads desc",
+            "rows": rows,
+            "output": "json",
+        },
+        doseq=True,
+    )
     url = f"https://archive.org/advancedsearch.php?{params}"
     data = fetch_json(url)
+    docs = data.get("response", {}).get("docs", [])
+    if include_creators:
+        results = []
+        for doc in docs:
+            ident = doc.get("identifier")
+            if isinstance(ident, str) and ident.strip():
+                results.append({
+                    "identifier": ident.strip(),
+                    "creator": doc.get("creator"),
+                })
+        return results
     return [
         doc["identifier"].strip()
-        for doc in data.get("response", {}).get("docs", [])
+        for doc in docs
         if isinstance(doc.get("identifier"), str) and doc["identifier"].strip()
     ]
 
@@ -1031,27 +1106,54 @@ def resolve_station_identifiers(station, blocklist, week_key=None):
         else ([{"query": station["query"], "max_items": station["max_items"]}] if station["query"] else [])
     )
     is_multi_query = len(query_entries) > 1
+    max_per_creator = station.get("max_items_per_creator")
+    creator_counts = {}
 
     for q_idx, q_entry in enumerate(query_entries):
         target_items = q_entry["max_items"]
         pool_rows = min(target_items * pool_multiplier, MAX_SEARCH_POOL_ROWS)
+        if max_per_creator is not None:
+            pool_rows = min(max(pool_rows, 80), MAX_SEARCH_POOL_ROWS)
         try:
-            searched = search_archive(q_entry["query"], rows=pool_rows)
+            if max_per_creator is not None:
+                searched = search_archive(q_entry["query"], rows=pool_rows, include_creators=True)
+            else:
+                searched = search_archive(q_entry["query"], rows=pool_rows)
         except Exception as exc:
             if is_multi_query:
                 print(f"Sub-query failed for station {station['id']}: {exc}")
                 continue
             raise
-        filtered = [
-            fid for fid in searched
-            if fid.lower() not in seen and fid.lower() not in blocklist["identifiers_lower"]
-        ]
+
+        filtered = []
+        creator_by_id = {}
+        for entry in searched:
+            if isinstance(entry, dict):
+                fid = str(entry.get("identifier", "")).strip()
+                raw_creator = entry.get("creator")
+            else:
+                fid = str(entry).strip()
+                raw_creator = None
+            if not fid:
+                continue
+            low = fid.lower()
+            if low in seen or low in blocklist["identifiers_lower"]:
+                continue
+            filtered.append(fid)
+            if max_per_creator is not None:
+                ckey = normalize_creator_key(raw_creator)
+                if ckey:
+                    creator_by_id[low] = ckey
+
         rotated = select_rotated_slice(
             filtered,
             limit=target_items,
             week_key=week_key,
             seed_key=f"{station['id']}:q{q_idx}",
             stride=pool_multiplier,
+            creator_by_id=creator_by_id if max_per_creator is not None else None,
+            max_per_creator=max_per_creator,
+            creator_counts=creator_counts if max_per_creator is not None else None,
         )
         _add_ids(rotated, limit=target_items)
 

@@ -917,6 +917,8 @@ class TestManifestVerificationAndSync(unittest.TestCase):
             {"target_duration_sec": 30},  # < min_sec
             {"max_backfill_tracks_per_item": True},
             {"max_backfill_tracks_per_item": 1},  # < max_tracks_per_item
+            {"max_items_per_creator": True},
+            {"max_items_per_creator": 0},
         ]
         for patch in bad_cases:
             with self.subTest(patch=patch), tempfile.TemporaryDirectory() as tmp:
@@ -925,6 +927,45 @@ class TestManifestVerificationAndSync(unittest.TestCase):
                 bc.write_json_atomic(stations_path, [bad_station])
                 with self.assertRaises(ValueError):
                     bc.load_and_validate_stations(stations_path)
+
+    def test_max_items_per_creator_enforces_diversity_and_soft_fallback(self):
+        station = {
+            "id": "front_row_live",
+            "identifiers": [],
+            "query": "",
+            "queries": [
+                {"query": "collection:etree AND slice1", "max_items": 3},
+                {"query": "collection:etree AND slice2", "max_items": 2},
+            ],
+            "max_items": 10,
+            "max_items_per_creator": 1,
+            "rotation": {"pool_multiplier": 1},
+        }
+
+        def fake_search(q, rows=20, include_creators=False):
+            self.assertTrue(include_creators)
+            self.assertGreaterEqual(rows, 80)
+            if "slice1" in q:
+                return [
+                    {"identifier": "gd1", "creator": "Grateful Dead"},
+                    {"identifier": "gd2", "creator": "The Grateful Dead"},
+                    {"identifier": "unk1", "creator": "Unknown"},
+                    {"identifier": "moe1", "creator": "moe."},
+                ]
+            return [
+                {"identifier": "gd3", "creator": "Grateful Dead"},  # already capped from slice1
+                {"identifier": "lf1", "creator": "Little Feat"},
+                {"identifier": "lf2", "creator": "Little Feat"},  # soft-fallback fills slot 2
+            ]
+
+        with mock.patch.object(bc, "search_archive", side_effect=fake_search):
+            resolved = bc.resolve_station_identifiers(station, EMPTY_BLOCKLIST, week_key="2026-W52")
+
+        # Slice 1 picks gd1, unk1 (generic uncapped), moe1 (skipping gd2 normalized match)
+        # Slice 2 skips gd3 (cross-query cap), picks lf1, then soft-falls back to gd3 or lf2 to reach limit=2
+        self.assertEqual(resolved[:3], ["gd1", "unk1", "moe1"])
+        self.assertEqual(len(resolved), 5)
+        self.assertIn("lf1", resolved[3:])
 
 
 
