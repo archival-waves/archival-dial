@@ -186,62 +186,52 @@
   {
     "id": "tropico_shellac",
     "code": "CH 07",
-    "name": "Trópico & Salsa: Classic Latin Shellac, Vinyl & Tape",
-    "category": "World Band & Global Shortwave",
+    "name": "Trópico & Salsa: Classic Latin Shellac, Vinyl & Regional",
+    "category": "World Band",
     "short_category": "World",
-    "tagline": "1930s–90s son, bolero, mambo, salsa, cumbia, merengue & samba.",
-    "description": "Warm tropical nights, crackling shellac, and brass that cuts right through the humidity! From old Havana dancehalls and golden-age Buenos Aires tangos to 1950s–90s salsa, Colombian cumbia, Dominican merengue, and New York boogaloo.",
+    "tagline": "Son, bolero, salsa, cumbia, merengue, mariachi, ranchera & vallenato.",
+    "description": "Warm tropical nights, crackling shellac, and brass that cuts right through the humidity! From Havana dancehalls and Buenos Aires tangos to 1950s–90s salsa, Colombian cumbia and vallenato, Dominican merengue, Jalisco mariachi, and Andean strings.",
     "playback_mode": "shuffled",
     "queries": [
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"bolero\" OR subject:\"son cubano\" OR subject:\"mambo\" OR subject:\"cha-cha\" OR subject:\"Cuba\" OR subject:\"Cuban\") AND -creator:\"Ravel\" AND -title:\"Ravel\" AND -creator:\"Music Minus One\" AND -title:\"Music Minus One\" AND -creator:\"Snooky Lanson\" AND -creator:\"Bob Stanley\" AND -title:\"Stereo Spectacular\" AND -title:\"African\" AND -title:\"Arthur Murray\" AND -title:\"Discotheque\" AND -title:\"High Spirits\"",
-        "max_items": 15
-      },
-      {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"samba\" OR subject:\"choro\" OR subject:\"bossa nova\" OR subject:\"tango\") AND -subject:\"classical\" AND -creator:\"Szeryng\" AND -subject:\"Polish\" AND -subject:\"German\" AND -subject:\"French\" AND -creator:\"Music Minus One\" AND -title:\"Music Minus One\" AND -title:\"Stereo Spectacular\" AND -title:\"Avant De Mourir\" AND -title:\"Arthur Murray\" AND -title:\"Discotheque\"",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"bolero\" OR subject:\"son cubano\" OR subject:\"mambo\" OR subject:\"cha-cha\" OR subject:\"Cuba\" OR subject:\"Cuban\") AND -creator:\"Ravel\" AND -title:\"Ravel\" AND -creator:\"Music Minus One\" AND -creator:\"Snooky Lanson\" AND -creator:\"Bob Stanley\" AND -title:\"Stereo Spectacular\" AND -title:\"African\" AND -title:\"Arthur Murray\" AND -title:\"Discotheque\" AND -title:\"High Spirits\"",
         "max_items": 12
       },
       {
-        "query": "(collection:unlockedrecordings OR collection:vinyl_recycledrecords OR collection:folksoundomy) AND (subject:\"salsa\" OR subject:\"boogaloo\" OR subject:\"guaracha\" OR subject:\"plena\" OR subject:\"bomba y plena\" OR title:\"salsa\") AND -title:\"Himno\" AND -title:\"y2mate\" AND -title:\"y2mate.com\" AND -identifier:y-2mate* AND -title:\"yt1s\" AND -creator:\"Acik Radyo\" AND -creator:\"Masterbits\" AND -creator:\"Music Minus One\" AND -title:\"Music Minus One\" AND -identifier:Programas4-6A7-6-19 AND -identifier:Posdata",
-        "max_items": 16
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"samba\" OR subject:\"choro\" OR subject:\"bossa nova\" OR subject:\"tango\") AND -subject:\"classical\" AND -creator:\"Szeryng\" AND -subject:\"Polish\" AND -subject:\"German\" AND -subject:\"French\" AND -creator:\"Music Minus One\" AND -title:\"Stereo Spectacular\" AND -title:\"Avant De Mourir\" AND -title:\"Arthur Murray\" AND -title:\"Discotheque\"",
+        "max_items": 10
       },
       {
-        "query": "(collection:unlockedrecordings OR collection:vinyl_recycledrecords OR collection:folksoundomy OR collection:78rpm) AND (subject:\"cumbia\" OR title:\"cumbia\") AND -title:\"Himno\" AND -title:\"y2mate\" AND -title:\"y2mate.com\" AND -identifier:y-2mate* AND -title:\"yt1s\" AND -identifier:Programas4-6A7-6-19 AND -identifier:Posdata",
-        "max_items": 15
+        "query": "(collection:unlockedrecordings OR collection:vinyl_recycledrecords OR collection:folksoundomy) AND (subject:\"salsa\" OR subject:\"boogaloo\" OR subject:\"guaracha\" OR subject:\"plena\" OR subject:\"bomba y plena\" OR title:\"salsa\") AND -identifier:y-2mate* AND -creator:\"Acik Radyo\" AND -creator:\"Masterbits\" AND -creator:\"Music Minus One\" AND -identifier:Programas4-6A7-6-19 AND -identifier:Posdata",
+        "max_items": 13
       },
       {
-        "query": "(collection:unlockedrecordings OR collection:vinyl_recycledrecords OR collection:folksoundomy OR collection:78rpm) AND (subject:\"merengue\" OR title:\"merengue\" OR subject:\"bachata\" OR title:\"bachata\") AND -title:\"Himno\" AND -title:\"y2mate\" AND -title:\"y2mate.com\" AND -identifier:y-2mate* AND -title:\"yt1s\" AND -creator:\"Music Minus One\" AND -title:\"Music Minus One\"",
+        "query": "(collection:unlockedrecordings OR collection:vinyl_recycledrecords OR collection:folksoundomy OR collection:78rpm) AND (subject:\"cumbia\" OR title:\"cumbia\") AND -identifier:y-2mate* AND -identifier:Programas4-6A7-6-19 AND -identifier:Posdata",
         "max_items": 12
+      },
+      {
+        "query": "(collection:unlockedrecordings OR collection:vinyl_recycledrecords OR collection:folksoundomy OR collection:78rpm) AND (subject:\"merengue\" OR title:\"merengue\" OR subject:\"bachata\" OR title:\"bachata\") AND -identifier:y-2mate* AND -creator:\"Music Minus One\"",
+        "max_items": 9
+      },
+      {
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:folksoundomy) AND (subject:\"mariachi\" OR subject:\"ranchera\" OR subject:\"corrido\" OR subject:\"norteño\" OR subject:\"norteno\" OR subject:\"son jarocho\" OR subject:\"tejano\" OR subject:\"tex-mex\" OR subject:\"conjunto\" OR title:\"mariachi\" OR title:\"ranchera\" OR title:\"corrido\" OR title:\"tejano\" OR title:\"conjunto\") AND -identifier:CatolicasConMariachi AND -creator:\"The Mariachi Brass\"",
+        "max_items": 12
+      },
+      {
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:folksoundomy OR collection:opensource_audio) AND (subject:\"vallenato\" OR title:\"vallenato\")",
+        "max_items": 10
+      },
+      {
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:folksoundomy) AND (subject:\"huayno\" OR subject:\"charango\" OR subject:\"Andean\" OR subject:\"forró\" OR subject:\"forro\" OR subject:\"cueca\" OR subject:\"zamba\" OR title:\"huayno\" OR title:\"forro\" OR title:\"zamba\") AND -title:\"Patriótica\" AND -title:\"Children\"",
+        "max_items": 8
       }
     ],
-    "identifiers": [],
-    "max_tracks_per_item": 2,
-    "target_duration_sec": 104400,
-    "min_sec": 90,
-    "max_sec": 600
-  },
-  {
-    "id": "cantina_cordillera",
-    "code": "CH 08",
-    "name": "Cantina & Cordillera: Mariachi, Ranchera, Vallenato & Regional Latin",
-    "category": "World Band & Global Shortwave",
-    "short_category": "World",
-    "tagline": "Mariachi trumpets, vallenato accordions, rancheras & Andean strings.",
-    "description": "From Jalisco cantinas to the Caribbean coast of Colombia and high Andean valleys! Soaring rancheras, storied corridos, classic vallenato accordions, and northeastern Brazilian forró—regional Latin heritage at full heart.",
-    "playback_mode": "shuffled",
-    "queries": [
-      {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:folksoundomy) AND (subject:\"mariachi\" OR subject:\"ranchera\" OR subject:\"corrido\" OR subject:\"norteño\" OR subject:\"norteno\" OR subject:\"son jarocho\" OR subject:\"tejano\" OR subject:\"tex-mex\" OR subject:\"conjunto\" OR title:\"mariachi\" OR title:\"ranchera\" OR title:\"corrido\" OR title:\"tejano\" OR title:\"conjunto\") AND -title:\"Himno\" AND -title:\"y2mate\" AND -title:\"yt1s\" AND -identifier:CatolicasConMariachi AND -creator:\"The Mariachi Brass\"",
-        "max_items": 16
-      },
-      {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:folksoundomy OR collection:opensource_audio) AND (subject:\"vallenato\" OR title:\"vallenato\") AND -title:\"y2mate\" AND -title:\"yt1s\"",
-        "max_items": 14
-      },
-      {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:folksoundomy) AND (subject:\"huayno\" OR subject:\"charango\" OR subject:\"Andean\" OR subject:\"forró\" OR subject:\"forro\" OR subject:\"cueca\" OR subject:\"zamba\" OR title:\"huayno\" OR title:\"forro\" OR title:\"zamba\") AND -title:\"Himno\" AND -title:\"Patriótica\" AND -title:\"y2mate\" AND -title:\"yt1s\" AND -title:\"Children\"",
-        "max_items": 12
-      }
+    "exclude_titles": [
+      "Himno",
+      "y2mate",
+      "y2mate.com",
+      "yt1s",
+      "Music Minus One"
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
@@ -251,9 +241,9 @@
   },
   {
     "id": "kingston_to_london",
-    "code": "CH 09",
+    "code": "CH 08",
     "name": "Kingston to London: Ska, Rocksteady, Dub & Sound System",
-    "category": "World Band & Global Shortwave",
+    "category": "World Band",
     "short_category": "World",
     "tagline": "Calypso 78s, Kingston ska, rocksteady 45s & deep bass dub.",
     "description": "Heavy basslines rattling the wooden sound-system speakers from Kingston to Brixton! Vintage Caribbean calypso and mento shellac, classic ska and rocksteady 45s, and echoing roots dub transmissions.",
@@ -280,9 +270,21 @@
         "max_items": 6
       }
     ],
-    "exclude_subjects": ["Christmas", "dubstep", "dub techno", "techno", "podcast"],
-    "exclude_collections": ["dustedwax", "dustedwaxkingdom", "tornfleshrecords"],
-    "exclude_titles": ["Christmas"],
+    "exclude_subjects": [
+      "Christmas",
+      "dubstep",
+      "dub techno",
+      "techno",
+      "podcast"
+    ],
+    "exclude_collections": [
+      "dustedwax",
+      "dustedwaxkingdom",
+      "tornfleshrecords"
+    ],
+    "exclude_titles": [
+      "Christmas"
+    ],
     "identifiers": [],
     "max_tracks_per_item": 2,
     "max_items_per_creator": 2,
@@ -295,9 +297,9 @@
   },
   {
     "id": "radio_sans_frontieres",
-    "code": "CH 10",
+    "code": "CH 09",
     "name": "Radio Sans Frontières: Highlife, Rumba & Sahara",
-    "category": "World Band & Global Shortwave",
+    "category": "World Band",
     "short_category": "World",
     "tagline": "Golden-era African highlife, Congolese rumba, and desert strings.",
     "description": "Broadcasting across continents at maximum wattage! Shimmering guitars from Kinshasa and Accra, desert strings, and unstoppable grooves from the golden era of African vinyl and reel-to-reel.",
@@ -332,9 +334,9 @@
   },
   {
     "id": "gramophone_east",
-    "code": "CH 11",
+    "code": "CH 10",
     "name": "Gramophone East: Raga, Kayō & Southeast Asia",
-    "category": "World Band & Global Shortwave",
+    "category": "World Band",
     "short_category": "World",
     "tagline": "Classical ragas, Shōwa Tokyo swing, and Balinese gamelan 78s.",
     "description": "From morning ragas pressed on vintage Calcutta shellac to neon-lit Shōwa Tokyo swing and shimmering Javanese gamelan—journey across South, East, and Southeast Asia's richest recorded heritage without leaving your armchair.",
@@ -365,9 +367,9 @@
   },
   {
     "id": "maqam_silk_road",
-    "code": "CH 12",
+    "code": "CH 11",
     "name": "Maqam & Silk Road: Arabic, Persian, Turkish & Central Asian",
-    "category": "World Band & Global Shortwave",
+    "category": "World Band",
     "short_category": "World",
     "tagline": "Classical Arabic oud, Anatolian shellac, Persian radif & Silk Road strings.",
     "description": "Caravans of sound from Cairo and Istanbul to Tehran and Samarkand! Classical Arabic tarab, vintage Turkish 78s, Persian santur improvisations, and Caucasus-to-Silk-Road archival recordings spinning through the night.",
@@ -398,9 +400,9 @@
   },
   {
     "id": "continental_shellac",
-    "code": "CH 13",
+    "code": "CH 12",
     "name": "Continental Shellac: Chanson, Klezmer, Rebetiko & European Folk",
-    "category": "World Band & Global Shortwave",
+    "category": "World Band",
     "short_category": "World",
     "tagline": "Yiddish klezmer, Paris musette, flamenco guitar, fado & Celtic 78s.",
     "description": "Candlelit cafés from Lisbon and Seville to Paris, Athens, and Eastern Europe! Clarinet-wailing klezmer 78s, French accordion musette, fiery flamenco guitars, Neapolitan tenors, and old-world folk reels.",
@@ -430,47 +432,13 @@
     "max_sec": 600
   },
   {
-    "id": "world_shortwave_dx",
-    "code": "CH 14",
-    "name": "World Shortwave DX & Global Airwaves",
-    "category": "World Band & Global Shortwave",
-    "short_category": "World",
-    "tagline": "Transoceanic shortwave captures, chimes, and global dispatches.",
-    "description": "Bouncing off the ionosphere straight to your receiver! Catch real transoceanic dispatches, haunting station chimes, and international broadcasts from BBC World Service, Radio Australia, RCI, Radio New Zealand, and beyond.",
-    "playback_mode": "shuffled",
-    "queries": [
-      {
-        "query": "collection:shortwaveradioaudioarchive",
-        "max_items": 13
-      },
-      {
-        "query": "collection:radiohaiti",
-        "max_items": 5
-      },
-      {
-        "query": "(collection:fmradioarchive OR collection:opensource_audio) AND (subject:\"shortwave\" OR title:\"Shortwave\" OR title:\"BBC World Service\") AND -creator:\"Shortwave Dahlia\" AND -identifier:11-in-your-debt",
-        "max_items": 5
-      },
-      {
-        "query": "(collection:shortwaveradioaudioarchive OR collection:radioprograms OR collection:opensource_audio) AND (title:\"Radio Australia\" OR title:\"Radio Canada International\" OR title:\"Radio New Zealand\" OR title:\"Deutsche Welle\" OR title:\"NHK World\")",
-        "max_items": 6
-      }
-    ],
-    "identifiers": [],
-    "max_tracks_per_item": 2,
-    "max_backfill_tracks_per_item": 3,
-    "target_duration_sec": 104400,
-    "min_sec": 120,
-    "max_sec": 5400
-  },
-  {
     "id": "public_radio_chronicles",
-    "code": "CH 15",
+    "code": "CH 13",
     "name": "Public Radio & Freeform FM: Voices, Arts & Community",
-    "category": "Public Radio, History & Sports",
+    "category": "Public Radio, Airchecks & History",
     "short_category": "Public & History",
-    "tagline": "Classic US, Canadian, Australian & UK public radio, Pacifica & KPFA.",
-    "description": "Made possible by listeners like you—without a single tote-bag pledge break! Unhurried author interviews, street-level documentaries, and fearless community radio from Pacifica, Studs Terkel, KPFA, CBC, ABC Radio National, and BBC vaults.",
+    "tagline": "Classic US, Canadian, Australian & UK public radio, Pacifica & lectures.",
+    "description": "Made possible by listeners like you—without a single tote-bag pledge break! Unhurried author interviews, lectures, street-level documentaries, and global public radio from Pacifica, Studs Terkel, KPFA, CBC, ABC Radio National, and BBC vaults.",
     "playback_mode": "shuffled",
     "queries": [
       {
@@ -500,6 +468,14 @@
       {
         "query": "(collection:radioprograms OR collection:opensource_audio) AND ((title:\"In Our Time\" AND (creator:\"BBC\" OR title:\"BBC\" OR subject:\"BBC\")) OR title:\"Reith Lectures\" OR title:\"Desert Island Discs\") AND -subject:\"drama\" AND -title:\"dramatized\"",
         "max_items": 4
+      },
+      {
+        "query": "collection:pacificaradioarchives AND (subject:\"lecture\" OR subject:\"philosophy\" OR subject:\"literature\" OR subject:\"history\" OR title:\"lecture\")",
+        "max_items": 4
+      },
+      {
+        "query": "(collection:radioprograms OR collection:opensource_audio OR collection:fmradioarchive) AND (title:\"BBC World Service\" OR title:\"Radio Australia\" OR title:\"Radio Canada International\" OR title:\"Radio New Zealand\")",
+        "max_items": 4
       }
     ],
     "identifiers": [],
@@ -510,9 +486,9 @@
   },
   {
     "id": "terrestrial_airchecks",
-    "code": "CH 16",
+    "code": "CH 14",
     "name": "Terrestrial Time Capsule: 1960s–90s AM/FM Airchecks",
-    "category": "Public Radio, History & Sports",
+    "category": "Public Radio, Airchecks & History",
     "short_category": "Public & History",
     "tagline": "Uncut boss-jock Top-40, progressive FM, station jingles & local weather.",
     "description": "Roll down the windows and crank the dash AM/FM! Uncut off-the-air terrestrial radio recordings from the 1960s through the 90s—complete with fast-talking boss jocks, station jingles, weather breaks, and local commercials baked right into the tape.",
@@ -539,9 +515,9 @@
   },
   {
     "id": "history_as_it_happened",
-    "code": "CH 17",
+    "code": "CH 15",
     "name": "History As It Happened: Newsreels, WWII & Presidential Tapes",
-    "category": "Public Radio, History & Sports",
+    "category": "Public Radio, Airchecks & History",
     "short_category": "Public & History",
     "tagline": "WWII dispatches, complete 1939 broadcast days & White House tapes.",
     "description": "We interrupt this program with a special bulletin from the newsroom! Authentic 20th-century radio newsreels, live WWII dispatches from London and Normandy, complete historic broadcast days, and declassified Oval Office tapes.",
@@ -556,8 +532,15 @@
         "max_items": 12
       }
     ],
-    "exclude_subjects": ["comedy", "mystery", "western"],
-    "exclude_titles": ["Good News", "Jack Benny"],
+    "exclude_subjects": [
+      "comedy",
+      "mystery",
+      "western"
+    ],
+    "exclude_titles": [
+      "Good News",
+      "Jack Benny"
+    ],
     "identifiers": [],
     "max_tracks_per_item": 3,
     "max_items_per_creator": 3,
@@ -569,74 +552,8 @@
     "max_sec": 5400
   },
   {
-    "id": "ballpark_ringside",
-    "code": "CH 18",
-    "name": "Classic Ballpark & Ringside Radio",
-    "category": "Public Radio, History & Sports",
-    "short_category": "Public & History",
-    "tagline": "1930s–60s World Series broadcasts, championship boxing & AM play-by-play.",
-    "description": "Step up to the plate and pull up a ringside stool! Authentic 1930s–1960s AM sports broadcasts—classic World Series innings, heavyweight title bouts, and rapid-fire vintage play-by-play straight from the press box.",
-    "playback_mode": "sequential",
-    "queries": [
-      {
-        "query": "(collection:oldtimeradio OR collection:radioprograms) AND (subject:\"baseball\" OR title:\"World Series\" OR title:\"Baseball\" OR title:\"Dodgers\" OR title:\"Yankees\") AND -title:\"Abbott\" AND -creator:\"Bob and Ray\" AND -title:\"Bob and Ray\" AND -creator:\"Theme Time Radio Hour\" AND -identifier:bdthemetime*",
-        "max_items": 12
-      },
-      {
-        "query": "(collection:oldtimeradio OR collection:radioprograms) AND (subject:\"boxing\" OR title:\"Boxing\" OR title:\"Heavyweight\" OR title:\"Joe Louis\" OR title:\"Bill Stern\") AND -title:\"Fight Club\" AND -title:\"Joe Louis Walker\" AND -title:\"Boxing Day\"",
-        "max_items": 8
-      }
-    ],
-    "exclude_subjects": ["comedy", "mystery", "detective", "interview"],
-    "exclude_titles": ["Jack Benny", "Crime", "Murder", "interview", "chronique"],
-    "identifiers": [],
-    "max_tracks_per_item": 4,
-    "max_items_per_creator": 2,
-    "rotation": {
-      "pool_multiplier": 6
-    },
-    "full_item_blocks": true,
-    "max_block_sec": 10800,
-    "target_duration_sec": 104400,
-    "min_sec": 300,
-    "max_sec": 7200
-  },
-  {
-    "id": "university_of_the_air",
-    "code": "CH 19",
-    "name": "University of the Air: Classic Lectures, Philosophy & Lit",
-    "category": "Public Radio, History & Sports",
-    "short_category": "Public & History",
-    "tagline": "Archival seminars, Naropa classes, philosophy & classic literature.",
-    "description": "Take a seat in the back of the lecture hall—no tuition or exams required! Classic 20th-century symposiums, Naropa University seminars, Pacifica intellectual talks, and enduring works of philosophy, essays, and history.",
-    "playback_mode": "shuffled",
-    "queries": [
-      {
-        "query": "collection:naropa AND (subject:\"lecture\" OR title:\"lecture\" OR title:\"class\" OR subject:\"poetics\" OR subject:\"philosophy\")",
-        "max_items": 10
-      },
-      {
-        "query": "collection:librivoxaudio AND (subject:\"philosophy\" OR subject:\"essays\" OR subject:\"history\" OR subject:\"science\") AND -subject:\"fiction\" AND -subject:\"romance\"",
-        "max_items": 12
-      },
-      {
-        "query": "collection:pacificaradioarchives AND (subject:\"lecture\" OR subject:\"philosophy\" OR subject:\"literature\" OR subject:\"history\" OR title:\"lecture\")",
-        "max_items": 8
-      }
-    ],
-    "identifiers": [],
-    "max_tracks_per_item": 2,
-    "max_items_per_creator": 2,
-    "rotation": {
-      "pool_multiplier": 6
-    },
-    "target_duration_sec": 104400,
-    "min_sec": 300,
-    "max_sec": 5400
-  },
-  {
     "id": "noir_mystery",
-    "code": "CH 20",
+    "code": "CH 16",
     "name": "Late Night Noir & Mystery",
     "category": "Golden Age Radio Theater",
     "short_category": "Radio Drama",
@@ -656,47 +573,35 @@
   },
   {
     "id": "atomic_age_scifi",
-    "code": "CH 21",
-    "name": "Atomic Age Sci-Fi",
+    "code": "CH 17",
+    "name": "Atomic Age Sci-Fi & Midnight Horror",
     "category": "Golden Age Radio Theater",
     "short_category": "Radio Drama",
-    "tagline": "Silver rockets, Martian colonies, and golden-age sci-fi drama.",
-    "description": "Ten... nine... ignition! Thrill to silver rockets, Martian outposts, and tomorrow's strangest frontiers—adapted from the masters of golden-age science fiction!",
+    "tagline": "Golden-age sci-fi rockets, spine-chilling radio horror & UFO reports.",
+    "description": "Ten... nine... ignition—and turn down the lamps! Thrill to silver rockets, Martian outposts, spine-chilling radio macabre from Lights Out and Suspense, and dead-of-night flying-saucer reports.",
     "playback_mode": "shuffled",
-    "query": "collection:oldtimeradio AND (title:\"X Minus One\" OR title:\"Dimension X\" OR title:\"2000 Plus\" OR title:\"Exploring Tomorrow\" OR subject:\"science fiction\" OR subject:\"sci-fi\")",
     "identifiers": [],
-    "max_items": 20,
     "max_tracks_per_item": 3,
     "rotation": {
       "pool_multiplier": 6
     },
     "target_duration_sec": 104400,
     "min_sec": 600,
-    "max_sec": 3600
-  },
-  {
-    "id": "midnight_horror",
-    "code": "CH 22",
-    "name": "Midnight Horror & The Unexplained",
-    "category": "Golden Age Radio Theater",
-    "short_category": "Radio Drama",
-    "tagline": "Spine-chilling radio horror and late-night UFO reports.",
-    "description": "Turn down the lamps—if you dare! Spine-chilling radio macabre paired with dead-of-night flying-saucer reports from witnesses who swear they saw lights over the highway.",
-    "playback_mode": "shuffled",
-    "query": "(collection:oldtimeradio AND (title:\"Lights Out\" OR title:\"Suspense\" OR title:\"Quiet Please\" OR subject:\"horror\")) OR ((collection:radioprograms OR collection:opensource_audio) AND (subject:\"UFO\" OR subject:\"paranormal\") AND -identifier:creationlightship_sample AND -title:\"Sample Healings\")",
-    "identifiers": [],
-    "max_items": 20,
-    "max_tracks_per_item": 3,
-    "rotation": {
-      "pool_multiplier": 6
-    },
-    "target_duration_sec": 104400,
-    "min_sec": 600,
-    "max_sec": 4500
+    "max_sec": 4500,
+    "queries": [
+      {
+        "query": "collection:oldtimeradio AND (title:\"X Minus One\" OR title:\"Dimension X\" OR title:\"2000 Plus\" OR title:\"Exploring Tomorrow\" OR subject:\"science fiction\" OR subject:\"sci-fi\")",
+        "max_items": 12
+      },
+      {
+        "query": "(collection:oldtimeradio AND (title:\"Lights Out\" OR title:\"Suspense\" OR title:\"Quiet Please\" OR subject:\"horror\")) OR ((collection:radioprograms OR collection:opensource_audio) AND (subject:\"UFO\" OR subject:\"paranormal\") AND -identifier:creationlightship_sample AND -title:\"Sample Healings\")",
+        "max_items": 12
+      }
+    ]
   },
   {
     "id": "golden_age_comedy",
-    "code": "CH 23",
+    "code": "CH 18",
     "name": "Golden Age Comedy & Variety",
     "category": "Golden Age Radio Theater",
     "short_category": "Radio Drama",
@@ -716,7 +621,7 @@
   },
   {
     "id": "saddle_and_frontier",
-    "code": "CH 24",
+    "code": "CH 19",
     "name": "Saddle & Frontier: OTR Westerns & Adventure",
     "category": "Golden Age Radio Theater",
     "short_category": "Radio Drama",
@@ -736,7 +641,7 @@
   },
   {
     "id": "1930s_jazz",
-    "code": "CH 25",
+    "code": "CH 20",
     "name": "1920s–40s Jazz, Swing & Ballroom Shellac",
     "category": "Jazz, Soul, Roots & Classical",
     "short_category": "Roots & Jazz",
@@ -756,7 +661,7 @@
   },
   {
     "id": "wax_cylinder_parlor",
-    "code": "CH 26",
+    "code": "CH 21",
     "name": "Wax Cylinder & Ragtime Parlor (1895–1925)",
     "category": "Jazz, Soul, Roots & Classical",
     "short_category": "Roots & Jazz",
@@ -776,7 +681,7 @@
   },
   {
     "id": "backporch_folk_blues",
-    "code": "CH 27",
+    "code": "CH 22",
     "name": "Crossroads: Blues, Folk, Gospel & Field Tapes",
     "category": "Jazz, Soul, Roots & Classical",
     "short_category": "Roots & Jazz",
@@ -814,7 +719,7 @@
   },
   {
     "id": "barn_dance_honky_tonk",
-    "code": "CH 28",
+    "code": "CH 23",
     "name": "Barn Dance & Honky-Tonk: Vintage Country & Western Swing",
     "category": "Jazz, Soul, Roots & Classical",
     "short_category": "Roots & Jazz",
@@ -839,8 +744,15 @@
         "max_items": 8
       }
     ],
-    "exclude_subjects": ["Christmas", "podcast"],
-    "exclude_titles": ["Christmas", "Dick Clark", "National Music Survey"],
+    "exclude_subjects": [
+      "Christmas",
+      "podcast"
+    ],
+    "exclude_titles": [
+      "Christmas",
+      "Dick Clark",
+      "National Music Survey"
+    ],
     "identifiers": [],
     "max_tracks_per_item": 2,
     "max_items_per_creator": 2,
@@ -853,7 +765,7 @@
   },
   {
     "id": "symphony_hall",
-    "code": "CH 29",
+    "code": "CH 24",
     "name": "Symphony Hall & Gramophone Opera",
     "category": "Jazz, Soul, Roots & Classical",
     "short_category": "Roots & Jazz",
@@ -874,8 +786,12 @@
         "max_items": 18
       }
     ],
-    "exclude_subjects": ["Christmas"],
-    "exclude_titles": ["Christmas"],
+    "exclude_subjects": [
+      "Christmas"
+    ],
+    "exclude_titles": [
+      "Christmas"
+    ],
     "identifiers": [],
     "max_tracks_per_item": 2,
     "max_items_per_creator": 2,
@@ -888,7 +804,7 @@
   },
   {
     "id": "ambient_netlabels",
-    "code": "CH 30",
+    "code": "CH 25",
     "name": "Underground Ambient & Netlabel Drift",
     "category": "Electronic, Club & Tape Underground",
     "short_category": "Underground",
@@ -897,14 +813,53 @@
     "playback_mode": "shuffled",
     "query": "collection:netlabels AND (subject:\"ambient\" OR subject:\"drone\" OR subject:\"dark ambient\" OR subject:\"space music\" OR subject:\"soundscape\") AND -identifier:silber057-* AND -identifier:ca297_tsg",
     "exclude_subjects": [
-      "techno", "house", "trance", "electro", "electronica", "idm",
-      "breakbeat", "drum and bass", "dnb", "jungle", "hip-hop", "hip hop",
-      "trip-hop", "trip hop", "rap", "dubstep", "glitch", "downtempo",
-      "acid", "indietronica", "indietronic", "synthpop", "darkwave",
-      "neofolk", "psy-electronic", "funk", "jazz", "industrial", "noise",
-      "harsh noise", "power electronics", "punk", "metal", "grindcore",
-      "rock", "pop", "dance", "club", "chiptune", "beats", "breakcore",
-      "hardcore", "remix", "folk", "folktronic", "dub", "Christmas"
+      "techno",
+      "house",
+      "trance",
+      "electro",
+      "electronica",
+      "idm",
+      "breakbeat",
+      "drum and bass",
+      "dnb",
+      "jungle",
+      "hip-hop",
+      "hip hop",
+      "trip-hop",
+      "trip hop",
+      "rap",
+      "dubstep",
+      "glitch",
+      "downtempo",
+      "acid",
+      "indietronica",
+      "indietronic",
+      "synthpop",
+      "darkwave",
+      "neofolk",
+      "psy-electronic",
+      "funk",
+      "jazz",
+      "industrial",
+      "noise",
+      "harsh noise",
+      "power electronics",
+      "punk",
+      "metal",
+      "grindcore",
+      "rock",
+      "pop",
+      "dance",
+      "club",
+      "chiptune",
+      "beats",
+      "breakcore",
+      "hardcore",
+      "remix",
+      "folk",
+      "folktronic",
+      "dub",
+      "Christmas"
     ],
     "exclude_collections": [
       "tornfleshrecords",
@@ -928,7 +883,7 @@
   },
   {
     "id": "tracker_demoscene",
-    "code": "CH 31",
+    "code": "CH 26",
     "name": "Tracker.MOD // Demoscene & Chiptune FM",
     "category": "Electronic, Club & Tape Underground",
     "short_category": "Underground",
@@ -948,7 +903,7 @@
   },
   {
     "id": "rave_pirate_fm",
-    "code": "CH 32",
+    "code": "CH 27",
     "name": "90s Rave, UK Pirate FM & Club Mixtapes",
     "category": "Electronic, Club & Tape Underground",
     "short_category": "Underground",
@@ -981,7 +936,7 @@
   },
   {
     "id": "chrome_bias_underground",
-    "code": "CH 33",
+    "code": "CH 28",
     "name": "Chrome Bias // Cassette Underground & WFMU Freeform",
     "category": "Electronic, Club & Tape Underground",
     "short_category": "Underground",
@@ -1008,27 +963,58 @@
   },
   {
     "id": "vapor_vault",
-    "code": "CH 34",
+    "code": "CH 29",
     "name": "Dead Mall & Late-Night Signal // The Vapor Vault",
     "category": "Electronic, Club & Tape Underground",
     "short_category": "Underground",
-    "tagline": "Deleted Bandcamp vaporwave, mallsoft, signalwave & late-night haze.",
-    "description": "Neon reflections in an empty food court at 3 AM. Preserved vaporwave, mallsoft, broken-transmission signalwave, and retro weather-channel plunderphonics rescued from vanished corners of the web.",
+    "tagline": "Vaporwave, synthwave, chillwave, mallsoft & late-night cable haze.",
+    "description": "Neon reflections in an empty food court at 3 AM. Preserved vaporwave, mallsoft, signalwave, synthwave, chillwave, and Weatherscan cable instrumentals rescued from vanished corners of the web.",
     "playback_mode": "shuffled",
-    "query": "collection:vaporwave AND -collection:attentionkmartshoppers AND -title:\"porn\" AND -title:\"hentai\" AND -title:\"xxx\" AND -title:\"playboy\"",
     "identifiers": [],
-    "max_items": 30,
     "max_tracks_per_item": 2,
     "rotation": {
       "pool_multiplier": 6
     },
     "target_duration_sec": 104400,
     "min_sec": 90,
-    "max_sec": 1800
+    "max_sec": 1800,
+    "queries": [
+      {
+        "query": "collection:vaporwave AND (subject:\"mallsoft\" OR subject:\"signalwave\" OR subject:\"future funk\" OR subject:\"slushwave\" OR subject:\"late night lo-fi\" OR subject:\"vaporwave\" OR subject:\"eccojams\") AND -collection:attentionkmartshoppers",
+        "max_items": 16
+      },
+      {
+        "query": "(collection:vaporwave OR collection:netlabels OR collection:audio_music) AND (subject:\"synthwave\" OR subject:\"outrun\" OR subject:\"retrowave\" OR subject:\"chillwave\" OR subject:\"dreamwave\") AND -collection:tornfleshrecords",
+        "max_items": 10
+      },
+      {
+        "query": "title:\"Weatherscan\" OR title:\"Weather Channel Music\" OR title:\"Local on the 8s\" OR title:\"Weather Channel Presents\" OR ((collection:vaporwave OR collection:netlabels) AND (subject:\"frutiger aero\" OR subject:\"liminal\" OR title:\"liminal\"))",
+        "max_items": 5
+      }
+    ],
+    "exclude_subjects": [
+      "breakcore",
+      "noise",
+      "harsh noise",
+      "grindcore",
+      "podcast",
+      "sample pack"
+    ],
+    "exclude_titles": [
+      "stems",
+      "sample pack",
+      "hentai",
+      "porn",
+      "porno",
+      "xxx",
+      "playboy",
+      "orgy"
+    ],
+    "max_items_per_creator": 2
   },
   {
     "id": "attention_shoppers",
-    "code": "CH 35",
+    "code": "CH 30",
     "name": "Attention Shoppers! (Retail & Mall Muzak)",
     "category": "Ephemera, Oddities & Soundscapes",
     "short_category": "Ephemera",
@@ -1055,35 +1041,8 @@
     "max_sec": 7200
   },
   {
-    "id": "mission_control_ether",
-    "code": "CH 36",
-    "name": "Mission Control, Numbers & The Ether",
-    "category": "Ephemera, Oddities & Soundscapes",
-    "short_category": "Ephemera",
-    "tagline": "Cold War spy numbers stations and Apollo mission loops.",
-    "description": "Cold War spy ciphers counting in the static and live telemetry from Tranquility Base. Tune into the mysterious utility frequencies you were never meant to overhear.",
-    "playback_mode": "shuffled",
-    "queries": [
-      {
-        "query": "title:\"Conet Project\" OR subject:\"numbers stations\" OR subject:\"numbers station\"",
-        "max_items": 8
-      },
-      {
-        "query": "(creator:\"NASA\" OR collection:nasa) AND (title:\"Apollo\" OR title:\"Mission Control\" OR subject:\"Apollo\")",
-        "max_items": 20
-      }
-    ],
-    "identifiers": [
-      "ird059"
-    ],
-    "max_tracks_per_item": 4,
-    "target_duration_sec": 104400,
-    "min_sec": 60,
-    "max_sec": 5400
-  },
-  {
     "id": "midcentury_classroom",
-    "code": "CH 37",
+    "code": "CH 31",
     "name": "Mid-Century Classroom, Industrial & Self-Help Vinyl",
     "category": "Ephemera, Oddities & Soundscapes",
     "short_category": "Ephemera",
@@ -1104,12 +1063,12 @@
   },
   {
     "id": "disembodied_poetics",
-    "code": "CH 38",
-    "name": "Disembodied Poetics, Pulp & Night Trains",
+    "code": "CH 32",
+    "name": "Short Fiction, Pulp & Poetics",
     "category": "Ephemera, Oddities & Soundscapes",
     "short_category": "Ephemera",
-    "tagline": "Beatnik poetry tapes, candlelight pulp tales, and night trains.",
-    "description": "Beatnik poets at the microphone, pulp tales read by candlelight, and the lonesome clatter of a midnight sleeper train—steady company for night owls, writers, and insomniacs everywhere.",
+    "tagline": "Standalone classic short stories, candlelight pulp & Beat poetry tapes.",
+    "description": "Beatnik poets at the microphone, classic mystery and sci-fi short stories, and eerie pulp tales read by candlelight—complete standalone readings for night owls, writers, and insomniacs everywhere.",
     "playback_mode": "shuffled",
     "queries": [
       {
@@ -1117,12 +1076,12 @@
         "max_items": 10
       },
       {
-        "query": "collection:librivoxaudio AND (subject:\"ghost\" OR subject:\"horror\" OR subject:\"weird\" OR title:\"Ghost Stories\") AND -identifier:aventurasde_arturogordonpym*",
+        "query": "collection:librivoxaudio AND (title:\"Short Story Collection\" OR title:\"Short Science Fiction\" OR title:\"Short Mystery\" OR title:\"Short Poetry\" OR subject:\"short stories\") AND -subject:\"children\" AND -subject:\"juvenile\" AND -language:Spanish AND -language:French AND -language:German",
         "max_items": 10
       },
       {
-        "query": "(collection:field_recordings OR collection:soundscapes OR collection:opensource_audio) AND (subject:\"field recording\" OR subject:\"soundscape\") AND (title:\"train\" OR title:\"rain\" OR title:\"night\") AND -identifier:NightVisions",
-        "max_items": 6
+        "query": "collection:librivoxaudio AND (subject:\"ghost\" OR subject:\"horror\" OR subject:\"weird\" OR title:\"Ghost Stories\" OR title:\"Short Ghost\") AND -identifier:aventurasde_arturogordonpym* AND -language:Spanish AND -language:French AND -language:German",
+        "max_items": 8
       }
     ],
     "identifiers": [],

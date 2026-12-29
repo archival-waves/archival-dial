@@ -1101,6 +1101,32 @@ class TestManifestVerificationAndSync(unittest.TestCase):
                 bc.fetch_json("https://archive.org/metadata/demo")
         mocked_open.assert_called_once()
 
+    def test_rejects_simultaneous_query_and_queries_and_preserves_utf8(self):
+        base_station = {
+            "id": "demo",
+            "code": "CH 01",
+            "name": "Trópico Demo",
+            "category": "World Band",
+            "short_category": "World",
+            "tagline": "Tag",
+            "description": "Desc",
+            "playback_mode": "shuffled",
+            "query": "collection:78rpm",
+            "queries": [{"query": "collection:georgeblood", "max_items": 5}],
+            "identifiers": [],
+            "min_sec": 60,
+            "max_sec": 600,
+            "max_items": 10,
+            "max_tracks_per_item": 2,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            stations_path = Path(tmp) / "stations.json"
+            bc.write_json_atomic(stations_path, [base_station])
+            raw_text = stations_path.read_text(encoding="utf-8")
+            self.assertIn("Trópico Demo", raw_text)
+            with self.assertRaises(ValueError):
+                bc.load_and_validate_stations(stations_path)
+
 
 if __name__ == "__main__":
     unittest.main()

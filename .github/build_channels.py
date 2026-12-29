@@ -660,6 +660,10 @@ def _validate_station_entry(st, idx, seen_ids, seen_codes):
         st.get("exclude_titles"), "exclude_titles", st_id, disallow_quotes=True
     )
 
+    if query and queries:
+        raise ValueError(
+            f"Station '{st_id}' cannot specify both 'query' and 'queries'; use one or the other"
+        )
     if not query and not queries and not identifiers:
         raise ValueError(
             f"Station '{st_id}' must specify at least one of 'query', 'queries', or 'identifiers'"
@@ -1109,7 +1113,7 @@ def write_json_atomic(output_path, payload, mode=None):
     )
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as tmp_file:
-            json.dump(payload, tmp_file, indent=2)
+            json.dump(payload, tmp_file, indent=2, ensure_ascii=False)
             tmp_file.write("\n")
         if mode is not None:
             os.chmod(tmp_name, mode)
@@ -1510,7 +1514,7 @@ def build_manifest(
             st_id = future_to_station[future]
             try:
                 station_identifiers[st_id] = future.result()
-            except Exception as exc:
+            except NETWORK_FETCH_ERRORS as exc:
                 print(f"Search failed for station {st_id} ({type(exc).__name__}): {exc}")
                 station_identifiers[st_id] = []
 
@@ -1539,7 +1543,7 @@ def build_manifest(
                     cache_hits += 1
                 else:
                     network_fetches += 1
-            except Exception as exc:
+            except NETWORK_FETCH_ERRORS as exc:
                 print(f"Skipping metadata for {identifier} ({type(exc).__name__}): {exc}")
 
     # Phase 3: Assemble deterministic station schedules in configured order

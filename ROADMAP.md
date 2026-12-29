@@ -12,7 +12,7 @@
 ## Product Decisions Log
 
 ### Locked-In Decisions
-1. **Lineup Scale:** Initially launched with **23 stations across 5 Broadcast Bands**, expanded in Waves 2 & 3A to 32 stations across 7 bands, tightened to 30 stations (merging classic Latin into *Trópico & Salsa* and public/community radio into *Public Radio & Freeform FM*), and expanded in Wave 3B to **38 stations across 7 Broadcast Bands** (see [stations.json](stations.json) and [README.md](README.md)).
+1. **Lineup Scale:** Initially launched with **23 stations across 5 Broadcast Bands**, expanded in Waves 2 & 3A to 32 stations across 7 bands, tightened to 30 stations, expanded in Wave 3B to 38 stations, and consolidated post-Wave 3B to **32 stations across 7 Broadcast Bands**—re-merging regional Latin into *Trópico & Salsa*, merging *Sci-Fi* + *Midnight Horror*, folding *University of the Air* into *Public Radio* / *Short Fiction, Pulp & Poetics*, dropping novelty channels (*World Shortwave DX*, *Ballpark & Ringside*, *Mission Control & Numbers*—repurposing shortwave chimes/numbers/NASA clips as future `P2-01` interstitial bumpers), and upgrading *The Vapor Vault* into a curated 3-slice late-night internet-culture station (see [stations.json](stations.json) and [README.md](README.md)). `CH 06` (*The Unlocked Vault*) is slated for retirement once Wave 4's dedicated pre-1972 genre stations launch.
 2. **Sequential vs. Shuffled Programming:** Use **sequential playback** (`playback_mode: "sequential"`) on channels where album/concert order matters (e.g., *Front Row Live*, *Backroom Acoustic*, multi-part radio serials) and deterministic track shuffling (`"shuffled"`) on variety/crate channels.
 3. **Interstitials Timing:** Hold off on vintage commercials, PSAs, and station ID bumpers until **Phase 2**.
 4. **Station Promo Copy Placement:** Show **both** a short **preview subtitle (`tagline`)** directly on each station row in the dial and the **fuller radio-ad promo (`description`)** inside the Program Guide when tuned in.
@@ -240,7 +240,7 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
   * *Editorial Gap Filled:* Surfaces long-form intellectual lectures and classic nonfiction/literature distinct from civic news (`CH 15`) and Beat/pulp night radio (`CH 38`).
 
 ### Wave 4 Channel Candidates (Remaining Dial & Archive Gaps)
-*Further high-impact radio formats and major Archive.org holdings not yet covered by Waves 1–3:*
+*Further high-impact radio formats and major Archive.org holdings not yet covered by Waves 1–3. Note: `CH 06` (*The Unlocked Vault*) is planned for retirement once Wave 4's dedicated pre-1972 vinyl channels (*Midnight Soul*, *Blue Note After Hours*, *Jukebox 45s*) launch.*
 
 #### Core Genre & Dial Staples
 * **Midnight Soul, Jump Blues & Doo-Wop** · *Target Band: Roots, Shellac & Parlor Heritage (`shuffled`)*

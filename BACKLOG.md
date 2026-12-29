@@ -180,7 +180,7 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
 - [ ] **P2-01 · Interleave vintage commercials, PSAs & station bumpers** (`Pipeline / Curation`)
   - **Context:** Station breaks are key to `spelunkr.tv`'s broadcast feel.
   - **Acceptance Criteria:**
-    - Curate reusable interstitial pools on Archive.org (vintage radio ads, mid-century PSAs, shortwave chimes/IDs).
+    - Curate reusable interstitial pools on Archive.org (vintage radio ads, mid-century PSAs, shortwave interval chimes, numbers-station bursts, and NASA comms snippets—repurposed from retired novelty channels).
     - Allow stations to opt into interstitials (`interstitial_pool`, `every_n_tracks: 3`) during manifest build, marking interstitial items in `channels.json` (`"type": "bumper"`) so the UI can badge them (`[Station Break]`).
 
 - [ ] **P2-02 · Web Audio broadcast compressor / loudness leveling** (`Audio` · *Shelved / Deferred*)
@@ -446,6 +446,13 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
   - **Acceptance Criteria:**
     - Add verified `stations.json` definitions for `CH 09` *Kingston to London*, `CH 17` *History As It Happened*, `CH 18` *Classic Ballpark & Ringside Radio*, `CH 19` *University of the Air*, `CH 24` *Saddle & Frontier*, `CH 28` *Barn Dance & Honky-Tonk*, `CH 29` *Symphony Hall & Gramophone Opera*, and `CH 32` *90s Rave, UK Pirate FM & Club Mixtapes*.
     - Audit built `public/channels.json` for bleed, rebuild cleanly, and pass `build_channels.py --verify` + full Python/JS test suites.
+
+- [x] **P3-14 · Consolidate dial (38 → 32 stations), expand Vapor Vault & reframe Short Fiction** (`Curation`)
+  - **Context:** Post-Wave 3B dial audit trimmed novelty/redundant frequencies to sharpen day-to-day listenability and clear space for Wave 4 (where `CH 06` *The Unlocked Vault* is slated for retirement).
+  - **Acceptance Criteria:**
+    - Drop `World Shortwave DX`, `Classic Ballpark & Ringside Radio`, and `Mission Control, Numbers & The Ether` (folding international public radio into `CH 13` and reserving shortwave chimes/numbers/NASA clips for `P2-01` interstitial bumpers).
+    - Fold `University of the Air` into `CH 13` (*Public Radio & Freeform FM*) and `CH 32` (*Short Fiction, Pulp & Poetics*), re-merge `Cantina & Cordillera` into `CH 07` (*Trópico & Salsa*), and merge `Atomic Age Sci-Fi` + `Midnight Horror` into `CH 17`.
+    - Upgrade `CH 29` (*The Vapor Vault*) into a curated 3-slice late-night internet-culture channel (vaporwave/mallsoft/signalwave, synthwave/chillwave, Weatherscan/liminal—filtering out stems, sample packs, and breakcore), reframe `CH 32` around standalone short fiction & poetry, rename Bands 2 & 3, and rebuild/verify `public/channels.json`.
 
 - [ ] **P3-12 · Prototype Wave 4 *Midnight Metal & Tape-Trader FM* channel** (`Curation`)
   - **Context:** Archive.org probe confirmed deep unrestricted metal holdings across dedicated archival pools (`collection:irish-metal-archive` 266, `collection:autopsyreport` 232, `collection:airchecks` KNAC/Z-Rock 70, `radioshowarchive` 2,895, `etree`/`aadamjacobs` live metal 271, plus thousands of thrash, doom/stoner/sludge, black, and demo-tape items).
