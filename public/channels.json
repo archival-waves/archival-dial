@@ -12722,63 +12722,15 @@
     "tagline": "Classical Arabic oud, Anatolian shellac, Persian radif & Silk Road strings.",
     "description": "Caravans of sound from Cairo and Istanbul to Tehran and Samarkand! Classical Arabic tarab, vintage Turkish 78s, Persian santur improvisations, and Caucasus-to-Silk-Road archival recordings spinning through the night.",
     "playbackMode": "shuffled",
-    "totalDuration": 15585.3,
+    "totalDuration": 15214.3,
     "tracks": [
       {
-        "title": "M.G. Parsekian - 617 - 121 A",
-        "creator": "M.G. Parsekian",
-        "identifier": "m.-g.-parsekian-617-121-a",
-        "source": "https://archive.org/details/m.-g.-parsekian-617-121-a",
-        "url": "https://archive.org/download/m.-g.-parsekian-617-121-a/M.G.%20Parsekian%20-%20617%20-%20121%20A.mp3",
-        "duration": 187.3
-      },
-      {
-        "title": "None legible - Seham Refki",
-        "creator": "Seham Refki",
-        "identifier": "78_none-legible_seham-refki_gbia3015527b",
-        "source": "https://archive.org/details/78_none-legible_seham-refki_gbia3015527b",
-        "url": "https://archive.org/download/78_none-legible_seham-refki_gbia3015527b/None%20legible%20-%20Seham%20Refki.mp3",
-        "duration": 197.0
-      },
-      {
-        "title": "jukebox-20904 katch-ri-bar",
-        "creator": "king, edward t. ; b\u00e9zazian, torcom ; faltis effendi, v. fr ; king's orchestra",
-        "identifier": "loc-jukebox-20904-katch-ri-bar",
-        "source": "https://archive.org/details/loc-jukebox-20904-katch-ri-bar",
-        "url": "https://archive.org/download/loc-jukebox-20904-katch-ri-bar/jukebox-20904_katch-ri-bar.mp3",
-        "duration": 170.11
-      },
-      {
-        "title": "Salamtak-1",
-        "creator": "unnknown",
-        "identifier": "SanaSalamtak",
-        "source": "https://archive.org/details/SanaSalamtak",
-        "url": "https://archive.org/download/SanaSalamtak/Salamtak-1.mp3",
-        "duration": 182.0
-      },
-      {
-        "title": "columbia E3065 - 44024 raw",
-        "creator": "Columbia Record",
-        "identifier": "columbia-e-3065-44024",
-        "source": "https://archive.org/details/columbia-e-3065-44024",
-        "url": "https://archive.org/download/columbia-e-3065-44024/columbia%20E3065%20-%2044024_raw.mp3",
-        "duration": 245.58
-      },
-      {
-        "title": "Amer Khaddaj-2",
-        "creator": "unknown",
-        "identifier": "AmerKhaddaj--hawillYagannam-arabic",
-        "source": "https://archive.org/details/AmerKhaddaj--hawillYagannam-arabic",
-        "url": "https://archive.org/download/AmerKhaddaj--hawillYagannam-arabic/AmerKhaddaj-2.mp3",
-        "duration": 184.0
-      },
-      {
-        "title": "Salamtak-2",
-        "creator": "unnknown",
-        "identifier": "SanaSalamtak",
-        "source": "https://archive.org/details/SanaSalamtak",
-        "url": "https://archive.org/download/SanaSalamtak/Salamtak-2.mp3",
-        "duration": 173.0
+        "title": "Amour18353-Lezginka",
+        "creator": "Sazandar Georg yev Gerasim",
+        "identifier": "amour-18353-lezginka",
+        "source": "https://archive.org/details/amour-18353-lezginka",
+        "url": "https://archive.org/download/amour-18353-lezginka/Amour18353-Lezginka.mp3",
+        "duration": 203.0
       },
       {
         "title": "Salmo Effendi - Dizzeit Bistam Hajrak",
@@ -12789,60 +12741,20 @@
         "duration": 185.0
       },
       {
-        "title": "C.-Sooss-Zaimat-Ya-Hos Zolof-Part1-1920(Columbia E4434)",
-        "creator": "Constantine Sooss",
-        "identifier": "c.-sooss-zaimat-ya-hos-zolof-part-1-1920-columbia-e-4434",
-        "source": "https://archive.org/details/c.-sooss-zaimat-ya-hos-zolof-part-1-1920-columbia-e-4434",
-        "url": "https://archive.org/download/c.-sooss-zaimat-ya-hos-zolof-part-1-1920-columbia-e-4434/C.-Sooss-Zaimat-Ya-Hos_Zolof-Part1-1920%28Columbia%20E4434%29.mp3",
-        "duration": 196.32
+        "title": "Amer Khaddaj-2",
+        "creator": "unknown",
+        "identifier": "AmerKhaddaj--hawillYagannam-arabic",
+        "source": "https://archive.org/details/AmerKhaddaj--hawillYagannam-arabic",
+        "url": "https://archive.org/download/AmerKhaddaj--hawillYagannam-arabic/AmerKhaddaj-2.mp3",
+        "duration": 184.0
       },
       {
-        "title": "EYE KARANLIK",
-        "creator": "GARBIS, N. DONEFF, M. MELKON",
-        "identifier": "78_eye-karanlik_garbis-n-doneff-m-melkon_gbia0474051a",
-        "source": "https://archive.org/details/78_eye-karanlik_garbis-n-doneff-m-melkon_gbia0474051a",
-        "url": "https://archive.org/download/78_eye-karanlik_garbis-n-doneff-m-melkon_gbia0474051a/EYE%20KARANLIK%20-%20GARBIS%20-%20N.%20DONEFF%20-%20M.%20MELKON.mp3",
-        "duration": 180.05
-      },
-      {
-        "title": "None legible",
-        "creator": "Orchestre Farid El-Atrache",
-        "identifier": "78_none-legible_orchestre-farid-el-atrache_gbia3015526a",
-        "source": "https://archive.org/details/78_none-legible_orchestre-farid-el-atrache_gbia3015526a",
-        "url": "https://archive.org/download/78_none-legible_orchestre-farid-el-atrache_gbia3015526a/None%20legible%20-%20Orchestre%20Farid%20El-Atrache.mp3",
-        "duration": 209.0
-      },
-      {
-        "title": "Vosbikian V-1008B - Vosbikian Special",
-        "creator": "Vosbikian Records",
-        "identifier": "vosbikian-v-1008-b-vosbikian-special",
-        "source": "https://archive.org/details/vosbikian-v-1008-b-vosbikian-special",
-        "url": "https://archive.org/download/vosbikian-v-1008-b-vosbikian-special/Vosbikian%20V-1008B%20-%20Vosbikian%20Special.mp3",
-        "duration": 179.65
-      },
-      {
-        "title": "Vosbikian 1002-B - Steve Ajdharian - Yaris Ismen Negvadzeh",
-        "creator": "Vosbiakian Records",
-        "identifier": "vosbikian-1002-b-steve-ajdharian-yaris-ismen-negvadzeh",
-        "source": "https://archive.org/details/vosbikian-1002-b-steve-ajdharian-yaris-ismen-negvadzeh",
-        "url": "https://archive.org/download/vosbikian-1002-b-steve-ajdharian-yaris-ismen-negvadzeh/Vosbikian%201002-B%20-%20Steve%20Ajdharian%20-%20Yaris%20Ismen%20Negvadzeh.mp3",
-        "duration": 156.32
-      },
-      {
-        "title": "1939 - \u0422\u0410\u041d\u0413 \u0410\u0422\u041a\u0423\u041d\u0427\u0410 - \u041a\u0430\u0440\u0438\u043c \u0417\u0430\u043a\u0438\u0440\u043e\u0432(TR)",
-        "creator": "Karim Zokirov",
-        "identifier": "1939TR",
-        "source": "https://archive.org/details/1939TR",
-        "url": "https://archive.org/download/1939TR/1939%20-%20%D0%A2%D0%90%D0%9D%D0%93%20%D0%90%D0%A2%D0%9A%D0%A3%D0%9D%D0%A7%D0%90%20-%20%D0%9A%D0%B0%D1%80%D0%B8%D0%BC%20%D0%97%D0%B0%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%28TR%29.mp3",
-        "duration": 186.11
-      },
-      {
-        "title": "Columbia E1131 - 38310",
-        "creator": "Columbia Record",
-        "identifier": "columbia-e-1131-38310",
-        "source": "https://archive.org/details/columbia-e-1131-38310",
-        "url": "https://archive.org/download/columbia-e-1131-38310/Columbia%20E1131%20-%2038310.mp3",
-        "duration": 184.61
+        "title": "Salamtak-1",
+        "creator": "unnknown",
+        "identifier": "SanaSalamtak",
+        "source": "https://archive.org/details/SanaSalamtak",
+        "url": "https://archive.org/download/SanaSalamtak/Salamtak-1.mp3",
+        "duration": 182.0
       },
       {
         "title": "columbia E3065 - 44024",
@@ -12853,52 +12765,28 @@
         "duration": 234.56
       },
       {
-        "title": "Mehr Afagh Khanum - Aroos Gol (Part1)",
-        "creator": "Mehr Afagh Khanum",
-        "identifier": "mehr-afagh-khanum-aroos-gol-part-1",
-        "source": "https://archive.org/details/mehr-afagh-khanum-aroos-gol-part-1",
-        "url": "https://archive.org/download/mehr-afagh-khanum-aroos-gol-part-1/Mehr%20Afagh%20Khanum%20-%20Aroos%20Gol%20%28Part1%29.mp3",
-        "duration": 244.0
-      },
-      {
-        "title": "BenYemenimiAlIsterim-HafizBurhanSesyilmaz",
-        "creator": "Unknown",
-        "identifier": "BenYemenimiAlIsterim-HafizBurhan",
-        "source": "https://archive.org/details/BenYemenimiAlIsterim-HafizBurhan",
-        "url": "https://archive.org/download/BenYemenimiAlIsterim-HafizBurhan/BenYemenimiAlIsterim-HafizBurhanSesyilmaz.mp3",
-        "duration": 200.9
-      },
-      {
-        "title": "IPEKLI",
-        "creator": "N & M",
-        "identifier": "78_ipekli_n-m_gbia0475153b",
-        "source": "https://archive.org/details/78_ipekli_n-m_gbia0475153b",
-        "url": "https://archive.org/download/78_ipekli_n-m_gbia0475153b/IPEKLI%20-%20N%20%26%20M.mp3",
-        "duration": 194.54
-      },
-      {
-        "title": "Vosbikian 1009B - Instrumental - Fourteen raw",
-        "creator": "Vosbikian Records",
-        "identifier": "vosbikian-1009-b-instrumental-fourteen",
-        "source": "https://archive.org/details/vosbikian-1009-b-instrumental-fourteen",
-        "url": "https://archive.org/download/vosbikian-1009-b-instrumental-fourteen/Vosbikian%201009B%20-%20Instrumental%20-%20Fourteen_raw.mp3",
-        "duration": 173.51
-      },
-      {
-        "title": "jukebox-36636 gnatz-ashoon-yegav-garounne",
-        "creator": "shilkret, nathaniel ; dzeron-koshkarian, nouart ; boyajian, k.",
-        "identifier": "loc-jukebox-36636-gnatz-ashoon-yegav-garounne",
-        "source": "https://archive.org/details/loc-jukebox-36636-gnatz-ashoon-yegav-garounne",
-        "url": "https://archive.org/download/loc-jukebox-36636-gnatz-ashoon-yegav-garounne/jukebox-36636_gnatz-ashoon-yegav-garounne.mp3",
-        "duration": 158.25
-      },
-      {
         "title": "columbia E6131 - 56226",
         "creator": "Columbia",
         "identifier": "columbia-e-6131-56226",
         "source": "https://archive.org/details/columbia-e-6131-56226",
         "url": "https://archive.org/download/columbia-e-6131-56226/columbia%20E6131%20-%2056226.mp3",
         "duration": 154.51
+      },
+      {
+        "title": "jukebox-20906 leretzi-amberan",
+        "creator": "king, edward t. ; b\u00e9zazian, torcom ; faltis effendi, v. fr ; king's orchestra",
+        "identifier": "loc-jukebox-20906-leretzi-amberan",
+        "source": "https://archive.org/details/loc-jukebox-20906-leretzi-amberan",
+        "url": "https://archive.org/download/loc-jukebox-20906-leretzi-amberan/jukebox-20906_leretzi-amberan.mp3",
+        "duration": 150.33
+      },
+      {
+        "title": "Salamtak-2",
+        "creator": "unnknown",
+        "identifier": "SanaSalamtak",
+        "source": "https://archive.org/details/SanaSalamtak",
+        "url": "https://archive.org/download/SanaSalamtak/Salamtak-2.mp3",
+        "duration": 173.0
       },
       {
         "title": "Columbia E3787 - 58753",
@@ -12909,20 +12797,12 @@
         "duration": 224.55
       },
       {
-        "title": "HastaDustum(Bozlak),TurnamNerdenGeldin(Halay)-YozgatliHafizSuleymanBey",
-        "creator": "Unknown",
-        "identifier": "BozlakAndHalay-YozgatliHafizSuleymanBey",
-        "source": "https://archive.org/details/BozlakAndHalay-YozgatliHafizSuleymanBey",
-        "url": "https://archive.org/download/BozlakAndHalay-YozgatliHafizSuleymanBey/HastaDustumBozlakTurnamNerdenGeldinHalay-YozgatliHafizSuleymanBey.mp3",
-        "duration": 247.73
-      },
-      {
-        "title": "Vosbikian 1009B - Instrumental - Fourteen",
-        "creator": "Vosbikian Records",
-        "identifier": "vosbikian-1009-b-instrumental-fourteen",
-        "source": "https://archive.org/details/vosbikian-1009-b-instrumental-fourteen",
-        "url": "https://archive.org/download/vosbikian-1009-b-instrumental-fourteen/Vosbikian%201009B%20-%20Instrumental%20-%20Fourteen.mp3",
-        "duration": 158.09
+        "title": "M.G. Parsekian - 617 - 121 A",
+        "creator": "M.G. Parsekian",
+        "identifier": "m.-g.-parsekian-617-121-a",
+        "source": "https://archive.org/details/m.-g.-parsekian-617-121-a",
+        "url": "https://archive.org/download/m.-g.-parsekian-617-121-a/M.G.%20Parsekian%20-%20617%20-%20121%20A.mp3",
+        "duration": 187.3
       },
       {
         "title": "Vosbikian V-1008B - Vosbikian Special raw",
@@ -12933,12 +12813,116 @@
         "duration": 196.08
       },
       {
+        "title": "jukebox-20870 haratch-entanank",
+        "creator": "king, edward t. ; b\u00e9zazian, torcom ; white, edna ; king's orchestra",
+        "identifier": "loc-jukebox-20870-haratch-entanank",
+        "source": "https://archive.org/details/loc-jukebox-20870-haratch-entanank",
+        "url": "https://archive.org/download/loc-jukebox-20870-haratch-entanank/jukebox-20870_haratch-entanank.mp3",
+        "duration": 159.82
+      },
+      {
+        "title": "BenYemenimiAlIsterim-HafizBurhanSesyilmaz",
+        "creator": "Unknown",
+        "identifier": "BenYemenimiAlIsterim-HafizBurhan",
+        "source": "https://archive.org/details/BenYemenimiAlIsterim-HafizBurhan",
+        "url": "https://archive.org/download/BenYemenimiAlIsterim-HafizBurhan/BenYemenimiAlIsterim-HafizBurhanSesyilmaz.mp3",
+        "duration": 200.9
+      },
+      {
+        "title": "C.-Sooss-Zaimat-Ya-Hos Zolof-Part1-1920(Columbia E4434)",
+        "creator": "Constantine Sooss",
+        "identifier": "c.-sooss-zaimat-ya-hos-zolof-part-1-1920-columbia-e-4434",
+        "source": "https://archive.org/details/c.-sooss-zaimat-ya-hos-zolof-part-1-1920-columbia-e-4434",
+        "url": "https://archive.org/download/c.-sooss-zaimat-ya-hos-zolof-part-1-1920-columbia-e-4434/C.-Sooss-Zaimat-Ya-Hos_Zolof-Part1-1920%28Columbia%20E4434%29.mp3",
+        "duration": 196.32
+      },
+      {
+        "title": "Mehr Afagh Khanum - Aroos Gol (Part1)",
+        "creator": "Mehr Afagh Khanum",
+        "identifier": "mehr-afagh-khanum-aroos-gol-part-1",
+        "source": "https://archive.org/details/mehr-afagh-khanum-aroos-gol-part-1",
+        "url": "https://archive.org/download/mehr-afagh-khanum-aroos-gol-part-1/Mehr%20Afagh%20Khanum%20-%20Aroos%20Gol%20%28Part1%29.mp3",
+        "duration": 244.0
+      },
+      {
+        "title": "jukebox-19714 nouvelle-berceuse",
+        "creator": "b\u00e9zazian, torcom ; proff-kalfaian, k. ; king's orchestra ; king, edward t.",
+        "identifier": "loc-jukebox-19714-nouvelle-berceuse",
+        "source": "https://archive.org/details/loc-jukebox-19714-nouvelle-berceuse",
+        "url": "https://archive.org/download/loc-jukebox-19714-nouvelle-berceuse/jukebox-19714_nouvelle-berceuse.mp3",
+        "duration": 197.15
+      },
+      {
+        "title": "HastaDustum(Bozlak),TurnamNerdenGeldin(Halay)-YozgatliHafizSuleymanBey",
+        "creator": "Unknown",
+        "identifier": "BozlakAndHalay-YozgatliHafizSuleymanBey",
+        "source": "https://archive.org/details/BozlakAndHalay-YozgatliHafizSuleymanBey",
+        "url": "https://archive.org/download/BozlakAndHalay-YozgatliHafizSuleymanBey/HastaDustumBozlakTurnamNerdenGeldinHalay-YozgatliHafizSuleymanBey.mp3",
+        "duration": 247.73
+      },
+      {
+        "title": "Iran Sadeghi - Avaze Abu-Atta",
+        "creator": "Iran Sadeghi",
+        "identifier": "iran-sadeghi-avaze-abu-atta",
+        "source": "https://archive.org/details/iran-sadeghi-avaze-abu-atta",
+        "url": "https://archive.org/download/iran-sadeghi-avaze-abu-atta/Iran%20Sadeghi%20-%20Avaze%20Abu-Atta.mp3",
+        "duration": 245.0
+      },
+      {
         "title": "columbia E3065 - 44023 raw",
         "creator": "Columbia Record",
         "identifier": "columbia-e-3065-44023",
         "source": "https://archive.org/details/columbia-e-3065-44023",
         "url": "https://archive.org/download/columbia-e-3065-44023/columbia%20E3065%20-%2044023_raw.mp3",
         "duration": 218.49
+      },
+      {
+        "title": "Nor ike Orchestra-Shek Mazerov-ca1949",
+        "creator": "Nor-ike Orchestra",
+        "identifier": "NorIkeOrchestraShekMazerovCa1949",
+        "source": "https://archive.org/details/NorIkeOrchestraShekMazerovCa1949",
+        "url": "https://archive.org/download/NorIkeOrchestraShekMazerovCa1949/Nor_ike_Orchestra-Shek_Mazerov-ca1949.mp3",
+        "duration": 175.0
+      },
+      {
+        "title": "Nor ike Orchestra-Chifte Telli-ca1949",
+        "creator": "Nor-ike Orchestra",
+        "identifier": "NorIkeOrchestraChifteTelliCa1949",
+        "source": "https://archive.org/details/NorIkeOrchestraChifteTelliCa1949",
+        "url": "https://archive.org/download/NorIkeOrchestraChifteTelliCa1949/Nor_ike_Orchestra-Chifte_Telli-ca1949.mp3",
+        "duration": 172.0
+      },
+      {
+        "title": "1939 - \u0422\u0410\u041d\u0413 \u0410\u0422\u041a\u0423\u041d\u0427\u0410 - \u041a\u0430\u0440\u0438\u043c \u0417\u0430\u043a\u0438\u0440\u043e\u0432(TR)",
+        "creator": "Karim Zokirov",
+        "identifier": "1939TR",
+        "source": "https://archive.org/details/1939TR",
+        "url": "https://archive.org/download/1939TR/1939%20-%20%D0%A2%D0%90%D0%9D%D0%93%20%D0%90%D0%A2%D0%9A%D0%A3%D0%9D%D0%A7%D0%90%20-%20%D0%9A%D0%B0%D1%80%D0%B8%D0%BC%20%D0%97%D0%B0%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%28TR%29.mp3",
+        "duration": 186.11
+      },
+      {
+        "title": "columbia E3065 - 44023",
+        "creator": "Columbia Record",
+        "identifier": "columbia-e-3065-44023",
+        "source": "https://archive.org/details/columbia-e-3065-44023",
+        "url": "https://archive.org/download/columbia-e-3065-44023/columbia%20E3065%20-%2044023.mp3",
+        "duration": 208.85
+      },
+      {
+        "title": "columbia E6131 - 56226 raw",
+        "creator": "Columbia",
+        "identifier": "columbia-e-6131-56226",
+        "source": "https://archive.org/details/columbia-e-6131-56226",
+        "url": "https://archive.org/download/columbia-e-6131-56226/columbia%20E6131%20-%2056226_raw.mp3",
+        "duration": 164.96
+      },
+      {
+        "title": "EYE KARANLIK",
+        "creator": "GARBIS, N. DONEFF, M. MELKON",
+        "identifier": "78_eye-karanlik_garbis-n-doneff-m-melkon_gbia0474051a",
+        "source": "https://archive.org/details/78_eye-karanlik_garbis-n-doneff-m-melkon_gbia0474051a",
+        "url": "https://archive.org/download/78_eye-karanlik_garbis-n-doneff-m-melkon_gbia0474051a/EYE%20KARANLIK%20-%20GARBIS%20-%20N.%20DONEFF%20-%20M.%20MELKON.mp3",
+        "duration": 180.05
       },
       {
         "title": "KolbastiOyunHavasi-OsmanGokce",
@@ -12949,12 +12933,12 @@
         "duration": 140.03
       },
       {
-        "title": "Nor ike Orchestra-Shek Mazerov-ca1949",
-        "creator": "Nor-ike Orchestra",
-        "identifier": "NorIkeOrchestraShekMazerovCa1949",
-        "source": "https://archive.org/details/NorIkeOrchestraShekMazerovCa1949",
-        "url": "https://archive.org/download/NorIkeOrchestraShekMazerovCa1949/Nor_ike_Orchestra-Shek_Mazerov-ca1949.mp3",
-        "duration": 175.0
+        "title": "IPEKLI",
+        "creator": "N & M",
+        "identifier": "78_ipekli_n-m_gbia0475153b",
+        "source": "https://archive.org/details/78_ipekli_n-m_gbia0475153b",
+        "url": "https://archive.org/download/78_ipekli_n-m_gbia0475153b/IPEKLI%20-%20N%20%26%20M.mp3",
+        "duration": 194.54
       },
       {
         "title": "Asmaousemara",
@@ -12973,20 +12957,20 @@
         "duration": 172.75
       },
       {
-        "title": "jukebox-20870 haratch-entanank",
-        "creator": "king, edward t. ; b\u00e9zazian, torcom ; white, edna ; king's orchestra",
-        "identifier": "loc-jukebox-20870-haratch-entanank",
-        "source": "https://archive.org/details/loc-jukebox-20870-haratch-entanank",
-        "url": "https://archive.org/download/loc-jukebox-20870-haratch-entanank/jukebox-20870_haratch-entanank.mp3",
-        "duration": 159.82
+        "title": "None legible",
+        "creator": "Orchestre Farid El-Atrache",
+        "identifier": "78_none-legible_orchestre-farid-el-atrache_gbia3015526a",
+        "source": "https://archive.org/details/78_none-legible_orchestre-farid-el-atrache_gbia3015526a",
+        "url": "https://archive.org/download/78_none-legible_orchestre-farid-el-atrache_gbia3015526a/None%20legible%20-%20Orchestre%20Farid%20El-Atrache.mp3",
+        "duration": 209.0
       },
       {
-        "title": "Amour18353-Lezginka",
-        "creator": "Sazandar Georg yev Gerasim",
-        "identifier": "amour-18353-lezginka",
-        "source": "https://archive.org/details/amour-18353-lezginka",
-        "url": "https://archive.org/download/amour-18353-lezginka/Amour18353-Lezginka.mp3",
-        "duration": 203.0
+        "title": "None legible - Seham Refki",
+        "creator": "Seham Refki",
+        "identifier": "78_none-legible_seham-refki_gbia3015527b",
+        "source": "https://archive.org/details/78_none-legible_seham-refki_gbia3015527b",
+        "url": "https://archive.org/download/78_none-legible_seham-refki_gbia3015527b/None%20legible%20-%20Seham%20Refki.mp3",
+        "duration": 197.0
       },
       {
         "title": "Amer Khaddaj-1",
@@ -12997,12 +12981,12 @@
         "duration": 192.0
       },
       {
-        "title": "DutFidaniBoyunca-YurttanSeslerKorosu",
-        "creator": "Unknown",
-        "identifier": "DutFidaniBoyunca-YurttanSeslerKorosu",
-        "source": "https://archive.org/details/DutFidaniBoyunca-YurttanSeslerKorosu",
-        "url": "https://archive.org/download/DutFidaniBoyunca-YurttanSeslerKorosu/DutFidaniBoyunca-YurttanSeslerKorosu.mp3",
-        "duration": 120.19
+        "title": "Columbia E3787 - 58753 raw",
+        "creator": "Columbia Record",
+        "identifier": "columbia-e-3787-58753",
+        "source": "https://archive.org/details/columbia-e-3787-58753",
+        "url": "https://archive.org/download/columbia-e-3787-58753/Columbia%20E3787%20-%2058753_raw.mp3",
+        "duration": 231.55
       },
       {
         "title": "C.-Sooss-Zaimat-Ya-Hos Zolof, Part2(Columbia E4434, 1920)",
@@ -13021,12 +13005,12 @@
         "duration": 165.0
       },
       {
-        "title": "Iran Sadeghi-Avaze Hejaz",
-        "creator": "Iran Sadeghi",
-        "identifier": "iran-sadeghi-avaze-hejaz",
-        "source": "https://archive.org/details/iran-sadeghi-avaze-hejaz",
-        "url": "https://archive.org/download/iran-sadeghi-avaze-hejaz/Iran%20Sadeghi-Avaze%20Hejaz.mp3",
-        "duration": 245.0
+        "title": "jukebox-36636 gnatz-ashoon-yegav-garounne",
+        "creator": "shilkret, nathaniel ; dzeron-koshkarian, nouart ; boyajian, k.",
+        "identifier": "loc-jukebox-36636-gnatz-ashoon-yegav-garounne",
+        "source": "https://archive.org/details/loc-jukebox-36636-gnatz-ashoon-yegav-garounne",
+        "url": "https://archive.org/download/loc-jukebox-36636-gnatz-ashoon-yegav-garounne/jukebox-36636_gnatz-ashoon-yegav-garounne.mp3",
+        "duration": 158.25
       },
       {
         "title": "None legible - Seham Refki",
@@ -13045,12 +13029,12 @@
         "duration": 212.0
       },
       {
-        "title": "jukebox-19714 nouvelle-berceuse",
-        "creator": "b\u00e9zazian, torcom ; proff-kalfaian, k. ; king's orchestra ; king, edward t.",
-        "identifier": "loc-jukebox-19714-nouvelle-berceuse",
-        "source": "https://archive.org/details/loc-jukebox-19714-nouvelle-berceuse",
-        "url": "https://archive.org/download/loc-jukebox-19714-nouvelle-berceuse/jukebox-19714_nouvelle-berceuse.mp3",
-        "duration": 197.15
+        "title": "jukebox-20904 katch-ri-bar",
+        "creator": "king, edward t. ; b\u00e9zazian, torcom ; faltis effendi, v. fr ; king's orchestra",
+        "identifier": "loc-jukebox-20904-katch-ri-bar",
+        "source": "https://archive.org/details/loc-jukebox-20904-katch-ri-bar",
+        "url": "https://archive.org/download/loc-jukebox-20904-katch-ri-bar/jukebox-20904_katch-ri-bar.mp3",
+        "duration": 170.11
       },
       {
         "title": "HaBuDiyar-MuzafferAkgun",
@@ -13069,12 +13053,12 @@
         "duration": 251.0
       },
       {
-        "title": "jukebox-20782 i-puir-tzai-itz",
-        "creator": "sinanian, h. ; king, edward t. ; b\u00e9zazian, torcom ; king's orchestra",
-        "identifier": "loc-jukebox-20782-i-puir-tzai-itz",
-        "source": "https://archive.org/details/loc-jukebox-20782-i-puir-tzai-itz",
-        "url": "https://archive.org/download/loc-jukebox-20782-i-puir-tzai-itz/jukebox-20782_i-puir-tzai-itz.mp3",
-        "duration": 174.45
+        "title": "columbia E3065 - 44024 raw",
+        "creator": "Columbia Record",
+        "identifier": "columbia-e-3065-44024",
+        "source": "https://archive.org/details/columbia-e-3065-44024",
+        "url": "https://archive.org/download/columbia-e-3065-44024/columbia%20E3065%20-%2044024_raw.mp3",
+        "duration": 245.58
       },
       {
         "title": "None legible",
@@ -13093,12 +13077,12 @@
         "duration": 163.43
       },
       {
-        "title": "Iran Sadeghi - Avaze Abu-Atta",
-        "creator": "Iran Sadeghi",
-        "identifier": "iran-sadeghi-avaze-abu-atta",
-        "source": "https://archive.org/details/iran-sadeghi-avaze-abu-atta",
-        "url": "https://archive.org/download/iran-sadeghi-avaze-abu-atta/Iran%20Sadeghi%20-%20Avaze%20Abu-Atta.mp3",
-        "duration": 245.0
+        "title": "Vosbikian 1002-B - Steve Ajdharian - Yaris Ismen Negvadzeh",
+        "creator": "Vosbiakian Records",
+        "identifier": "vosbikian-1002-b-steve-ajdharian-yaris-ismen-negvadzeh",
+        "source": "https://archive.org/details/vosbikian-1002-b-steve-ajdharian-yaris-ismen-negvadzeh",
+        "url": "https://archive.org/download/vosbikian-1002-b-steve-ajdharian-yaris-ismen-negvadzeh/Vosbikian%201002-B%20-%20Steve%20Ajdharian%20-%20Yaris%20Ismen%20Negvadzeh.mp3",
+        "duration": 156.32
       },
       {
         "title": "TCHAPKEN DOUDAGHEN INJE SAZ ILE HRAND",
@@ -13125,12 +13109,12 @@
         "duration": 166.0
       },
       {
-        "title": "Sheik Karana-Mobaheseh Arabi Part 2",
-        "creator": "Sheik Karana",
-        "identifier": "sheik-karana-mobaheseh-arabi-part-2",
-        "source": "https://archive.org/details/sheik-karana-mobaheseh-arabi-part-2",
-        "url": "https://archive.org/download/sheik-karana-mobaheseh-arabi-part-2/Sheik%20Karana-Mobaheseh%20Arabi%20Part%202.mp3",
-        "duration": 185.0
+        "title": "Mehr Afagh Khanum - Aroos Gol (Part2)",
+        "creator": "Mehr Afagh Khanum",
+        "identifier": "mehr-afagh-khanum-aroos-gol-part-2",
+        "source": "https://archive.org/details/mehr-afagh-khanum-aroos-gol-part-2",
+        "url": "https://archive.org/download/mehr-afagh-khanum-aroos-gol-part-2/Mehr%20Afagh%20Khanum%20-%20Aroos%20Gol%20%28Part2%29.mp3",
+        "duration": 239.0
       },
       {
         "title": "Columbia E3744 - 58744",
@@ -13165,12 +13149,12 @@
         "duration": 209.82
       },
       {
-        "title": "Nor ike Orchestra-Chifte Telli-ca1949",
-        "creator": "Nor-ike Orchestra",
-        "identifier": "NorIkeOrchestraChifteTelliCa1949",
-        "source": "https://archive.org/details/NorIkeOrchestraChifteTelliCa1949",
-        "url": "https://archive.org/download/NorIkeOrchestraChifteTelliCa1949/Nor_ike_Orchestra-Chifte_Telli-ca1949.mp3",
-        "duration": 172.0
+        "title": "Vosbikian V-1008B - Vosbikian Special",
+        "creator": "Vosbikian Records",
+        "identifier": "vosbikian-v-1008-b-vosbikian-special",
+        "source": "https://archive.org/details/vosbikian-v-1008-b-vosbikian-special",
+        "url": "https://archive.org/download/vosbikian-v-1008-b-vosbikian-special/Vosbikian%20V-1008B%20-%20Vosbikian%20Special.mp3",
+        "duration": 179.65
       },
       {
         "title": "Vosbikian 1009A - Jim Vosbikian - Partzer Sarer",
@@ -13189,12 +13173,12 @@
         "duration": 213.63
       },
       {
-        "title": "Columbia E3744 - 58754",
-        "creator": "Columbia Record",
-        "identifier": "columbia-e-3744-58754",
-        "source": "https://archive.org/details/columbia-e-3744-58754",
-        "url": "https://archive.org/download/columbia-e-3744-58754/Columbia%20E3744%20-%2058754.mp3",
-        "duration": 208.07
+        "title": "Vosbikian 1009B - Instrumental - Fourteen raw",
+        "creator": "Vosbikian Records",
+        "identifier": "vosbikian-1009-b-instrumental-fourteen",
+        "source": "https://archive.org/details/vosbikian-1009-b-instrumental-fourteen",
+        "url": "https://archive.org/download/vosbikian-1009-b-instrumental-fourteen/Vosbikian%201009B%20-%20Instrumental%20-%20Fourteen_raw.mp3",
+        "duration": 173.51
       },
       {
         "title": "Salmo Effendi - Ya Min Ilaik Ilawalem",
@@ -13229,12 +13213,20 @@
         "duration": 222.9
       },
       {
-        "title": "Amour18350-Kars",
-        "creator": "Sazandar Georg yev Gerasim",
-        "identifier": "amour-18350-kars",
-        "source": "https://archive.org/details/amour-18350-kars",
-        "url": "https://archive.org/download/amour-18350-kars/Amour18350-Kars.mp3",
-        "duration": 206.0
+        "title": "DutFidaniBoyunca-YurttanSeslerKorosu",
+        "creator": "Unknown",
+        "identifier": "DutFidaniBoyunca-YurttanSeslerKorosu",
+        "source": "https://archive.org/details/DutFidaniBoyunca-YurttanSeslerKorosu",
+        "url": "https://archive.org/download/DutFidaniBoyunca-YurttanSeslerKorosu/DutFidaniBoyunca-YurttanSeslerKorosu.mp3",
+        "duration": 120.19
+      },
+      {
+        "title": "Columbia E1131 - 38310",
+        "creator": "Columbia Record",
+        "identifier": "columbia-e-1131-38310",
+        "source": "https://archive.org/details/columbia-e-1131-38310",
+        "url": "https://archive.org/download/columbia-e-1131-38310/Columbia%20E1131%20-%2038310.mp3",
+        "duration": 184.61
       },
       {
         "title": "Th Demirtzoglou-Asmalarin Dalere-ca1936",
@@ -13245,12 +13237,12 @@
         "duration": 204.0
       },
       {
-        "title": "columbia E3065 - 44023",
+        "title": "Columbia E3744 - 58754",
         "creator": "Columbia Record",
-        "identifier": "columbia-e-3065-44023",
-        "source": "https://archive.org/details/columbia-e-3065-44023",
-        "url": "https://archive.org/download/columbia-e-3065-44023/columbia%20E3065%20-%2044023.mp3",
-        "duration": 208.85
+        "identifier": "columbia-e-3744-58754",
+        "source": "https://archive.org/details/columbia-e-3744-58754",
+        "url": "https://archive.org/download/columbia-e-3744-58754/Columbia%20E3744%20-%2058754.mp3",
+        "duration": 208.07
       },
       {
         "title": "Vosbikian 1009A - Jim Vosbikian - Partzer Sarer raw",
@@ -13261,12 +13253,12 @@
         "duration": 183.35
       },
       {
-        "title": "Mehr Afagh Khanum - Aroos Gol (Part2)",
-        "creator": "Mehr Afagh Khanum",
-        "identifier": "mehr-afagh-khanum-aroos-gol-part-2",
-        "source": "https://archive.org/details/mehr-afagh-khanum-aroos-gol-part-2",
-        "url": "https://archive.org/download/mehr-afagh-khanum-aroos-gol-part-2/Mehr%20Afagh%20Khanum%20-%20Aroos%20Gol%20%28Part2%29.mp3",
-        "duration": 239.0
+        "title": "Amour18350-Kars",
+        "creator": "Sazandar Georg yev Gerasim",
+        "identifier": "amour-18350-kars",
+        "source": "https://archive.org/details/amour-18350-kars",
+        "url": "https://archive.org/download/amour-18350-kars/Amour18350-Kars.mp3",
+        "duration": 206.0
       },
       {
         "title": "Denia Vesia",
@@ -13285,12 +13277,12 @@
         "duration": 216.19
       },
       {
-        "title": "Sheik Karana-Khatabeh Arabi Part 1",
-        "creator": "Sheik Karana",
-        "identifier": "sheik-karana-khatabeh-arabi-part-1",
-        "source": "https://archive.org/details/sheik-karana-khatabeh-arabi-part-1",
-        "url": "https://archive.org/download/sheik-karana-khatabeh-arabi-part-1/Sheik%20Karana-Khatabeh%20Arabi%20Part%201.mp3",
-        "duration": 186.0
+        "title": "Iran Sadeghi-Avaze Hejaz",
+        "creator": "Iran Sadeghi",
+        "identifier": "iran-sadeghi-avaze-hejaz",
+        "source": "https://archive.org/details/iran-sadeghi-avaze-hejaz",
+        "url": "https://archive.org/download/iran-sadeghi-avaze-hejaz/Iran%20Sadeghi-Avaze%20Hejaz.mp3",
+        "duration": 245.0
       },
       {
         "title": "Columbia E1131 - 38310 raw",
@@ -13309,12 +13301,12 @@
         "duration": 196.73
       },
       {
-        "title": "jukebox-20906 leretzi-amberan",
-        "creator": "king, edward t. ; b\u00e9zazian, torcom ; faltis effendi, v. fr ; king's orchestra",
-        "identifier": "loc-jukebox-20906-leretzi-amberan",
-        "source": "https://archive.org/details/loc-jukebox-20906-leretzi-amberan",
-        "url": "https://archive.org/download/loc-jukebox-20906-leretzi-amberan/jukebox-20906_leretzi-amberan.mp3",
-        "duration": 150.33
+        "title": "jukebox-20782 i-puir-tzai-itz",
+        "creator": "sinanian, h. ; king, edward t. ; b\u00e9zazian, torcom ; king's orchestra",
+        "identifier": "loc-jukebox-20782-i-puir-tzai-itz",
+        "source": "https://archive.org/details/loc-jukebox-20782-i-puir-tzai-itz",
+        "url": "https://archive.org/download/loc-jukebox-20782-i-puir-tzai-itz/jukebox-20782_i-puir-tzai-itz.mp3",
+        "duration": 174.45
       },
       {
         "title": "Ya Bay",
@@ -13349,20 +13341,12 @@
         "duration": 198.66
       },
       {
-        "title": "columbia E6131 - 56226 raw",
-        "creator": "Columbia",
-        "identifier": "columbia-e-6131-56226",
-        "source": "https://archive.org/details/columbia-e-6131-56226",
-        "url": "https://archive.org/download/columbia-e-6131-56226/columbia%20E6131%20-%2056226_raw.mp3",
-        "duration": 164.96
-      },
-      {
-        "title": "Columbia E3787 - 58753 raw",
-        "creator": "Columbia Record",
-        "identifier": "columbia-e-3787-58753",
-        "source": "https://archive.org/details/columbia-e-3787-58753",
-        "url": "https://archive.org/download/columbia-e-3787-58753/Columbia%20E3787%20-%2058753_raw.mp3",
-        "duration": 231.55
+        "title": "Vosbikian 1009B - Instrumental - Fourteen",
+        "creator": "Vosbikian Records",
+        "identifier": "vosbikian-1009-b-instrumental-fourteen",
+        "source": "https://archive.org/details/vosbikian-1009-b-instrumental-fourteen",
+        "url": "https://archive.org/download/vosbikian-1009-b-instrumental-fourteen/Vosbikian%201009B%20-%20Instrumental%20-%20Fourteen.mp3",
+        "duration": 158.09
       }
     ]
   },
@@ -19603,333 +19587,37 @@
   {
     "id": "backporch_folk_blues",
     "code": "CH 22",
-    "name": "Backporch Folk, Blues & Field Tapes",
+    "name": "Crossroads: Blues, Folk, Country & Field Tapes",
     "category": "Roots, Shellac & Parlor Heritage",
     "shortCategory": "Roots",
-    "tagline": "Delta slide guitars, mountain fiddles, and open-reel folk.",
-    "description": "No studio polish, no second takes\u2014just delta slide guitars, mountain fiddles, work songs, and front-porch harmonies preserved on open-reel tape.",
+    "tagline": "Delta & Chicago blues, mountain fiddles, classic country & field tapes.",
+    "description": "From front-porch Delta slide guitars and Appalachian fiddles to electric Chicago blues, honky-tonk 45s, gospel quartets, and Alan Lomax open-reel field tapes\u2014the full spine of American roots music spinning 24/7.",
     "playbackMode": "shuffled",
-    "totalDuration": 12183.71,
+    "totalDuration": 13825.49,
     "tracks": [
       {
-        "title": "Texas Easy Street",
-        "creator": "Henry Thomas",
-        "identifier": "Henry_Thomas-Texas_Easy_Street",
-        "source": "https://archive.org/details/Henry_Thomas-Texas_Easy_Street",
-        "url": "https://archive.org/download/Henry_Thomas-Texas_Easy_Street/Henry_Thomas-Texas_Easy_Street.mp3",
-        "duration": 188.4
+        "title": "Salt_and_Pepper-Crazy_Blues-1924",
+        "creator": "Salt And Pepper",
+        "identifier": "SaltAndPepper-CrazyBlues",
+        "source": "https://archive.org/details/SaltAndPepper-CrazyBlues",
+        "url": "https://archive.org/download/SaltAndPepper-CrazyBlues/Salt_and_Pepper-Crazy_Blues-1924.mp3",
+        "duration": 163.0
       },
       {
-        "title": "One Dime Blues",
-        "creator": "Blind Lemon Jefferson",
-        "identifier": "Blind_Lemon_Jefferson_One_Dime_Blues",
-        "source": "https://archive.org/details/Blind_Lemon_Jefferson_One_Dime_Blues",
-        "url": "https://archive.org/download/Blind_Lemon_Jefferson_One_Dime_Blues/Blind_Lemon_Jefferson_One_Dime_Blues.mp3",
-        "duration": 169.0
+        "title": "Get Yourself A Red Head (restored)",
+        "creator": "Hank Penny;Penny;Duncan",
+        "identifier": "78_get-yourself-a-red-head_hank-penny-penny-duncan_gbia0007440b",
+        "source": "https://archive.org/details/78_get-yourself-a-red-head_hank-penny-penny-duncan_gbia0007440b",
+        "url": "https://archive.org/download/78_get-yourself-a-red-head_hank-penny-penny-duncan_gbia0007440b/Get%20Yourself%20A%20Red%20Head%20-%20Hank%20Penny%20-%20Penny-restored.mp3",
+        "duration": 161.35
       },
       {
-        "title": "Good Liquor Gonna Carry Me Down",
-        "creator": "Bill Broonzy",
-        "identifier": "Bill_Broonzy-Good_Liquor",
-        "source": "https://archive.org/details/Bill_Broonzy-Good_Liquor",
-        "url": "https://archive.org/download/Bill_Broonzy-Good_Liquor/Bill_Broonzy--Good_Liquor_Gonna_Carry_Me_Down.mp3",
-        "duration": 160.36
-      },
-      {
-        "title": "Song of the Wanderer",
-        "creator": "Helen Humes",
-        "identifier": "Helen_Humes-Song_of_the_Wanderer",
-        "source": "https://archive.org/details/Helen_Humes-Song_of_the_Wanderer",
-        "url": "https://archive.org/download/Helen_Humes-Song_of_the_Wanderer/Helen_Humes-Song_of_the_Wanderer.mp3",
-        "duration": 105.6
-      },
-      {
-        "title": "LE PLUS JEUNE DES TROIS",
-        "creator": "Julian Hofpauir;John A. and Alan Lomax",
-        "identifier": "78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "source": "https://archive.org/details/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "url": "https://archive.org/download/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358/07%20-%20LE%20PLUS%20JEUNE%20DES%20TROIS%20-%20Julian%20Hofpauir.mp3",
-        "duration": 275.71
-      },
-      {
-        "title": "NEGRO LULLABIES AND RING GAMES - H. McClintock",
-        "creator": "H. McClintock, Mr. and Mrs. Joe McDonald, Moses Platt, John A., Ruby T., and Alan Lomax, Ruby Pickens Tartt",
-        "identifier": "78_negro-lullabies-and-ring-games_h-mcclintock-mr-and-mrs-joe-mcdonald-moses-platt-joh_gbia0525688b",
-        "source": "https://archive.org/details/78_negro-lullabies-and-ring-games_h-mcclintock-mr-and-mrs-joe-mcdonald-moses-platt-joh_gbia0525688b",
-        "url": "https://archive.org/download/78_negro-lullabies-and-ring-games_h-mcclintock-mr-and-mrs-joe-mcdonald-moses-platt-joh_gbia0525688b/NEGRO%20LULLABIES%20AND%20RING%20GAMES%20-%20H.%20McClintock.mp3",
-        "duration": 312.0
-      },
-      {
-        "title": "Pie Plant Pete - Hand Me Down My Walking Cane",
-        "creator": "Pie Plant Pete",
-        "identifier": "Pie_Plant_Pete-Hand_Me_Down_My_Walking_Cane",
-        "source": "https://archive.org/details/Pie_Plant_Pete-Hand_Me_Down_My_Walking_Cane",
-        "url": "https://archive.org/download/Pie_Plant_Pete-Hand_Me_Down_My_Walking_Cane/Pie_Plant_Pete-Hand_Me_Down_My_Walking_Cane.mp3",
-        "duration": 199.0
-      },
-      {
-        "title": "Songs from EL NI\u00d1O PERDIDO",
-        "creator": "Ricardo Archuleta;Juan B. Rael",
-        "identifier": "78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "source": "https://archive.org/details/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "url": "https://archive.org/download/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358/20%20-%20Songs%20from%20EL%20NI%C3%91O%20PERDIDO%20-%20Ricardo%20Archuleta.mp3",
-        "duration": 113.18
-      },
-      {
-        "title": "1. JUMPIN' JUDY",
-        "creator": "Allen Prothero;John A. and Alan Lomax",
-        "identifier": "78_2-im-going-to-leland_jeff-webb-and-group_gbia0255189",
-        "source": "https://archive.org/details/78_2-im-going-to-leland_jeff-webb-and-group_gbia0255189",
-        "url": "https://archive.org/download/78_2-im-going-to-leland_jeff-webb-and-group_gbia0255189/03%20-%201.%20JUMPIN%27%20JUDY%20-%20Allen%20Prothero%20-%20John%20A.%20and%20Alan%20Lomax.mp3",
-        "duration": 168.6
-      },
-      {
-        "title": "House Of The Rising Sun (restored)",
-        "creator": "Josh White and his Guitar",
-        "identifier": "78_house-of-the-rising-sun_josh-white-and-his-guitar_gbia0001628b",
-        "source": "https://archive.org/details/78_house-of-the-rising-sun_josh-white-and-his-guitar_gbia0001628b",
-        "url": "https://archive.org/download/78_house-of-the-rising-sun_josh-white-and-his-guitar_gbia0001628b/House%20Of%20The%20Rising%20Sun%20-%20Josh%20White%20and%20his%20Guitar-restored.mp3",
-        "duration": 182.26
-      },
-      {
-        "title": "Ut P\u00e5 M\u00e5keskj\u00e6r",
-        "creator": "Ted Johnson Orchestra",
-        "identifier": "TedJohnson_249",
-        "source": "https://archive.org/details/TedJohnson_249",
-        "url": "https://archive.org/download/TedJohnson_249/04UtPMkeskjr.mp3",
-        "duration": 169.0
-      },
-      {
-        "title": "Kyssvalsen 02",
-        "creator": "\u00c5ke Gr\u00f6nberg",
-        "identifier": "SvenningAndHellstrm",
-        "source": "https://archive.org/details/SvenningAndHellstrm",
-        "url": "https://archive.org/download/SvenningAndHellstrm/19%20Kyssvalsen%2002.mp3",
-        "duration": 159.82
-      },
-      {
-        "title": "Stockholm Polka",
-        "creator": "Ted Johnson Orchestra",
-        "identifier": "TedJohnson_249",
-        "source": "https://archive.org/details/TedJohnson_249",
-        "url": "https://archive.org/download/TedJohnson_249/08StockholmPolka.mp3",
-        "duration": 155.0
-      },
-      {
-        "title": "Kyssvalsen 01",
-        "creator": "Gustav Fonandern",
-        "identifier": "SvenningAndHellstrm",
-        "source": "https://archive.org/details/SvenningAndHellstrm",
-        "url": "https://archive.org/download/SvenningAndHellstrm/18%20Kyssvalsen%2001.mp3",
-        "duration": 172.96
-      },
-      {
-        "title": "Messommersvalsen",
-        "creator": "Ernst Rolf",
-        "identifier": "SvenningAndHellstrm",
-        "source": "https://archive.org/details/SvenningAndHellstrm",
-        "url": "https://archive.org/download/SvenningAndHellstrm/22%20Messommersvalsen.mp3",
-        "duration": 181.29
-      },
-      {
-        "title": "Trouble Trouble",
-        "creator": "Betty Roche",
-        "identifier": "Betty_Roche-Trouble_Trouble",
-        "source": "https://archive.org/details/Betty_Roche-Trouble_Trouble",
-        "url": "https://archive.org/download/Betty_Roche-Trouble_Trouble/Betty_Roche-Trouble_Trouble.mp3",
-        "duration": 336.77
-      },
-      {
-        "title": "1. ROSIE",
-        "creator": "Jeff Webb and group",
-        "identifier": "78_2-im-going-to-leland_jeff-webb-and-group_gbia0255189",
-        "source": "https://archive.org/details/78_2-im-going-to-leland_jeff-webb-and-group_gbia0255189",
-        "url": "https://archive.org/download/78_2-im-going-to-leland_jeff-webb-and-group_gbia0255189/01%20-%201.%20ROSIE%20-%20Jeff%20Webb%20and%20group.mp3",
-        "duration": 140.04
-      },
-      {
-        "title": "Where Is My Good Man At",
-        "creator": "Memphis Minnie",
-        "identifier": "Memphis_Minnie_Where_Good_Man_At",
-        "source": "https://archive.org/details/Memphis_Minnie_Where_Good_Man_At",
-        "url": "https://archive.org/download/Memphis_Minnie_Where_Good_Man_At/Memphis_Minnie_Where_is_My_Good_Man_At.mp3",
-        "duration": 182.78
-      },
-      {
-        "title": "Songs from LOS PASTORES",
-        "creator": "Franquilino Mirando and group;John A. and Alan Lomax",
-        "identifier": "78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "source": "https://archive.org/details/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "url": "https://archive.org/download/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358/15%20-%20Songs%20from%20LOS%20PASTORES%20-%20Franquilino%20Mirando%20and%20group.mp3",
-        "duration": 111.36
-      },
-      {
-        "title": "2. JOE F\u00c9RAIL",
-        "creator": "Joe Segura;John A. and Alan Lomax",
-        "identifier": "78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "source": "https://archive.org/details/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "url": "https://archive.org/download/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358/14%20-%202.%20JOE%20F%C3%89RAIL%20-%20Joe%20Segura%20-%20John%20A.%20and%20Alan%20Lomax.mp3",
-        "duration": 114.53
-      },
-      {
-        "title": "Bondvals 01",
-        "creator": "Ernst Rolf",
-        "identifier": "SvenningAndHellstrm",
-        "source": "https://archive.org/details/SvenningAndHellstrm",
-        "url": "https://archive.org/download/SvenningAndHellstrm/10%20Bondvals%2001.mp3",
-        "duration": 202.76
-      },
-      {
-        "title": "Kelly Harrell - I Wish I Was A Single Girl Again",
-        "creator": "Kelly Harrell",
-        "identifier": "Kelly_Harrell_I_Wish_I_Was_A_Single_Girl_Again",
-        "source": "https://archive.org/details/Kelly_Harrell_I_Wish_I_Was_A_Single_Girl_Again",
-        "url": "https://archive.org/download/Kelly_Harrell_I_Wish_I_Was_A_Single_Girl_Again/Kelly_Harrell-I_Wish_I_Was_A_Single_Girl_Again.mp3",
-        "duration": 174.0
-      },
-      {
-        "title": "T'aint None Of Your Business",
-        "creator": "Butter Beans and Susie",
-        "identifier": "Butter_Beans_Susie-Taint_Your_Business",
-        "source": "https://archive.org/details/Butter_Beans_Susie-Taint_Your_Business",
-        "url": "https://archive.org/download/Butter_Beans_Susie-Taint_Your_Business/Butter_Beans_and_Susie-Taint_None_o_Your_Business.mp3",
-        "duration": 201.98
-      },
-      {
-        "title": "The Wrong Road",
-        "creator": "The Hall Brothers",
-        "identifier": "The_Hall_Brothers-The_Wrong_Road",
-        "source": "https://archive.org/details/The_Hall_Brothers-The_Wrong_Road",
-        "url": "https://archive.org/download/The_Hall_Brothers-The_Wrong_Road/The_Hall_Brothers--The_Wrong_Road.mp3",
-        "duration": 136.96
-      },
-      {
-        "title": "Bev\u00e4ringsvals 05",
-        "creator": "various artists",
-        "identifier": "SvenningAndHellstrm",
-        "source": "https://archive.org/details/SvenningAndHellstrm",
-        "url": "https://archive.org/download/SvenningAndHellstrm/09%20Bev%C3%A4ringsvals%2005.mp3",
-        "duration": 177.4
-      },
-      {
-        "title": "Colley's Run-I-O (I) (Lumberjack Song)",
-        "creator": "L. Parker Temple",
-        "identifier": "lp_cowboys-songs-ballads-and-cattle-calls-fro_various-harry-stephens-j-m-wadell-jess-mor",
-        "source": "https://archive.org/details/lp_cowboys-songs-ballads-and-cattle-calls-fro_various-harry-stephens-j-m-wadell-jess-mor",
-        "url": "https://archive.org/download/lp_cowboys-songs-ballads-and-cattle-calls-fro_various-harry-stephens-j-m-wadell-jess-mor/disc1/01.01.%20Colley%27s%20Run-I-O%20%28I%29%20%28Lumberjack%20Song%29.mp3",
-        "duration": 121.44
-      },
-      {
-        "title": "1. SALLY BROWN",
-        "creator": "J. M. (Sailor Dad) Hunt;Alan Lomax",
-        "identifier": "78_2-haul-away-my-rosy_j-m-sailor-dad-hunt-alan-lomax_gbia0255190",
-        "source": "https://archive.org/details/78_2-haul-away-my-rosy_j-m-sailor-dad-hunt-alan-lomax_gbia0255190",
-        "url": "https://archive.org/download/78_2-haul-away-my-rosy_j-m-sailor-dad-hunt-alan-lomax_gbia0255190/01%20-%201.%20SALLY%20BROWN%20-%20J.%20M.%20%28Sailor%20Dad%29%20Hunt.mp3",
-        "duration": 101.04
-      },
-      {
-        "title": "Dragspels Hambo",
-        "creator": "Ted Johnson Orchestra",
-        "identifier": "TedJohnson_249",
-        "source": "https://archive.org/details/TedJohnson_249",
-        "url": "https://archive.org/download/TedJohnson_249/06DragspelsHambo.mp3",
-        "duration": 162.0
-      },
-      {
-        "title": "Sowing on the Mountain (trad.) (Jack Elliott)",
-        "creator": "Von Schmidt, Eric, Elliott, Jack, 1931-, Sainte-Marie, Buffy, Hammond, John, 1942-, West, Hedy, Washington, Jackie, Ward, Clara, 1924-1973, Charles, Roosevelt, Kweskin, Jim, Andersen, Eric, Seeger, Mike, 1933-2009, Riddle, Almeda, Watson, Doc, Greenbriar Boys, Ian and Sylvia, Rooftop Singers, Weavers",
-        "identifier": "soundoffolkmusic00vons",
-        "source": "https://archive.org/details/soundoffolkmusic00vons",
-        "url": "https://archive.org/download/soundoffolkmusic00vons/01_Sowing_on_the_Mountain__trad.___Jack_Elliott___2_12_.mp3",
-        "duration": 146.0
-      },
-      {
-        "title": "Gid Tanner and his Skillet Lickers - Bully Of The Town",
-        "creator": "Gid Tanner and his Skillet Lickers",
-        "identifier": "Gid_Tanner-Bully_Of_The_Town",
-        "source": "https://archive.org/details/Gid_Tanner-Bully_Of_The_Town",
-        "url": "https://archive.org/download/Gid_Tanner-Bully_Of_The_Town/Gid_Tanner-Bully_Of_The_Town-1926.mp3",
-        "duration": 183.0
-      },
-      {
-        "title": "Triplet Schottische",
-        "creator": "Ted Johnson Orchestra",
-        "identifier": "TedJohnson_249",
-        "source": "https://archive.org/details/TedJohnson_249",
-        "url": "https://archive.org/download/TedJohnson_249/11TripletSchottische.mp3",
-        "duration": 179.0
-      },
-      {
-        "title": "Landsv\u00e4gstrall",
-        "creator": "Artur Rol\u00e9n",
-        "identifier": "SvenningAndHellstrm",
-        "source": "https://archive.org/details/SvenningAndHellstrm",
-        "url": "https://archive.org/download/SvenningAndHellstrm/21%20Landsv%C3%A4gstrall.mp3",
-        "duration": 183.43
-      },
-      {
-        "title": "2. DIAMOND JOE",
-        "creator": "Charlie Butler;John A. Lomax",
-        "identifier": "78_2-diamond-joe_jim-henry-john-a-lomax_gbia0187848",
-        "source": "https://archive.org/details/78_2-diamond-joe_jim-henry-john-a-lomax_gbia0187848",
-        "url": "https://archive.org/download/78_2-diamond-joe_jim-henry-john-a-lomax_gbia0187848/02%20-%202.%20DIAMOND%20JOE%20-%20Charlie%20Butler%20-%20John%20A.%20Lomax.mp3",
-        "duration": 96.74
-      },
-      {
-        "title": "2. HAUL AWAY, MY ROSY",
-        "creator": "J. M. (Sailor Dad) Hunt;Alan Lomax",
-        "identifier": "78_2-haul-away-my-rosy_j-m-sailor-dad-hunt-alan-lomax_gbia0255190",
-        "source": "https://archive.org/details/78_2-haul-away-my-rosy_j-m-sailor-dad-hunt-alan-lomax_gbia0255190",
-        "url": "https://archive.org/download/78_2-haul-away-my-rosy_j-m-sailor-dad-hunt-alan-lomax_gbia0255190/02%20-%202.%20HAUL%20AWAY%2C%20MY%20ROSY%20-%20J.%20M.%20%28Sailor%20Dad%29%20Hunt.mp3",
-        "duration": 168.17
-      },
-      {
-        "title": "Songs from EL NI\u00d1O PERDIDO",
-        "creator": "Ricardo Archuleta;Juan B. Rael",
-        "identifier": "78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "source": "https://archive.org/details/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "url": "https://archive.org/download/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358/19%20-%20Songs%20from%20EL%20NI%C3%91O%20PERDIDO%20-%20Ricardo%20Archuleta.mp3",
-        "duration": 146.54
-      },
-      {
-        "title": "1. SEPT ANS SUR MER",
-        "creator": "Elida Hofpauir and her sister;John A. and Alan Lomax",
-        "identifier": "78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "source": "https://archive.org/details/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "url": "https://archive.org/download/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358/08%20-%201.%20SEPT%20ANS%20SUR%20MER%20-%20Elida%20Hofpauir%20and%20her%20sister.mp3",
-        "duration": 178.44
-      },
-      {
-        "title": "Big Rock Candy Mountain (restored)",
-        "creator": "Yodeling Slim Clark;R. Clarke",
-        "identifier": "78_big-rock-candy-mountain_yodeling-slim-clark-r.-clarke_gbia0004136a",
-        "source": "https://archive.org/details/78_big-rock-candy-mountain_yodeling-slim-clark-r.-clarke_gbia0004136a",
-        "url": "https://archive.org/download/78_big-rock-candy-mountain_yodeling-slim-clark-r.-clarke_gbia0004136a/Big%20Rock%20Candy%20Mountain%20-%20Yodeling%20Slim%20Clark-restored.mp3",
-        "duration": 159.82
-      },
-      {
-        "title": "Balen P\u00e5 Bakg\u00e5rden 02",
-        "creator": "various artists",
-        "identifier": "SvenningAndHellstrm",
-        "source": "https://archive.org/details/SvenningAndHellstrm",
-        "url": "https://archive.org/download/SvenningAndHellstrm/02%20Balen%20P%C3%A5%20Bakg%C3%A5rden%2002.mp3",
-        "duration": 127.37
-      },
-      {
-        "title": "Don Richardson - Arkansas Traveler",
-        "creator": "Don Richardson",
-        "identifier": "Don_Richardson-Arkansas_Traveler",
-        "source": "https://archive.org/details/Don_Richardson-Arkansas_Traveler",
-        "url": "https://archive.org/download/Don_Richardson-Arkansas_Traveler/Don_Richardson-Arkansas_Traveler-Columbia-A2140-1916.mp3",
-        "duration": 183.0
-      },
-      {
-        "title": "1. DIG MY GRAVE",
-        "creator": "David Pryor and Henry Lundy, and group at Nassau, Bahamas;Alan Lomax and Mary E. Barnicle",
-        "identifier": "78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "source": "https://archive.org/details/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "url": "https://archive.org/download/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358/01%20-%201.%20DIG%20MY%20GRAVE%20-%20David%20Pryor%20and%20Henry%20Lundy%2C%20and%20group%20at%20Nassau%2C%20Bahamas.mp3",
-        "duration": 112.3
+        "title": "Smiths Sacred Singers - Lifes Railway To Heaven",
+        "creator": "Smiths Sacred Singers",
+        "identifier": "Smiths_Sacred_Singers-Lifes_Railway_To_Heaven",
+        "source": "https://archive.org/details/Smiths_Sacred_Singers-Lifes_Railway_To_Heaven",
+        "url": "https://archive.org/download/Smiths_Sacred_Singers-Lifes_Railway_To_Heaven/Smiths_Sacred_Singers-Lifes_Railway_To_Heaven-Columbia-15159D-27.mp3",
+        "duration": 186.0
       },
       {
         "title": "Chisolm Trail: Cowboy Songs Along The Famous Old Cattle Trail: Trail To Mexico; Chisholm Trail (2 Versions); Carless Love; Factory Girl; Whoopee Ti Yi Yo, Git Along Little Dogies (2 Versions)",
@@ -19940,20 +19628,52 @@
         "duration": 895.44
       },
       {
-        "title": "Baby Sister Blues",
-        "creator": "MacDowell Sisters;Henry I. Marshall",
-        "identifier": "78_baby-sister-blues_macdowell-sisters-henry-i-marshall_gbia0100633a",
-        "source": "https://archive.org/details/78_baby-sister-blues_macdowell-sisters-henry-i-marshall_gbia0100633a",
-        "url": "https://archive.org/download/78_baby-sister-blues_macdowell-sisters-henry-i-marshall_gbia0100633a/Baby%20Sister%20Blues%20-%20MacDowell%20Sisters%20-%20Henry%20I.%20Marshall.mp3",
-        "duration": 225.0
+        "title": "She's my baby",
+        "creator": "Sonny Boy Williamson",
+        "identifier": "10-sonny-boy-williamson-my-younger-days",
+        "source": "https://archive.org/details/10-sonny-boy-williamson-my-younger-days",
+        "url": "https://archive.org/download/10-sonny-boy-williamson-my-younger-days/06%20Sonny%20Boy%20Williamson%20-%20She%27s%20my%20baby.mp3",
+        "duration": 129.0
       },
       {
-        "title": "(Original) Stack O'Lee Blues",
-        "creator": "Long Cleve Reed and Little Harvey Hull",
-        "identifier": "OriginalStackOLeeBlues",
-        "source": "https://archive.org/details/OriginalStackOLeeBlues",
-        "url": "https://archive.org/download/OriginalStackOLeeBlues/OriginalStackOLeeBlues.MP3",
-        "duration": 163.2
+        "title": "Old Joe Clark",
+        "creator": "Bill Emerson & His Virginia Mountaineers",
+        "identifier": "lp_banjo-pickin-n-hot-fiddlin-country-styl_bill-emerson-his-virginia-mountaineers_0",
+        "source": "https://archive.org/details/lp_banjo-pickin-n-hot-fiddlin-country-styl_bill-emerson-his-virginia-mountaineers_0",
+        "url": "https://archive.org/download/lp_banjo-pickin-n-hot-fiddlin-country-styl_bill-emerson-his-virginia-mountaineers_0/disc1/01.01.%20Old%20Joe%20Clark.mp3",
+        "duration": 122.0
+      },
+      {
+        "title": "1. SEPT ANS SUR MER",
+        "creator": "Elida Hofpauir and her sister;John A. and Alan Lomax",
+        "identifier": "78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
+        "source": "https://archive.org/details/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
+        "url": "https://archive.org/download/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358/08%20-%201.%20SEPT%20ANS%20SUR%20MER%20-%20Elida%20Hofpauir%20and%20her%20sister.mp3",
+        "duration": 178.44
+      },
+      {
+        "title": "BONSOIR LILY (Goodnight, Irene)",
+        "creator": "YVONNE BLANC, Huddie Ledbetter et John Lomax, Y. Blanc",
+        "identifier": "78_bonsoir-lily-goodnight-irene_yvonne-blanc-huddie-ledbetter-et-john-lomax-y-blan_gbia0396752b",
+        "source": "https://archive.org/details/78_bonsoir-lily-goodnight-irene_yvonne-blanc-huddie-ledbetter-et-john-lomax-y-blan_gbia0396752b",
+        "url": "https://archive.org/download/78_bonsoir-lily-goodnight-irene_yvonne-blanc-huddie-ledbetter-et-john-lomax-y-blan_gbia0396752b/BONSOIR%20LILY%20%28Goodnight%2C%20Irene%29%20-%20YVONNE%20BLANC.mp3",
+        "duration": 179.62
+      },
+      {
+        "title": "2. DIAMOND JOE",
+        "creator": "Charlie Butler;John A. Lomax",
+        "identifier": "78_2-diamond-joe_jim-henry-john-a-lomax_gbia0187848",
+        "source": "https://archive.org/details/78_2-diamond-joe_jim-henry-john-a-lomax_gbia0187848",
+        "url": "https://archive.org/download/78_2-diamond-joe_jim-henry-john-a-lomax_gbia0187848/02%20-%202.%20DIAMOND%20JOE%20-%20Charlie%20Butler%20-%20John%20A.%20Lomax.mp3",
+        "duration": 96.74
+      },
+      {
+        "title": "14 chane your way a livin",
+        "creator": "Hillbillyrecordings",
+        "identifier": "poramblinboys",
+        "source": "https://archive.org/details/poramblinboys",
+        "url": "https://archive.org/download/poramblinboys/14%20chane%20your%20way%20a%20livin.mp3",
+        "duration": 114.89
       },
       {
         "title": "3. BIMINI GAL",
@@ -19964,124 +19684,36 @@
         "duration": 98.23
       },
       {
-        "title": "Fiddlin_Frank_Nelson-Buck_Creek_Gal-1927",
-        "creator": "Fiddlin Frank Nelson",
-        "identifier": "FiddlinFrankNelson-BuckCreekGal",
-        "source": "https://archive.org/details/FiddlinFrankNelson-BuckCreekGal",
-        "url": "https://archive.org/download/FiddlinFrankNelson-BuckCreekGal/Fiddlin_Frank_Nelson-Buck_Creek_Gal-1927.mp3",
-        "duration": 156.0
+        "title": "Country Scotchman",
+        "creator": "Hess, Chuck, Chuckriders",
+        "identifier": "countrywesternfa00hess",
+        "source": "https://archive.org/details/countrywesternfa00hess",
+        "url": "https://archive.org/download/countrywesternfa00hess/01_Country_Scotchman.mp3",
+        "duration": 141.0
       },
       {
-        "title": "Farewell To You Baby",
-        "creator": "Carl Martin",
-        "identifier": "Carl_Martin-Farewell_To_You_Baby",
-        "source": "https://archive.org/details/Carl_Martin-Farewell_To_You_Baby",
-        "url": "https://archive.org/download/Carl_Martin-Farewell_To_You_Baby/Carl_Martin-Farewell_To_You_Baby.mp3",
-        "duration": 185.22
+        "title": "1. SALLY BROWN",
+        "creator": "J. M. (Sailor Dad) Hunt;Alan Lomax",
+        "identifier": "78_2-haul-away-my-rosy_j-m-sailor-dad-hunt-alan-lomax_gbia0255190",
+        "source": "https://archive.org/details/78_2-haul-away-my-rosy_j-m-sailor-dad-hunt-alan-lomax_gbia0255190",
+        "url": "https://archive.org/download/78_2-haul-away-my-rosy_j-m-sailor-dad-hunt-alan-lomax_gbia0255190/01%20-%201.%20SALLY%20BROWN%20-%20J.%20M.%20%28Sailor%20Dad%29%20Hunt.mp3",
+        "duration": 101.04
       },
       {
-        "title": "2. I'M GOING TO LELAND",
-        "creator": "Frank Jordan and group;John A. Lomax",
+        "title": "1. ROSIE",
+        "creator": "Jeff Webb and group",
         "identifier": "78_2-im-going-to-leland_jeff-webb-and-group_gbia0255189",
         "source": "https://archive.org/details/78_2-im-going-to-leland_jeff-webb-and-group_gbia0255189",
-        "url": "https://archive.org/download/78_2-im-going-to-leland_jeff-webb-and-group_gbia0255189/02%20-%202.%20I%27M%20GOING%20TO%20LELAND%20-%20Frank%20Jordan%20and%20group.mp3",
-        "duration": 102.46
+        "url": "https://archive.org/download/78_2-im-going-to-leland_jeff-webb-and-group_gbia0255189/01%20-%201.%20ROSIE%20-%20Jeff%20Webb%20and%20group.mp3",
+        "duration": 140.04
       },
       {
-        "title": "Lonesome Road Blues",
-        "creator": "Sam Collins",
-        "identifier": "Sam_Collins-Lonesome_Road_Blues",
-        "source": "https://archive.org/details/Sam_Collins-Lonesome_Road_Blues",
-        "url": "https://archive.org/download/Sam_Collins-Lonesome_Road_Blues/Sam_Collins--Lonesome_Road_Blues.mp3",
-        "duration": 186.11
-      },
-      {
-        "title": "Balen P\u00e5 Bakg\u00e5rden 01",
-        "creator": "Victor Sonnander",
-        "identifier": "SvenningAndHellstrm",
-        "source": "https://archive.org/details/SvenningAndHellstrm",
-        "url": "https://archive.org/download/SvenningAndHellstrm/01%20Balen%20P%C3%A5%20Bakg%C3%A5rden%2001.mp3",
-        "duration": 171.99
-      },
-      {
-        "title": "Bor Du Hemma Hos Din Mama?",
-        "creator": "Ted Johnson Orchestra",
-        "identifier": "TedJohnson_249",
-        "source": "https://archive.org/details/TedJohnson_249",
-        "url": "https://archive.org/download/TedJohnson_249/12BorDuHemmaHosDinMama.mp3",
-        "duration": 173.0
-      },
-      {
-        "title": "Hesselby Steppen",
-        "creator": "Ted Johnson Orchestra",
-        "identifier": "TedJohnson_249",
-        "source": "https://archive.org/details/TedJohnson_249",
-        "url": "https://archive.org/download/TedJohnson_249/14HesselbySteppen.mp3",
-        "duration": 175.0
-      },
-      {
-        "title": "Kostervalsen 02",
-        "creator": "various artists",
-        "identifier": "SvenningAndHellstrm",
-        "source": "https://archive.org/details/SvenningAndHellstrm",
-        "url": "https://archive.org/download/SvenningAndHellstrm/16%20Kostervalsen%2002.mp3",
-        "duration": 161.85
-      },
-      {
-        "title": "I Hear A Rhapsody (restored)",
-        "creator": "Bette McLaurin with Rex Kearney Orch.;Baker;Gasparre;Fragof",
-        "identifier": "78_i-hear-a-rhapsody_bette-mclaurin-with-rex-kearney-orch.-baker-gasparre-fragof_gbia0001499b",
-        "source": "https://archive.org/details/78_i-hear-a-rhapsody_bette-mclaurin-with-rex-kearney-orch.-baker-gasparre-fragof_gbia0001499b",
-        "url": "https://archive.org/download/78_i-hear-a-rhapsody_bette-mclaurin-with-rex-kearney-orch.-baker-gasparre-fragof_gbia0001499b/I%20Hear%20A%20Rhapsody%20-%20Bette%20McLaurin%20with%20Rex%20Kearney%20Orch.-restored.mp3",
-        "duration": 188.38
-      },
-      {
-        "title": "2. LES CLEFS DE LA PRISON",
-        "creator": "Elida Hofpauir;John A. and Alan Lomax",
-        "identifier": "78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "source": "https://archive.org/details/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "url": "https://archive.org/download/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358/09%20-%202.%20LES%20CLEFS%20DE%20LA%20PRISON%20-%20Elida%20Hofpauir.mp3",
-        "duration": 120.34
-      },
-      {
-        "title": "2. LA BATALLA DEL OJO DE AGUA",
-        "creator": "Jos\u00e9 Su\u00e1rez;John A. and Ruby T. Lomax",
-        "identifier": "78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "source": "https://archive.org/details/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
-        "url": "https://archive.org/download/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358/22%20-%202.%20LA%20BATALLA%20DEL%20OJO%20DE%20AGUA%20-%20Jos%C3%A9%20Su%C3%A1rez.mp3",
-        "duration": 218.74
-      },
-      {
-        "title": "LONG JOHN; 2. JUMPIN' JUDY - \"Lightning",
-        "creator": "\"Lightning\", Kelly Pace, John A. and Alan Lomax, John A. Lomax",
-        "identifier": "78_1-long-john-2-jumpin-judy_lightning-kelly-pace-john-a-and-alan-lomax-john-a-lomax_gbia0525689b",
-        "source": "https://archive.org/details/78_1-long-john-2-jumpin-judy_lightning-kelly-pace-john-a-and-alan-lomax-john-a-lomax_gbia0525689b",
-        "url": "https://archive.org/download/78_1-long-john-2-jumpin-judy_lightning-kelly-pace-john-a-and-alan-lomax-john-a-lomax_gbia0525689b/1.%20LONG%20JOHN%3B%202.%20JUMPIN%27%20JUDY%20-%20%22Lightning.mp3",
-        "duration": 319.0
-      },
-      {
-        "title": "P\u00e5 Beg\u00e4ran",
-        "creator": "Ted Johnson Orchestra",
-        "identifier": "TedJohnson_249",
-        "source": "https://archive.org/details/TedJohnson_249",
-        "url": "https://archive.org/download/TedJohnson_249/03PBegran.mp3",
-        "duration": 161.0
-      },
-      {
-        "title": "Kyssvalsen 03",
-        "creator": "Ove K\u00f6hler",
-        "identifier": "SvenningAndHellstrm",
-        "source": "https://archive.org/details/SvenningAndHellstrm",
-        "url": "https://archive.org/download/SvenningAndHellstrm/20%20Kyssvalsen%2003.mp3",
-        "duration": 165.75
-      },
-      {
-        "title": "Cocaine",
-        "creator": "Dick Justice",
-        "identifier": "Dick_Justice-Cocaine",
-        "source": "https://archive.org/details/Dick_Justice-Cocaine",
-        "url": "https://archive.org/download/Dick_Justice-Cocaine/Dick_Justice--Cocaine.mp3",
-        "duration": 185.34
+        "title": "Country Woman",
+        "creator": "Will Batts",
+        "identifier": "Will_Batts_Country_Woman",
+        "source": "https://archive.org/details/Will_Batts_Country_Woman",
+        "url": "https://archive.org/download/Will_Batts_Country_Woman/Will_Batts_Country_Woman.mp3",
+        "duration": 181.89
       },
       {
         "title": "PAY DAY AT COAL CREEK",
@@ -20092,60 +19724,476 @@
         "duration": 189.55
       },
       {
-        "title": "Diddie Wa Diddie",
-        "creator": "Blind Blake",
-        "identifier": "Blind_Blake-Diddie_Wa_Diddie",
-        "source": "https://archive.org/details/Blind_Blake-Diddie_Wa_Diddie",
-        "url": "https://archive.org/download/Blind_Blake-Diddie_Wa_Diddie/Blind_Blake-Diddie_Wa_Diddie.mp3",
-        "duration": 180.02
+        "title": "2. HAUL AWAY, MY ROSY",
+        "creator": "J. M. (Sailor Dad) Hunt;Alan Lomax",
+        "identifier": "78_2-haul-away-my-rosy_j-m-sailor-dad-hunt-alan-lomax_gbia0255190",
+        "source": "https://archive.org/details/78_2-haul-away-my-rosy_j-m-sailor-dad-hunt-alan-lomax_gbia0255190",
+        "url": "https://archive.org/download/78_2-haul-away-my-rosy_j-m-sailor-dad-hunt-alan-lomax_gbia0255190/02%20-%202.%20HAUL%20AWAY%2C%20MY%20ROSY%20-%20J.%20M.%20%28Sailor%20Dad%29%20Hunt.mp3",
+        "duration": 168.17
       },
       {
-        "title": "Styrmans Valsen",
-        "creator": "Ted Johnson Orchestra",
-        "identifier": "TedJohnson_249",
-        "source": "https://archive.org/details/TedJohnson_249",
-        "url": "https://archive.org/download/TedJohnson_249/09StyrmansValsen.mp3",
-        "duration": 175.0
+        "title": "France Blues",
+        "creator": "Papa Harvey Hull",
+        "identifier": "Papa_Harvey_Hull-France_Blues",
+        "source": "https://archive.org/details/Papa_Harvey_Hull-France_Blues",
+        "url": "https://archive.org/download/Papa_Harvey_Hull-France_Blues/Papa_Harvey_Hull--France_Blues.mp3",
+        "duration": 181.63
       },
       {
-        "title": "Kalle Pe Polka",
-        "creator": "Ted Johnson Orchestra",
-        "identifier": "TedJohnson_249",
-        "source": "https://archive.org/details/TedJohnson_249",
-        "url": "https://archive.org/download/TedJohnson_249/13KallePePolka.mp3",
-        "duration": 154.0
+        "title": "Old time religion",
+        "creator": "unknown",
+        "identifier": "OldTimeReligion_495",
+        "source": "https://archive.org/details/OldTimeReligion_495",
+        "url": "https://archive.org/download/OldTimeReligion_495/OldTimeReligion.mp3",
+        "duration": 196.0
       },
       {
-        "title": "Samantha Bumgarner - Shout Lou",
-        "creator": "Samantha Bumgarner",
-        "identifier": "Samantha_Bumgarner-Shout_Lou",
-        "source": "https://archive.org/details/Samantha_Bumgarner-Shout_Lou",
-        "url": "https://archive.org/download/Samantha_Bumgarner-Shout_Lou/Samantha_Bumgarner-Shout_Lou-1924.mp3",
-        "duration": 201.0
+        "title": "Somebody help me",
+        "creator": "Sonny Boy Williamson",
+        "identifier": "10-sonny-boy-williamson-my-younger-days",
+        "source": "https://archive.org/details/10-sonny-boy-williamson-my-younger-days",
+        "url": "https://archive.org/download/10-sonny-boy-williamson-my-younger-days/12%20Sonny%20Boy%20Williamson%20-%20Somebody%20help%20me.mp3",
+        "duration": 137.0
       },
       {
-        "title": "Sally Ann",
-        "creator": "Ernest East And The Pine Ridge Boys",
-        "identifier": "lp_old-time-mountain-music_ernest-east-and-the-pine-ridge-boys",
-        "source": "https://archive.org/details/lp_old-time-mountain-music_ernest-east-and-the-pine-ridge-boys",
-        "url": "https://archive.org/download/lp_old-time-mountain-music_ernest-east-and-the-pine-ridge-boys/disc1/01.01.%20Sally%20Ann.mp3",
-        "duration": 176.04
+        "title": "2. I'M GOING TO LELAND",
+        "creator": "Frank Jordan and group;John A. Lomax",
+        "identifier": "78_2-im-going-to-leland_jeff-webb-and-group_gbia0255189",
+        "source": "https://archive.org/details/78_2-im-going-to-leland_jeff-webb-and-group_gbia0255189",
+        "url": "https://archive.org/download/78_2-im-going-to-leland_jeff-webb-and-group_gbia0255189/02%20-%202.%20I%27M%20GOING%20TO%20LELAND%20-%20Frank%20Jordan%20and%20group.mp3",
+        "duration": 102.46
       },
       {
-        "title": "Foggy Mountain Rock",
-        "creator": "Tut Taylor; The Folkswingers",
-        "identifier": "lp_12-string-dobro_tut-taylor-the-folkswingers",
-        "source": "https://archive.org/details/lp_12-string-dobro_tut-taylor-the-folkswingers",
-        "url": "https://archive.org/download/lp_12-string-dobro_tut-taylor-the-folkswingers/disc1/01.01.%20Foggy%20Mountain%20Rock.mp3",
-        "duration": 134.0
+        "title": "House Of The Rising Sun (restored)",
+        "creator": "Josh White and his Guitar",
+        "identifier": "78_house-of-the-rising-sun_josh-white-and-his-guitar_gbia0001628b",
+        "source": "https://archive.org/details/78_house-of-the-rising-sun_josh-white-and-his-guitar_gbia0001628b",
+        "url": "https://archive.org/download/78_house-of-the-rising-sun_josh-white-and-his-guitar_gbia0001628b/House%20Of%20The%20Rising%20Sun%20-%20Josh%20White%20and%20his%20Guitar-restored.mp3",
+        "duration": 182.26
       },
       {
-        "title": "Nikolina",
-        "creator": "Ted Johnson Orchestra",
-        "identifier": "TedJohnson_249",
-        "source": "https://archive.org/details/TedJohnson_249",
-        "url": "https://archive.org/download/TedJohnson_249/02Nikolina.mp3",
+        "title": "Praise God I'm Satisfied",
+        "creator": "Blind Willie Johnson",
+        "identifier": "Blind_Willie_Johnson-Praise",
+        "source": "https://archive.org/details/Blind_Willie_Johnson-Praise",
+        "url": "https://archive.org/download/Blind_Willie_Johnson-Praise/Blind_Willie_Johnson-Praise_God_Im_Satisfied.mp3",
+        "duration": 192.89
+      },
+      {
+        "title": "Pretty Girl",
+        "creator": "Sky Saxon Blues Band",
+        "identifier": "lp_a-full-spoon-of-seedy-blues_sky-saxon-blues-band",
+        "source": "https://archive.org/details/lp_a-full-spoon-of-seedy-blues_sky-saxon-blues-band",
+        "url": "https://archive.org/download/lp_a-full-spoon-of-seedy-blues_sky-saxon-blues-band/disc1/01.01.%20Pretty%20Girl.mp3",
+        "duration": 124.0
+      },
+      {
+        "title": "LONG JOHN; 2. JUMPIN' JUDY - \"Lightning",
+        "creator": "\"Lightning\", Kelly Pace, John A. and Alan Lomax, John A. Lomax",
+        "identifier": "78_1-long-john-2-jumpin-judy_lightning-kelly-pace-john-a-and-alan-lomax-john-a-lomax_gbia0525689b",
+        "source": "https://archive.org/details/78_1-long-john-2-jumpin-judy_lightning-kelly-pace-john-a-and-alan-lomax-john-a-lomax_gbia0525689b",
+        "url": "https://archive.org/download/78_1-long-john-2-jumpin-judy_lightning-kelly-pace-john-a-and-alan-lomax-john-a-lomax_gbia0525689b/1.%20LONG%20JOHN%3B%202.%20JUMPIN%27%20JUDY%20-%20%22Lightning.mp3",
+        "duration": 319.0
+      },
+      {
+        "title": "Slave to the Blues",
+        "creator": "Ma Rainey",
+        "identifier": "Ma_Rainey-Slave_to_the_Blues",
+        "source": "https://archive.org/details/Ma_Rainey-Slave_to_the_Blues",
+        "url": "https://archive.org/download/Ma_Rainey-Slave_to_the_Blues/Ma_Rainey-Slave_to_the_Blues.mp3",
+        "duration": 160.51
+      },
+      {
+        "title": "Twist And Shout",
+        "creator": "Dee Dee Sharp",
+        "identifier": "lp_all-the-hits-by-dee-dee-sharp_dee-dee-sharp",
+        "source": "https://archive.org/details/lp_all-the-hits-by-dee-dee-sharp_dee-dee-sharp",
+        "url": "https://archive.org/download/lp_all-the-hits-by-dee-dee-sharp_dee-dee-sharp/disc1/01.01.%20Twist%20And%20Shout.mp3",
+        "duration": 158.0
+      },
+      {
+        "title": "Death sting me blues",
+        "creator": "Sara Martin",
+        "identifier": "01-bessie-smith-st-louis-blues-1929",
+        "source": "https://archive.org/details/01-bessie-smith-st-louis-blues-1929",
+        "url": "https://archive.org/download/01-bessie-smith-st-louis-blues-1929/12%20Sara%20Martin%20-%20Death%20sting%20me%20blues%201928.mp3",
+        "duration": 172.0
+      },
+      {
+        "title": "Two Different Worlds",
+        "creator": "Clarence Jackson",
+        "identifier": "lp_25-dobro-and-steel-guitar-favorites_clarence-jackson",
+        "source": "https://archive.org/details/lp_25-dobro-and-steel-guitar-favorites_clarence-jackson",
+        "url": "https://archive.org/download/lp_25-dobro-and-steel-guitar-favorites_clarence-jackson/disc1/01.01.%20Two%20Different%20Worlds.mp3",
+        "duration": 92.0
+      },
+      {
+        "title": "Just A Little Talk With Jesus (restored)",
+        "creator": "C. Derricks;Humbard Family",
+        "identifier": "78_just-a-little-talk-with-jesus_c.-derricks-humbard-family_gbia0000411b",
+        "source": "https://archive.org/details/78_just-a-little-talk-with-jesus_c.-derricks-humbard-family_gbia0000411b",
+        "url": "https://archive.org/download/78_just-a-little-talk-with-jesus_c.-derricks-humbard-family_gbia0000411b/Just%20A%20Little%20Talk%20With%20Jesus%20-%20C.%20Derricks-restored.mp3",
+        "duration": 173.42
+      },
+      {
+        "title": "If It Don't Fit (Don't Force It)",
+        "creator": "Barrel House Annie",
+        "identifier": "Barrel_House_Annie_If_It_Dont_Fit",
+        "source": "https://archive.org/details/Barrel_House_Annie_If_It_Dont_Fit",
+        "url": "https://archive.org/download/Barrel_House_Annie_If_It_Dont_Fit/Barrel_House_Annie_If_It_Dont_Fit.mp3",
+        "duration": 171.0
+      },
+      {
+        "title": "I've got to walk that lonesome road",
+        "creator": "Sumner, J. D.",
+        "identifier": "blackwoodbrother00sumn",
+        "source": "https://archive.org/details/blackwoodbrother00sumn",
+        "url": "https://archive.org/download/blackwoodbrother00sumn/01_I_ve_got_to_walk_that_lonesome_road.mp3",
+        "duration": 159.0
+      },
+      {
+        "title": "NEGRO LULLABIES AND RING GAMES - H. McClintock",
+        "creator": "H. McClintock, Mr. and Mrs. Joe McDonald, Moses Platt, John A., Ruby T., and Alan Lomax, Ruby Pickens Tartt",
+        "identifier": "78_negro-lullabies-and-ring-games_h-mcclintock-mr-and-mrs-joe-mcdonald-moses-platt-joh_gbia0525688b",
+        "source": "https://archive.org/details/78_negro-lullabies-and-ring-games_h-mcclintock-mr-and-mrs-joe-mcdonald-moses-platt-joh_gbia0525688b",
+        "url": "https://archive.org/download/78_negro-lullabies-and-ring-games_h-mcclintock-mr-and-mrs-joe-mcdonald-moses-platt-joh_gbia0525688b/NEGRO%20LULLABIES%20AND%20RING%20GAMES%20-%20H.%20McClintock.mp3",
+        "duration": 312.0
+      },
+      {
+        "title": "raretunesmccallumhighland",
+        "creator": "David McCallum",
+        "identifier": "raretunes_201_highland-wedding-march-drunken-piper",
+        "source": "https://archive.org/details/raretunes_201_highland-wedding-march-drunken-piper",
+        "url": "https://archive.org/download/raretunes_201_highland-wedding-march-drunken-piper/raretunesmccallumhighland.mp3",
+        "duration": 150.0
+      },
+      {
+        "title": "Pie Plant Pete - Hand Me Down My Walking Cane",
+        "creator": "Pie Plant Pete",
+        "identifier": "Pie_Plant_Pete-Hand_Me_Down_My_Walking_Cane",
+        "source": "https://archive.org/details/Pie_Plant_Pete-Hand_Me_Down_My_Walking_Cane",
+        "url": "https://archive.org/download/Pie_Plant_Pete-Hand_Me_Down_My_Walking_Cane/Pie_Plant_Pete-Hand_Me_Down_My_Walking_Cane.mp3",
+        "duration": 199.0
+      },
+      {
+        "title": "Key to the mountain",
+        "creator": "Mary Johnson",
+        "identifier": "01-bessie-smith-st-louis-blues-1929",
+        "source": "https://archive.org/details/01-bessie-smith-st-louis-blues-1929",
+        "url": "https://archive.org/download/01-bessie-smith-st-louis-blues-1929/03%20Mary%20Johnson%20-%20Key%20to%20the%20mountain%201930.mp3",
+        "duration": 177.0
+      },
+      {
+        "title": "Walking in the sunshine",
+        "creator": "Hollywood, Calif. : Capitol Records",
+        "identifier": "zenithpresentsbe00holl",
+        "source": "https://archive.org/details/zenithpresentsbe00holl",
+        "url": "https://archive.org/download/zenithpresentsbe00holl/01_Walking_in_the_sunshine.mp3",
+        "duration": 151.0
+      },
+      {
+        "title": "Shake Em On Down",
+        "creator": "Bukka White",
+        "identifier": "Bukka_White-Shake_em_Down",
+        "source": "https://archive.org/details/Bukka_White-Shake_em_Down",
+        "url": "https://archive.org/download/Bukka_White-Shake_em_Down/Bukka_White-Shake_em_Down.mp3",
+        "duration": 181.63
+      },
+      {
+        "title": "04 Tears in My Eyes",
+        "creator": "Hillbillyrecordings",
+        "identifier": "poramblinboys",
+        "source": "https://archive.org/details/poramblinboys",
+        "url": "https://archive.org/download/poramblinboys/04%20Tears%20in%20My%20Eyes.mp3",
+        "duration": 154.91
+      },
+      {
+        "title": "Side 2",
+        "creator": "Diamond, Leo, 1915-1966, Sagle, Chuck.",
+        "identifier": "harmonicasoundsi00diam",
+        "source": "https://archive.org/details/harmonicasoundsi00diam",
+        "url": "https://archive.org/download/harmonicasoundsi00diam/02_Side_2.mp3",
+        "duration": 870.0
+      },
+      {
+        "title": "Down in the basement",
+        "creator": "Ma Rainey",
+        "identifier": "01-bessie-smith-st-louis-blues-1929",
+        "source": "https://archive.org/details/01-bessie-smith-st-louis-blues-1929",
+        "url": "https://archive.org/download/01-bessie-smith-st-louis-blues-1929/08%20Ma%20Rainey%20-%20Down%20in%20the%20basement%201926.mp3",
         "duration": 183.0
+      },
+      {
+        "title": "Jesus Will Save Your Soul",
+        "creator": "Various",
+        "identifier": "lp_24-country-western-sacred-songs_various",
+        "source": "https://archive.org/details/lp_24-country-western-sacred-songs_various",
+        "url": "https://archive.org/download/lp_24-country-western-sacred-songs_various/disc1/01.01.%20Jesus%20Will%20Save%20Your%20Soul.mp3",
+        "duration": 118.94
+      },
+      {
+        "title": "South Africa (Zulu): Ingane Kamalume",
+        "creator": "Various",
+        "identifier": "lp_negro-folk-music-of-africa-and-america_various",
+        "source": "https://archive.org/details/lp_negro-folk-music-of-africa-and-america_various",
+        "url": "https://archive.org/download/lp_negro-folk-music-of-africa-and-america_various/disc1/01.01.%20South%20Africa%20%28Zulu%29%3A%20Ingane%20Kamalume.mp3",
+        "duration": 156.53
+      },
+      {
+        "title": "Colley's Run-I-O (I) (Lumberjack Song)",
+        "creator": "L. Parker Temple",
+        "identifier": "lp_cowboys-songs-ballads-and-cattle-calls-fro_various-harry-stephens-j-m-wadell-jess-mor",
+        "source": "https://archive.org/details/lp_cowboys-songs-ballads-and-cattle-calls-fro_various-harry-stephens-j-m-wadell-jess-mor",
+        "url": "https://archive.org/download/lp_cowboys-songs-ballads-and-cattle-calls-fro_various-harry-stephens-j-m-wadell-jess-mor/disc1/01.01.%20Colley%27s%20Run-I-O%20%28I%29%20%28Lumberjack%20Song%29.mp3",
+        "duration": 121.44
+      },
+      {
+        "title": "Out of The Depths",
+        "creator": "Reverend Clarence Joseph Rivers",
+        "identifier": "lp_an-american-mass-program_reverend-clarence-joseph-rivers",
+        "source": "https://archive.org/details/lp_an-american-mass-program_reverend-clarence-joseph-rivers",
+        "url": "https://archive.org/download/lp_an-american-mass-program_reverend-clarence-joseph-rivers/disc1/01.01.%20Out%20of%20The%20Depths.mp3",
+        "duration": 185.0
+      },
+      {
+        "title": "1. JUMPIN' JUDY",
+        "creator": "Allen Prothero;John A. and Alan Lomax",
+        "identifier": "78_2-im-going-to-leland_jeff-webb-and-group_gbia0255189",
+        "source": "https://archive.org/details/78_2-im-going-to-leland_jeff-webb-and-group_gbia0255189",
+        "url": "https://archive.org/download/78_2-im-going-to-leland_jeff-webb-and-group_gbia0255189/03%20-%201.%20JUMPIN%27%20JUDY%20-%20Allen%20Prothero%20-%20John%20A.%20and%20Alan%20Lomax.mp3",
+        "duration": 168.6
+      },
+      {
+        "title": "Gid Tanner and his Skillet Lickers - Bully Of The Town",
+        "creator": "Gid Tanner and his Skillet Lickers",
+        "identifier": "Gid_Tanner-Bully_Of_The_Town",
+        "source": "https://archive.org/details/Gid_Tanner-Bully_Of_The_Town",
+        "url": "https://archive.org/download/Gid_Tanner-Bully_Of_The_Town/Gid_Tanner-Bully_Of_The_Town-1926.mp3",
+        "duration": 183.0
+      },
+      {
+        "title": "Arkansaw Traveler",
+        "creator": "Henry C Gilliland and A C (Eck) Robertson",
+        "identifier": "Gilliland_and_Robertson-Arkansaw_Traveler",
+        "source": "https://archive.org/details/Gilliland_and_Robertson-Arkansaw_Traveler",
+        "url": "https://archive.org/download/Gilliland_and_Robertson-Arkansaw_Traveler/Henry_C_Gilliland_A_C_Robertson-Arkansaw_Traveler-Victor-18956-1922.mp3",
+        "duration": 179.0
+      },
+      {
+        "title": "Clara Smith - Don't Advertise Your Man",
+        "creator": "Clara Smith",
+        "identifier": "Clara_Smith-Dont_Advertise_Your_Man",
+        "source": "https://archive.org/details/Clara_Smith-Dont_Advertise_Your_Man",
+        "url": "https://archive.org/download/Clara_Smith-Dont_Advertise_Your_Man/Clara_Smith-Dont_Advertise_Your_Man.mp3",
+        "duration": 186.0
+      },
+      {
+        "title": "The hunt",
+        "creator": "Sonny Boy Williamson",
+        "identifier": "10-sonny-boy-williamson-my-younger-days",
+        "source": "https://archive.org/details/10-sonny-boy-williamson-my-younger-days",
+        "url": "https://archive.org/download/10-sonny-boy-williamson-my-younger-days/04%20Sonny%20Boy%20Williamson%20-%20The%20hunt.mp3",
+        "duration": 164.0
+      },
+      {
+        "title": "I'm So Glad",
+        "creator": "Skip James",
+        "identifier": "Skip_James-Im_so_Glad",
+        "source": "https://archive.org/details/Skip_James-Im_so_Glad",
+        "url": "https://archive.org/download/Skip_James-Im_so_Glad/Skip_James-Im_so_Glad.mp3",
+        "duration": 173.06
+      },
+      {
+        "title": "J E Mainers Mountaineers-Let Her Go God Bless Her-1935",
+        "creator": "J. E. Mainer's Mountaineers",
+        "identifier": "JEMainersMountaineers-LetHerGoGodBlessHer",
+        "source": "https://archive.org/details/JEMainersMountaineers-LetHerGoGodBlessHer",
+        "url": "https://archive.org/download/JEMainersMountaineers-LetHerGoGodBlessHer/J_E_Mainers_Mountaineers-Let_Her_Go_God_Bless_Her-1935.mp3",
+        "duration": 198.0
+      },
+      {
+        "title": "Cumberland Gap",
+        "creator": "The Cumberland Clan",
+        "identifier": "lp_a-bouquet-of-blue-grass-hits_the-cumberland-clan",
+        "source": "https://archive.org/details/lp_a-bouquet-of-blue-grass-hits_the-cumberland-clan",
+        "url": "https://archive.org/download/lp_a-bouquet-of-blue-grass-hits_the-cumberland-clan/disc1/01.01.%20Cumberland%20Gap.mp3",
+        "duration": 129.0
+      },
+      {
+        "title": "There is a balm in Gilead",
+        "creator": "unknown",
+        "identifier": "ThereIsABalmInGilead",
+        "source": "https://archive.org/details/ThereIsABalmInGilead",
+        "url": "https://archive.org/download/ThereIsABalmInGilead/ThereIsABalmInGilead.mp3",
+        "duration": 148.0
+      },
+      {
+        "title": "Do You Love Me, Do You Love Me",
+        "creator": "Billy Barton",
+        "identifier": "78_do-you-love-me-do-you-love-me_billy-barton_gbia0006533a",
+        "source": "https://archive.org/details/78_do-you-love-me-do-you-love-me_billy-barton_gbia0006533a",
+        "url": "https://archive.org/download/78_do-you-love-me-do-you-love-me_billy-barton_gbia0006533a/_01%20Do%20You%20Love%20Me%2C%20Do%20You%20Love%20Me%20-%20Billy%20Barton.mp3",
+        "duration": 142.0
+      },
+      {
+        "title": "She's A Hum Dum Dinger",
+        "creator": "Jimmie Davis",
+        "identifier": "Jimmy_Davis-Shes_a_Real_Hum_Dinger",
+        "source": "https://archive.org/details/Jimmy_Davis-Shes_a_Real_Hum_Dinger",
+        "url": "https://archive.org/download/Jimmy_Davis-Shes_a_Real_Hum_Dinger/Jimmy_Davis--Shes_a_Real_Hum_Dinger.mp3",
+        "duration": 167.94
+      },
+      {
+        "title": "Medicated Goo",
+        "creator": "Steve Winwood; Jim Capaldi; Dave Mason; Chris Wood; Rick Grech; Rebop Kwaku Baah; Jim Gordon",
+        "identifier": "lp_welcome-to-the-canteen_steve-winwood-jim-capaldi-dave-mason-ch",
+        "source": "https://archive.org/details/lp_welcome-to-the-canteen_steve-winwood-jim-capaldi-dave-mason-ch",
+        "url": "https://archive.org/download/lp_welcome-to-the-canteen_steve-winwood-jim-capaldi-dave-mason-ch/disc1/01.01.%20Medicated%20Goo.mp3",
+        "duration": 221.0
+      },
+      {
+        "title": "Do You Love Me, Do You Love Me (restored)",
+        "creator": "Billy Barton",
+        "identifier": "78_do-you-love-me-do-you-love-me_billy-barton_gbia0006533a",
+        "source": "https://archive.org/details/78_do-you-love-me-do-you-love-me_billy-barton_gbia0006533a",
+        "url": "https://archive.org/download/78_do-you-love-me-do-you-love-me_billy-barton_gbia0006533a/Do%20You%20Love%20Me%2C%20Do%20You%20Love%20Me%20-%20Billy%20Barton-restored.mp3",
+        "duration": 135.5
+      },
+      {
+        "title": "Ain't Gonna Give It Away",
+        "creator": "Barrel House Annie",
+        "identifier": "Barrel_House_Annie_Aint_Gonna_Give_It_Away",
+        "source": "https://archive.org/details/Barrel_House_Annie_Aint_Gonna_Give_It_Away",
+        "url": "https://archive.org/download/Barrel_House_Annie_Aint_Gonna_Give_It_Away/Barrel_House_Annie_Aint_Gonna_Give_It_Away.mp3",
+        "duration": 166.0
+      },
+      {
+        "title": "A Spoonful Blues",
+        "creator": "Charlie Patton",
+        "identifier": "Charlie_Patton-A_Spoonful_Blues",
+        "source": "https://archive.org/details/Charlie_Patton-A_Spoonful_Blues",
+        "url": "https://archive.org/download/Charlie_Patton-A_Spoonful_Blues/Charlie_Patton-A_Spoonful_Blues.mp3",
+        "duration": 192.51
+      },
+      {
+        "title": "Jimmy_Smith-Mountain_Blues-1926",
+        "creator": "Jimmy Smith",
+        "identifier": "JimmySmith-MountainBlues",
+        "source": "https://archive.org/details/JimmySmith-MountainBlues",
+        "url": "https://archive.org/download/JimmySmith-MountainBlues/Jimmy_Smith-Mountain_Blues-1926.mp3",
+        "duration": 179.0
+      },
+      {
+        "title": "Joe Lewis Blues",
+        "creator": "Carl Martin",
+        "identifier": "Carl_Martin-Joe_Lewis_Blues",
+        "source": "https://archive.org/details/Carl_Martin-Joe_Lewis_Blues",
+        "url": "https://archive.org/download/Carl_Martin-Joe_Lewis_Blues/Carl_Martin--Joe_Lewis_Blues.mp3",
+        "duration": 167.04
+      },
+      {
+        "title": "The Sky Is Falling",
+        "creator": "The James Cotton Blues Band",
+        "identifier": "lp_taking-care-of-business_the-james-cotton-blues-band",
+        "source": "https://archive.org/details/lp_taking-care-of-business_the-james-cotton-blues-band",
+        "url": "https://archive.org/download/lp_taking-care-of-business_the-james-cotton-blues-band/disc1/01.01.%20The%20Sky%20Is%20Falling.mp3",
+        "duration": 239.14
+      },
+      {
+        "title": "When the saints go marching in",
+        "creator": "Ward, Clara, singer, Clara Ward Singers",
+        "identifier": "clarawardgospelc00ward",
+        "source": "https://archive.org/details/clarawardgospelc00ward",
+        "url": "https://archive.org/download/clarawardgospelc00ward/02_When_the_saints_go_marching_in.mp3",
+        "duration": 165.0
+      },
+      {
+        "title": "03 no longer in love",
+        "creator": "Hillbillyrecordings",
+        "identifier": "poramblinboys",
+        "source": "https://archive.org/details/poramblinboys",
+        "url": "https://archive.org/download/poramblinboys/03%20no%20longer%20in%20love.mp3",
+        "duration": 198.56
+      },
+      {
+        "title": "Kelly Harrell - I Wish I Was A Single Girl Again",
+        "creator": "Kelly Harrell",
+        "identifier": "Kelly_Harrell_I_Wish_I_Was_A_Single_Girl_Again",
+        "source": "https://archive.org/details/Kelly_Harrell_I_Wish_I_Was_A_Single_Girl_Again",
+        "url": "https://archive.org/download/Kelly_Harrell_I_Wish_I_Was_A_Single_Girl_Again/Kelly_Harrell-I_Wish_I_Was_A_Single_Girl_Again.mp3",
+        "duration": 174.0
+      },
+      {
+        "title": "2. JOE F\u00c9RAIL",
+        "creator": "Joe Segura;John A. and Alan Lomax",
+        "identifier": "78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
+        "source": "https://archive.org/details/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358",
+        "url": "https://archive.org/download/78_mexican-childrens-games_david-pryor-and-henry-lundy-and-group-at-nassau-bahamas_gbia8002358/14%20-%202.%20JOE%20F%C3%89RAIL%20-%20Joe%20Segura%20-%20John%20A.%20and%20Alan%20Lomax.mp3",
+        "duration": 114.53
+      },
+      {
+        "title": "Homestead U.S.A.",
+        "creator": "Vernons, Rogers, Shorty, 1924-1994",
+        "identifier": "vernonssinghomes00vern",
+        "source": "https://archive.org/details/vernonssinghomes00vern",
+        "url": "https://archive.org/download/vernonssinghomes00vern/01_Homestead_U.S.A..mp3",
+        "duration": 131.0
+      },
+      {
+        "title": "Aint Nobody's Business",
+        "creator": "Earl Johnson",
+        "identifier": "Earl_Johnson-Aint_Nobodys_Business",
+        "source": "https://archive.org/details/Earl_Johnson-Aint_Nobodys_Business",
+        "url": "https://archive.org/download/Earl_Johnson-Aint_Nobodys_Business/Earl_Johnson--Aint_Nobodys_Business.mp3",
+        "duration": 178.82
+      },
+      {
+        "title": "Wont You Be Kind",
+        "creator": "Hattie Hart",
+        "identifier": "Hattie_Hart_Wont_You_be_Kind",
+        "source": "https://archive.org/details/Hattie_Hart_Wont_You_be_Kind",
+        "url": "https://archive.org/download/Hattie_Hart_Wont_You_be_Kind/Hattie_Hart_Wont_You_be_Kind.mp3",
+        "duration": 199.3
+      },
+      {
+        "title": "Police Dog Blues",
+        "creator": "Blind Blake",
+        "identifier": "blind_blake_police_dog_blues",
+        "source": "https://archive.org/details/blind_blake_police_dog_blues",
+        "url": "https://archive.org/download/blind_blake_police_dog_blues/blind_blake_police_dog_blues.mp3",
+        "duration": 169.13
+      },
+      {
+        "title": "Floyd's Guitar Blues",
+        "creator": "Floyd Smith's Combo;Floyd Smith;F. Smith;N. Jones;Bill Huff;Booker Collins;Curtis Walker",
+        "identifier": "78_floyds-guitar-blues_floyd-smiths-combo-floyd-smith-f.-smith-n.-jones-bill-huff-bo_gbia0009882a",
+        "source": "https://archive.org/details/78_floyds-guitar-blues_floyd-smiths-combo-floyd-smith-f.-smith-n.-jones-bill-huff-bo_gbia0009882a",
+        "url": "https://archive.org/download/78_floyds-guitar-blues_floyd-smiths-combo-floyd-smith-f.-smith-n.-jones-bill-huff-bo_gbia0009882a/Floyds%20Guitar%20Blues%20-%20Floyd%20Smiths%20Combo.mp3",
+        "duration": 198.0
+      },
+      {
+        "title": "Fiddlin_Frank_Nelson-Buck_Creek_Gal-1927",
+        "creator": "Fiddlin Frank Nelson",
+        "identifier": "FiddlinFrankNelson-BuckCreekGal",
+        "source": "https://archive.org/details/FiddlinFrankNelson-BuckCreekGal",
+        "url": "https://archive.org/download/FiddlinFrankNelson-BuckCreekGal/Fiddlin_Frank_Nelson-Buck_Creek_Gal-1927.mp3",
+        "duration": 156.0
+      },
+      {
+        "title": "Don Richardson - Arkansas Traveler",
+        "creator": "Don Richardson",
+        "identifier": "Don_Richardson-Arkansas_Traveler",
+        "source": "https://archive.org/details/Don_Richardson-Arkansas_Traveler",
+        "url": "https://archive.org/download/Don_Richardson-Arkansas_Traveler/Don_Richardson-Arkansas_Traveler-Columbia-A2140-1916.mp3",
+        "duration": 183.0
+      },
+      {
+        "title": "Do Lord",
+        "creator": "The Statesmen Quartet; Hovie Lister",
+        "identifier": "lp_all-day-sing-and-dinner-on-the-ground_the-statesmen-quartet-hovie-lister",
+        "source": "https://archive.org/details/lp_all-day-sing-and-dinner-on-the-ground_the-statesmen-quartet-hovie-lister",
+        "url": "https://archive.org/download/lp_all-day-sing-and-dinner-on-the-ground_the-statesmen-quartet-hovie-lister/disc1/01.02.%20Do%20Lord.mp3",
+        "duration": 91.34
       }
     ]
   },

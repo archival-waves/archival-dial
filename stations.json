@@ -322,7 +322,7 @@
     "playback_mode": "shuffled",
     "queries": [
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Arabic\" OR subject:\"Arab\" OR subject:\"Egypt\" OR subject:\"Egyptian\" OR subject:\"Lebanon\" OR subject:\"Lebanese\" OR subject:\"Syria\" OR subject:\"maqam\" OR (subject:\"oud\" AND (subject:\"Arabic\" OR subject:\"Middle East\"))) AND -identifier:78T-LIST-* AND -subject:\"Dutch\" AND -subject:\"Nederlands\" AND -title:\"Austin Artists\" AND -subject:\"Quran\" AND -subject:\"Islam\" AND -subject:\"language\"",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Arabic\" OR subject:\"Arab\" OR subject:\"Egypt\" OR subject:\"Egyptian\" OR subject:\"Lebanon\" OR subject:\"Lebanese\" OR subject:\"Syria\" OR subject:\"maqam\" OR (subject:\"oud\" AND (subject:\"Arabic\" OR subject:\"Middle East\"))) AND -identifier:78T-LIST-* AND -identifier:sheik-karana-* AND -subject:\"Dutch\" AND -subject:\"Nederlands\" AND -title:\"Austin Artists\" AND -subject:\"Quran\" AND -subject:\"Islam\" AND -subject:\"language\"",
         "max_items": 22
       },
       {
@@ -330,7 +330,7 @@
         "max_items": 22
       },
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Iranian\" OR subject:\"Iran\" OR subject:\"santur\" OR subject:\"radif\" OR title:\"santur\" OR (subject:\"Persian\" AND -subject:\"jazz\" AND -subject:\"ragtime\" AND -subject:\"popular\")) AND -title:\"Newsflash\" AND -title:\"Uprising\" AND -identifier:*Uprising* AND -title:\"Persian Market\" AND -title:\"Persian Garden\" AND -title:\"Persian Rosebud\" AND -title:\"Persian Rug\" AND -title:\"Persian Moon\" AND -title:\"Persian Rose\" AND -title:\"Persian Slaves\" AND -title:\"Persian Lamb\" AND -title:\"Conversa-Phone\" AND -identifier:AKetelbyFestival* AND -creator:\"Mary Lou Williams\" AND -creator:\"Jack Teagarden\" AND -title:\"Austin Artists\" AND -title:\"Colloquial Persian\" AND -identifier:50-languages-* AND -title:\"Lectures\" AND -subject:\"lecture\" AND -subject:\"language\" AND -subject:\"archaeology\" AND -subject:\"news\" AND -subject:\"Quran\" AND -subject:\"classical\"",
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Iranian\" OR subject:\"Iran\" OR subject:\"santur\" OR subject:\"radif\" OR title:\"santur\" OR (subject:\"Persian\" AND -subject:\"jazz\" AND -subject:\"ragtime\" AND -subject:\"popular\")) AND -title:\"Newsflash\" AND -title:\"Uprising\" AND -identifier:*Uprising* AND -identifier:sheik-karana-* AND -title:\"Persian Market\" AND -title:\"Persian Garden\" AND -title:\"Persian Rosebud\" AND -title:\"Persian Rug\" AND -title:\"Persian Moon\" AND -title:\"Persian Rose\" AND -title:\"Persian Slaves\" AND -title:\"Persian Lamb\" AND -title:\"Conversa-Phone\" AND -identifier:AKetelbyFestival* AND -creator:\"Mary Lou Williams\" AND -creator:\"Jack Teagarden\" AND -title:\"Austin Artists\" AND -title:\"Colloquial Persian\" AND -identifier:50-languages-* AND -title:\"Lectures\" AND -subject:\"lecture\" AND -subject:\"language\" AND -subject:\"archaeology\" AND -subject:\"news\" AND -subject:\"Quran\" AND -subject:\"classical\"",
         "max_items": 20
       },
       {
@@ -603,28 +603,33 @@
   {
     "id": "backporch_folk_blues",
     "code": "CH 22",
-    "name": "Backporch Folk, Blues & Field Tapes",
+    "name": "Crossroads: Blues, Folk, Country & Field Tapes",
     "category": "Roots, Shellac & Parlor Heritage",
     "short_category": "Roots",
-    "tagline": "Delta slide guitars, mountain fiddles, and open-reel folk.",
-    "description": "No studio polish, no second takes—just delta slide guitars, mountain fiddles, work songs, and front-porch harmonies preserved on open-reel tape.",
+    "tagline": "Delta & Chicago blues, mountain fiddles, classic country & field tapes.",
+    "description": "From front-porch Delta slide guitars and Appalachian fiddles to electric Chicago blues, honky-tonk 45s, gospel quartets, and Alan Lomax open-reel field tapes—the full spine of American roots music spinning 24/7.",
     "playback_mode": "shuffled",
     "queries": [
       {
-        "query": "(collection:78rpm OR collection:georgeblood) AND (subject:\"blues\" OR subject:\"country blues\" OR subject:\"delta blues\" OR title:\"blues\") AND -subject:\"jazz\" AND -subject:\"swing\" AND -subject:\"foxtrot\" AND -subject:\"fox trot\" AND -subject:\"big band\" AND -subject:\"dance\" AND -subject:\"doo-wop\" AND -title:\"orchestra\" AND -title:\"Earth Angel\" AND -creator:\"Jazz Band\" AND -creator:\"Jazz Hounds\"",
-        "max_items": 16
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"country blues\" OR subject:\"delta blues\" OR subject:\"chicago blues\" OR subject:\"electric blues\" OR subject:\"jump blues\" OR subject:\"rhythm and blues\" OR (subject:\"blues\" AND -subject:\"jazz\" AND -subject:\"swing\" AND -subject:\"foxtrot\" AND -subject:\"fox trot\" AND -subject:\"big band\" AND -subject:\"dance\" AND -subject:\"popular\")) AND -subject:\"doo-wop\" AND -title:\"orchestra\" AND -title:\"orch.\" AND -creator:\"orch.\" AND -creator:\"Orchestra\" AND -title:\"Earth Angel\" AND -creator:\"Jazz Band\" AND -creator:\"Jazz Hounds\"",
+        "max_items": 24
       },
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"old-time\" OR subject:\"old time\" OR subject:\"appalachian\" OR subject:\"bluegrass\" OR subject:\"hillbilly\" OR subject:\"string band\" OR subject:\"fiddle\" OR subject:\"american folk\" OR subject:\"folk music\") AND -collection:oldtimeradio AND -title:\"Old Time Radio\" AND -subject:\"classical\" AND -subject:\"opera\" AND -subject:\"jazz\" AND -subject:\"swing\" AND -subject:\"Hungarian\" AND -subject:\"French\" AND -subject:\"Irish\" AND -subject:\"polka\" AND -title:\"La Vie En Rose\" AND -identifier:DaniaHall AND -identifier:ThorsteinSkarning AND -identifier:DashingWhiteSergeant",
-        "max_items": 12
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"old-time\" OR subject:\"old time\" OR subject:\"appalachian\" OR subject:\"bluegrass\" OR subject:\"hillbilly\" OR subject:\"string band\" OR subject:\"fiddle\" OR subject:\"american folk\" OR subject:\"honky tonk\" OR subject:\"western swing\" OR subject:\"country music\") AND -collection:oldtimeradio AND -title:\"Old Time Radio\" AND -subject:\"classical\" AND -subject:\"opera\" AND -subject:\"jazz\" AND -subject:\"big band\" AND -subject:\"Hungarian\" AND -subject:\"French\" AND -subject:\"Irish\" AND -subject:\"Swedish\" AND -subject:\"Scandinavian\" AND -subject:\"polka\" AND -title:\"Africa\" AND -title:\"La Vie En Rose\" AND -identifier:DaniaHall AND -identifier:ThorsteinSkarning AND -identifier:DashingWhiteSergeant",
+        "max_items": 20
+      },
+      {
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"gospel\" OR subject:\"spirituals\" OR subject:\"jubilee\" OR subject:\"sacred harp\") AND -subject:\"classical\" AND -subject:\"opera\" AND -subject:\"sermon\" AND -subject:\"lecture\" AND -title:\"sermon\" AND -title:\"Christmas\" AND -subject:\"Christmas\" AND -identifier:StovepipeNo.1-TwoCountryGospelTunesFrom1924",
+        "max_items": 10
       },
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:opensource_audio) AND (creator:\"Alan Lomax\" OR creator:\"John Lomax\" OR creator:\"John A. Lomax\" OR title:\"Lomax\" OR subject:\"Lomax\" OR title:\"Archive of Folk Song\" OR title:\"Archive of American Folk Song\" OR title:\"Folk Music of the United States\" OR title:\"Prison Songs\" OR (subject:\"field recording\" AND (subject:\"appalachian\" OR subject:\"delta blues\" OR subject:\"country blues\" OR subject:\"work song\" OR subject:\"american folk\" OR subject:\"bluegrass\"))) AND -subject:\"podcast\" AND -subject:\"lecture\" AND -title:\"interview\" AND -subject:\"erotica\" AND -subject:\"Africa\" AND -title:\"Africa\" AND -subject:\"India\" AND -title:\"India\" AND -subject:\"Italy\" AND -title:\"Italy\" AND -subject:\"France\" AND -title:\"France\" AND -subject:\"Spain\" AND -title:\"Spain\" AND -title:\"Rumania\" AND -title:\"Scotland\" AND -title:\"England\" AND -title:\"Hawaiian\" AND -creator:\"Hawaiian Serenaders\"",
-        "max_items": 10
+        "max_items": 12
       }
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
+    "max_backfill_tracks_per_item": 3,
     "target_duration_sec": 104400,
     "min_sec": 90,
     "max_sec": 900
