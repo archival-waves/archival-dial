@@ -420,3 +420,23 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
   - **Context:** In `.github/build_channels.py`, `resolve_station_identifiers()` tracks `creator_counts` across search sub-queries, but pinned `identifiers` do not carry creator metadata until `fetch_item_metadata()`. No station using `max_items_per_creator` currently defines pinned `identifiers`, so there is no live impact today, but combining both in the future could allow a pinned artist to exceed the cap.
   - **Acceptance Criteria:**
     - If a station enables both `identifiers` and `max_items_per_creator`, seed `creator_counts` from cached/fetched pinned item metadata (or enforce the cap during `assemble_station_tracks()`) with a unit test in `tests/test_build_channels.py`.
+
+- [ ] **P3-09 · Audit & integrate DLARC College Radio (`collection:collegeradio`) subcollections** (`Curation / Research`)
+  - **Context:** DLARC's `collection:collegeradio` contains 30 audio-bearing subcollections (~4,553 unrestricted audio items). Public-affairs and interview vaults (`wings-radio`, `kcsb-radio`, `outsight-radio-hours`, `wxdu-radio`, `ckut-radio`, `wnyu-radio`) are a strong fit for `CH 14` (*Public Radio & Freeform FM*), while larger campus archives (`wrmc-middlebury`, `auburn-university-radio`) need track-level inspection before use on music-focused stations because much of `collegeradio` is spoken-word interviews, oral histories, and short station IDs rather than full music airchecks.
+  - **Acceptance Criteria:**
+    - Evaluate `wings-radio`, `kcsb-radio`, `outsight-radio-hours`, `wxdu-radio`, `ckut-radio`, and `wnyu-radio` for balanced sub-query inclusion in `CH 14` (`stations.json`).
+    - Inspect sample tracks, durations, and audio formats in `wrmc-middlebury` and `auburn-university-radio` to determine suitability for `CH 15` (*Terrestrial Time Capsule*) or the Wave 4 *90s College Radio* candidate.
+
+- [ ] **P3-10 · Integrate Helen Hartness Flanders Ballad Collection & Folkways / Ethnic Folkways holdings** (`Curation`)
+  - **Context:** Archive.org audit confirmed **426** unrestricted audio items in `collection:helenhartnessflanders` (New England folk ballads on IRENE wax cylinders & archival cassettes), **1,468** unrestricted Folkways Records items (293 pre-1972 LPs in `collection:unlockedrecordings`), and **74** unrestricted Ethnic Folkways Library items across `unlockedrecordings` and `78rpm`/`georgeblood`. *(Audited and ruled out as restricted/`stream_only`: `collection:lomaxky`, `collection:uclaethnomusicologyarchive`, and `collection:uw-ethnomusicology-archives`.)*
+  - **Acceptance Criteria:**
+    - Add `collection:helenhartnessflanders` (checking MP3 derivative availability and track durations) to `CH 22` (*Crossroads: Blues, Folk, Country & Field Tapes*) in `stations.json`.
+    - Evaluate targeted Folkways Records / Ethnic Folkways Library clauses across `CH 22`, World Band (`CH 09`–`CH 12`), and `CH 29` (*Mid-Century Classroom*).
+
+- [ ] **P3-11 · Expand existing stations with Cajun/Zydeco, Tejano/Tex-Mex & audited regional archives** (`Curation`)
+  - **Context:** Archive.org depth audit showed Cajun/Zydeco/Tejano/Tex-Mex lack clean non-podcast depth for a 29h standalone station, but fit cleanly into existing channels alongside four audited regional collections/items (`jillem-full-archive` was skipped due to `0` MP3 files).
+  - **Acceptance Criteria:**
+    - Add filtered Cajun/Zydeco clauses (`-collection:podcasts`) and `title:"Louisiana Hayride"` (552 unrestricted items) to `CH 22` (*Crossroads*), and add `collection:KyleHuvalAndTheDixieClubRamblers` (4 `etree` Cajun concerts) to `CH 02` (*Backroom Acoustic & Club Tapes*).
+    - Add `tejano`, `tex-mex`, and `conjunto` clauses to `CH 08` (*Cantina & Cordillera*) Slice 1.
+    - Selectively wire `collection:vinyl_folk-dancer_records` (389 LPs, genre-filtered to exclude comedy/pop) into `CH 12` (*Continental Shellac*) and `CH 10` (*Gramophone East*).
+    - Evaluate adding Rajasthani Manganiar recordings (`IndiaCulture` / `dni.ncaa.*`, 94 items) to `CH 10` (*Gramophone East*), adjusting `max_sec` if including 30–45 min cassette sides.
