@@ -12,7 +12,7 @@
 ## Product Decisions Log
 
 ### Locked-In Decisions
-1. **Lineup Scale:** Initially launched with **23 stations across 5 Broadcast Bands**, expanded in Waves 2 & 3 to 32 stations across 7 bands, and subsequently tightened to **30 stations across 7 Broadcast Bands** (merging classic Latin into *Trópico & Salsa* and public/community radio into *Public Radio & Freeform FM* to eliminate off-topic bleed; see [stations.json](stations.json) and [README.md](README.md)).
+1. **Lineup Scale:** Initially launched with **23 stations across 5 Broadcast Bands**, expanded in Waves 2 & 3A to 32 stations across 7 bands, tightened to 30 stations (merging classic Latin into *Trópico & Salsa* and public/community radio into *Public Radio & Freeform FM*), and expanded in Wave 3B to **38 stations across 7 Broadcast Bands** (see [stations.json](stations.json) and [README.md](README.md)).
 2. **Sequential vs. Shuffled Programming:** Use **sequential playback** (`playback_mode: "sequential"`) on channels where album/concert order matters (e.g., *Front Row Live*, *Backroom Acoustic*, multi-part radio serials) and deterministic track shuffling (`"shuffled"`) on variety/crate channels.
 3. **Interstitials Timing:** Hold off on vintage commercials, PSAs, and station ID bumpers until **Phase 2**.
 4. **Station Promo Copy Placement:** Show **both** a short **preview subtitle (`tagline`)** directly on each station row in the dial and the **fuller radio-ad promo (`description`)** inside the Program Guide when tuned in.
@@ -195,26 +195,26 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
 *Further expansion candidates filling classic broadcast formats and major untapped Internet Archive collections:*
 
 #### Classic Radio Staples
-* **Symphony Hall & Gramophone Opera** · *Target Band: Roots, Shellac & Classical Heritage (`shuffled`)*
+* **Symphony Hall & Gramophone Opera** *(✅ Shipped as `CH 29`)* · *Target Band: Jazz, Soul, Roots & Classical (`shuffled`)*
   * *Sources:* `collection:musopen`, `collection:78rpm` / `collection:georgeblood` (historic Caruso, Toscanini, and symphony shellac), and `collection:unlockedrecordings` (pre-1972 classical LPs).
   * *Editorial Gap Filled:* Classical, chamber, and opera programming are currently absent from the dial despite being a cornerstone of traditional FM and public radio.
-* **Saddle & Frontier: OTR Westerns & Adventure** · *Target Band: Golden Age Radio Theater (`shuffled`)*
+* **Saddle & Frontier: OTR Westerns & Adventure** *(✅ Shipped as `CH 24`)* · *Target Band: Golden Age Radio Theater (`shuffled`)*
   * *Sources:* `collection:oldtimeradio` (*Gunsmoke*, *Have Gun – Will Travel*, *The Lone Ranger*, *The Six Shooter*, *Escape*, *Frontier Gentleman*).
-  * *Editorial Gap Filled:* Completes the Golden Age Old Time Radio lineup alongside Noir (`CH 11`), Sci-Fi (`CH 12`), Horror (`CH 13`), and Comedy (`CH 14`).
-* **History As It Happened: Newsreels, WWII & Presidential Tapes** · *Target Band: Public Radio, History & Sports (`shuffled`)*
-  * *Sources:* `collection:newsandpublicaffairs`, `collection:oldtimeradio` (WWII dispatches, D-Day coverage, and complete broadcast days such as WJSV 1939), and `collection:presidential_recordings` (JFK, LBJ, and Nixon White House tapes).
+  * *Editorial Gap Filled:* Completes the Golden Age Old Time Radio lineup alongside Noir (`CH 20`), Sci-Fi (`CH 21`), Horror (`CH 22`), and Comedy (`CH 23`).
+* **History As It Happened: Newsreels, WWII & Presidential Tapes** *(✅ Shipped as `CH 17`)* · *Target Band: Public Radio, History & Sports (`shuffled`)*
+  * *Sources:* `collection:oldtimeradio` (WWII dispatches, D-Day coverage, and complete broadcast days such as WJSV 1939) and `collection:presidential_recordings` (FDR, JFK, LBJ, and Reagan White House tapes; raw `collection:newsandpublicaffairs` excluded due to non-news sermon bleed).
   * *Editorial Gap Filled:* Adds live historical broadcast journalism, speeches, and 20th-century archival news reels.
-* **Classic Ballpark & Ringside Radio** · *Target Band: Public Radio, History & Sports (`sequential`)*
+* **Classic Ballpark & Ringside Radio** *(✅ Shipped as `CH 18`)* · *Target Band: Public Radio, History & Sports (`sequential`)*
   * *Sources:* `collection:oldtimeradio` and `collection:radioprograms` (1930s–1960s World Series games, championship boxing bouts, and vintage play-by-play reels).
   * *Editorial Gap Filled:* Captures classic AM play-by-play sports broadcasts, naturally suited to `playback_mode: "sequential"`.
 
 #### Music & Culture Gaps
-* **90s Rave, UK Pirate FM & Club Mixtapes** · *Target Band: Electronic, Club & Cassette Underground (`shuffled`)*
-  * *Sources:* `collection:ravearchive`, `collection:fmradioarchive` (pirate radio jungle/garage/DnB sets), and `collection:netlabels` (classic house, techno, and club mixes).
-  * *Editorial Gap Filled:* Bridges `CH 03` (80s/90s hip-hop mixshows) and `CH 18` (chill ambient netlabels) with high-energy 90s warehouse rave and pirate-radio dance culture.
-* **Kingston to London: Ska, Rocksteady, Dub & Sound System** · *Target Band: World Band & Global Shortwave (`shuffled`)*
-  * *Sources:* `collection:unlockedrecordings` and `collection:78rpm` (calypso, mento, ska, rocksteady 45s) + `collection:netlabels` (deep dub/reggae netlabel catalog).
-  * *Editorial Gap Filled:* Adds Caribbean and Jamaican roots/dub culture alongside the existing Latin (`CH 05`), African (`CH 06`), and Asian (`CH 07`) World Band stations.
+* **90s Rave, UK Pirate FM & Club Mixtapes** *(✅ Shipped as `CH 32`)* · *Target Band: Electronic, Club & Tape Underground (`shuffled`)*
+  * *Sources:* `collection:ravearchive`, `collection:fmradioarchive` / `collection:airchecks` (pirate radio jungle/garage/DnB sets), and `collection:netlabels` (classic house, techno, and club mixes).
+  * *Editorial Gap Filled:* Bridges `CH 05` (80s/90s hip-hop mixshows) and `CH 30` (chill ambient netlabels) with high-energy 90s warehouse rave and pirate-radio dance culture.
+* **Kingston to London: Ska, Rocksteady, Dub & Sound System** *(✅ Shipped as `CH 09`)* · *Target Band: World Band & Global Shortwave (`shuffled`)*
+  * *Sources:* `collection:unlockedrecordings` and `collection:78rpm` (calypso, mento, ska, rocksteady 45s) + `collection:netlabels` & `collection:folksoundomy` (deep dub/reggae catalog).
+  * *Editorial Gap Filled:* Adds Caribbean and Jamaican roots/dub culture alongside the existing Latin (`CH 07`–`CH 08`), African (`CH 10`), and Asian (`CH 11`) World Band stations.
 * **Salsa, Cumbia & Merengue: Vintage Latin Vinyl** *(✅ Shipped as `CH 08`)* · *Target Band: World Band & Global Shortwave (`shuffled`)*
   * *Sources:* `collection:unlockedrecordings`, `collection:vinyl_recycledrecords`, `collection:folksoundomy`, and `collection:78rpm` (1950s–70s salsa, Colombian & Peruvian cumbia, Dominican merengue, guaracha, boogaloo, and Puerto Rican plena/bomba).
   * *Editorial Gap Filled:* Captures the huge post-shellac body of classic Latin dance vinyl without causing era/vibe whiplash inside `CH 07`'s 1920s–50s *Trópico Shellac*.
@@ -227,17 +227,17 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
 * **Continental Shellac: Chanson, Klezmer, Rebetiko & European Folk** *(✅ Shipped as `CH 13`)* · *Target Band: World Band & Global Shortwave (`shuffled`)*
   * *Sources:* `collection:mayrent` (Mayrent Collection of Yiddish/Klezmer 78s), `collection:78rpm`, `collection:georgeblood`, and `collection:unlockedrecordings` (French musette/chanson, Italian Neapolitan, Greek rebetiko, Portuguese fado, Spanish flamenco, Balkan brass, Irish/Scottish/Nordic trad).
   * *Editorial Gap Filled:* Rounds out the World Band with Continental European and Mediterranean archival recordings.
-* **Barn Dance & Honky-Tonk: Vintage Country & Western Swing** · *Target Band: Roots, Shellac & Classical Heritage (`shuffled`)*
-  * *Sources:* `collection:78rpm`, `collection:georgeblood`, and `collection:unlockedrecordings` (1920s–1960s honky-tonk, western swing, hillbilly 78s, and *Grand Ole Opry* / *WLS Barn Dance* transcriptions).
-  * *Editorial Gap Filled:* Gives classic country and western swing a dedicated home separate from `CH 17`'s Delta blues and Lomax folk field tapes.
+* **Barn Dance & Honky-Tonk: Vintage Country & Western Swing** *(✅ Shipped as `CH 28`)* · *Target Band: Jazz, Soul, Roots & Classical (`shuffled`)*
+  * *Sources:* `collection:78rpm`, `collection:georgeblood`, and `collection:unlockedrecordings` (1920s–1960s honky-tonk, western swing, hillbilly 78s, and *Grand Ole Opry* / *WLS Barn Dance* / *Louisiana Hayride* transcriptions).
+  * *Editorial Gap Filled:* Splits classic country and western swing out of `CH 27` (*Crossroads*) into its own dedicated home.
 
 #### Spoken Word & Background Soundscapes
-* **Pure Field Recordings & Weather Band (No-Talk Soundscapes)** · *Target Band: Ephemera, Oddities & Soundscapes (`shuffled`)*
-  * *Sources:* `collection:field_recordings`, `collection:soundscapes`, `collection:naturesounds`, and `collection:unlockedrecordings` (vintage *Environments* LPs, ocean/rain storms, steam trains, and streetscapes).
-  * *Editorial Gap Filled:* Gives listeners a pure non-vocal ambient/focus/sleep soundscape channel without `CH 23`'s interleaved Beat poetry and ghost stories.
-* **University of the Air: Classic Lectures, Philosophy & Lit** · *Target Band: Public Radio, History & Sports (`shuffled`)*
-  * *Sources:* `collection:librivoxaudio`, `collection:naropa`, `collection:pacificaradioarchives`, and `collection:opensource_audio` (classic 20th-century lectures, symposiums, and public-domain literature).
-  * *Editorial Gap Filled:* Surfaces long-form intellectual lectures and classic audiobooks distinct from civic news (`CH 09`–`CH 10`) and Beat/pulp night radio (`CH 23`).
+* **Pure Field Recordings & Weather Band (No-Talk Soundscapes)** *(Deferred to Wave 4)* · *Target Band: Ephemera, Oddities & Soundscapes (`shuffled`)*
+  * *Sources:* Needs follow-up Archive.org collection audit (`collection:field_recordings`, `collection:soundscapes`, and `collection:naturesounds` returned 0 items); target vintage *Environments* LPs (`unlockedrecordings`) and clean nature/rain/train soundscapes.
+  * *Editorial Gap Filled:* Gives listeners a pure non-vocal ambient/focus/sleep soundscape channel without `CH 38`'s interleaved Beat poetry and ghost stories.
+* **University of the Air: Classic Lectures, Philosophy & Lit** *(✅ Shipped as `CH 19`)* · *Target Band: Public Radio, History & Sports (`shuffled`)*
+  * *Sources:* `collection:librivoxaudio`, `collection:naropa`, and `collection:pacificaradioarchives` (classic 20th-century lectures, Naropa seminars, and public-domain philosophy/essays/history; raw `opensource_audio` excluded due to sermon bleed).
+  * *Editorial Gap Filled:* Surfaces long-form intellectual lectures and classic nonfiction/literature distinct from civic news (`CH 15`) and Beat/pulp night radio (`CH 38`).
 
 ### Wave 4 Channel Candidates (Remaining Dial & Archive Gaps)
 *Further high-impact radio formats and major Archive.org holdings not yet covered by Waves 1–3:*

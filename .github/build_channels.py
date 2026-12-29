@@ -47,6 +47,7 @@ DERIVATIVE_SUFFIX_RE = re.compile(r"_(?:vbr|\d+kb(?:ps)?)$", re.IGNORECASE)
 LEADING_TRACK_NUM_RE = re.compile(r"^\s*\d{1,3}\s*[-._)\]]+\s*(?=[A-Za-z])")
 STATION_ID_RE = re.compile(r"^[a-z0-9_]+$")
 STATION_CODE_RE = re.compile(r"^CH \d{2,}$")
+COLLECTION_SLUG_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
 DISC_IN_NAME_RE = re.compile(r"(?:^|[._\-\s])(?:disc|cd|d)\s*(\d{1,2})(?=[t._\-\s]|\d)", re.IGNORECASE)
 TRACK_IN_NAME_RE = re.compile(r"(?:d\d{1,2}t|track\s*|^)(\d{1,3})(?=[._\-\s)]|$)", re.IGNORECASE)
 RETRYABLE_HTTP_CODES = {408, 429, 500, 502, 503, 504}
@@ -237,11 +238,15 @@ def is_allowed_archive_url(raw_url, required_prefix=""):
     return True
 
 
+class BlockedUrlError(urllib.error.URLError):
+    """Raised when an outgoing request or redirect targets a disallowed URL."""
+
+
 class ArchiveHttpsRedirectHandler(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         resolved_url = urllib.parse.urljoin(req.full_url, newurl)
         if not is_allowed_archive_url(resolved_url):
-            raise urllib.error.URLError(f"Blocked redirect to untrusted URL: {resolved_url}")
+            raise BlockedUrlError(f"Blocked redirect to untrusted URL: {resolved_url}")
         return super().redirect_request(req, fp, code, msg, headers, resolved_url)
 
 
@@ -266,16 +271,16 @@ def fetch_json(url):
         try:
             with _ARCHIVE_OPENER.open(req, timeout=REQUEST_TIMEOUT_SEC) as resp:
                 if not is_allowed_archive_url(resp.geturl()):
-                    raise urllib.error.URLError(f"Blocked response from untrusted URL: {resp.geturl()}")
+                    raise BlockedUrlError(f"Blocked response from untrusted URL: {resp.geturl()}")
                 return _read_bounded_json(resp, url)
+        except BlockedUrlError:
+            raise
         except urllib.error.HTTPError as exc:
             last_exc = exc
             if exc.code not in RETRYABLE_HTTP_CODES or attempt == MAX_HTTP_RETRIES:
                 raise
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
             last_exc = exc
-            if isinstance(exc, urllib.error.URLError) and "Blocked " in str(exc.reason):
-                raise
             if attempt == MAX_HTTP_RETRIES:
                 raise
 
@@ -335,7 +340,7 @@ class FallbackHttpsRedirectHandler(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         resolved_url = urllib.parse.urljoin(req.full_url, newurl)
         if not is_allowed_fallback_url(resolved_url, resolve_dns=True):
-            raise urllib.error.URLError(f"Blocked fallback redirect to untrusted URL: {resolved_url}")
+            raise BlockedUrlError(f"Blocked fallback redirect to untrusted URL: {resolved_url}")
         return super().redirect_request(req, fp, code, msg, headers, resolved_url)
 
 
@@ -349,7 +354,7 @@ def fetch_fallback_manifest_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with _FALLBACK_OPENER.open(req, timeout=REQUEST_TIMEOUT_SEC) as resp:
         if not is_allowed_fallback_url(resp.geturl(), resolve_dns=True):
-            raise urllib.error.URLError(f"Blocked fallback redirect URL: {resp.geturl()}")
+            raise BlockedUrlError(f"Blocked fallback redirect URL: {resp.geturl()}")
         return _read_bounded_json(resp, url, label="Fallback response")
 
 
@@ -539,6 +544,175 @@ def _validate_string_list_field(raw_val, field_name, st_id, disallow_quotes=Fals
     return cleaned
 
 
+def _validate_rotation_config(raw_rotation, st_id):
+    if raw_rotation is None:
+        raw_rotation = {}
+    if not isinstance(raw_rotation, dict):
+        raise ValueError(f"Station '{st_id}' field 'rotation' must be an object")
+
+    return {
+        "pool_multiplier": _validate_int_field(
+            raw_rotation.get("pool_multiplier", DEFAULT_ROTATION_POOL_MULTIPLIER),
+            "rotation.pool_multiplier",
+            st_id,
+            minimum=1,
+            maximum=10,
+        ),
+        "pinned_sample_ratio": _validate_number_field(
+            raw_rotation.get("pinned_sample_ratio", DEFAULT_PINNED_SAMPLE_RATIO),
+            "rotation.pinned_sample_ratio",
+            st_id,
+            exclusive_min=0.0,
+            maximum=1.0,
+        ),
+        "pinned_min": _validate_int_field(
+            raw_rotation.get("pinned_min", DEFAULT_PINNED_MIN),
+            "rotation.pinned_min",
+            st_id,
+            minimum=0,
+        ),
+    }
+
+
+def _validate_station_entry(st, idx, seen_ids, seen_codes):
+    if not isinstance(st, dict):
+        raise ValueError(f"Station entry #{idx} must be an object")
+
+    st_id = str(st.get("id", "")).strip()
+    if not STATION_ID_RE.match(st_id):
+        raise ValueError(f"Station #{idx} has invalid id '{st_id}' (expected ^[a-z0-9_]+$)")
+    if st_id in seen_ids:
+        raise ValueError(f"Duplicate station id '{st_id}' in stations.json")
+    seen_ids.add(st_id)
+
+    code = str(st.get("code") or f"CH {idx:02d}").strip()
+    if not STATION_CODE_RE.match(code):
+        raise ValueError(f"Station '{st_id}' has invalid code '{code}' (expected 'CH NN')")
+    if code in seen_codes:
+        raise ValueError(f"Duplicate station code '{code}' in stations.json")
+    seen_codes.add(code)
+
+    for field in ("name", "category", "short_category", "tagline", "description"):
+        val = st.get(field)
+        if not isinstance(val, str) or not val.strip():
+            raise ValueError(f"Station '{st_id}' missing non-empty string '{field}'")
+
+    mode = st.get("playback_mode", "shuffled")
+    if mode not in VALID_PLAYBACK_MODES:
+        raise ValueError(
+            f"Station '{st_id}' has invalid playback_mode '{mode}' "
+            f"(expected one of {sorted(VALID_PLAYBACK_MODES)})"
+        )
+
+    query = st.get("query", "")
+    if query is None:
+        query = ""
+    if not isinstance(query, str):
+        raise ValueError(f"Station '{st_id}' field 'query' must be a string")
+    query = query.strip()
+
+    raw_queries = st.get("queries", [])
+    if raw_queries is None:
+        raw_queries = []
+    if not isinstance(raw_queries, list):
+        raise ValueError(f"Station '{st_id}' field 'queries' must be a list of query objects")
+
+    queries = []
+    for q_idx, q_entry in enumerate(raw_queries, start=1):
+        if not isinstance(q_entry, dict):
+            raise ValueError(f"Station '{st_id}' queries[{q_idx}] must be an object")
+        q_str = q_entry.get("query")
+        if not isinstance(q_str, str) or not q_str.strip():
+            raise ValueError(f"Station '{st_id}' queries[{q_idx}] missing non-empty 'query'")
+        q_max = _validate_int_field(q_entry.get("max_items", 10), f"queries[{q_idx}].max_items", st_id, minimum=1)
+        queries.append({"query": q_str.strip(), "max_items": q_max})
+
+    identifiers = _validate_string_list_field(st.get("identifiers", []), "identifiers", st_id)
+    exclude_subjects = _validate_string_list_field(
+        st.get("exclude_subjects"), "exclude_subjects", st_id, disallow_quotes=True
+    )
+    exclude_collections = _validate_string_list_field(
+        st.get("exclude_collections"), "exclude_collections", st_id, disallow_quotes=True
+    )
+    if any(not COLLECTION_SLUG_RE.match(col) for col in exclude_collections):
+        raise ValueError(
+            f"Station '{st_id}' field 'exclude_collections' entries must match ^[A-Za-z0-9_.-]+$"
+        )
+    exclude_titles = _validate_string_list_field(
+        st.get("exclude_titles"), "exclude_titles", st_id, disallow_quotes=True
+    )
+
+    if not query and not queries and not identifiers:
+        raise ValueError(
+            f"Station '{st_id}' must specify at least one of 'query', 'queries', or 'identifiers'"
+        )
+
+    min_sec = _validate_number_field(st.get("min_sec"), "min_sec", st_id, exclusive_min=0.0)
+    max_sec = _validate_number_field(st.get("max_sec"), "max_sec", st_id, minimum=min_sec)
+    max_items = _validate_int_field(st.get("max_items", 20), "max_items", st_id, minimum=1)
+    max_tracks_per_item = _validate_int_field(
+        st.get("max_tracks_per_item", 2), "max_tracks_per_item", st_id, minimum=1
+    )
+
+    full_item_blocks = st.get("full_item_blocks", False)
+    if not isinstance(full_item_blocks, bool):
+        raise ValueError(f"Station '{st_id}' field 'full_item_blocks' must be a boolean")
+    if full_item_blocks and mode != "sequential":
+        raise ValueError(f"Station '{st_id}' cannot enable 'full_item_blocks' when playback_mode='{mode}'")
+
+    max_block_sec = st.get("max_block_sec")
+    if max_block_sec is not None:
+        max_block_sec = _validate_number_field(max_block_sec, "max_block_sec", st_id, minimum=min_sec)
+
+    target_duration_sec = st.get("target_duration_sec")
+    if target_duration_sec is not None:
+        target_duration_sec = _validate_number_field(
+            target_duration_sec, "target_duration_sec", st_id, minimum=min_sec
+        )
+
+    max_backfill_tracks_per_item = st.get("max_backfill_tracks_per_item")
+    if max_backfill_tracks_per_item is not None:
+        max_backfill_tracks_per_item = _validate_int_field(
+            max_backfill_tracks_per_item,
+            "max_backfill_tracks_per_item",
+            st_id,
+            minimum=max_tracks_per_item,
+        )
+
+    max_items_per_creator = st.get("max_items_per_creator")
+    if max_items_per_creator is not None:
+        max_items_per_creator = _validate_int_field(
+            max_items_per_creator, "max_items_per_creator", st_id, minimum=1
+        )
+
+    return {
+        "id": st_id,
+        "code": code,
+        "name": st["name"].strip(),
+        "category": st["category"].strip(),
+        "short_category": st["short_category"].strip(),
+        "tagline": st["tagline"].strip(),
+        "description": st["description"].strip(),
+        "playback_mode": mode,
+        "query": query,
+        "queries": queries,
+        "identifiers": identifiers,
+        "exclude_subjects": exclude_subjects,
+        "exclude_collections": exclude_collections,
+        "exclude_titles": exclude_titles,
+        "max_items": max_items,
+        "max_tracks_per_item": max_tracks_per_item,
+        "full_item_blocks": full_item_blocks,
+        "max_block_sec": max_block_sec,
+        "target_duration_sec": target_duration_sec,
+        "max_backfill_tracks_per_item": max_backfill_tracks_per_item,
+        "max_items_per_creator": max_items_per_creator,
+        "min_sec": min_sec,
+        "max_sec": max_sec,
+        "rotation": _validate_rotation_config(st.get("rotation"), st_id),
+    }
+
+
 def load_and_validate_stations(path=STATIONS_PATH):
     if not path.exists():
         raise FileNotFoundError(f"Missing required stations config: {path}")
@@ -551,174 +725,10 @@ def load_and_validate_stations(path=STATIONS_PATH):
 
     seen_ids = set()
     seen_codes = set()
-    validated = []
-
-    for idx, st in enumerate(raw, start=1):
-        if not isinstance(st, dict):
-            raise ValueError(f"Station entry #{idx} must be an object")
-
-        st_id = str(st.get("id", "")).strip()
-        if not STATION_ID_RE.match(st_id):
-            raise ValueError(f"Station #{idx} has invalid id '{st_id}' (expected ^[a-z0-9_]+$)")
-        if st_id in seen_ids:
-            raise ValueError(f"Duplicate station id '{st_id}' in stations.json")
-        seen_ids.add(st_id)
-
-        code = str(st.get("code") or f"CH {idx:02d}").strip()
-        if not STATION_CODE_RE.match(code):
-            raise ValueError(f"Station '{st_id}' has invalid code '{code}' (expected 'CH NN')")
-        if code in seen_codes:
-            raise ValueError(f"Duplicate station code '{code}' in stations.json")
-        seen_codes.add(code)
-
-        for field in ("name", "category", "short_category", "tagline", "description"):
-            val = st.get(field)
-            if not isinstance(val, str) or not val.strip():
-                raise ValueError(f"Station '{st_id}' missing non-empty string '{field}'")
-
-        mode = st.get("playback_mode", "shuffled")
-        if mode not in VALID_PLAYBACK_MODES:
-            raise ValueError(
-                f"Station '{st_id}' has invalid playback_mode '{mode}' "
-                f"(expected one of {sorted(VALID_PLAYBACK_MODES)})"
-            )
-
-        query = st.get("query", "")
-        if query is None:
-            query = ""
-        if not isinstance(query, str):
-            raise ValueError(f"Station '{st_id}' field 'query' must be a string")
-        query = query.strip()
-
-        raw_queries = st.get("queries", [])
-        if raw_queries is None:
-            raw_queries = []
-        if not isinstance(raw_queries, list):
-            raise ValueError(f"Station '{st_id}' field 'queries' must be a list of query objects")
-
-        queries = []
-        for q_idx, q_entry in enumerate(raw_queries, start=1):
-            if not isinstance(q_entry, dict):
-                raise ValueError(f"Station '{st_id}' queries[{q_idx}] must be an object")
-            q_str = q_entry.get("query")
-            if not isinstance(q_str, str) or not q_str.strip():
-                raise ValueError(f"Station '{st_id}' queries[{q_idx}] missing non-empty 'query'")
-            q_max = _validate_int_field(q_entry.get("max_items", 10), f"queries[{q_idx}].max_items", st_id, minimum=1)
-            queries.append({"query": q_str.strip(), "max_items": q_max})
-
-        identifiers = _validate_string_list_field(st.get("identifiers", []), "identifiers", st_id)
-        exclude_subjects = _validate_string_list_field(
-            st.get("exclude_subjects"), "exclude_subjects", st_id, disallow_quotes=True
-        )
-        exclude_collections = _validate_string_list_field(
-            st.get("exclude_collections"), "exclude_collections", st_id, disallow_quotes=True
-        )
-        exclude_titles = _validate_string_list_field(
-            st.get("exclude_titles"), "exclude_titles", st_id, disallow_quotes=True
-        )
-
-        if not query and not queries and not identifiers:
-            raise ValueError(
-                f"Station '{st_id}' must specify at least one of 'query', 'queries', or 'identifiers'"
-            )
-
-        min_sec = _validate_number_field(st.get("min_sec"), "min_sec", st_id, exclusive_min=0.0)
-        max_sec = _validate_number_field(st.get("max_sec"), "max_sec", st_id, minimum=min_sec)
-        max_items = _validate_int_field(st.get("max_items", 20), "max_items", st_id, minimum=1)
-        max_tracks_per_item = _validate_int_field(
-            st.get("max_tracks_per_item", 2), "max_tracks_per_item", st_id, minimum=1
-        )
-
-        full_item_blocks = st.get("full_item_blocks", False)
-        if not isinstance(full_item_blocks, bool):
-            raise ValueError(f"Station '{st_id}' field 'full_item_blocks' must be a boolean")
-        if full_item_blocks and mode != "sequential":
-            raise ValueError(f"Station '{st_id}' cannot enable 'full_item_blocks' when playback_mode='{mode}'")
-
-        max_block_sec = st.get("max_block_sec")
-        if max_block_sec is not None:
-            max_block_sec = _validate_number_field(max_block_sec, "max_block_sec", st_id, minimum=min_sec)
-
-        target_duration_sec = st.get("target_duration_sec")
-        if target_duration_sec is not None:
-            target_duration_sec = _validate_number_field(
-                target_duration_sec, "target_duration_sec", st_id, minimum=min_sec
-            )
-
-        max_backfill_tracks_per_item = st.get("max_backfill_tracks_per_item")
-        if max_backfill_tracks_per_item is not None:
-            max_backfill_tracks_per_item = _validate_int_field(
-                max_backfill_tracks_per_item,
-                "max_backfill_tracks_per_item",
-                st_id,
-                minimum=max_tracks_per_item,
-            )
-
-        max_items_per_creator = st.get("max_items_per_creator")
-        if max_items_per_creator is not None:
-            max_items_per_creator = _validate_int_field(
-                max_items_per_creator, "max_items_per_creator", st_id, minimum=1
-            )
-
-        raw_rotation = st.get("rotation")
-        if raw_rotation is None:
-            raw_rotation = {}
-        if not isinstance(raw_rotation, dict):
-            raise ValueError(f"Station '{st_id}' field 'rotation' must be an object")
-
-        pool_multiplier = _validate_int_field(
-            raw_rotation.get("pool_multiplier", DEFAULT_ROTATION_POOL_MULTIPLIER),
-            "rotation.pool_multiplier",
-            st_id,
-            minimum=1,
-            maximum=10,
-        )
-        pinned_sample_ratio = _validate_number_field(
-            raw_rotation.get("pinned_sample_ratio", DEFAULT_PINNED_SAMPLE_RATIO),
-            "rotation.pinned_sample_ratio",
-            st_id,
-            exclusive_min=0.0,
-            maximum=1.0,
-        )
-        pinned_min = _validate_int_field(
-            raw_rotation.get("pinned_min", DEFAULT_PINNED_MIN),
-            "rotation.pinned_min",
-            st_id,
-            minimum=0,
-        )
-
-        validated.append({
-            "id": st_id,
-            "code": code,
-            "name": st["name"].strip(),
-            "category": st["category"].strip(),
-            "short_category": st["short_category"].strip(),
-            "tagline": st["tagline"].strip(),
-            "description": st["description"].strip(),
-            "playback_mode": mode,
-            "query": query,
-            "queries": queries,
-            "identifiers": identifiers,
-            "exclude_subjects": exclude_subjects,
-            "exclude_collections": exclude_collections,
-            "exclude_titles": exclude_titles,
-            "max_items": max_items,
-            "max_tracks_per_item": max_tracks_per_item,
-            "full_item_blocks": full_item_blocks,
-            "max_block_sec": max_block_sec,
-            "target_duration_sec": target_duration_sec,
-            "max_backfill_tracks_per_item": max_backfill_tracks_per_item,
-            "max_items_per_creator": max_items_per_creator,
-            "min_sec": min_sec,
-            "max_sec": max_sec,
-            "rotation": {
-                "pool_multiplier": pool_multiplier,
-                "pinned_sample_ratio": pinned_sample_ratio,
-                "pinned_min": pinned_min,
-            },
-        })
-
-    return validated
+    return [
+        _validate_station_entry(st, idx, seen_ids, seen_codes)
+        for idx, st in enumerate(raw, start=1)
+    ]
 
 
 def apply_query_exclusions(query, exclude_subjects=(), exclude_collections=(), exclude_titles=()):
@@ -1483,7 +1493,7 @@ def build_manifest(
             try:
                 station_identifiers[st_id] = future.result()
             except Exception as exc:
-                print(f"Search failed for station {st_id}: {exc}")
+                print(f"Search failed for station {st_id} ({type(exc).__name__}): {exc}")
                 station_identifiers[st_id] = []
 
     # Phase 2: Fetch deduplicated item metadata with bounded concurrency + disk cache
@@ -1512,7 +1522,7 @@ def build_manifest(
                 else:
                     network_fetches += 1
             except Exception as exc:
-                print(f"Skipping metadata for {identifier}: {exc}")
+                print(f"Skipping metadata for {identifier} ({type(exc).__name__}): {exc}")
 
     # Phase 3: Assemble deterministic station schedules in configured order
     channels = []

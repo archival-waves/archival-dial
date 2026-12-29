@@ -1055,6 +1055,7 @@ class TestManifestVerificationAndSync(unittest.TestCase):
             {"exclude_subjects": "techno"},
             {"exclude_subjects": ['bad"quote']},
             {"exclude_collections": [""]},
+            {"exclude_collections": ["bad slug OR *:*"]},
             {"exclude_titles": [123]},
         ):
             with self.subTest(patch=bad_patch), tempfile.TemporaryDirectory() as tmp:
@@ -1062,6 +1063,16 @@ class TestManifestVerificationAndSync(unittest.TestCase):
                 bc.write_json_atomic(stations_path, [dict(base_station, **bad_patch)])
                 with self.assertRaises(ValueError):
                     bc.load_and_validate_stations(stations_path)
+
+    def test_blocked_url_error_is_not_retried_in_fetch_json(self):
+        with mock.patch.object(
+            bc._ARCHIVE_OPENER,
+            "open",
+            side_effect=bc.BlockedUrlError("Blocked redirect to untrusted URL"),
+        ) as mocked_open:
+            with self.assertRaises(bc.BlockedUrlError):
+                bc.fetch_json("https://archive.org/metadata/demo")
+        mocked_open.assert_called_once()
 
 
 if __name__ == "__main__":

@@ -421,25 +421,31 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
   - **Acceptance Criteria:**
     - If a station enables both `identifiers` and `max_items_per_creator`, seed `creator_counts` from cached/fetched pinned item metadata (or enforce the cap during `assemble_station_tracks()`) with a unit test in `tests/test_build_channels.py`.
 
-- [ ] **P3-09 · Audit & integrate DLARC College Radio (`collection:collegeradio`) subcollections** (`Curation / Research`)
-  - **Context:** DLARC's `collection:collegeradio` contains 30 audio-bearing subcollections (~4,553 unrestricted audio items). Public-affairs and interview vaults (`wings-radio`, `kcsb-radio`, `outsight-radio-hours`, `wxdu-radio`, `ckut-radio`, `wnyu-radio`) are a strong fit for `CH 14` (*Public Radio & Freeform FM*), while larger campus archives (`wrmc-middlebury`, `auburn-university-radio`) need track-level inspection before use on music-focused stations because much of `collegeradio` is spoken-word interviews, oral histories, and short station IDs rather than full music airchecks.
+- [x] **P3-09 · Audit & integrate DLARC College Radio (`collection:collegeradio`) subcollections** (`Curation / Research`)
+  - **Context:** DLARC's `collection:collegeradio` contains 30 audio-bearing subcollections (~4,553 unrestricted audio items). Audit confirmed `wings-radio`, `kcsb-radio`, `outsight-radio-hours`, `wxdu-radio`, `ckut-radio`, and `wnyu-radio` are clean talk/public-affairs vaults for `CH 15` (*Public Radio & Freeform FM*), whereas `wrmc-middlebury` and `auburn-university-radio` are too talk/jingle-heavy for music channels. Clean college-FM music broadcasts (`KCRW`, `KEXP`, `WFMU`, `WKCR`, `WXPN`, `KALX`, `KFJC`) were wired instead from `fmradioarchive` / `airchecks` into `CH 04` and `CH 16`.
   - **Acceptance Criteria:**
-    - Evaluate `wings-radio`, `kcsb-radio`, `outsight-radio-hours`, `wxdu-radio`, `ckut-radio`, and `wnyu-radio` for balanced sub-query inclusion in `CH 14` (`stations.json`).
-    - Inspect sample tracks, durations, and audio formats in `wrmc-middlebury` and `auburn-university-radio` to determine suitability for `CH 15` (*Terrestrial Time Capsule*) or the Wave 4 *90s College Radio* candidate.
+    - Evaluate `wings-radio`, `kcsb-radio`, `outsight-radio-hours`, `wxdu-radio`, `ckut-radio`, and `wnyu-radio` for balanced sub-query inclusion in `CH 15` (`stations.json`).
+    - Inspect sample tracks, durations, and audio formats in `wrmc-middlebury` and `auburn-university-radio` to determine suitability for `CH 16` (*Terrestrial Time Capsule*) or the Wave 4 *90s College Radio* candidate.
 
-- [ ] **P3-10 · Integrate Helen Hartness Flanders Ballad Collection & Folkways / Ethnic Folkways holdings** (`Curation`)
+- [x] **P3-10 · Integrate Helen Hartness Flanders Ballad Collection & Folkways / Ethnic Folkways holdings** (`Curation`)
   - **Context:** Archive.org audit confirmed **426** unrestricted audio items in `collection:helenhartnessflanders` (New England folk ballads on IRENE wax cylinders & archival cassettes), **1,468** unrestricted Folkways Records items (293 pre-1972 LPs in `collection:unlockedrecordings`), and **74** unrestricted Ethnic Folkways Library items across `unlockedrecordings` and `78rpm`/`georgeblood`. *(Audited and ruled out as restricted/`stream_only`: `collection:lomaxky`, `collection:uclaethnomusicologyarchive`, and `collection:uw-ethnomusicology-archives`.)*
   - **Acceptance Criteria:**
-    - Add `collection:helenhartnessflanders` (checking MP3 derivative availability and track durations) to `CH 22` (*Crossroads: Blues, Folk, Country & Field Tapes*) in `stations.json`.
-    - Evaluate targeted Folkways Records / Ethnic Folkways Library clauses across `CH 22`, World Band (`CH 09`–`CH 12`), and `CH 29` (*Mid-Century Classroom*).
+    - Add `collection:helenhartnessflanders` (checking MP3 derivative availability and track durations) to `CH 27` (*Crossroads: Blues, Folk, Gospel & Field Tapes*) in `stations.json`.
+    - Evaluate targeted Folkways Records / Ethnic Folkways Library clauses across `CH 27`, World Band, and `CH 37` (*Mid-Century Classroom*).
 
-- [ ] **P3-11 · Expand existing stations with Cajun/Zydeco, Tejano/Tex-Mex & audited regional archives** (`Curation`)
+- [x] **P3-11 · Expand existing stations with Cajun/Zydeco, Tejano/Tex-Mex & audited regional archives** (`Curation`)
   - **Context:** Archive.org depth audit showed Cajun/Zydeco/Tejano/Tex-Mex lack clean non-podcast depth for a 29h standalone station, but fit cleanly into existing channels alongside four audited regional collections/items (`jillem-full-archive` was skipped due to `0` MP3 files).
   - **Acceptance Criteria:**
-    - Add filtered Cajun/Zydeco clauses (`-collection:podcasts`) and `title:"Louisiana Hayride"` (552 unrestricted items) to `CH 22` (*Crossroads*), and add `collection:KyleHuvalAndTheDixieClubRamblers` (4 `etree` Cajun concerts) to `CH 02` (*Backroom Acoustic & Club Tapes*).
+    - Add filtered Cajun/Zydeco clauses (`-collection:podcasts`) to `CH 27` (*Crossroads*), `title:"Louisiana Hayride"` to Wave 3B `CH 28` (*Barn Dance & Honky-Tonk*), and `collection:KyleHuvalAndTheDixieClubRamblers` (4 `etree` Cajun concerts) to `CH 02` (*Backroom Acoustic & Club Tapes*).
     - Add `tejano`, `tex-mex`, and `conjunto` clauses to `CH 08` (*Cantina & Cordillera*) Slice 1.
-    - Selectively wire `collection:vinyl_folk-dancer_records` (389 LPs, genre-filtered to exclude comedy/pop) into `CH 12` (*Continental Shellac*) and `CH 10` (*Gramophone East*).
-    - Evaluate adding Rajasthani Manganiar recordings (`IndiaCulture` / `dni.ncaa.*`, 94 items) to `CH 10` (*Gramophone East*), adjusting `max_sec` if including 30–45 min cassette sides.
+    - Selectively wire `collection:vinyl_folk-dancer_records` (389 LPs, genre-filtered to exclude comedy/pop) into `CH 13` (*Continental Shellac*) and `CH 11` (*Gramophone East*).
+    - Add Rajasthani Manganiar recordings (`dni.ncaa.*`, 94 items) to `CH 11` (*Gramophone East*) with `max_sec: 3000`.
+
+- [x] **P3-13 · Launch Wave 3B Classic Dial & Archive Gaps (30 → 38 stations)** (`Curation`)
+  - **Context:** Audited all Wave 3B candidates on Archive.org, refactored country/honky-tonk out of `CH 27` (*Crossroads*), renamed Bands 3/5/6 (`Public Radio, History & Sports`, `Jazz, Soul, Roots & Classical`, `Electronic, Club & Tape Underground`), and deferred *Pure Field Recordings* and *Sunday Morning Sanctuary (Sacred Music)* to Wave 4.
+  - **Acceptance Criteria:**
+    - Add verified `stations.json` definitions for `CH 09` *Kingston to London*, `CH 17` *History As It Happened*, `CH 18` *Classic Ballpark & Ringside Radio*, `CH 19` *University of the Air*, `CH 24` *Saddle & Frontier*, `CH 28` *Barn Dance & Honky-Tonk*, `CH 29` *Symphony Hall & Gramophone Opera*, and `CH 32` *90s Rave, UK Pirate FM & Club Mixtapes*.
+    - Audit built `public/channels.json` for bleed, rebuild cleanly, and pass `build_channels.py --verify` + full Python/JS test suites.
 
 - [ ] **P3-12 · Prototype Wave 4 *Midnight Metal & Tape-Trader FM* channel** (`Curation`)
   - **Context:** Archive.org probe confirmed deep unrestricted metal holdings across dedicated archival pools (`collection:irish-metal-archive` 266, `collection:autopsyreport` 232, `collection:airchecks` KNAC/Z-Rock 70, `radioshowarchive` 2,895, `etree`/`aadamjacobs` live metal 271, plus thousands of thrash, doom/stoner/sludge, black, and demo-tape items).
