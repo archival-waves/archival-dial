@@ -14084,23 +14084,63 @@
     "tagline": "Transoceanic shortwave captures, chimes, and global dispatches.",
     "description": "Bouncing off the ionosphere straight to your receiver! Catch real transoceanic dispatches, haunting station chimes, and international broadcasts from BBC World Service, Radio Australia, RCI, Radio New Zealand, and beyond.",
     "playbackMode": "shuffled",
-    "totalDuration": 31133.95,
+    "totalDuration": 25517.56,
     "tracks": [
       {
-        "title": "Voice_of_America_-_Selebi-Phikkwe,_Botswana_-_4930_-_20081228_031214GMT",
-        "creator": "Unknown",
-        "identifier": "HfShortwaveRecordings2008To2011",
-        "source": "https://archive.org/details/HfShortwaveRecordings2008To2011",
-        "url": "https://archive.org/download/HfShortwaveRecordings2008To2011/Voice_of_America_-_Selebi-Phikkwe_Botswana_-_4930_-_20081228_031214GMT.mp3",
-        "duration": 130.24
+        "title": "RL10059-CS-1848 01",
+        "creator": "Montas, Mich\u00e8le, 1946-, Figaro, Micheline, Vernio, Tony, Simon, Jean Wisly, Simeon, Jean Dady, Jean-Pierre, Jean, Lemoine, Patrick, 1945-",
+        "identifier": "RL10059-CS-1848_01",
+        "source": "https://archive.org/details/RL10059-CS-1848_01",
+        "url": "https://archive.org/download/RL10059-CS-1848_01/RL10059-CS-1848_01.mp3",
+        "duration": 1808.0
       },
       {
-        "title": "Voice of America - Botswana - 9885 - 20111209 033756GMT",
+        "title": "Radio_Ethiopia_-_Geja_Jewe,_Ethiopia_-_9704.18_-_20081117_-_203944GMT",
         "creator": "Unknown",
         "identifier": "HfShortwaveRecordings2008To2011",
         "source": "https://archive.org/details/HfShortwaveRecordings2008To2011",
-        "url": "https://archive.org/download/HfShortwaveRecordings2008To2011/Voice_of_America_-_Botswana_-_9885_-_20111209_033756GMT.mp3",
-        "duration": 1929.71
+        "url": "https://archive.org/download/HfShortwaveRecordings2008To2011/Radio_Ethiopia_-_Geja_Jewe_Ethiopia_-_9704.18_-_20081117_-_203944GMT.mp3",
+        "duration": 1287.54
+      },
+      {
+        "title": "RL10059-CS-1913 02",
+        "creator": "Dominique, Jean L. (Jean Leopold)",
+        "identifier": "RL10059-CS-1913_02",
+        "source": "https://archive.org/details/RL10059-CS-1913_02",
+        "url": "https://archive.org/download/RL10059-CS-1913_02/RL10059-CS-1913_02.mp3",
+        "duration": 2135.0
+      },
+      {
+        "title": "WMLK_English_5_July_2023_15150kHz_0416UTC_SONY_7600G_[2meter_wire antenna]",
+        "creator": "ShortwaveRecordings",
+        "identifier": "wmlk-english-5-july-2023-15150k-hz-0416-utc-sony-7600-g-2meter-wire-antenna-mp-3",
+        "source": "https://archive.org/details/wmlk-english-5-july-2023-15150k-hz-0416-utc-sony-7600-g-2meter-wire-antenna-mp-3",
+        "url": "https://archive.org/download/wmlk-english-5-july-2023-15150k-hz-0416-utc-sony-7600-g-2meter-wire-antenna-mp-3/WMLK_English_5_July_2023_15150kHz_0416UTC_SONY_7600G_%5B2meter_wire%5D_%5Bmp3%5D.mp3",
+        "duration": 1967.15
+      },
+      {
+        "title": "Deutsche_Welle_in_English_[satellite_recording]_4_July_1996_2000GMT",
+        "creator": "ShortwaveRecordings",
+        "identifier": "DeutscheWelleInEnglishsatelliteRecording4July19962000GMT",
+        "source": "https://archive.org/details/DeutscheWelleInEnglishsatelliteRecording4July19962000GMT",
+        "url": "https://archive.org/download/DeutscheWelleInEnglishsatelliteRecording4July19962000GMT/Deutsche_Welle_in_English_%5Bsatellite_recording%5D_4_July_1996_2000GMT.mp3",
+        "duration": 2993.93
+      },
+      {
+        "title": "SDRSharp 20230718 030806Z 6105000Hz AF",
+        "creator": "Unknown",
+        "identifier": "07172023-nhkworldradiojp-50msignoff",
+        "source": "https://archive.org/details/07172023-nhkworldradiojp-50msignoff",
+        "url": "https://archive.org/download/07172023-nhkworldradiojp-50msignoff/SDRSharp_20230718_030806Z_6105000Hz_AF.mp3",
+        "duration": 3179.0
+      },
+      {
+        "title": "File 02 - Radio Australia Network Feed via Intelsat 18 1",
+        "creator": "SWLing.com",
+        "identifier": "File02RadioAustraliaNetworkFeedViaIntelsat181",
+        "source": "https://archive.org/details/File02RadioAustraliaNetworkFeedViaIntelsat181",
+        "url": "https://archive.org/download/File02RadioAustraliaNetworkFeedViaIntelsat181/File%2002%20-%20Radio%20Australia%20Network%20Feed%20via%20Intelsat%2018_1.mp3",
+        "duration": 169.15
       },
       {
         "title": "RL10059-CS-0044 01",
@@ -14111,20 +14151,12 @@
         "duration": 2806.0
       },
       {
-        "title": "RNA 11780 Brazil GOOAAALLLLL",
+        "title": "2012-01-01 122831",
         "creator": "Unknown",
-        "identifier": "rna-11780-brazil-gooaaalllll",
-        "source": "https://archive.org/details/rna-11780-brazil-gooaaalllll",
-        "url": "https://archive.org/download/rna-11780-brazil-gooaaalllll/RNA%2011780%20Brazil%20GOOAAALLLLL.mp3",
-        "duration": 160.39
-      },
-      {
-        "title": "RL10059-CS-1848 01",
-        "creator": "Montas, Mich\u00e8le, 1946-, Figaro, Micheline, Vernio, Tony, Simon, Jean Wisly, Simeon, Jean Dady, Jean-Pierre, Jean, Lemoine, Patrick, 1945-",
-        "identifier": "RL10059-CS-1848_01",
-        "source": "https://archive.org/details/RL10059-CS-1848_01",
-        "url": "https://archive.org/download/RL10059-CS-1848_01/RL10059-CS-1848_01.mp3",
-        "duration": 1808.0
+        "identifier": "DeutscheWelledwOne-hourDailyBroadcastInAmharic",
+        "source": "https://archive.org/details/DeutscheWelledwOne-hourDailyBroadcastInAmharic",
+        "url": "https://archive.org/download/DeutscheWelledwOne-hourDailyBroadcastInAmharic/2012-01-01122831.mp3",
+        "duration": 3652.57
       },
       {
         "title": "Radio Cairo - 7580 - 20100224 231057UTC",
@@ -14143,20 +14175,12 @@
         "duration": 574.19
       },
       {
-        "title": "2012-01-01 122831",
-        "creator": "Unknown",
-        "identifier": "DeutscheWelledwOne-hourDailyBroadcastInAmharic",
-        "source": "https://archive.org/details/DeutscheWelledwOne-hourDailyBroadcastInAmharic",
-        "url": "https://archive.org/download/DeutscheWelledwOne-hourDailyBroadcastInAmharic/2012-01-01122831.mp3",
-        "duration": 3652.57
-      },
-      {
-        "title": "RL10059-CS-1913 02",
-        "creator": "Dominique, Jean L. (Jean Leopold)",
-        "identifier": "RL10059-CS-1913_02",
-        "source": "https://archive.org/details/RL10059-CS-1913_02",
-        "url": "https://archive.org/download/RL10059-CS-1913_02/RL10059-CS-1913_02.mp3",
-        "duration": 2135.0
+        "title": "RL10059-CS-1803 01",
+        "creator": "Konp\u00e8 Filo (Pascal, Anthony), Dominique, Jean L. (Jean Leopold), Brisson, Richard",
+        "identifier": "RL10059-CS-1803_01",
+        "source": "https://archive.org/details/RL10059-CS-1803_01",
+        "url": "https://archive.org/download/RL10059-CS-1803_01/RL10059-CS-1803_01.mp3",
+        "duration": 2795.0
       },
       {
         "title": "RL10059-CS-1838 01",
@@ -14167,30 +14191,6 @@
         "duration": 1286.0
       },
       {
-        "title": "File 02 - Radio Australia Network Feed via Intelsat 18 1",
-        "creator": "SWLing.com",
-        "identifier": "File02RadioAustraliaNetworkFeedViaIntelsat181",
-        "source": "https://archive.org/details/File02RadioAustraliaNetworkFeedViaIntelsat181",
-        "url": "https://archive.org/download/File02RadioAustraliaNetworkFeedViaIntelsat181/File%2002%20-%20Radio%20Australia%20Network%20Feed%20via%20Intelsat%2018_1.mp3",
-        "duration": 169.15
-      },
-      {
-        "title": "Radio_Bulgaria_-_Plovdiv,_Bulgaria_-_9700_-_20090716_024956UTC",
-        "creator": "Unknown",
-        "identifier": "HfShortwaveRecordings2008To2011",
-        "source": "https://archive.org/details/HfShortwaveRecordings2008To2011",
-        "url": "https://archive.org/download/HfShortwaveRecordings2008To2011/Radio_Bulgaria_-_Plovdiv_Bulgaria_-_9700_-_20090716_024956UTC.mp3",
-        "duration": 250.2
-      },
-      {
-        "title": "Voice_of_Greece_-_Avlis,_Greece_-_9420_-_20090808_232520GMT",
-        "creator": "Unknown",
-        "identifier": "HfShortwaveRecordings2008To2011",
-        "source": "https://archive.org/details/HfShortwaveRecordings2008To2011",
-        "url": "https://archive.org/download/HfShortwaveRecordings2008To2011/Voice_of_Greece_-_Avlis_Greece_-_9420_-_20090808_232520GMT.mp3",
-        "duration": 180.11
-      },
-      {
         "title": "Radio Australia 17840kHz final hours of shortwave broadcasting",
         "creator": "SWLing.com",
         "identifier": "File02RadioAustraliaNetworkFeedViaIntelsat181",
@@ -14199,68 +14199,12 @@
         "duration": 180.17
       },
       {
-        "title": "Radio Jordan - 9830 - 20081118 185544GMT",
+        "title": "RNA 11780 Brazil GOOAAALLLLL",
         "creator": "Unknown",
-        "identifier": "HfShortwaveRecordings2008To2011",
-        "source": "https://archive.org/details/HfShortwaveRecordings2008To2011",
-        "url": "https://archive.org/download/HfShortwaveRecordings2008To2011/Radio_Jordan_-_9830_-_20081118_185544GMT.mp3",
-        "duration": 684.14
-      },
-      {
-        "title": "RL10059-CS-1803 01",
-        "creator": "Konp\u00e8 Filo (Pascal, Anthony), Dominique, Jean L. (Jean Leopold), Brisson, Richard",
-        "identifier": "RL10059-CS-1803_01",
-        "source": "https://archive.org/details/RL10059-CS-1803_01",
-        "url": "https://archive.org/download/RL10059-CS-1803_01/RL10059-CS-1803_01.mp3",
-        "duration": 2795.0
-      },
-      {
-        "title": "SDRSharp 20230718 030806Z 6105000Hz AF",
-        "creator": "Unknown",
-        "identifier": "07172023-nhkworldradiojp-50msignoff",
-        "source": "https://archive.org/details/07172023-nhkworldradiojp-50msignoff",
-        "url": "https://archive.org/download/07172023-nhkworldradiojp-50msignoff/SDRSharp_20230718_030806Z_6105000Hz_AF.mp3",
-        "duration": 3179.0
-      },
-      {
-        "title": "Deutsche_Welle_in_English_[satellite_recording]_4_July_1996_2000GMT",
-        "creator": "ShortwaveRecordings",
-        "identifier": "DeutscheWelleInEnglishsatelliteRecording4July19962000GMT",
-        "source": "https://archive.org/details/DeutscheWelleInEnglishsatelliteRecording4July19962000GMT",
-        "url": "https://archive.org/download/DeutscheWelleInEnglishsatelliteRecording4July19962000GMT/Deutsche_Welle_in_English_%5Bsatellite_recording%5D_4_July_1996_2000GMT.mp3",
-        "duration": 2993.93
-      },
-      {
-        "title": "Radio_Ethiopia_-_Geja_Jewe,_Ethiopia_-_9704.18_-_20081117_-_203944GMT",
-        "creator": "Unknown",
-        "identifier": "HfShortwaveRecordings2008To2011",
-        "source": "https://archive.org/details/HfShortwaveRecordings2008To2011",
-        "url": "https://archive.org/download/HfShortwaveRecordings2008To2011/Radio_Ethiopia_-_Geja_Jewe_Ethiopia_-_9704.18_-_20081117_-_203944GMT.mp3",
-        "duration": 1287.54
-      },
-      {
-        "title": "WMLK_English_5_July_2023_15150kHz_0416UTC_SONY_7600G_[2meter_wire antenna]",
-        "creator": "ShortwaveRecordings",
-        "identifier": "wmlk-english-5-july-2023-15150k-hz-0416-utc-sony-7600-g-2meter-wire-antenna-mp-3",
-        "source": "https://archive.org/details/wmlk-english-5-july-2023-15150k-hz-0416-utc-sony-7600-g-2meter-wire-antenna-mp-3",
-        "url": "https://archive.org/download/wmlk-english-5-july-2023-15150k-hz-0416-utc-sony-7600-g-2meter-wire-antenna-mp-3/WMLK_English_5_July_2023_15150kHz_0416UTC_SONY_7600G_%5B2meter_wire%5D_%5Bmp3%5D.mp3",
-        "duration": 1967.15
-      },
-      {
-        "title": "Radio_Romania_International_-_Tiganesti,_Romania_-_6130_-_20111209_042344GMT",
-        "creator": "Unknown",
-        "identifier": "HfShortwaveRecordings2008To2011",
-        "source": "https://archive.org/details/HfShortwaveRecordings2008To2011",
-        "url": "https://archive.org/download/HfShortwaveRecordings2008To2011/Radio_Romania_International_-_Tiganesti_Romania_-_6130_-_20111209_042344GMT.mp3",
-        "duration": 1956.54
-      },
-      {
-        "title": "Voice of Turkey - 7325 - 20090716 032828UTC",
-        "creator": "Unknown",
-        "identifier": "HfShortwaveRecordings2008To2011",
-        "source": "https://archive.org/details/HfShortwaveRecordings2008To2011",
-        "url": "https://archive.org/download/HfShortwaveRecordings2008To2011/Voice_of_Turkey_-_7325_-_20090716_032828UTC.mp3",
-        "duration": 485.45
+        "identifier": "rna-11780-brazil-gooaaalllll",
+        "source": "https://archive.org/details/rna-11780-brazil-gooaaalllll",
+        "url": "https://archive.org/download/rna-11780-brazil-gooaaalllll/RNA%2011780%20Brazil%20GOOAAALLLLL.mp3",
+        "duration": 160.39
       },
       {
         "title": "File 02 - Radio Australia Network Feed via Intelsat 18",
@@ -14696,14 +14640,38 @@
   {
     "id": "terrestrial_airchecks",
     "code": "CH 15",
-    "name": "Terrestrial Time Capsule: 1960s\u201380s AM/FM Airchecks",
+    "name": "Terrestrial Time Capsule: 1960s\u201390s AM/FM Airchecks",
     "category": "Public Radio & Broadcast Airwaves",
     "shortCategory": "Public & FM",
     "tagline": "Uncut boss-jock Top-40, progressive FM, station jingles & local weather.",
-    "description": "Roll down the windows and crank the dash AM/FM! Uncut off-the-air terrestrial radio recordings from the 1960s through the 80s\u2014complete with fast-talking boss jocks, station jingles, weather breaks, and local commercials baked right into the tape.",
+    "description": "Roll down the windows and crank the dash AM/FM! Uncut off-the-air terrestrial radio recordings from the 1960s through the 90s\u2014complete with fast-talking boss jocks, station jingles, weather breaks, and local commercials baked right into the tape.",
     "playbackMode": "shuffled",
-    "totalDuration": 105307.73,
+    "totalDuration": 105137.04,
     "tracks": [
+      {
+        "title": "01 WRQX",
+        "creator": "WRQX",
+        "identifier": "01-wrqx",
+        "source": "https://archive.org/details/01-wrqx",
+        "url": "https://archive.org/download/01-wrqx/01%20WRQX.mp3",
+        "duration": 2740.0
+      },
+      {
+        "title": "1994 Garfield and Friends Beakman's World tape side 1",
+        "creator": "oldradiotapes",
+        "identifier": "1994GarfieldTape",
+        "source": "https://archive.org/details/1994GarfieldTape",
+        "url": "https://archive.org/download/1994GarfieldTape/1994%20Garfield%20and%20Friends%20Beakman%27s%20World%20tape%20side%201.mp3",
+        "duration": 2820.18
+      },
+      {
+        "title": "KYA San Francisco 06-14-71 (2)",
+        "creator": "Dave Stone",
+        "identifier": "KYA_San_Francisco_06-14-71",
+        "source": "https://archive.org/details/KYA_San_Francisco_06-14-71",
+        "url": "https://archive.org/download/KYA_San_Francisco_06-14-71/KYA%20San%20Francisco%2006-14-71%20%282%29.mp3",
+        "duration": 3846.11
+      },
       {
         "title": "027-KEZX 14-B.mp3",
         "creator": "Smooth Jazz Airchecks",
@@ -14711,230 +14679,6 @@
         "source": "https://archive.org/details/012kezx6b",
         "url": "https://archive.org/download/012kezx6b/027-KEZX%2014-B.mp3",
         "duration": 2748.04
-      },
-      {
-        "title": "WCBS-FM 1991-10-06 1920 Don K Reed - Doo-wop Shop 281 Unscoped 3 of 4",
-        "creator": "WCBS-FM 1991-10-06 1920 Don K Reed - Doo-wop Shop 281 Unscoped 3 of 4",
-        "identifier": "wcbs-fm-1991-12-01-2008-don-k-reed-doo-wop-shop-230-unscoped-1-of-3",
-        "source": "https://archive.org/details/wcbs-fm-1991-12-01-2008-don-k-reed-doo-wop-shop-230-unscoped-1-of-3",
-        "url": "https://archive.org/download/wcbs-fm-1991-12-01-2008-don-k-reed-doo-wop-shop-230-unscoped-1-of-3/WCBS-FM%201991-10-06%201920%20Don%20K%20Reed%20-%20Doo-wop%20Shop%20281%20Unscoped/WCBS-FM%201991-10-06%201920%20Don%20K%20Reed%20-%20Doo-wop%20Shop%20281%20Unscoped%203%20of%204.mp3",
-        "duration": 4093.88
-      },
-      {
-        "title": "AT40 1 4 86 5B",
-        "creator": "American Top 40 Airchecks",
-        "identifier": "AT40-01-04-1986-861-1",
-        "source": "https://archive.org/details/AT40-01-04-1986-861-1",
-        "url": "https://archive.org/download/AT40-01-04-1986-861-1/AT40_1_4_86_5B.mp3",
-        "duration": 1649.0
-      },
-      {
-        "title": "WRKS 98.7 New York - Barry Mayo (August, 1981)",
-        "creator": "Radio WRKS",
-        "identifier": "80s-pop-airchecks",
-        "source": "https://archive.org/details/80s-pop-airchecks",
-        "url": "https://archive.org/download/80s-pop-airchecks/WRKS%20New%20York%20-%20Barry%20Mayo%20%28August%2C%201981%29.mp3",
-        "duration": 2747.59
-      },
-      {
-        "title": "0003 AFVN Sunday September 5th 1971",
-        "creator": "AFVN",
-        "identifier": "0001-afvn-sunday-september-5th-1971",
-        "source": "https://archive.org/details/0001-afvn-sunday-september-5th-1971",
-        "url": "https://archive.org/download/0001-afvn-sunday-september-5th-1971/AFVN%20Sunday%20September%205th%201971/WAV/0003%20AFVN%20Sunday%20September%205th%201971.mp3",
-        "duration": 3388.46
-      },
-      {
-        "title": "1983 06 13 KRTH FM 101 Los Angeles CA Dean Goss Part 2",
-        "creator": "KRTH",
-        "identifier": "1983-06-13-krth-fm-101-los-angeles-ca-dean-goss-KEarth-101",
-        "source": "https://archive.org/details/1983-06-13-krth-fm-101-los-angeles-ca-dean-goss-KEarth-101",
-        "url": "https://archive.org/download/1983-06-13-krth-fm-101-los-angeles-ca-dean-goss-KEarth-101/1983_06_13_KRTH_FM_101_Los_Angeles_CA_Dean_Goss_Part%202.mp3",
-        "duration": 2755.87
-      },
-      {
-        "title": "Danos Late Show WNEW 2-22-1993",
-        "creator": "Soul Asylum",
-        "identifier": "soul-asylum-on-danos-late-show-wnew-fm-2-22-1993",
-        "source": "https://archive.org/details/soul-asylum-on-danos-late-show-wnew-fm-2-22-1993",
-        "url": "https://archive.org/download/soul-asylum-on-danos-late-show-wnew-fm-2-22-1993/Soul%20Asylum%20on%20Danos%20Late%20Show%20%28WNEW-FM%202-22-1993%29.mp3",
-        "duration": 3083.43
-      },
-      {
-        "title": "KROQ-FM 106.7 Pasadena-Los Angeles - 10 July 1993 part 2",
-        "creator": "Robert Zerwekh",
-        "identifier": "kroq-fm-106.7-pasadena-los-angeles-july-1993",
-        "source": "https://archive.org/details/kroq-fm-106.7-pasadena-los-angeles-july-1993",
-        "url": "https://archive.org/download/kroq-fm-106.7-pasadena-los-angeles-july-1993/KROQ-FM%20106.7%20Pasadena-Los%20Angeles%20-%2010%20July%201993%20part%202.mp3",
-        "duration": 2162.44
-      },
-      {
-        "title": "WPOW Power 96 PowerMix - Lazaro Mendez 8PM-9PM (August, 1988)",
-        "creator": "Radio WPOW",
-        "identifier": "80s-pop-airchecks",
-        "source": "https://archive.org/details/80s-pop-airchecks",
-        "url": "https://archive.org/download/80s-pop-airchecks/WPOW%20Power%2096%20-%20Lazaro%20Mendez%208PM-9PM%20%28August%2C%201988%29.mp3",
-        "duration": 3778.3
-      },
-      {
-        "title": "KLLC Alice @ 97.3",
-        "creator": "Breakfast - January 2004",
-        "identifier": "wcbs-101.1-new-york-broadway-bill-lee-20-nov-2007",
-        "source": "https://archive.org/details/wcbs-101.1-new-york-broadway-bill-lee-20-nov-2007",
-        "url": "https://archive.org/download/wcbs-101.1-new-york-broadway-bill-lee-20-nov-2007/KLLC%20-%20Alice%20973%20-%20Breakfast%20with%20Sarah%20and%20No%20Name%20-%20January%202004.mp3",
-        "duration": 3969.25
-      },
-      {
-        "title": "KROQ-FM 106.7 Pasadena-Los Angeles - 10 July 1993 part 1",
-        "creator": "Robert Zerwekh",
-        "identifier": "kroq-fm-106.7-pasadena-los-angeles-july-1993",
-        "source": "https://archive.org/details/kroq-fm-106.7-pasadena-los-angeles-july-1993",
-        "url": "https://archive.org/download/kroq-fm-106.7-pasadena-los-angeles-july-1993/KROQ-FM%20106.7%20Pasadena-Los%20Angeles%20-%2010%20July%201993%20part%201.mp3",
-        "duration": 2212.57
-      },
-      {
-        "title": "KYA San Francisco 09-22-67 (3)",
-        "creator": "Sean O' Callaghan",
-        "identifier": "KYA_San_Francisco_09-22-67",
-        "source": "https://archive.org/details/KYA_San_Francisco_09-22-67",
-        "url": "https://archive.org/download/KYA_San_Francisco_09-22-67/KYA%20San%20Francisco%2009-22-67%20%283%29.mp3",
-        "duration": 3247.14
-      },
-      {
-        "title": "KOIT San Francisco 93.3 FM",
-        "creator": "Radio",
-        "identifier": "RadioKOITCountry93.3FMRecorded8291971",
-        "source": "https://archive.org/details/RadioKOITCountry93.3FMRecorded8291971",
-        "url": "https://archive.org/download/RadioKOITCountry93.3FMRecorded8291971/Radio%20-%20KOIT%20Country%2093.3%20FM%20Recorded%208-29-1971.mp3",
-        "duration": 2943.73
-      },
-      {
-        "title": "4-25-1980 Pink Floyd & Lynyrd Skynyrd Live Concerts. Mostly Music.",
-        "creator": "92.7 WLIR",
-        "identifier": "1116-92.7-wlir-4-25-1980-pink-floyd-and-lynyrd-skynyrd-unscoped-mostly-music-01",
-        "source": "https://archive.org/details/1116-92.7-wlir-4-25-1980-pink-floyd-and-lynyrd-skynyrd-unscoped-mostly-music-01",
-        "url": "https://archive.org/download/1116-92.7-wlir-4-25-1980-pink-floyd-and-lynyrd-skynyrd-unscoped-mostly-music-01/1116%2092.7%20WLIR%204-25-1980%20Pink%20Floyd%20and%20Lynyrd%20Skynyrd%20Unscoped%2C%20Mostly%20Music-01.mp3",
-        "duration": 5586.0
-      },
-      {
-        "title": "WNEW-FM New York 1972-09-06 Alison Steele - the nightbird",
-        "creator": "various",
-        "identifier": "wnew-fm-new-york-1972-09-06-alison-steele-the-nightbird",
-        "source": "https://archive.org/details/wnew-fm-new-york-1972-09-06-alison-steele-the-nightbird",
-        "url": "https://archive.org/download/wnew-fm-new-york-1972-09-06-alison-steele-the-nightbird/WNEW-FM%20New%20York%201972-09-06%20Alison%20Steele%20-%20the%20nightbird.mp3",
-        "duration": 4090.07
-      },
-      {
-        "title": "1983-10-13 KRTH Part 2 Earthquake",
-        "creator": "Bob White Aircheck",
-        "identifier": "1983-10-13-krth-LA-8.3-earthquake-broadcast",
-        "source": "https://archive.org/details/1983-10-13-krth-LA-8.3-earthquake-broadcast",
-        "url": "https://archive.org/download/1983-10-13-krth-LA-8.3-earthquake-broadcast/1983-10-13%20KRTH%20Part%202%20Earthquake.mp3",
-        "duration": 2038.15
-      },
-      {
-        "title": "AT40 1 4 86 6B",
-        "creator": "American Top 40 Airchecks",
-        "identifier": "AT40-01-04-1986-861-1",
-        "source": "https://archive.org/details/AT40-01-04-1986-861-1",
-        "url": "https://archive.org/download/AT40-01-04-1986-861-1/AT40_1_4_86_6B.mp3",
-        "duration": 1521.0
-      },
-      {
-        "title": "KROQ-FM 106.7 Pasadena-Los Angeles - 26 January 1987",
-        "creator": "Robert Zerwekh",
-        "identifier": "kroq-fm-106.7-pasadena-los-angeles-1987",
-        "source": "https://archive.org/details/kroq-fm-106.7-pasadena-los-angeles-1987",
-        "url": "https://archive.org/download/kroq-fm-106.7-pasadena-los-angeles-1987/KROQ-FM%20106.7%20Pasadena-Los%20Angeles%20-%2026%20January%201987.mp3",
-        "duration": 2766.24
-      },
-      {
-        "title": "WBCN August 6-7, 1974",
-        "creator": "Bunkmeister Fuller",
-        "identifier": "wbcn-august-6-7-1974",
-        "source": "https://archive.org/details/wbcn-august-6-7-1974",
-        "url": "https://archive.org/download/wbcn-august-6-7-1974/WBCN%20August%206-7%2C%201974.mp3",
-        "duration": 3724.0
-      },
-      {
-        "title": "056-Breeze 28-B",
-        "creator": "Smooth Jazz Airchecks",
-        "identifier": "TheBreezeNetworkKLTHSt.LouisMO",
-        "source": "https://archive.org/details/TheBreezeNetworkKLTHSt.LouisMO",
-        "url": "https://archive.org/download/TheBreezeNetworkKLTHSt.LouisMO/056-breeze28-b.mp3",
-        "duration": 2742.21
-      },
-      {
-        "title": "Lenny Green - 16/3/06",
-        "creator": "WKRS Kiss 98.7 New York",
-        "identifier": "wcbs-101.1-new-york-broadway-bill-lee-20-nov-2007",
-        "source": "https://archive.org/details/wcbs-101.1-new-york-broadway-bill-lee-20-nov-2007",
-        "url": "https://archive.org/download/wcbs-101.1-new-york-broadway-bill-lee-20-nov-2007/WKRS%20-%20Kiss%2098.7%20-%20New%20York%20-%20Lenny%20Green%2016Mar2006.mp3",
-        "duration": 4790.28
-      },
-      {
-        "title": "Casey Kasem, AFRTS Casey's Top 40 August 31, 1996 (Restored Unscoped)",
-        "creator": "American Top 40 Airchecks",
-        "identifier": "CaseyKasemAFRTSCaseysTop40August311996RestoredUnscoped",
-        "source": "https://archive.org/details/CaseyKasemAFRTSCaseysTop40August311996RestoredUnscoped",
-        "url": "https://archive.org/download/CaseyKasemAFRTSCaseysTop40August311996RestoredUnscoped/Casey%20Kasem%2C%20AFRTS%20Casey%27s%20Top%2040%20August%2031%2C%201996%20%28Restored%20Unscoped%29.mp3",
-        "duration": 4350.62
-      },
-      {
-        "title": "1974 WLIR-FM Garden City LI Aircheck (Mar,Oct74) C-46 1st gen",
-        "creator": "Unknown",
-        "identifier": "1974-wlir-fm-garden-city-li-aircheck-mar-oct-74-c-46-1st-gen",
-        "source": "https://archive.org/details/1974-wlir-fm-garden-city-li-aircheck-mar-oct-74-c-46-1st-gen",
-        "url": "https://archive.org/download/1974-wlir-fm-garden-city-li-aircheck-mar-oct-74-c-46-1st-gen/1974%20WLIR-FM%20Garden%20City%20LI%20Aircheck%20%28Mar%2COct74%29%20C-46%201st%20gen.mp3",
-        "duration": 2751.3
-      },
-      {
-        "title": "023-KEZX 12-B.mp3",
-        "creator": "Smooth Jazz Airchecks",
-        "identifier": "012kezx6b",
-        "source": "https://archive.org/details/012kezx6b",
-        "url": "https://archive.org/download/012kezx6b/023-KEZX%2012-B.mp3",
-        "duration": 2746.14
-      },
-      {
-        "title": "1992 12 11 WNEWsimone121192t1",
-        "creator": "Unknown",
-        "identifier": "1972-03-10-wnew-fm-1972-03-10-scott-muni-92-unscoped",
-        "source": "https://archive.org/details/1972-03-10-wnew-fm-1972-03-10-scott-muni-92-unscoped",
-        "url": "https://archive.org/download/1972-03-10-wnew-fm-1972-03-10-scott-muni-92-unscoped/1992%2012%2011%20%20%20WNEWsimone121192t1.mp3",
-        "duration": 5175.93
-      },
-      {
-        "title": "0001 AFVN Sunday September 5th 1971",
-        "creator": "AFVN",
-        "identifier": "0001-afvn-sunday-september-5th-1971",
-        "source": "https://archive.org/details/0001-afvn-sunday-september-5th-1971",
-        "url": "https://archive.org/download/0001-afvn-sunday-september-5th-1971/AFVN%20Sunday%20September%205th%201971/MP3/0001%20AFVN%20Sunday%20September%205th%201971.mp3",
-        "duration": 4155.28
-      },
-      {
-        "title": "1983 06 13 KRTH FM 101 Los Angeles CA Dean Goss Part 1",
-        "creator": "KRTH",
-        "identifier": "1983-06-13-krth-fm-101-los-angeles-ca-dean-goss-KEarth-101",
-        "source": "https://archive.org/details/1983-06-13-krth-fm-101-los-angeles-ca-dean-goss-KEarth-101",
-        "url": "https://archive.org/download/1983-06-13-krth-fm-101-los-angeles-ca-dean-goss-KEarth-101/1983_06_13_KRTH_FM_101_Los_Angeles_CA_Dean_Goss_Part%201.mp3",
-        "duration": 2791.03
-      },
-      {
-        "title": "1983-10-13 KRTH Part 1 Dean Goss",
-        "creator": "Bob White Aircheck",
-        "identifier": "1983-10-13-krth-LA-8.3-earthquake-broadcast",
-        "source": "https://archive.org/details/1983-10-13-krth-LA-8.3-earthquake-broadcast",
-        "url": "https://archive.org/download/1983-10-13-krth-LA-8.3-earthquake-broadcast/1983-10-13%20KRTH%20Part%201%20Dean%20Goss.mp3",
-        "duration": 2005.61
-      },
-      {
-        "title": "WCBS-FM 1991-11-10 1900 Don K Reed - Doo-wop Shop 257 Unscoped 4 of 4",
-        "creator": "WCBS-FM 1991-11-10 1900 Don K Reed - Doo-wop Shop 257 Unscoped 4 of 4",
-        "identifier": "wcbs-fm-1991-12-01-2008-don-k-reed-doo-wop-shop-230-unscoped-1-of-3",
-        "source": "https://archive.org/details/wcbs-fm-1991-12-01-2008-don-k-reed-doo-wop-shop-230-unscoped-1-of-3",
-        "url": "https://archive.org/download/wcbs-fm-1991-12-01-2008-don-k-reed-doo-wop-shop-230-unscoped-1-of-3/WCBS-FM%201991-11-10%201900%20Don%20K%20Reed%20-%20Doo-wop%20Shop%20257%20Unscoped/WCBS-FM%201991-11-10%201900%20Don%20K%20Reed%20-%20Doo-wop%20Shop%20257%20Unscoped%204%20of%204.mp3",
-        "duration": 3697.21
       },
       {
         "title": "WNEW-FM 102.7 New York - 29 June 1982",
@@ -14945,12 +14689,76 @@
         "duration": 2715.2
       },
       {
-        "title": "KROQ 4-29-1987",
-        "creator": "1987-04-29 - FM 106.7",
-        "identifier": "kroq-fm-106.7-pasadena-los-angeles-1987",
-        "source": "https://archive.org/details/kroq-fm-106.7-pasadena-los-angeles-1987",
-        "url": "https://archive.org/download/kroq-fm-106.7-pasadena-los-angeles-1987/KROQ-FM%20106.7%20Pasadena-Los%20Angeles%20-%2029%20April%201987.mp3",
-        "duration": 5431.14
+        "title": "RadioBerlinInternational-9.730MHz-02October1990-0045UTC",
+        "creator": "Richard B. Langley",
+        "identifier": "RadioBerlinInternational9.730MHz02October19900045UTC",
+        "source": "https://archive.org/details/RadioBerlinInternational9.730MHz02October19900045UTC",
+        "url": "https://archive.org/download/RadioBerlinInternational9.730MHz02October19900045UTC/RadioBerlinInternational-9.730MHz-02October1990-0045UTC.mp3",
+        "duration": 2714.72
+      },
+      {
+        "title": "AT40 6 7 1980 2B",
+        "creator": "American Top 40 Airchecks",
+        "identifier": "AT40-06-07-1980-802-10",
+        "source": "https://archive.org/details/AT40-06-07-1980-802-10",
+        "url": "https://archive.org/download/AT40-06-07-1980-802-10/AT40_6_7_1980_2B.mp3",
+        "duration": 1569.0
+      },
+      {
+        "title": "KYA San Francisco 06-14-71 (1)",
+        "creator": "Dave Stone",
+        "identifier": "KYA_San_Francisco_06-14-71",
+        "source": "https://archive.org/details/KYA_San_Francisco_06-14-71",
+        "url": "https://archive.org/download/KYA_San_Francisco_06-14-71/KYA%20San%20Francisco%2006-14-71%20%281%29.mp3",
+        "duration": 3835.1
+      },
+      {
+        "title": "4-25-1980 Pink Floyd & Lynyrd Skynyrd Live Concerts. Mostly Music.",
+        "creator": "92.7 WLIR",
+        "identifier": "1116-92.7-wlir-4-25-1980-pink-floyd-and-lynyrd-skynyrd-unscoped-mostly-music-01",
+        "source": "https://archive.org/details/1116-92.7-wlir-4-25-1980-pink-floyd-and-lynyrd-skynyrd-unscoped-mostly-music-01",
+        "url": "https://archive.org/download/1116-92.7-wlir-4-25-1980-pink-floyd-and-lynyrd-skynyrd-unscoped-mostly-music-01/1116%2092.7%20WLIR%204-25-1980%20Pink%20Floyd%20and%20Lynyrd%20Skynyrd%20Unscoped%2C%20Mostly%20Music-01.mp3",
+        "duration": 5586.0
+      },
+      {
+        "title": "023-KEZX 12-B.mp3",
+        "creator": "Smooth Jazz Airchecks",
+        "identifier": "012kezx6b",
+        "source": "https://archive.org/details/012kezx6b",
+        "url": "https://archive.org/download/012kezx6b/023-KEZX%2012-B.mp3",
+        "duration": 2746.14
+      },
+      {
+        "title": "KCLC 13-B 19 April 1995",
+        "creator": "Smooth Jazz Airchecks",
+        "identifier": "039kclc17april1997d",
+        "source": "https://archive.org/details/039kclc17april1997d",
+        "url": "https://archive.org/download/039kclc17april1997d/025-KCLC%2013-B%2019%20April%201995.mp3",
+        "duration": 1888.57
+      },
+      {
+        "title": "1992 12 11 WNEWsimone121192t1",
+        "creator": "Unknown",
+        "identifier": "1972-03-10-wnew-fm-1972-03-10-scott-muni-92-unscoped",
+        "source": "https://archive.org/details/1972-03-10-wnew-fm-1972-03-10-scott-muni-92-unscoped",
+        "url": "https://archive.org/download/1972-03-10-wnew-fm-1972-03-10-scott-muni-92-unscoped/1992%2012%2011%20%20%20WNEWsimone121192t1.mp3",
+        "duration": 5175.93
+      },
+      {
+        "title": "The Real Don Steele, KHJ Los Angeles, CA May 30, 1969 (Unscoped)",
+        "creator": "The Real Don Steele, Various",
+        "identifier": "the-real-don-steele-khj-los-angeles-ca-may-30-1969-unscoped",
+        "source": "https://archive.org/details/the-real-don-steele-khj-los-angeles-ca-may-30-1969-unscoped",
+        "url": "https://archive.org/download/the-real-don-steele-khj-los-angeles-ca-may-30-1969-unscoped/The%20Real%20Don%20Steele%2C%20KHJ%20Los%20Angeles%2C%20CA%20May%2030%2C%201969%20%28Unscoped%29.mp3",
+        "duration": 5874.49
+      },
+      {
+        "title": "KROQ-FM 106.7 Pasadena-Los Angeles - 10 July 1993 part 1",
+        "creator": "Robert Zerwekh",
+        "identifier": "kroq-fm-106.7-pasadena-los-angeles-july-1993",
+        "source": "https://archive.org/details/kroq-fm-106.7-pasadena-los-angeles-july-1993",
+        "url": "https://archive.org/download/kroq-fm-106.7-pasadena-los-angeles-july-1993/KROQ-FM%20106.7%20Pasadena-Los%20Angeles%20-%2010%20July%201993%20part%201.mp3",
+        "duration": 2212.57
       },
       {
         "title": "1993 09 00 WNEWkelly0993",
@@ -14961,12 +14769,132 @@
         "duration": 1621.83
       },
       {
-        "title": "048-Breeze 24-B",
+        "title": "KROQ-FM 106.7 Pasadena-Los Angeles - 26 January 1987",
+        "creator": "Robert Zerwekh",
+        "identifier": "kroq-fm-106.7-pasadena-los-angeles-1987",
+        "source": "https://archive.org/details/kroq-fm-106.7-pasadena-los-angeles-1987",
+        "url": "https://archive.org/download/kroq-fm-106.7-pasadena-los-angeles-1987/KROQ-FM%20106.7%20Pasadena-Los%20Angeles%20-%2026%20January%201987.mp3",
+        "duration": 2766.24
+      },
+      {
+        "title": "KPPC 1968-02 Don Hall Part 1",
+        "creator": "various",
+        "identifier": "miniaura-vhs-43",
+        "source": "https://archive.org/details/miniaura-vhs-43",
+        "url": "https://archive.org/download/miniaura-vhs-43/KPPC%201968-02%20Don%20Hall%20Part%201.mp3",
+        "duration": 3842.81
+      },
+      {
+        "title": "O&A-1999-03-09",
+        "creator": "Opie & Anthony",
+        "identifier": "OA-1999-03",
+        "source": "https://archive.org/details/OA-1999-03",
+        "url": "https://archive.org/download/OA-1999-03/O%26A-1999-03-09.mp3",
+        "duration": 5263.52
+      },
+      {
+        "title": "KFMK 1968-08-24 Steve Nagle",
+        "creator": "various",
+        "identifier": "miniaura-vhs-43",
+        "source": "https://archive.org/details/miniaura-vhs-43",
+        "url": "https://archive.org/download/miniaura-vhs-43/KFMK%201968-08-24%20Steve%20Nagle.mp3",
+        "duration": 4766.07
+      },
+      {
+        "title": "1974 WLIR-FM Garden City LI Aircheck (Mar,Oct74) C-46 1st gen",
+        "creator": "Unknown",
+        "identifier": "1974-wlir-fm-garden-city-li-aircheck-mar-oct-74-c-46-1st-gen",
+        "source": "https://archive.org/details/1974-wlir-fm-garden-city-li-aircheck-mar-oct-74-c-46-1st-gen",
+        "url": "https://archive.org/download/1974-wlir-fm-garden-city-li-aircheck-mar-oct-74-c-46-1st-gen/1974%20WLIR-FM%20Garden%20City%20LI%20Aircheck%20%28Mar%2COct74%29%20C-46%201st%20gen.mp3",
+        "duration": 2751.3
+      },
+      {
+        "title": "O&A-1999-03-11",
+        "creator": "Opie & Anthony",
+        "identifier": "OA-1999-03",
+        "source": "https://archive.org/details/OA-1999-03",
+        "url": "https://archive.org/download/OA-1999-03/O%26A-1999-03-11.mp3",
+        "duration": 5203.23
+      },
+      {
+        "title": "K7 - Cara B",
+        "creator": "Various",
+        "identifier": "atropos-01",
+        "source": "https://archive.org/details/atropos-01",
+        "url": "https://archive.org/download/atropos-01/Atropos_03K7/K7%20-%20Cara%20B.mp3",
+        "duration": 2662.79
+      },
+      {
+        "title": "2044r edited",
+        "creator": "National Aeronautics and Space Administration",
+        "identifier": "Gemini7Music",
+        "source": "https://archive.org/details/Gemini7Music",
+        "url": "https://archive.org/download/Gemini7Music/2044r_edited.mp3",
+        "duration": 5017.66
+      },
+      {
+        "title": "91.7 WKDU - Foundation with Jenn Louie",
+        "creator": "Jenn Louie",
+        "identifier": "1995-91.7-wkdu-foundation-103.3-wprb-bassquake",
+        "source": "https://archive.org/details/1995-91.7-wkdu-foundation-103.3-wprb-bassquake",
+        "url": "https://archive.org/download/1995-91.7-wkdu-foundation-103.3-wprb-bassquake/1995.00.00%20-%20Side%20A%20-%20Techno%20House%20Triphop%20-%2091.7%20WKDU%20-%20Foundation%20with%20Jenn%20Louie.mp3",
+        "duration": 2763.0
+      },
+      {
+        "title": "Casey Kasem, AFRTS Casey's Top 40 August 31, 1996 (Restored Unscoped)",
+        "creator": "American Top 40 Airchecks",
+        "identifier": "CaseyKasemAFRTSCaseysTop40August311996RestoredUnscoped",
+        "source": "https://archive.org/details/CaseyKasemAFRTSCaseysTop40August311996RestoredUnscoped",
+        "url": "https://archive.org/download/CaseyKasemAFRTSCaseysTop40August311996RestoredUnscoped/Casey%20Kasem%2C%20AFRTS%20Casey%27s%20Top%2040%20August%2031%2C%201996%20%28Restored%20Unscoped%29.mp3",
+        "duration": 4350.62
+      },
+      {
+        "title": "KCLC 14-A 8 June 1995",
         "creator": "Smooth Jazz Airchecks",
-        "identifier": "TheBreezeNetworkKLTHSt.LouisMO",
-        "source": "https://archive.org/details/TheBreezeNetworkKLTHSt.LouisMO",
-        "url": "https://archive.org/download/TheBreezeNetworkKLTHSt.LouisMO/048-breeze24-b.mp3",
-        "duration": 1828.79
+        "identifier": "039kclc17april1997d",
+        "source": "https://archive.org/details/039kclc17april1997d",
+        "url": "https://archive.org/download/039kclc17april1997d/026-KCLC%2014-A%208%20June%201995.mp3",
+        "duration": 1884.89
+      },
+      {
+        "title": "KROQ 4-29-1987",
+        "creator": "1987-04-29 - FM 106.7",
+        "identifier": "kroq-fm-106.7-pasadena-los-angeles-1987",
+        "source": "https://archive.org/details/kroq-fm-106.7-pasadena-los-angeles-1987",
+        "url": "https://archive.org/download/kroq-fm-106.7-pasadena-los-angeles-1987/KROQ-FM%20106.7%20Pasadena-Los%20Angeles%20-%2029%20April%201987.mp3",
+        "duration": 5431.14
+      },
+      {
+        "title": "103.3 WPRB - Bassquake with Michelle Sainte",
+        "creator": "Michelle Sainte",
+        "identifier": "1995-91.7-wkdu-foundation-103.3-wprb-bassquake",
+        "source": "https://archive.org/details/1995-91.7-wkdu-foundation-103.3-wprb-bassquake",
+        "url": "https://archive.org/download/1995-91.7-wkdu-foundation-103.3-wprb-bassquake/1995.00.00%20-%20Side%20B%20-%20Techno%20House%20Triphop%20-%20103.3%20WPRB%20-%20Bassquake%20with%20Michelle%20Sainte%20-%20Jungle.mp3",
+        "duration": 2762.0
+      },
+      {
+        "title": "KYA San Francisco 09-22-67 (3)",
+        "creator": "Sean O' Callaghan",
+        "identifier": "KYA_San_Francisco_09-22-67",
+        "source": "https://archive.org/details/KYA_San_Francisco_09-22-67",
+        "url": "https://archive.org/download/KYA_San_Francisco_09-22-67/KYA%20San%20Francisco%2009-22-67%20%283%29.mp3",
+        "duration": 3247.14
+      },
+      {
+        "title": "1984-10-05 WBCN-FM 104.1 Charles Laquidara The Big Mattress Part 2",
+        "creator": "Bob White Aircheck",
+        "identifier": "1984-10-05-wbcn-fm-104.1-boston-charles-laquidara-the-big-mattress",
+        "source": "https://archive.org/details/1984-10-05-wbcn-fm-104.1-boston-charles-laquidara-the-big-mattress",
+        "url": "https://archive.org/download/1984-10-05-wbcn-fm-104.1-boston-charles-laquidara-the-big-mattress/1984-10-05%20WBCN-FM%20104.1%20Charles%20Laquidara%20The%20Big%20Mattress%20Part%202.mp3",
+        "duration": 2849.75
+      },
+      {
+        "title": "AT40 6 7 1980 3B",
+        "creator": "American Top 40 Airchecks",
+        "identifier": "AT40-06-07-1980-802-10",
+        "source": "https://archive.org/details/AT40-06-07-1980-802-10",
+        "url": "https://archive.org/download/AT40-06-07-1980-802-10/AT40_6_7_1980_3B.mp3",
+        "duration": 1481.0
       }
     ]
   },

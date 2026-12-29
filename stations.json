@@ -406,6 +406,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
+    "max_backfill_tracks_per_item": 3,
     "target_duration_sec": 104400,
     "min_sec": 120,
     "max_sec": 5400
@@ -454,15 +455,15 @@
   {
     "id": "terrestrial_airchecks",
     "code": "CH 15",
-    "name": "Terrestrial Time Capsule: 1960s–80s AM/FM Airchecks",
+    "name": "Terrestrial Time Capsule: 1960s–90s AM/FM Airchecks",
     "category": "Public Radio & Broadcast Airwaves",
     "short_category": "Public & FM",
     "tagline": "Uncut boss-jock Top-40, progressive FM, station jingles & local weather.",
-    "description": "Roll down the windows and crank the dash AM/FM! Uncut off-the-air terrestrial radio recordings from the 1960s through the 80s—complete with fast-talking boss jocks, station jingles, weather breaks, and local commercials baked right into the tape.",
+    "description": "Roll down the windows and crank the dash AM/FM! Uncut off-the-air terrestrial radio recordings from the 1960s through the 90s—complete with fast-talking boss jocks, station jingles, weather breaks, and local commercials baked right into the tape.",
     "playback_mode": "shuffled",
     "queries": [
       {
-        "query": "collection:airchecks AND -collection:fmradioarchive AND (date:[1960 TO 1989] OR subject:\"Top 40\" OR title:\"WABC\" OR title:\"KHJ\" OR title:\"WLS\" OR title:\"WCBS\") AND -title:\"Opie\" AND -title:\"Stern\" AND -identifier:oa20* AND -subject:\"podcast\" AND -title:\"Podcast\" AND -identifier:radiomoscow* AND -title:\"RadioMoscow\" AND -identifier:jack-fm-ny-thumb",
+        "query": "collection:airchecks AND -collection:fmradioarchive AND (date:[1960 TO 1999] OR subject:\"Top 40\" OR title:\"WABC\" OR title:\"KHJ\" OR title:\"WLS\" OR title:\"WCBS\") AND -title:\"Opie\" AND -title:\"Stern\" AND -identifier:oa20* AND -subject:\"podcast\" AND -title:\"Podcast\" AND -identifier:radiomoscow* AND -title:\"RadioMoscow\" AND -identifier:jack-fm-ny-thumb",
         "max_items": 15
       },
       {
