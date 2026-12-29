@@ -228,7 +228,7 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
   * *Sources:* `collection:mayrent` (Mayrent Collection of Yiddish/Klezmer 78s), `collection:78rpm`, `collection:georgeblood`, and `collection:unlockedrecordings` (French musette/chanson, Italian Neapolitan, Greek rebetiko, Portuguese fado, Spanish flamenco, Balkan brass, Irish/Scottish/Nordic trad).
   * *Editorial Gap Filled:* Rounds out the World Band with Continental European and Mediterranean archival recordings.
 * **Barn Dance & Honky-Tonk: Vintage Country & Western Swing** *(✅ Shipped as `CH 28`)* · *Target Band: Jazz, Soul, Roots & Classical (`shuffled`)*
-  * *Sources:* `collection:78rpm`, `collection:georgeblood`, and `collection:unlockedrecordings` (1920s–1960s honky-tonk, western swing, hillbilly 78s, and *Grand Ole Opry* / *WLS Barn Dance* / *Louisiana Hayride* transcriptions).
+  * *Sources:* `collection:78rpm`, `collection:georgeblood`, `collection:unlockedrecordings`, `collection:airchecks`, `collection:fmradioarchive`, and `collection:oldtimeradio`/`radioprograms` (1920s–1980s honky-tonk, western swing, outlaw-era country FM airchecks & live broadcasts, hillbilly 78s, and *Grand Ole Opry* / *WLS Barn Dance* / *Louisiana Hayride* / *American Country Countdown* transcriptions).
   * *Editorial Gap Filled:* Splits classic country and western swing out of `CH 27` (*Crossroads*) into its own dedicated home.
 
 #### Spoken Word & Background Soundscapes

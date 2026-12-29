@@ -260,19 +260,27 @@
     "playback_mode": "shuffled",
     "queries": [
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"calypso\" OR subject:\"mento\" OR subject:\"ska\" OR subject:\"rocksteady\" OR subject:\"reggae\" OR title:\"calypso\") AND -title:\"Arthur Murray\" AND -title:\"Discotheque\" AND -creator:\"Harry Belafonte\" AND -title:\"Music Minus One\"",
-        "max_items": 20
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"calypso\" OR subject:\"mento\" OR subject:\"ska\" OR subject:\"rocksteady\" OR subject:\"reggae\" OR title:\"calypso\") AND -title:\"Arthur Murray\" AND -title:\"Discotheque\" AND -creator:\"Harry Belafonte\" AND -title:\"Music Minus One\" AND -subject:\"Puerto Rico\" AND -title:\"Puerto Rico\" AND -identifier:78_la-moa_* AND -identifier:78_the-calypso-song-* AND -identifier:78_song-of-the-nairobi-trio*",
+        "max_items": 18
       },
       {
-        "query": "collection:netlabels AND (subject:\"dub\" OR subject:\"reggae\" OR subject:\"roots reggae\" OR subject:\"dub reggae\" OR subject:\"ska\" OR subject:\"rocksteady\") AND -subject:\"dub techno\" AND -subject:\"techno\" AND -subject:\"jazz\" AND -subject:\"ambient\" AND -subject:\"hip-hop\" AND -subject:\"trip-hop\" AND -identifier:DWK*",
-        "max_items": 22
-      },
-      {
-        "query": "collection:folksoundomy AND (subject:\"ska\" OR subject:\"rocksteady\" OR subject:\"roots reggae\" OR subject:\"dub\" OR subject:\"calypso\") AND -identifier:jillem-full-archive*",
+        "query": "collection:jahtari OR collection:dubroom OR collection:dubophonic",
         "max_items": 14
+      },
+      {
+        "query": "collection:les-cristaux-liquident AND (subject:\"dub\" OR subject:\"reggae\" OR title:\"dub\" OR title:\"reggae\") AND -identifier:VolfoniqBerceuses*",
+        "max_items": 8
+      },
+      {
+        "query": "collection:fmradioarchive AND (subject:\"reggae\" OR subject:\"ska\" OR subject:\"rocksteady\" OR title:\"Bob Marley\" OR title:\"Peter Tosh\" OR title:\"Jimmy Cliff\" OR title:\"Toots\" OR title:\"Steel Pulse\" OR title:\"Burning Spear\" OR title:\"Black Uhuru\" OR title:\"UB40\" OR title:\"The Specials\" OR title:\"English Beat\" OR title:\"Madness\" OR title:\"Rodigan\" OR title:\"Reggae\") AND -identifier:kbfh-peter-tosh-rolling-stones*",
+        "max_items": 10
+      },
+      {
+        "query": "collection:radioprograms AND (title:\"Jah Works Radio\" OR title:\"Studio One\" OR subject:\"rocksteady\" OR subject:\"roots reggae\") AND -subject:\"podcast\" AND -title:\"podcast\"",
+        "max_items": 6
       }
     ],
-    "exclude_subjects": ["Christmas", "dubstep", "podcast"],
+    "exclude_subjects": ["Christmas", "dubstep", "dub techno", "techno", "podcast"],
     "exclude_collections": ["dustedwax", "dustedwaxkingdom", "tornfleshrecords"],
     "exclude_titles": ["Christmas"],
     "identifiers": [],
@@ -283,7 +291,7 @@
     },
     "target_duration_sec": 104400,
     "min_sec": 90,
-    "max_sec": 900
+    "max_sec": 3600
   },
   {
     "id": "radio_sans_frontieres",
@@ -810,21 +818,29 @@
     "name": "Barn Dance & Honky-Tonk: Vintage Country & Western Swing",
     "category": "Jazz, Soul, Roots & Classical",
     "short_category": "Roots & Jazz",
-    "tagline": "1920s–60s honky-tonk, western swing, Grand Ole Opry & Louisiana Hayride.",
-    "description": "Sawdust on the dancefloor and steel guitars crying through the jukebox! Classic 1920s–1960s honky-tonk, western swing, hillbilly 78s, and authentic Grand Ole Opry, WLS Barn Dance, and Louisiana Hayride radio transcriptions.",
+    "tagline": "1920s–80s honky-tonk, western swing, outlaw FM, Opry & Hayride.",
+    "description": "Sawdust on the dancefloor and steel guitars crying through the jukebox! Classic 1920s–1980s honky-tonk, western swing, outlaw-era country FM broadcasts, hillbilly 78s, and authentic Grand Ole Opry, WLS Barn Dance, and Louisiana Hayride radio transcriptions.",
     "playback_mode": "shuffled",
     "queries": [
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"honky tonk\" OR subject:\"western swing\" OR subject:\"hillbilly\" OR subject:\"country music\" OR subject:\"country and western\" OR subject:\"cowboy\") AND -subject:\"blues\" AND -subject:\"jazz\" AND -subject:\"Japan\" AND -title:\"Koto\"",
-        "max_items": 32
+        "max_items": 26
       },
       {
-        "query": "(collection:oldtimeradio OR collection:radioprograms OR collection:opensource_audio) AND (title:\"Grand Ole Opry\" OR title:\"WLS Barn Dance\" OR title:\"National Barn Dance\" OR title:\"Louisiana Hayride\")",
-        "max_items": 14
+        "query": "(collection:oldtimeradio OR collection:radioprograms OR collection:opensource_audio) AND (title:\"Grand Ole Opry\" OR title:\"WLS Barn Dance\" OR title:\"National Barn Dance\" OR title:\"Louisiana Hayride\" OR title:\"American Country Countdown\" OR title:\"Country Crossroads\") AND -title:\"Turning the Tables\" AND -creator:\"R.E.M.\" AND -identifier:1986.09.10-GrandOleOpryNashvilleTN AND -date:[1990 TO 2029]",
+        "max_items": 12
+      },
+      {
+        "query": "collection:airchecks AND (title:\"KFAT\" OR title:\"WSM\" OR title:\"WHN\" OR title:\"KIKK\" OR title:\"WJJD\" OR title:\"WBAP\" OR title:\"KOIT Country\" OR title:\"KBMR\" OR title:\"KUSA\" OR title:\"KCEZ\" OR subject:\"country music\" OR title:\"Country Music\") AND (date:[1970 TO 1989] OR title:197* OR title:198* OR title:\"KFAT\") AND -title:\"Dick Clark\" AND -title:\"National Music Survey\" AND -title:\"Natural Music Survey\" AND -title:\"Top 40\" AND -title:\"Stern\" AND -title:\"Opie\" AND -identifier:AnotherFlaskOfWeird* AND -identifier:cfox-montreal* AND -identifier:06-track-6_202506 AND -date:[1990 TO 2029]",
+        "max_items": 10
+      },
+      {
+        "query": "collection:fmradioarchive AND (title:\"Willie Nelson\" OR title:\"Waylon Jennings\" OR title:\"Merle Haggard\" OR title:\"Johnny Cash\" OR title:\"Emmylou Harris\" OR title:\"Dolly Parton\" OR title:\"George Jones\" OR title:\"Gram Parsons\" OR title:\"Kris Kristofferson\" OR title:\"Townes Van Zandt\" OR title:\"Loretta Lynn\" OR title:\"Tammy Wynette\" OR title:\"Buck Owens\" OR title:\"Jerry Jeff Walker\" OR title:\"Dwight Yoakam\" OR title:\"Hank Williams\" OR title:\"Chet Atkins\" OR title:\"Doc Watson\" OR title:\"Guy Clark\" OR title:\"Steve Earle\" OR title:\"John Prine\" OR title:\"Nitty Gritty\") AND -date:[1990 TO 2029]",
+        "max_items": 8
       }
     ],
     "exclude_subjects": ["Christmas", "podcast"],
-    "exclude_titles": ["Christmas"],
+    "exclude_titles": ["Christmas", "Dick Clark", "National Music Survey"],
     "identifiers": [],
     "max_tracks_per_item": 2,
     "max_items_per_creator": 2,
@@ -833,7 +849,7 @@
     },
     "target_duration_sec": 104400,
     "min_sec": 90,
-    "max_sec": 3600
+    "max_sec": 5400
   },
   {
     "id": "symphony_hall",

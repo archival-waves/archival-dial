@@ -260,6 +260,15 @@ function initTheme() {
     }
 }
 
+function setDatasetFlag(el, key, enabled) {
+    if (!el) return;
+    if (enabled) {
+        el.dataset[key] = "true";
+    } else {
+        delete el.dataset[key];
+    }
+}
+
 // --- Volume & Mute Management ---
 
 function applyDeckVolume(deck) {
@@ -280,11 +289,7 @@ function applyVolumeState(persist = true) {
     });
 
     muteBtn.setAttribute("aria-pressed", String(isMuted));
-    if (isMuted) {
-        volumeBox.dataset.muted = "true";
-    } else {
-        delete volumeBox.dataset.muted;
-    }
+    setDatasetFlag(volumeBox, "muted", isMuted);
 
     decks.forEach(applyDeckVolume);
     syncActiveStaticGain();
@@ -892,15 +897,9 @@ function initMediaSession() {
 // --- Transport Button UI ---
 
 function updateTransportButton() {
-    if (isPlaying) {
-        playStopBtn.dataset.playing = "true";
-        playStopIcon.textContent = "\u25A0";
-        playStopLabel.textContent = "Stop";
-    } else {
-        delete playStopBtn.dataset.playing;
-        playStopIcon.textContent = "\u25B6";
-        playStopLabel.textContent = "Play";
-    }
+    setDatasetFlag(playStopBtn, "playing", isPlaying);
+    playStopIcon.textContent = isPlaying ? "\u25A0" : "\u25B6";
+    playStopLabel.textContent = isPlaying ? "Stop" : "Play";
     updateActiveStationCards();
     updatePlayerBar();
     updateMediaSessionPlaybackState();
@@ -925,13 +924,7 @@ function resetPlayerBarDisplay(message, valueText = "Tuner off") {
 }
 
 function updatePlayerBar() {
-    if (playerBar) {
-        if (isPlaying) {
-            playerBar.dataset.playing = "true";
-        } else {
-            delete playerBar.dataset.playing;
-        }
-    }
+    setDatasetFlag(playerBar, "playing", isPlaying);
 
     if (playerStatusText) {
         if (isPlaying && isTuningOrBridging) {
@@ -1163,6 +1156,16 @@ function initAboutDrawer() {
     }
 
     aboutDrawer.addEventListener("close", handleAboutDrawerClosed);
+
+    // Fallback Escape handler when native showModal() is unavailable
+    if (typeof aboutDrawer.showModal !== "function") {
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape" && aboutDrawer.open) {
+                e.preventDefault();
+                closeAboutDrawer();
+            }
+        });
+    }
 }
 
 function renderActiveTrackDetails(track) {
@@ -1191,11 +1194,7 @@ function renderActiveTrackDetails(track) {
 function setProgramGuideState(channel, stateLabelText, track, announceText = null, announceDelayMs = 200) {
     renderStationBanner(channel);
     playbackStateLabel.textContent = stateLabelText;
-    if (isPlaying && !isTuningOrBridging) {
-        playbackStateLabel.dataset.live = "true";
-    } else {
-        delete playbackStateLabel.dataset.live;
-    }
+    setDatasetFlag(playbackStateLabel, "live", isPlaying && !isTuningOrBridging);
     renderActiveTrackDetails(track);
     updatePlayerBar();
     updateMediaSessionMetadata(channel, track);
@@ -2079,16 +2078,8 @@ function updateActiveStationCards() {
     cardRefsById.forEach(ref => {
         const isActive = ref.channel.id === currentChannel?.id;
         const isOnAir = isActive && isPlaying;
-        if (isActive) {
-            ref.article.dataset.active = "true";
-        } else {
-            delete ref.article.dataset.active;
-        }
-        if (isOnAir) {
-            ref.article.dataset.playing = "true";
-        } else {
-            delete ref.article.dataset.playing;
-        }
+        setDatasetFlag(ref.article, "active", isActive);
+        setDatasetFlag(ref.article, "playing", isOnAir);
         if (ref.onAirSr) {
             ref.onAirSr.textContent = isOnAir ? ", On Air" : "";
         }

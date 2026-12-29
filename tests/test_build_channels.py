@@ -1054,6 +1054,8 @@ class TestManifestVerificationAndSync(unittest.TestCase):
         for bad_patch in (
             {"exclude_subjects": "techno"},
             {"exclude_subjects": ['bad"quote']},
+            {"exclude_subjects": ["bad\\slash"]},
+            {"exclude_titles": ["bad\ncontrol"]},
             {"exclude_collections": [""]},
             {"exclude_collections": ["bad slug OR *:*"]},
             {"exclude_titles": [123]},
@@ -1063,6 +1065,31 @@ class TestManifestVerificationAndSync(unittest.TestCase):
                 bc.write_json_atomic(stations_path, [dict(base_station, **bad_patch)])
                 with self.assertRaises(ValueError):
                     bc.load_and_validate_stations(stations_path)
+
+    def test_rejects_non_finite_numbers_and_sets_manifest_mode(self):
+        for bad_val in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(val=bad_val):
+                with self.assertRaises(ValueError):
+                    bc._validate_number_field(bad_val, "min_sec", "demo", exclusive_min=0.0)
+                with self.assertRaises(ValueError):
+                    bc._validate_track_entry(
+                        {
+                            "title": "Track",
+                            "creator": "Artist",
+                            "identifier": "item_1",
+                            "source": "https://archive.org/details/item_1",
+                            "url": "https://archive.org/download/item_1/t.mp3",
+                            "duration": bad_val,
+                        }
+                    )
+                self.assertFalse(
+                    bc.is_valid_cached_item({"cached_at": bad_val, "metadata": {}, "files": []})
+                )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out_path = Path(tmp) / "channels.json"
+            bc.write_json_atomic(out_path, [{"ok": True}], mode=0o644)
+            self.assertEqual(out_path.stat().st_mode & 0o777, 0o644)
 
     def test_blocked_url_error_is_not_retried_in_fetch_json(self):
         with mock.patch.object(

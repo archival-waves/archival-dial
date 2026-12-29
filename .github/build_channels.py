@@ -6,6 +6,7 @@ import fnmatch
 import hashlib
 import ipaddress
 import json
+import math
 import os
 from pathlib import Path, PurePosixPath
 import random
@@ -51,6 +52,7 @@ COLLECTION_SLUG_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
 DISC_IN_NAME_RE = re.compile(r"(?:^|[._\-\s])(?:disc|cd|d)\s*(\d{1,2})(?=[t._\-\s]|\d)", re.IGNORECASE)
 TRACK_IN_NAME_RE = re.compile(r"(?:d\d{1,2}t|track\s*|^)(\d{1,3})(?=[._\-\s)]|$)", re.IGNORECASE)
 RETRYABLE_HTTP_CODES = {408, 429, 500, 502, 503, 504}
+NETWORK_FETCH_ERRORS = (OSError, urllib.error.URLError, ValueError, TimeoutError, RuntimeError)
 VALID_PLAYBACK_MODES = {"sequential", "shuffled"}
 GENERIC_CREATOR_KEYS = {
     "",
@@ -358,6 +360,15 @@ def fetch_fallback_manifest_json(url):
         return _read_bounded_json(resp, url, label="Fallback response")
 
 
+def _is_finite_positive_number(val):
+    return (
+        not isinstance(val, bool)
+        and isinstance(val, (int, float))
+        and math.isfinite(val)
+        and val > 0
+    )
+
+
 def _validate_track_entry(track, blocklist=None):
     """Validates a manifest track dict and returns a normalized copy, or raises ValueError."""
     if not isinstance(track, dict):
@@ -371,7 +382,7 @@ def _validate_track_entry(track, blocklist=None):
         cleaned[key] = val.strip()
 
     dur = track.get("duration")
-    if isinstance(dur, bool) or not isinstance(dur, (int, float)) or dur <= 0:
+    if not _is_finite_positive_number(dur):
         raise ValueError(f"invalid duration={dur}")
 
     url = track.get("url")
@@ -441,7 +452,7 @@ def load_fallback_tracks(output_path, blocklist, fallback_url=None):
             remote_data = fetch_fallback_manifest_json(fallback_url)
             remote_tracks = _extract_valid_fallback_tracks(remote_data, blocklist)
             merged.update(remote_tracks)
-        except (OSError, urllib.error.URLError, ValueError, TimeoutError, RuntimeError) as exc:
+        except NETWORK_FETCH_ERRORS as exc:
             print(f"Note: could not fetch remote fallback manifest ({fallback_url}): {exc}")
 
     return merged
@@ -522,6 +533,8 @@ def _validate_number_field(val, field_name, st_id, minimum=None, exclusive_min=N
     if isinstance(val, bool) or not isinstance(val, (int, float)):
         raise ValueError(f"Station '{st_id}' has invalid {field_name}={val}")
     num = float(val)
+    if not math.isfinite(num):
+        raise ValueError(f"Station '{st_id}' has invalid {field_name}={val}")
     if minimum is not None and num < minimum:
         raise ValueError(f"Station '{st_id}' has invalid {field_name}={val}")
     if exclusive_min is not None and num <= exclusive_min:
@@ -539,8 +552,13 @@ def _validate_string_list_field(raw_val, field_name, st_id, disallow_quotes=Fals
     ):
         raise ValueError(f"Station '{st_id}' field '{field_name}' must be a list of non-empty strings")
     cleaned = [item.strip() for item in raw_val]
-    if disallow_quotes and any('"' in item for item in cleaned):
-        raise ValueError(f"Station '{st_id}' field '{field_name}' entries must not contain quotes")
+    if disallow_quotes and any(
+        '"' in item or "\\" in item or any(ord(ch) < 32 for ch in item)
+        for item in cleaned
+    ):
+        raise ValueError(
+            f"Station '{st_id}' field '{field_name}' entries must not contain quotes, backslashes, or control characters"
+        )
     return cleaned
 
 
@@ -839,9 +857,9 @@ def is_valid_cached_item(cached, now=None):
         return False
 
     cached_at = cached.get("cached_at")
-    if isinstance(cached_at, bool) or not isinstance(cached_at, (int, float)):
+    if not _is_finite_positive_number(cached_at):
         return False
-    if cached_at <= 0 or cached_at > now or (now - cached_at) >= CACHE_TTL_SEC:
+    if cached_at > now or (now - cached_at) >= CACHE_TTL_SEC:
         return False
 
     if not isinstance(cached.get("metadata"), dict):
@@ -1082,7 +1100,7 @@ def extract_item_tracks(identifier, data, min_sec, max_sec, blocklist):
     return item_tracks
 
 
-def write_json_atomic(output_path, payload):
+def write_json_atomic(output_path, payload, mode=None):
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(
         dir=output_path.parent,
@@ -1093,6 +1111,8 @@ def write_json_atomic(output_path, payload):
         with os.fdopen(fd, "w", encoding="utf-8") as tmp_file:
             json.dump(payload, tmp_file, indent=2)
             tmp_file.write("\n")
+        if mode is not None:
+            os.chmod(tmp_name, mode)
         os.replace(tmp_name, output_path)
     except Exception:
         Path(tmp_name).unlink(missing_ok=True)
@@ -1156,7 +1176,7 @@ def resolve_station_identifiers(station, blocklist, week_key=None, cache_dir=CAC
         for pid in ordered:
             try:
                 payload, _ = fetch_item_metadata(pid, cache_dir=cache_dir)
-            except (OSError, urllib.error.URLError, ValueError, TimeoutError, RuntimeError):
+            except NETWORK_FETCH_ERRORS:
                 continue
             meta = payload.get("metadata") if isinstance(payload, dict) else None
             if isinstance(meta, dict):
@@ -1184,7 +1204,7 @@ def resolve_station_identifiers(station, blocklist, week_key=None, cache_dir=CAC
                 searched = search_archive(expanded_query, rows=pool_rows, include_creators=True)
             else:
                 searched = search_archive(expanded_query, rows=pool_rows)
-        except (OSError, urllib.error.URLError, ValueError, TimeoutError, RuntimeError) as exc:
+        except NETWORK_FETCH_ERRORS as exc:
             if is_multi_query:
                 print(f"Sub-query failed for station {station['id']}: {exc}")
                 continue
@@ -1252,11 +1272,10 @@ def fit_sequential_blocks_to_target(item_blocks, target_duration_sec):
 
     selected_blocks = []
     total = 0.0
-    remaining = deque(item_blocks)
+    remaining = deque((block, sum(t["duration"] for t in block)) for block in item_blocks)
 
     while remaining:
-        block = remaining.popleft()
-        block_dur = sum(t["duration"] for t in block)
+        block, block_dur = remaining.popleft()
         if not selected_blocks:
             selected_blocks.append(block)
             total += block_dur
@@ -1271,12 +1290,11 @@ def fit_sequential_blocks_to_target(item_blocks, target_duration_sec):
 
         # Adding this block crosses target_duration_sec; check if this or a later whole block
         # lands strictly closer to the target than stopping here.
-        candidates = [block, *remaining]
-        best_block = min(
+        candidates = [(block, block_dur), *remaining]
+        best_block, best_dur = min(
             candidates,
-            key=lambda blk: abs((total + sum(t["duration"] for t in blk)) - target_duration_sec),
+            key=lambda item: abs((total + item[1]) - target_duration_sec),
         )
-        best_dur = sum(t["duration"] for t in best_block)
         if abs((total + best_dur) - target_duration_sec) < abs(total - target_duration_sec):
             selected_blocks.append(best_block)
         break
@@ -1425,7 +1443,7 @@ def validate_manifest_data(data, stations, blocklist=None):
             raise ValueError(f"Station '{ch['id']}' has invalid playbackMode '{ch['playbackMode']}'")
 
         total_duration = ch.get("totalDuration")
-        if isinstance(total_duration, bool) or not isinstance(total_duration, (int, float)) or total_duration <= 0:
+        if not _is_finite_positive_number(total_duration):
             raise ValueError(f"Station '{ch['id']}' has invalid totalDuration={total_duration}")
 
         tracks = ch.get("tracks")
@@ -1562,7 +1580,7 @@ def build_manifest(
         raise RuntimeError("No stations produced playable tracks; refusing to overwrite manifest.")
 
     validate_manifest_data(channels, stations, blocklist=blocklist)
-    write_json_atomic(output_path, channels)
+    write_json_atomic(output_path, channels, mode=0o644)
     elapsed = time.monotonic() - started_at
     fallback_note = f", {fallback_count} fallback" if fallback_count else ""
     print(
