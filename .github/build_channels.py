@@ -1,4 +1,5 @@
 import argparse
+from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import fnmatch
@@ -144,7 +145,7 @@ def select_rotated_slice(
     week_idx = parse_iso_week_index(week_key)
     base_offset = (week_idx + _stable_offset(seed_key, effective_stride)) % effective_stride
 
-    counts = creator_counts if creator_counts is not None else {}
+    counts = creator_counts if creator_counts is not None else Counter()
     selected = []
     overflow = []
     seen = set()
@@ -160,20 +161,20 @@ def select_rotated_slice(
             creator_key = None
             if max_per_creator is not None and creator_by_id:
                 creator_key = creator_by_id.get(low)
-                if creator_key and counts.get(creator_key, 0) >= max_per_creator:
+                if creator_key and counts[creator_key] >= max_per_creator:
                     overflow.append((item, creator_key))
                     continue
 
             selected.append(item)
             if creator_key:
-                counts[creator_key] = counts.get(creator_key, 0) + 1
+                counts[creator_key] += 1
             if len(selected) >= limit:
                 return selected
 
     for item, creator_key in overflow:
         selected.append(item)
         if creator_key:
-            counts[creator_key] = counts.get(creator_key, 0) + 1
+            counts[creator_key] += 1
         if len(selected) >= limit:
             break
 
@@ -247,6 +248,13 @@ class ArchiveHttpsRedirectHandler(urllib.request.HTTPRedirectHandler):
 _ARCHIVE_OPENER = urllib.request.build_opener(ArchiveHttpsRedirectHandler)
 
 
+def _read_bounded_json(resp, url, label="Response"):
+    raw = resp.read(MAX_RESPONSE_BYTES + 1)
+    if len(raw) > MAX_RESPONSE_BYTES:
+        raise ValueError(f"{label} exceeded {MAX_RESPONSE_BYTES} bytes: {url}")
+    return json.loads(raw.decode("utf-8"))
+
+
 def fetch_json(url):
     if not is_allowed_archive_url(url):
         raise ValueError(f"Blocked request to untrusted URL: {url}")
@@ -259,10 +267,7 @@ def fetch_json(url):
             with _ARCHIVE_OPENER.open(req, timeout=REQUEST_TIMEOUT_SEC) as resp:
                 if not is_allowed_archive_url(resp.geturl()):
                     raise urllib.error.URLError(f"Blocked response from untrusted URL: {resp.geturl()}")
-                raw = resp.read(MAX_RESPONSE_BYTES + 1)
-                if len(raw) > MAX_RESPONSE_BYTES:
-                    raise ValueError(f"Response exceeded {MAX_RESPONSE_BYTES} bytes: {url}")
-                return json.loads(raw.decode("utf-8"))
+                return _read_bounded_json(resp, url)
         except urllib.error.HTTPError as exc:
             last_exc = exc
             if exc.code not in RETRYABLE_HTTP_CODES or attempt == MAX_HTTP_RETRIES:
@@ -345,10 +350,7 @@ def fetch_fallback_manifest_json(url):
     with _FALLBACK_OPENER.open(req, timeout=REQUEST_TIMEOUT_SEC) as resp:
         if not is_allowed_fallback_url(resp.geturl(), resolve_dns=True):
             raise urllib.error.URLError(f"Blocked fallback redirect URL: {resp.geturl()}")
-        raw = resp.read(MAX_RESPONSE_BYTES + 1)
-        if len(raw) > MAX_RESPONSE_BYTES:
-            raise ValueError(f"Fallback response exceeded {MAX_RESPONSE_BYTES} bytes: {url}")
-        return json.loads(raw.decode("utf-8"))
+        return _read_bounded_json(resp, url, label="Fallback response")
 
 
 def _validate_track_entry(track, blocklist=None):
@@ -434,7 +436,7 @@ def load_fallback_tracks(output_path, blocklist, fallback_url=None):
             remote_data = fetch_fallback_manifest_json(fallback_url)
             remote_tracks = _extract_valid_fallback_tracks(remote_data, blocklist)
             merged.update(remote_tracks)
-        except Exception as exc:
+        except (OSError, urllib.error.URLError, ValueError, TimeoutError, RuntimeError) as exc:
             print(f"Note: could not fetch remote fallback manifest ({fallback_url}): {exc}")
 
     return merged
@@ -452,7 +454,7 @@ def check_track_url_health(url):
                 return False, f"untrusted redirect: {resp.geturl()}"
             status = getattr(resp, "status", 200)
             return (200 <= status < 400), f"HTTP {status}"
-    except Exception as exc:
+    except (OSError, urllib.error.URLError, ValueError, TimeoutError) as exc:
         return False, str(exc)
 
 
@@ -499,6 +501,42 @@ def load_and_validate_blocklist(path=BLOCKLIST_PATH):
         "title_keywords_lower": [x.lower() for x in validated["title_keywords"]],
         "file_patterns_lower": [x.lower() for x in validated["file_patterns"]],
     }
+
+
+def _validate_int_field(val, field_name, st_id, minimum=None, maximum=None):
+    if isinstance(val, bool) or not isinstance(val, int):
+        raise ValueError(f"Station '{st_id}' has invalid {field_name}={val}")
+    if minimum is not None and val < minimum:
+        raise ValueError(f"Station '{st_id}' has invalid {field_name}={val}")
+    if maximum is not None and val > maximum:
+        raise ValueError(f"Station '{st_id}' has invalid {field_name}={val}")
+    return val
+
+
+def _validate_number_field(val, field_name, st_id, minimum=None, exclusive_min=None, maximum=None):
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        raise ValueError(f"Station '{st_id}' has invalid {field_name}={val}")
+    num = float(val)
+    if minimum is not None and num < minimum:
+        raise ValueError(f"Station '{st_id}' has invalid {field_name}={val}")
+    if exclusive_min is not None and num <= exclusive_min:
+        raise ValueError(f"Station '{st_id}' has invalid {field_name}={val}")
+    if maximum is not None and num > maximum:
+        raise ValueError(f"Station '{st_id}' has invalid {field_name}={val}")
+    return num
+
+
+def _validate_string_list_field(raw_val, field_name, st_id, disallow_quotes=False):
+    if raw_val is None:
+        return []
+    if not isinstance(raw_val, list) or not all(
+        isinstance(item, str) and item.strip() for item in raw_val
+    ):
+        raise ValueError(f"Station '{st_id}' field '{field_name}' must be a list of non-empty strings")
+    cleaned = [item.strip() for item in raw_val]
+    if disallow_quotes and any('"' in item for item in cleaned):
+        raise ValueError(f"Station '{st_id}' field '{field_name}' entries must not contain quotes")
+    return cleaned
 
 
 def load_and_validate_stations(path=STATIONS_PATH):
@@ -565,43 +603,31 @@ def load_and_validate_stations(path=STATIONS_PATH):
             q_str = q_entry.get("query")
             if not isinstance(q_str, str) or not q_str.strip():
                 raise ValueError(f"Station '{st_id}' queries[{q_idx}] missing non-empty 'query'")
-            q_max = q_entry.get("max_items", 10)
-            if isinstance(q_max, bool) or not isinstance(q_max, int) or q_max < 1:
-                raise ValueError(f"Station '{st_id}' queries[{q_idx}] has invalid max_items={q_max}")
+            q_max = _validate_int_field(q_entry.get("max_items", 10), f"queries[{q_idx}].max_items", st_id, minimum=1)
             queries.append({"query": q_str.strip(), "max_items": q_max})
 
-        identifiers = st.get("identifiers", [])
-        if identifiers is None:
-            identifiers = []
-        if not isinstance(identifiers, list) or not all(
-            isinstance(i, str) and i.strip() for i in identifiers
-        ):
-            raise ValueError(f"Station '{st_id}' field 'identifiers' must be a list of non-empty strings")
-        identifiers = [i.strip() for i in identifiers]
+        identifiers = _validate_string_list_field(st.get("identifiers", []), "identifiers", st_id)
+        exclude_subjects = _validate_string_list_field(
+            st.get("exclude_subjects"), "exclude_subjects", st_id, disallow_quotes=True
+        )
+        exclude_collections = _validate_string_list_field(
+            st.get("exclude_collections"), "exclude_collections", st_id, disallow_quotes=True
+        )
+        exclude_titles = _validate_string_list_field(
+            st.get("exclude_titles"), "exclude_titles", st_id, disallow_quotes=True
+        )
 
         if not query and not queries and not identifiers:
             raise ValueError(
                 f"Station '{st_id}' must specify at least one of 'query', 'queries', or 'identifiers'"
             )
 
-        min_sec = st.get("min_sec")
-        max_sec = st.get("max_sec")
-        if (
-            isinstance(min_sec, bool)
-            or isinstance(max_sec, bool)
-            or not isinstance(min_sec, (int, float))
-            or not isinstance(max_sec, (int, float))
-            or min_sec <= 0
-            or max_sec < min_sec
-        ):
-            raise ValueError(f"Station '{st_id}' has invalid duration bounds min_sec={min_sec}, max_sec={max_sec}")
-
-        max_items = st.get("max_items", 20)
-        max_tracks_per_item = st.get("max_tracks_per_item", 2)
-        if isinstance(max_items, bool) or not isinstance(max_items, int) or max_items < 1:
-            raise ValueError(f"Station '{st_id}' has invalid max_items={max_items}")
-        if isinstance(max_tracks_per_item, bool) or not isinstance(max_tracks_per_item, int) or max_tracks_per_item < 1:
-            raise ValueError(f"Station '{st_id}' has invalid max_tracks_per_item={max_tracks_per_item}")
+        min_sec = _validate_number_field(st.get("min_sec"), "min_sec", st_id, exclusive_min=0.0)
+        max_sec = _validate_number_field(st.get("max_sec"), "max_sec", st_id, minimum=min_sec)
+        max_items = _validate_int_field(st.get("max_items", 20), "max_items", st_id, minimum=1)
+        max_tracks_per_item = _validate_int_field(
+            st.get("max_tracks_per_item", 2), "max_tracks_per_item", st_id, minimum=1
+        )
 
         full_item_blocks = st.get("full_item_blocks", False)
         if not isinstance(full_item_blocks, bool):
@@ -611,39 +637,28 @@ def load_and_validate_stations(path=STATIONS_PATH):
 
         max_block_sec = st.get("max_block_sec")
         if max_block_sec is not None:
-            if (
-                isinstance(max_block_sec, bool)
-                or not isinstance(max_block_sec, (int, float))
-                or float(max_block_sec) < float(min_sec)
-            ):
-                raise ValueError(f"Station '{st_id}' has invalid max_block_sec={max_block_sec}")
-            max_block_sec = float(max_block_sec)
+            max_block_sec = _validate_number_field(max_block_sec, "max_block_sec", st_id, minimum=min_sec)
 
         target_duration_sec = st.get("target_duration_sec")
         if target_duration_sec is not None:
-            if (
-                isinstance(target_duration_sec, bool)
-                or not isinstance(target_duration_sec, (int, float))
-                or float(target_duration_sec) < float(min_sec)
-            ):
-                raise ValueError(f"Station '{st_id}' has invalid target_duration_sec={target_duration_sec}")
-            target_duration_sec = float(target_duration_sec)
+            target_duration_sec = _validate_number_field(
+                target_duration_sec, "target_duration_sec", st_id, minimum=min_sec
+            )
 
         max_backfill_tracks_per_item = st.get("max_backfill_tracks_per_item")
         if max_backfill_tracks_per_item is not None:
-            if (
-                isinstance(max_backfill_tracks_per_item, bool)
-                or not isinstance(max_backfill_tracks_per_item, int)
-                or max_backfill_tracks_per_item < max_tracks_per_item
-            ):
-                raise ValueError(
-                    f"Station '{st_id}' has invalid max_backfill_tracks_per_item={max_backfill_tracks_per_item}"
-                )
+            max_backfill_tracks_per_item = _validate_int_field(
+                max_backfill_tracks_per_item,
+                "max_backfill_tracks_per_item",
+                st_id,
+                minimum=max_tracks_per_item,
+            )
 
         max_items_per_creator = st.get("max_items_per_creator")
         if max_items_per_creator is not None:
-            if isinstance(max_items_per_creator, bool) or not isinstance(max_items_per_creator, int) or max_items_per_creator < 1:
-                raise ValueError(f"Station '{st_id}' has invalid max_items_per_creator={max_items_per_creator}")
+            max_items_per_creator = _validate_int_field(
+                max_items_per_creator, "max_items_per_creator", st_id, minimum=1
+            )
 
         raw_rotation = st.get("rotation")
         if raw_rotation is None:
@@ -651,21 +666,26 @@ def load_and_validate_stations(path=STATIONS_PATH):
         if not isinstance(raw_rotation, dict):
             raise ValueError(f"Station '{st_id}' field 'rotation' must be an object")
 
-        pool_multiplier = raw_rotation.get("pool_multiplier", DEFAULT_ROTATION_POOL_MULTIPLIER)
-        if isinstance(pool_multiplier, bool) or not isinstance(pool_multiplier, int) or not (1 <= pool_multiplier <= 10):
-            raise ValueError(f"Station '{st_id}' rotation.pool_multiplier must be an int in [1, 10]")
-
-        pinned_sample_ratio = raw_rotation.get("pinned_sample_ratio", DEFAULT_PINNED_SAMPLE_RATIO)
-        if (
-            isinstance(pinned_sample_ratio, bool)
-            or not isinstance(pinned_sample_ratio, (int, float))
-            or not (0.0 < float(pinned_sample_ratio) <= 1.0)
-        ):
-            raise ValueError(f"Station '{st_id}' rotation.pinned_sample_ratio must be in (0, 1]")
-
-        pinned_min = raw_rotation.get("pinned_min", DEFAULT_PINNED_MIN)
-        if isinstance(pinned_min, bool) or not isinstance(pinned_min, int) or pinned_min < 0:
-            raise ValueError(f"Station '{st_id}' rotation.pinned_min must be a non-negative int")
+        pool_multiplier = _validate_int_field(
+            raw_rotation.get("pool_multiplier", DEFAULT_ROTATION_POOL_MULTIPLIER),
+            "rotation.pool_multiplier",
+            st_id,
+            minimum=1,
+            maximum=10,
+        )
+        pinned_sample_ratio = _validate_number_field(
+            raw_rotation.get("pinned_sample_ratio", DEFAULT_PINNED_SAMPLE_RATIO),
+            "rotation.pinned_sample_ratio",
+            st_id,
+            exclusive_min=0.0,
+            maximum=1.0,
+        )
+        pinned_min = _validate_int_field(
+            raw_rotation.get("pinned_min", DEFAULT_PINNED_MIN),
+            "rotation.pinned_min",
+            st_id,
+            minimum=0,
+        )
 
         validated.append({
             "id": st_id,
@@ -679,6 +699,9 @@ def load_and_validate_stations(path=STATIONS_PATH):
             "query": query,
             "queries": queries,
             "identifiers": identifiers,
+            "exclude_subjects": exclude_subjects,
+            "exclude_collections": exclude_collections,
+            "exclude_titles": exclude_titles,
             "max_items": max_items,
             "max_tracks_per_item": max_tracks_per_item,
             "full_item_blocks": full_item_blocks,
@@ -686,16 +709,28 @@ def load_and_validate_stations(path=STATIONS_PATH):
             "target_duration_sec": target_duration_sec,
             "max_backfill_tracks_per_item": max_backfill_tracks_per_item,
             "max_items_per_creator": max_items_per_creator,
-            "min_sec": float(min_sec),
-            "max_sec": float(max_sec),
+            "min_sec": min_sec,
+            "max_sec": max_sec,
             "rotation": {
                 "pool_multiplier": pool_multiplier,
-                "pinned_sample_ratio": float(pinned_sample_ratio),
+                "pinned_sample_ratio": pinned_sample_ratio,
                 "pinned_min": pinned_min,
             },
         })
 
     return validated
+
+
+def apply_query_exclusions(query, exclude_subjects=(), exclude_collections=(), exclude_titles=()):
+    """Appends structured Archive.org Lucene exclusion clauses to a base station query."""
+    clauses = [query.strip()]
+    for subj in exclude_subjects or ():
+        clauses.append(f'-subject:"{subj}"')
+    for col in exclude_collections or ():
+        clauses.append(f"-collection:{col}")
+    for title in exclude_titles or ():
+        clauses.append(f'-title:"{title}"')
+    return " AND ".join(clauses)
 
 
 def build_effective_query(query):
@@ -1050,8 +1085,7 @@ def write_json_atomic(output_path, payload):
             tmp_file.write("\n")
         os.replace(tmp_name, output_path)
     except Exception:
-        if os.path.exists(tmp_name):
-            os.unlink(tmp_name)
+        Path(tmp_name).unlink(missing_ok=True)
         raise
 
 
@@ -1107,30 +1141,40 @@ def resolve_station_identifiers(station, blocklist, week_key=None, cache_dir=CAC
     )
     is_multi_query = len(query_entries) > 1
     max_per_creator = station.get("max_items_per_creator")
-    creator_counts = {}
+    creator_counts = Counter()
     if max_per_creator is not None and ordered:
         for pid in ordered:
             try:
                 payload, _ = fetch_item_metadata(pid, cache_dir=cache_dir)
-            except Exception:
+            except (OSError, urllib.error.URLError, ValueError, TimeoutError, RuntimeError):
                 continue
             meta = payload.get("metadata") if isinstance(payload, dict) else None
             if isinstance(meta, dict):
                 ckey = normalize_creator_key(meta.get("creator"))
                 if ckey:
-                    creator_counts[ckey] = creator_counts.get(ckey, 0) + 1
+                    creator_counts[ckey] += 1
+
+    exclude_subjects = station.get("exclude_subjects") or ()
+    exclude_collections = station.get("exclude_collections") or ()
+    exclude_titles = station.get("exclude_titles") or ()
 
     for q_idx, q_entry in enumerate(query_entries):
         target_items = q_entry["max_items"]
         pool_rows = min(target_items * pool_multiplier, MAX_SEARCH_POOL_ROWS)
         if max_per_creator is not None:
             pool_rows = min(max(pool_rows, 80), MAX_SEARCH_POOL_ROWS)
+        expanded_query = apply_query_exclusions(
+            q_entry["query"],
+            exclude_subjects=exclude_subjects,
+            exclude_collections=exclude_collections,
+            exclude_titles=exclude_titles,
+        )
         try:
             if max_per_creator is not None:
-                searched = search_archive(q_entry["query"], rows=pool_rows, include_creators=True)
+                searched = search_archive(expanded_query, rows=pool_rows, include_creators=True)
             else:
-                searched = search_archive(q_entry["query"], rows=pool_rows)
-        except Exception as exc:
+                searched = search_archive(expanded_query, rows=pool_rows)
+        except (OSError, urllib.error.URLError, ValueError, TimeoutError, RuntimeError) as exc:
             if is_multi_query:
                 print(f"Sub-query failed for station {station['id']}: {exc}")
                 continue
@@ -1198,10 +1242,10 @@ def fit_sequential_blocks_to_target(item_blocks, target_duration_sec):
 
     selected_blocks = []
     total = 0.0
-    remaining = list(item_blocks)
+    remaining = deque(item_blocks)
 
     while remaining:
-        block = remaining.pop(0)
+        block = remaining.popleft()
         block_dur = sum(t["duration"] for t in block)
         if not selected_blocks:
             selected_blocks.append(block)
@@ -1217,7 +1261,7 @@ def fit_sequential_blocks_to_target(item_blocks, target_duration_sec):
 
         # Adding this block crosses target_duration_sec; check if this or a later whole block
         # lands strictly closer to the target than stopping here.
-        candidates = [block] + remaining
+        candidates = [block, *remaining]
         best_block = min(
             candidates,
             key=lambda blk: abs((total + sum(t["duration"] for t in blk)) - target_duration_sec),
@@ -1305,7 +1349,7 @@ def assemble_station_tracks(station, ids, metadata_by_id, blocklist, week_key=No
         if target_duration_sec and len(item_tracks) > max_tracks_per_item:
             extra = item_tracks[max_tracks_per_item:backfill_cap]
             if extra:
-                overflow_queues.append(extra)
+                overflow_queues.append(deque(extra))
 
     if mode == "sequential":
         # Deterministically rotate concert/show block order each week while keeping tracks inside each block sequential
@@ -1324,7 +1368,7 @@ def assemble_station_tracks(station, ids, metadata_by_id, blocklist, week_key=No
                 for queue in overflow_queues:
                     if total >= target_duration_sec:
                         break
-                    track = queue.pop(0)
+                    track = queue.popleft()
                     tracks.append(track)
                     total += track["duration"]
                     if queue:

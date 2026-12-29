@@ -1000,6 +1000,68 @@ class TestManifestVerificationAndSync(unittest.TestCase):
         # pinned_gd already used Grateful Dead's quota (1), so search skips gd_dup and selects phish1 + moe1
         self.assertEqual(resolved, ["pinned_gd", "phish1", "moe1"])
 
+    def test_structured_query_exclusions_validation_and_expansion(self):
+        expanded = bc.apply_query_exclusions(
+            "collection:netlabels AND subject:\"ambient\"",
+            exclude_subjects=["techno", "dub"],
+            exclude_collections=["tornfleshrecords"],
+            exclude_titles=["Christmas"],
+        )
+        self.assertIn('-subject:"techno"', expanded)
+        self.assertIn('-subject:"dub"', expanded)
+        self.assertIn("-collection:tornfleshrecords", expanded)
+        self.assertIn('-title:"Christmas"', expanded)
+
+        captured = []
+
+        def fake_search(q, rows=20, include_creators=False):
+            captured.append(q)
+            return ["item_a"]
+
+        station = {
+            "id": "ambient_test",
+            "identifiers": [],
+            "query": "collection:netlabels",
+            "queries": [],
+            "exclude_subjects": ["techno"],
+            "exclude_collections": ["dustedwax"],
+            "exclude_titles": ["remix"],
+            "max_items": 1,
+            "rotation": {"pool_multiplier": 1},
+        }
+        with mock.patch.object(bc, "search_archive", side_effect=fake_search):
+            resolved = bc.resolve_station_identifiers(station, EMPTY_BLOCKLIST, week_key="2026-W52")
+        self.assertEqual(resolved, ["item_a"])
+        self.assertIn('-subject:"techno"', captured[0])
+        self.assertIn("-collection:dustedwax", captured[0])
+        self.assertIn('-title:"remix"', captured[0])
+
+        base_station = {
+            "id": "demo",
+            "code": "CH 01",
+            "name": "Demo Station",
+            "category": "Band",
+            "short_category": "Band",
+            "tagline": "Tag",
+            "description": "Desc",
+            "playback_mode": "shuffled",
+            "identifiers": ["item_1"],
+            "min_sec": 60,
+            "max_sec": 600,
+            "max_items": 10,
+            "max_tracks_per_item": 2,
+        }
+        for bad_patch in (
+            {"exclude_subjects": "techno"},
+            {"exclude_subjects": ['bad"quote']},
+            {"exclude_collections": [""]},
+            {"exclude_titles": [123]},
+        ):
+            with self.subTest(patch=bad_patch), tempfile.TemporaryDirectory() as tmp:
+                stations_path = Path(tmp) / "stations.json"
+                bc.write_json_atomic(stations_path, [dict(base_station, **bad_patch)])
+                with self.assertRaises(ValueError):
+                    bc.load_and_validate_stations(stations_path)
 
 
 if __name__ == "__main__":

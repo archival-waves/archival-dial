@@ -20131,1754 +20131,1602 @@
     "name": "Underground Ambient & Netlabel Drift",
     "category": "Electronic, Club & Cassette Underground",
     "shortCategory": "Underground",
-    "tagline": "Deep-space synth washes, dub chords, and early-web netlabels.",
-    "description": "Turn down the noise of modern life. Deep-space synth washes, hypnotic dub chords, and subterranean netlabel transmissions from the independent corners of the early web.",
+    "tagline": "Deep-space synth washes, slow drones, and early-web ambient netlabels.",
+    "description": "Turn down the noise of modern life. Deep-space synth washes, slow meditative drones, and subterranean ambient netlabel transmissions from the independent corners of the early web.",
     "playbackMode": "shuffled",
-    "totalDuration": 67403.65,
+    "totalDuration": 92279.84,
     "tracks": [
       {
-        "title": "Markus Masuhr - Spuren im Schnee",
-        "creator": "Markus Masuhr",
-        "identifier": "1bit_013",
-        "source": "https://archive.org/details/1bit_013",
-        "url": "https://archive.org/download/1bit_013/1bit013_-_05_-_Markus_Masuhr_-_Spuren_im_Schnee.mp3",
-        "duration": 331.81
-      },
-      {
-        "title": "Winter Flowers",
-        "creator": "Poodleplay Arkestra",
-        "identifier": "PoodleplayArkestra-TheoryOfColour",
-        "source": "https://archive.org/details/PoodleplayArkestra-TheoryOfColour",
-        "url": "https://archive.org/download/PoodleplayArkestra-TheoryOfColour/1-Winter_Flowers.mp3",
-        "duration": 216.54
-      },
-      {
-        "title": "Secret",
-        "creator": "Phillip Wilkerson",
-        "identifier": "ca298_pw",
-        "source": "https://archive.org/details/ca298_pw",
-        "url": "https://archive.org/download/ca298_pw/05_Secret.mp3",
-        "duration": 947.88
-      },
-      {
-        "title": "Moscow - Cassiopeia (Remix)",
-        "creator": "N\\\\A",
-        "identifier": "SSTAR04",
-        "source": "https://archive.org/details/SSTAR04",
-        "url": "https://archive.org/download/SSTAR04/10-Pan_Psychic_-_Msk-Ksp_Remix.mp3",
-        "duration": 415.0
-      },
-      {
-        "title": "Snake4 (Simon Rahm Remix)",
-        "creator": "Psilodump",
-        "identifier": "digx1_first_anniversary",
-        "source": "https://archive.org/details/digx1_first_anniversary",
-        "url": "https://archive.org/download/digx1_first_anniversary/digx1_26_psilodump_-_snake4_simon_rahm_remix.mp3",
-        "duration": 263.93
-      },
-      {
-        "title": "A Sister For Clare",
-        "creator": "Poodleplay Arkestra",
-        "identifier": "PoodleplayArkestra-TheoryOfColour",
-        "source": "https://archive.org/details/PoodleplayArkestra-TheoryOfColour",
-        "url": "https://archive.org/download/PoodleplayArkestra-TheoryOfColour/6-A_Sister_For_Clare.mp3",
-        "duration": 185.9
-      },
-      {
-        "title": "The universes breath / \u0414\u044b\u0445\u0430\u043d\u0438\u0435 \u0432\u0441\u0435\u043b\u0435\u043d\u043d\u043e\u0439",
-        "creator": "Vadim Berkana",
-        "identifier": "mycelium_03",
-        "source": "https://archive.org/details/mycelium_03",
-        "url": "https://archive.org/download/mycelium_03/mycelium03_3.mp3",
-        "duration": 482.03
-      },
-      {
-        "title": "Franz Eder - Eisbein mit Suelze",
-        "creator": "Franz Eder",
-        "identifier": "1bit_013",
-        "source": "https://archive.org/details/1bit_013",
-        "url": "https://archive.org/download/1bit_013/1bit013_-_11_-_Franz_Eder_-_Eisbein_mit_Suelze.mp3",
-        "duration": 401.82
-      },
-      {
-        "title": "Tier & Tie (Ruxpin Remix)",
-        "creator": "FusedMARc",
-        "identifier": "sute009",
-        "source": "https://archive.org/details/sute009",
-        "url": "https://archive.org/download/sute009/05_FusedMARc_-_Tier_And_Tie__Ruxpin_Remix.MP3",
-        "duration": 242.76
-      },
-      {
-        "title": "The Work In Question Is Unbeknownst To Most",
-        "creator": "Drekka Conducts The Mt. Gigantic Drone Orchestra",
-        "identifier": "0020songsfortheendoftheworld",
-        "source": "https://archive.org/details/0020songsfortheendoftheworld",
-        "url": "https://archive.org/download/0020songsfortheendoftheworld/09TheWorkInQuestionIsUnbeknown.mp3",
-        "duration": 506.23
-      },
-      {
-        "title": "Sven Tasnadi - Da geh ich ebend allein!",
-        "creator": "Sven Tasnadi",
-        "identifier": "1bit_013",
-        "source": "https://archive.org/details/1bit_013",
-        "url": "https://archive.org/download/1bit_013/1bit013_-_12_-_Sven_Tasnadi_-_Da_geh_ich_ebend_allein.mp3",
-        "duration": 503.07
-      },
-      {
-        "title": "IV. Gas Chamber",
-        "creator": "Wormburner & Dopamine Larvae",
-        "identifier": "TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl",
-        "source": "https://archive.org/details/TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl",
-        "url": "https://archive.org/download/TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl/Iv.GasChamber.mp3",
-        "duration": 351.63
-      },
-      {
-        "title": "1-01 We The Damaged",
-        "creator": "Nonima & theAudiologist",
-        "identifier": "s27-027Sectioned",
-        "source": "https://archive.org/details/s27-027Sectioned",
-        "url": "https://archive.org/download/s27-027Sectioned/1-01WeTheDamaged.mp3",
-        "duration": 597.46
-      },
-      {
-        "title": "08_reflejo",
-        "creator": "Reflejo",
-        "identifier": "001records.com-02-_REFLEJO_Reflejo_21",
-        "source": "https://archive.org/details/001records.com-02-_REFLEJO_Reflejo_21",
-        "url": "https://archive.org/download/001records.com-02-_REFLEJO_Reflejo_21/08_reflejo.mp3",
-        "duration": 525.7
-      },
-      {
-        "title": "Mercury 2",
-        "creator": "miles tilmann",
-        "identifier": "exp038",
-        "source": "https://archive.org/details/exp038",
-        "url": "https://archive.org/download/exp038/miles_tilmann_-_melt_-_16_mercury_2.mp3",
-        "duration": 194.0
-      },
-      {
-        "title": "tmp",
-        "creator": "Built From Sticks",
-        "identifier": "DDW001",
-        "source": "https://archive.org/details/DDW001",
-        "url": "https://archive.org/download/DDW001/03_-_Built_From_Sticks_-_Here_we_go_again.mp3",
-        "duration": 127.0
-      },
-      {
-        "title": "I Spend My Days",
-        "creator": "Mr. Moods",
-        "identifier": "DWK029",
-        "source": "https://archive.org/details/DWK029",
-        "url": "https://archive.org/download/DWK029/03_-_Mr_Moods_-_I_Spend_My_Days.mp3",
-        "duration": 255.38
-      },
-      {
-        "title": "tmp",
-        "creator": "Built From Sticks",
-        "identifier": "DDW001",
-        "source": "https://archive.org/details/DDW001",
-        "url": "https://archive.org/download/DDW001/07_-_Built_From_Sticks_-_Didnt_mean_it_like_that.mp3",
-        "duration": 209.0
-      },
-      {
-        "title": "Latex Distortion - Ijjoojji",
-        "creator": "Latex Distortion",
-        "identifier": "1bit_013",
-        "source": "https://archive.org/details/1bit_013",
-        "url": "https://archive.org/download/1bit_013/1bit013_-_03_-_Latex_Distortion_-_Ijjoojji.mp3",
-        "duration": 264.75
-      },
-      {
-        "title": "WTLGD (Joel Tammik Remix)",
-        "creator": "FusedMARc",
-        "identifier": "sute009",
-        "source": "https://archive.org/details/sute009",
-        "url": "https://archive.org/download/sute009/09_FusedMARc_-_WTLGD__Joel_Tammik_Remix.MP3",
-        "duration": 342.3
-      },
-      {
-        "title": "2-09 Nothing",
-        "creator": "The Oxy_Gens",
-        "identifier": "s27-027Sectioned",
-        "source": "https://archive.org/details/s27-027Sectioned",
-        "url": "https://archive.org/download/s27-027Sectioned/2-09Nothing.mp3",
-        "duration": 440.7
-      },
-      {
-        "title": "Longevity (Mr. Moods Smooth Mix)",
-        "creator": "Jon Gee",
-        "identifier": "DWK029",
-        "source": "https://archive.org/details/DWK029",
-        "url": "https://archive.org/download/DWK029/12_-_Jon_Gee_-_Longevity_Mr_Moods_Smooth_Mix.mp3",
-        "duration": 264.05
-      },
-      {
-        "title": "03 - Vulgar Disease - El Camino a Mictl\u00e1n",
-        "creator": "Vulgar Disease",
-        "identifier": "TFR40-VulgarDisease-VertexGerm-DiaDeMuertos",
-        "source": "https://archive.org/details/TFR40-VulgarDisease-VertexGerm-DiaDeMuertos",
-        "url": "https://archive.org/download/TFR40-VulgarDisease-VertexGerm-DiaDeMuertos/03-VulgarDisease-ElCaminoAMictln.mp3",
-        "duration": 573.26
-      },
-      {
-        "title": "I love imperfection",
-        "creator": "Menion",
-        "identifier": "lbn002Menion-OutOfSoundoutOfSilence",
-        "source": "https://archive.org/details/lbn002Menion-OutOfSoundoutOfSilence",
-        "url": "https://archive.org/download/lbn002Menion-OutOfSoundoutOfSilence/05lbn002_05_-_menion_-_iLoveImperfection.mp3.mp3",
-        "duration": 294.08
-      },
-      {
-        "title": "The Noise Tales - Interpolated",
-        "creator": "The Noise Tales",
-        "identifier": "1bit_013",
-        "source": "https://archive.org/details/1bit_013",
-        "url": "https://archive.org/download/1bit_013/1bit013_-_10_-_The_Noise_Tales_-_Interpolated.mp3",
-        "duration": 228.86
-      },
-      {
-        "title": "Enter The Void",
-        "creator": "Jenova 7",
-        "identifier": "DWK119",
-        "source": "https://archive.org/details/DWK119",
-        "url": "https://archive.org/download/DWK119/Jenova_7_-_16_-_Enter_The_Void.mp3",
-        "duration": 128.88
-      },
-      {
-        "title": "Last Reality",
-        "creator": "Pan Psychic",
-        "identifier": "SSTAR04",
-        "source": "https://archive.org/details/SSTAR04",
-        "url": "https://archive.org/download/SSTAR04/09-Pan_Psychic_-_Last_Reality.mp3",
-        "duration": 353.0
-      },
-      {
-        "title": "05_Sendeturm_Eggeland",
-        "creator": "Michael Ballus",
-        "identifier": "rfr020",
-        "source": "https://archive.org/details/rfr020",
-        "url": "https://archive.org/download/rfr020/rfr020_05_Sendeturm_Eggeland.mp3",
-        "duration": 330.24
-      },
-      {
-        "title": "Evaporation",
-        "creator": "miles tilmann",
-        "identifier": "exp038",
-        "source": "https://archive.org/details/exp038",
-        "url": "https://archive.org/download/exp038/miles_tilmann_-_melt_-_11_evaporation.mp3",
-        "duration": 138.0
-      },
-      {
-        "title": "VII. WW III",
-        "creator": "Wormburner & Dopamine Larvae",
-        "identifier": "TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl",
-        "source": "https://archive.org/details/TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl",
-        "url": "https://archive.org/download/TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl/Vii.WwIii.mp3",
-        "duration": 737.7
-      },
-      {
-        "title": "Somewhere Else",
-        "creator": "Candlegravity",
-        "identifier": "Vkrsnl037CandlegravityAMomentForMyself",
-        "source": "https://archive.org/details/Vkrsnl037CandlegravityAMomentForMyself",
-        "url": "https://archive.org/download/Vkrsnl037CandlegravityAMomentForMyself/Candlegravity-AMomentForMyself-01-SomewhereElse.mp3",
-        "duration": 263.0
-      },
-      {
-        "title": "11 pH1",
-        "creator": "Nonima",
-        "identifier": "s27-050Nonima-Karmadebt",
-        "source": "https://archive.org/details/s27-050Nonima-Karmadebt",
-        "url": "https://archive.org/download/s27-050Nonima-Karmadebt/11Ph1.mp3",
-        "duration": 236.17
-      },
-      {
-        "title": "The Same",
-        "creator": "Anitek",
-        "identifier": "DWK315",
-        "source": "https://archive.org/details/DWK315",
-        "url": "https://archive.org/download/DWK315/08_-_Anitek_-_The_Same.mp3",
-        "duration": 167.97
-      },
-      {
-        "title": "One For The Road",
-        "creator": "Jenova 7",
-        "identifier": "DWK119",
-        "source": "https://archive.org/details/DWK119",
-        "url": "https://archive.org/download/DWK119/Jenova_7_-_21_-_One_For_The_Road.mp3",
-        "duration": 201.06
-      },
-      {
-        "title": "10 Autarchy",
-        "creator": "Nonima",
-        "identifier": "s27-050Nonima-Karmadebt",
-        "source": "https://archive.org/details/s27-050Nonima-Karmadebt",
-        "url": "https://archive.org/download/s27-050Nonima-Karmadebt/10Autarchy.mp3",
-        "duration": 269.82
-      },
-      {
-        "title": "The Ballad of Rufus Rutherford",
-        "creator": "Candlegravity",
-        "identifier": "Vkrsnl037CandlegravityAMomentForMyself",
-        "source": "https://archive.org/details/Vkrsnl037CandlegravityAMomentForMyself",
-        "url": "https://archive.org/download/Vkrsnl037CandlegravityAMomentForMyself/Candlegravity-AMomentForMyself-04-TheBalladOfRufusRutherford.mp3",
-        "duration": 240.0
-      },
-      {
-        "title": "06 XIII (feat. Altered Carbon)",
-        "creator": "Nonima",
-        "identifier": "s27-050Nonima-Karmadebt",
-        "source": "https://archive.org/details/s27-050Nonima-Karmadebt",
-        "url": "https://archive.org/download/s27-050Nonima-Karmadebt/06Xiiifeat.AlteredCarbon.mp3",
-        "duration": 469.42
-      },
-      {
-        "title": "Remember Me (feat. Ellie Griffiths)",
-        "creator": "Anitek",
-        "identifier": "DWK315",
-        "source": "https://archive.org/details/DWK315",
-        "url": "https://archive.org/download/DWK315/23_-_Anitek_-_Remember_Me_feat._Ellie_Griffiths.mp3",
-        "duration": 192.03
-      },
-      {
-        "title": "The universes breath / \u0414\u044b\u0445\u0430\u043d\u0438\u0435 \u0432\u0441\u0435\u043b\u0435\u043d\u043d\u043e\u0439",
-        "creator": "Vadim Berkana",
-        "identifier": "mycelium_03",
-        "source": "https://archive.org/details/mycelium_03",
-        "url": "https://archive.org/download/mycelium_03/mycelium03_4.mp3",
-        "duration": 333.66
-      },
-      {
-        "title": "Cast Shadows on Clouds",
-        "creator": "Tunturia",
-        "identifier": "LostChildren025",
-        "source": "https://archive.org/details/LostChildren025",
-        "url": "https://archive.org/download/LostChildren025/12-Tunturia-CastShadowsonClouds.mp3",
-        "duration": 485.55
-      },
-      {
-        "title": "Your body in the dark",
-        "creator": "Menion",
-        "identifier": "lbn002Menion-OutOfSoundoutOfSilence",
-        "source": "https://archive.org/details/lbn002Menion-OutOfSoundoutOfSilence",
-        "url": "https://archive.org/download/lbn002Menion-OutOfSoundoutOfSilence/06lbn002_06_-_menion_-_yourBodyInTheDark.mp3.mp3",
-        "duration": 204.78
-      },
-      {
-        "title": "We Similar Synth Iron",
-        "creator": "FusedMARc",
-        "identifier": "sute009",
-        "source": "https://archive.org/details/sute009",
-        "url": "https://archive.org/download/sute009/04_FusedMARc_-_We_Similar_Synth_Iron.MP3",
-        "duration": 326.65
-      },
-      {
-        "title": "Green Leaves In White Paper Rolls",
-        "creator": "Glassback",
-        "identifier": "EMC23001An_Hour_Of_EMCradio",
-        "source": "https://archive.org/details/EMC23001An_Hour_Of_EMCradio",
-        "url": "https://archive.org/download/EMC23001An_Hour_Of_EMCradio/010_Green_Leaves_In_White_Paper_Rolls-Glassback.mp3",
-        "duration": 308.1
-      },
-      {
-        "title": "tmp",
-        "creator": "Built From Sticks",
-        "identifier": "DDW001",
-        "source": "https://archive.org/details/DDW001",
-        "url": "https://archive.org/download/DDW001/09_-_Built_From_Sticks_-_Just_like_me.mp3",
-        "duration": 236.0
-      },
-      {
-        "title": "For The Loss",
-        "creator": "Marc Gartman",
-        "identifier": "0020songsfortheendoftheworld",
-        "source": "https://archive.org/details/0020songsfortheendoftheworld",
-        "url": "https://archive.org/download/0020songsfortheendoftheworld/04ForTheLoss.mp3",
-        "duration": 337.87
-      },
-      {
-        "title": "Sidewalk Flower",
-        "creator": "Jenova 7",
-        "identifier": "DWK119",
-        "source": "https://archive.org/details/DWK119",
-        "url": "https://archive.org/download/DWK119/Jenova_7_-_02_-_Sidewalk_Flower.mp3",
-        "duration": 269.57
-      },
-      {
-        "title": "The universes breath / \u0414\u044b\u0445\u0430\u043d\u0438\u0435 \u0432\u0441\u0435\u043b\u0435\u043d\u043d\u043e\u0439",
-        "creator": "Vadim Berkana",
-        "identifier": "mycelium_03",
-        "source": "https://archive.org/details/mycelium_03",
-        "url": "https://archive.org/download/mycelium_03/mycelium03_7.mp3",
-        "duration": 134.24
-      },
-      {
-        "title": "This New Year's Absence",
-        "creator": "Signal Hill",
-        "identifier": "LostChildren025",
-        "source": "https://archive.org/details/LostChildren025",
-        "url": "https://archive.org/download/LostChildren025/01-SignalHill-ThisNewYearsAbsence.mp3",
-        "duration": 358.49
-      },
-      {
-        "title": "A'dam - Higher Level",
-        "creator": "A'dam",
-        "identifier": "1bit_013",
-        "source": "https://archive.org/details/1bit_013",
-        "url": "https://archive.org/download/1bit_013/1bit013_-_09_-_Adam_-_Higher_Level.mp3",
-        "duration": 203.08
-      },
-      {
-        "title": "04_ausencia",
-        "creator": "Reflejo",
-        "identifier": "001records.com-02-_REFLEJO_Reflejo_21",
-        "source": "https://archive.org/details/001records.com-02-_REFLEJO_Reflejo_21",
-        "url": "https://archive.org/download/001records.com-02-_REFLEJO_Reflejo_21/04_ausencia.mp3",
-        "duration": 223.91
-      },
-      {
-        "title": "Nuna",
-        "creator": "Max Draztic",
-        "identifier": "DADA145",
-        "source": "https://archive.org/details/DADA145",
-        "url": "https://archive.org/download/DADA145/04MaxDrazticNuna.mp3",
-        "duration": 249.81
-      },
-      {
-        "title": "Once_Upon A Time In The West (Mr. Moods Tribute Mix)",
-        "creator": "Ennio Morricone",
-        "identifier": "DWK029",
-        "source": "https://archive.org/details/DWK029",
-        "url": "https://archive.org/download/DWK029/06_-_Ennio_Morricone_-_Once_Upon_A_Time_In_The_West_Mr_Moods_Tribute_Mix.mp3",
-        "duration": 279.54
-      },
-      {
-        "title": "twentysix",
-        "creator": "Piotro",
-        "identifier": "AlbumInADayVol4",
-        "source": "https://archive.org/details/AlbumInADayVol4",
-        "url": "https://archive.org/download/AlbumInADayVol4/02Piotro-twentysix.mp3",
-        "duration": 501.12
-      },
-      {
-        "title": "Whale",
-        "creator": "miles tilmann",
-        "identifier": "exp038",
-        "source": "https://archive.org/details/exp038",
-        "url": "https://archive.org/download/exp038/miles_tilmann_-_melt_-_17_red_whale.mp3",
-        "duration": 180.0
-      },
-      {
-        "title": "09_Die_Trompeten_von_Jericho_(Bonus_S.E._Edit)",
-        "creator": "Michael Ballus",
-        "identifier": "rfr020",
-        "source": "https://archive.org/details/rfr020",
-        "url": "https://archive.org/download/rfr020/rfr020_09_Die_Trompeten_von_Jericho_Bonus_S.E._Edit.mp3",
-        "duration": 360.26
-      },
-      {
-        "title": "Twenty Squares Of Light",
-        "creator": "Poodleplay Arkestra",
-        "identifier": "PoodleplayArkestra-TheoryOfColour",
-        "source": "https://archive.org/details/PoodleplayArkestra-TheoryOfColour",
-        "url": "https://archive.org/download/PoodleplayArkestra-TheoryOfColour/2-Twenty_Squares_Of_Light.mp3",
-        "duration": 251.1
-      },
-      {
-        "title": "Statues",
-        "creator": "Anitek",
-        "identifier": "DWK315",
-        "source": "https://archive.org/details/DWK315",
-        "url": "https://archive.org/download/DWK315/15_-_Anitek_-_Statues.mp3",
-        "duration": 194.72
-      },
-      {
-        "title": "04_Sonnenton",
-        "creator": "Michael Ballus",
-        "identifier": "rfr020",
-        "source": "https://archive.org/details/rfr020",
-        "url": "https://archive.org/download/rfr020/rfr020_04_Sonnenton.mp3",
-        "duration": 360.26
-      },
-      {
-        "title": "tmp",
-        "creator": "Built From Sticks",
-        "identifier": "DDW001",
-        "source": "https://archive.org/details/DDW001",
-        "url": "https://archive.org/download/DDW001/05_-_Built_From_Sticks_-_Slowship.mp3",
-        "duration": 144.0
-      },
-      {
-        "title": "Morning Theme",
-        "creator": "Jenova 7",
-        "identifier": "DWK119",
-        "source": "https://archive.org/details/DWK119",
-        "url": "https://archive.org/download/DWK119/Jenova_7_-_08_-_Morning_Theme.mp3",
-        "duration": 185.54
-      },
-      {
-        "title": "The universes breath / \u0414\u044b\u0445\u0430\u043d\u0438\u0435 \u0432\u0441\u0435\u043b\u0435\u043d\u043d\u043e\u0439",
-        "creator": "Vadim Berkana",
-        "identifier": "mycelium_03",
-        "source": "https://archive.org/details/mycelium_03",
-        "url": "https://archive.org/download/mycelium_03/mycelium03_6.mp3",
-        "duration": 585.14
-      },
-      {
-        "title": "Particle Song 1",
-        "creator": "miles tilmann",
-        "identifier": "exp038",
-        "source": "https://archive.org/details/exp038",
-        "url": "https://archive.org/download/exp038/miles_tilmann_-_melt_-_13_particle_song_1.mp3",
-        "duration": 180.0
-      },
-      {
-        "title": "My neural forest",
-        "creator": "Menion",
-        "identifier": "lbn002Menion-OutOfSoundoutOfSilence",
-        "source": "https://archive.org/details/lbn002Menion-OutOfSoundoutOfSilence",
-        "url": "https://archive.org/download/lbn002Menion-OutOfSoundoutOfSilence/02lbn002_02_-_menion_-_myNeuralForest.mp3.mp3",
-        "duration": 269.03
-      },
-      {
-        "title": "04 Sin (feat. Adviruz)",
-        "creator": "Nonima",
-        "identifier": "s27-050Nonima-Karmadebt",
-        "source": "https://archive.org/details/s27-050Nonima-Karmadebt",
-        "url": "https://archive.org/download/s27-050Nonima-Karmadebt/04Sinfeat.Adviruz.mp3",
-        "duration": 316.97
-      },
-      {
-        "title": "Picnic na obochine",
-        "creator": "Pan Psychic",
-        "identifier": "SSTAR04",
-        "source": "https://archive.org/details/SSTAR04",
-        "url": "https://archive.org/download/SSTAR04/07-Pan_Psychic_-_Picnic.mp3",
-        "duration": 392.0
-      },
-      {
-        "title": "Moonbase (Remix by psyoded)",
-        "creator": "Faktor2",
-        "identifier": "digx1_first_anniversary",
-        "source": "https://archive.org/details/digx1_first_anniversary",
-        "url": "https://archive.org/download/digx1_first_anniversary/digx1_24_faktor2_-_moonbase_remix_by_psycoded.mp3",
-        "duration": 447.06
-      },
-      {
-        "title": "Cmbr",
-        "creator": "Max Soren",
-        "identifier": "0020songsfortheendoftheworld",
-        "source": "https://archive.org/details/0020songsfortheendoftheworld",
-        "url": "https://archive.org/download/0020songsfortheendoftheworld/12Cmbr.mp3",
-        "duration": 210.97
-      },
-      {
-        "title": "Hindsight",
-        "creator": "Parhelia",
-        "identifier": "LostChildren025",
-        "source": "https://archive.org/details/LostChildren025",
-        "url": "https://archive.org/download/LostChildren025/11-Parhelia-Hindsight.mp3",
-        "duration": 326.06
-      },
-      {
-        "title": "01 - Vulgar Disease - Miccailhuitontli",
-        "creator": "Vulgar Disease",
-        "identifier": "TFR40-VulgarDisease-VertexGerm-DiaDeMuertos",
-        "source": "https://archive.org/details/TFR40-VulgarDisease-VertexGerm-DiaDeMuertos",
-        "url": "https://archive.org/download/TFR40-VulgarDisease-VertexGerm-DiaDeMuertos/01-VulgarDisease-Miccailhuitontli.mp3",
-        "duration": 804.79
-      },
-      {
-        "title": "tmp",
-        "creator": "Built From Sticks",
-        "identifier": "DDW001",
-        "source": "https://archive.org/details/DDW001",
-        "url": "https://archive.org/download/DDW001/08_-_Built_From_Sticks_-_Standing_still.mp3",
-        "duration": 380.0
-      },
-      {
-        "title": "01_Schnee_auf_den_Daechern",
-        "creator": "Michael Ballus",
-        "identifier": "rfr020",
-        "source": "https://archive.org/details/rfr020",
-        "url": "https://archive.org/download/rfr020/rfr020_01_Schnee_auf_den_Daechern.mp3",
-        "duration": 360.26
-      },
-      {
-        "title": "Final Fire",
-        "creator": "Vlor",
-        "identifier": "0020songsfortheendoftheworld",
-        "source": "https://archive.org/details/0020songsfortheendoftheworld",
-        "url": "https://archive.org/download/0020songsfortheendoftheworld/13FinalFire.mp3",
-        "duration": 166.79
-      },
-      {
-        "title": "Pain Killer",
-        "creator": "Analgetica Project",
-        "identifier": "digx1_first_anniversary",
-        "source": "https://archive.org/details/digx1_first_anniversary",
-        "url": "https://archive.org/download/digx1_first_anniversary/digx1_07_analgetica_project_-_pain_killer.mp3",
-        "duration": 274.43
-      },
-      {
-        "title": "Kiorda Daekin - Mikado",
-        "creator": "Kiorda Daekin",
-        "identifier": "1bit_013",
-        "source": "https://archive.org/details/1bit_013",
-        "url": "https://archive.org/download/1bit_013/1bit013_-_08_-_Kiorda_Daekin_-_Mikado.mp3",
-        "duration": 400.09
-      },
-      {
-        "title": "Hidden",
-        "creator": "Phillip Wilkerson",
-        "identifier": "ca298_pw",
-        "source": "https://archive.org/details/ca298_pw",
-        "url": "https://archive.org/download/ca298_pw/02_Hidden.mp3",
-        "duration": 400.62
-      },
-      {
-        "title": "01_fiebre_polar",
-        "creator": "Reflejo",
-        "identifier": "001records.com-02-_REFLEJO_Reflejo_21",
-        "source": "https://archive.org/details/001records.com-02-_REFLEJO_Reflejo_21",
-        "url": "https://archive.org/download/001records.com-02-_REFLEJO_Reflejo_21/01_fiebre_polar.mp3",
-        "duration": 458.02
-      },
-      {
-        "title": "1-12 With My Little Eye",
-        "creator": "junior85",
-        "identifier": "s27-027Sectioned",
-        "source": "https://archive.org/details/s27-027Sectioned",
-        "url": "https://archive.org/download/s27-027Sectioned/1-12WithMyLittleEye.mp3",
-        "duration": 129.55
-      },
-      {
-        "title": "Don't Say Goodbye",
-        "creator": "Candlegravity",
-        "identifier": "Vkrsnl037CandlegravityAMomentForMyself",
-        "source": "https://archive.org/details/Vkrsnl037CandlegravityAMomentForMyself",
-        "url": "https://archive.org/download/Vkrsnl037CandlegravityAMomentForMyself/Candlegravity-AMomentForMyself-05-DontSayGoodbye.mp3",
-        "duration": 329.0
-      },
-      {
-        "title": "Drowning",
-        "creator": "J Seckel",
-        "identifier": "0020songsfortheendoftheworld",
-        "source": "https://archive.org/details/0020songsfortheendoftheworld",
-        "url": "https://archive.org/download/0020songsfortheendoftheworld/15Drowning_vbr.mp3",
-        "duration": 468.0
-      },
-      {
-        "title": "Find the Piano",
-        "creator": "Daphne Darretta",
-        "identifier": "digx1_first_anniversary",
-        "source": "https://archive.org/details/digx1_first_anniversary",
-        "url": "https://archive.org/download/digx1_first_anniversary/digx1_17_daphne_darretta_-_find_the_piano.mp3",
-        "duration": 430.33
-      },
-      {
-        "title": "Pillow Theme",
-        "creator": "miles tilmann",
-        "identifier": "exp038",
-        "source": "https://archive.org/details/exp038",
-        "url": "https://archive.org/download/exp038/miles_tilmann_-_melt_-_01_pillow_theme.mp3",
-        "duration": 131.0
-      },
-      {
-        "title": "Bioware",
-        "creator": "Pan Psychic",
-        "identifier": "SSTAR04",
-        "source": "https://archive.org/details/SSTAR04",
-        "url": "https://archive.org/download/SSTAR04/02-Pan_Psychic_-_Bioware.mp3",
-        "duration": 385.0
-      },
-      {
-        "title": "Metal For Blue Sky Thinkers",
-        "creator": "Poodleplay Arkestra",
-        "identifier": "AlbumInADayVol4",
-        "source": "https://archive.org/details/AlbumInADayVol4",
-        "url": "https://archive.org/download/AlbumInADayVol4/10PoodleplayArkestra-MetalForBlueSkyThinkers.mp3",
-        "duration": 194.37
-      },
-      {
-        "title": "Love Breaks",
-        "creator": "Candlegravity",
-        "identifier": "Vkrsnl037CandlegravityAMomentForMyself",
-        "source": "https://archive.org/details/Vkrsnl037CandlegravityAMomentForMyself",
-        "url": "https://archive.org/download/Vkrsnl037CandlegravityAMomentForMyself/Candlegravity-AMomentForMyself-02-LoveBreaks.mp3",
-        "duration": 301.0
-      },
-      {
-        "title": "III. Red Warning Siren",
-        "creator": "Wormburner & Dopamine Larvae",
-        "identifier": "TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl",
-        "source": "https://archive.org/details/TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl",
-        "url": "https://archive.org/download/TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl/Iii.RedWarningSiren.mp3",
-        "duration": 236.97
-      },
-      {
-        "title": "The Best",
-        "creator": "Van Greco",
-        "identifier": "EMC23001An_Hour_Of_EMCradio",
-        "source": "https://archive.org/details/EMC23001An_Hour_Of_EMCradio",
-        "url": "https://archive.org/download/EMC23001An_Hour_Of_EMCradio/017_The_Best-Van_Greco.mp3",
-        "duration": 226.33
-      },
-      {
-        "title": "Midnight Ride",
-        "creator": "Jenova 7",
-        "identifier": "DWK119",
-        "source": "https://archive.org/details/DWK119",
-        "url": "https://archive.org/download/DWK119/Jenova_7_-_07_-_Midnight_Ride.mp3",
-        "duration": 239.06
-      },
-      {
-        "title": "2-12 Sinner",
-        "creator": "Masochistic Values",
-        "identifier": "s27-027Sectioned",
-        "source": "https://archive.org/details/s27-027Sectioned",
-        "url": "https://archive.org/download/s27-027Sectioned/2-12Sinner.mp3",
-        "duration": 251.91
-      },
-      {
-        "title": "tmp",
-        "creator": "Built From Sticks",
-        "identifier": "DDW001",
-        "source": "https://archive.org/details/DDW001",
-        "url": "https://archive.org/download/DDW001/02_-_Built_From_Sticks_-_Here_comes_the_circus.mp3",
-        "duration": 184.0
-      },
-      {
-        "title": "Glade",
-        "creator": "Phillip Wilkerson",
-        "identifier": "ca298_pw",
-        "source": "https://archive.org/details/ca298_pw",
-        "url": "https://archive.org/download/ca298_pw/04_Glade.mp3",
-        "duration": 290.62
-      },
-      {
-        "title": "1-11 D'espoir!",
-        "creator": "Vektordrum",
-        "identifier": "s27-027Sectioned",
-        "source": "https://archive.org/details/s27-027Sectioned",
-        "url": "https://archive.org/download/s27-027Sectioned/1-11Despoir.mp3",
-        "duration": 466.79
-      },
-      {
-        "title": "06_gota_de_leche",
-        "creator": "Reflejo",
-        "identifier": "001records.com-02-_REFLEJO_Reflejo_21",
-        "source": "https://archive.org/details/001records.com-02-_REFLEJO_Reflejo_21",
-        "url": "https://archive.org/download/001records.com-02-_REFLEJO_Reflejo_21/06_gota_de_leche.mp3",
-        "duration": 265.96
-      },
-      {
-        "title": "Dark City (feat. Sara Grey)",
-        "creator": "Anitek",
-        "identifier": "DWK315",
-        "source": "https://archive.org/details/DWK315",
-        "url": "https://archive.org/download/DWK315/01_-_Anitek_-_Dark_City_feat._Sara_Grey.mp3",
-        "duration": 194.04
-      },
-      {
-        "title": "Journey of The Star Harvester",
-        "creator": "MagicVan",
-        "identifier": "AlbumInADayVol4",
-        "source": "https://archive.org/details/AlbumInADayVol4",
-        "url": "https://archive.org/download/AlbumInADayVol4/11MagicVan-JourneyOfTheStarHarvester.mp3",
-        "duration": 256.64
-      },
-      {
-        "title": "The universes breath / \u0414\u044b\u0445\u0430\u043d\u0438\u0435 \u0432\u0441\u0435\u043b\u0435\u043d\u043d\u043e\u0439",
-        "creator": "Vadim Berkana",
-        "identifier": "mycelium_03",
-        "source": "https://archive.org/details/mycelium_03",
-        "url": "https://archive.org/download/mycelium_03/mycelium03_5.mp3",
-        "duration": 293.09
-      },
-      {
-        "title": "The Palace Stands in its Proper Place",
-        "creator": "Giants",
-        "identifier": "LostChildren025",
-        "source": "https://archive.org/details/LostChildren025",
-        "url": "https://archive.org/download/LostChildren025/05-Giants-ThePalaceStandsinitsProperPlace.mp3",
-        "duration": 269.14
-      },
-      {
-        "title": "Burnt Credit Remix",
-        "creator": "Markleford Friedman",
-        "identifier": "EMC23001An_Hour_Of_EMCradio",
-        "source": "https://archive.org/details/EMC23001An_Hour_Of_EMCradio",
-        "url": "https://archive.org/download/EMC23001An_Hour_Of_EMCradio/016_Burnt_Credit_Remix-Markleford.mp3",
-        "duration": 126.0
-      },
-      {
-        "title": "06 - Vulgar Disease - Cempohualx\u00f3chitl",
-        "creator": "Vulgar Disease",
-        "identifier": "TFR40-VulgarDisease-VertexGerm-DiaDeMuertos",
-        "source": "https://archive.org/details/TFR40-VulgarDisease-VertexGerm-DiaDeMuertos",
-        "url": "https://archive.org/download/TFR40-VulgarDisease-VertexGerm-DiaDeMuertos/06-VulgarDisease-Cempohualxchitl.mp3",
-        "duration": 513.08
-      },
-      {
-        "title": "Free For All",
-        "creator": "Emdot Ambient",
-        "identifier": "EMC23001An_Hour_Of_EMCradio",
-        "source": "https://archive.org/details/EMC23001An_Hour_Of_EMCradio",
-        "url": "https://archive.org/download/EMC23001An_Hour_Of_EMCradio/004_Free_For_All-Emdot_Ambient.mp3",
-        "duration": 130.26
-      },
-      {
-        "title": "Like We Used To (Mr. Moods Who Got The Funk Mix)",
-        "creator": "Laineet",
-        "identifier": "DWK029",
-        "source": "https://archive.org/details/DWK029",
-        "url": "https://archive.org/download/DWK029/14_-_Laineet_-_Like_We_Used_To_Mr_Moods_Who_Got_The_Funk_Mix.mp3",
-        "duration": 327.58
-      },
-      {
-        "title": "I Got The Blues",
-        "creator": "Mr. Moods",
-        "identifier": "DWK029",
-        "source": "https://archive.org/details/DWK029",
-        "url": "https://archive.org/download/DWK029/02_-_Mr_Moods_-_I_Got_The_Blues.mp3",
-        "duration": 201.33
-      },
-      {
-        "title": "2-06 San Lucia",
-        "creator": "Soni Jimm",
-        "identifier": "s27-027Sectioned",
-        "source": "https://archive.org/details/s27-027Sectioned",
-        "url": "https://archive.org/download/s27-027Sectioned/2-06SanLucia.mp3",
-        "duration": 308.4
-      },
-      {
-        "title": "Middle",
-        "creator": "Chenard Walcker",
-        "identifier": "EMC23001An_Hour_Of_EMCradio",
-        "source": "https://archive.org/details/EMC23001An_Hour_Of_EMCradio",
-        "url": "https://archive.org/download/EMC23001An_Hour_Of_EMCradio/009_Middle-Chenard_Walcker.mp3",
-        "duration": 184.82
-      },
-      {
-        "title": "Winder",
-        "creator": "miles tilmann",
-        "identifier": "exp038",
-        "source": "https://archive.org/details/exp038",
-        "url": "https://archive.org/download/exp038/miles_tilmann_-_melt_-_14_winder.mp3",
-        "duration": 192.0
-      },
-      {
-        "title": "Theory Of Colour",
-        "creator": "Poodleplay Arkestra",
-        "identifier": "PoodleplayArkestra-TheoryOfColour",
-        "source": "https://archive.org/details/PoodleplayArkestra-TheoryOfColour",
-        "url": "https://archive.org/download/PoodleplayArkestra-TheoryOfColour/3-Theory_Of_Colour.mp3",
-        "duration": 270.98
-      },
-      {
-        "title": "02 Hivemind",
-        "creator": "Nonima",
-        "identifier": "s27-050Nonima-Karmadebt",
-        "source": "https://archive.org/details/s27-050Nonima-Karmadebt",
-        "url": "https://archive.org/download/s27-050Nonima-Karmadebt/02Hivemind.mp3",
-        "duration": 362.87
-      },
-      {
-        "title": "II. Sonderkommando of the Holohoax",
-        "creator": "Wormburner & Dopamine Larvae",
-        "identifier": "TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl",
-        "source": "https://archive.org/details/TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl",
-        "url": "https://archive.org/download/TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl/Ii.SonderkommandoOfTheHolohoax.mp3",
-        "duration": 536.21
-      },
-      {
-        "title": "We Are Not Who We Are",
-        "creator": "Pan Psychic",
-        "identifier": "SSTAR04",
-        "source": "https://archive.org/details/SSTAR04",
-        "url": "https://archive.org/download/SSTAR04/01-Pan_Psychic_-_We_Are_Not_Who_We_Are.mp3",
-        "duration": 519.0
-      },
-      {
-        "title": "tmp",
-        "creator": "Built From Sticks",
-        "identifier": "DDW001",
-        "source": "https://archive.org/details/DDW001",
-        "url": "https://archive.org/download/DDW001/04_-_Built_From_Sticks_-_Half_steps.mp3",
-        "duration": 193.0
-      },
-      {
-        "title": "Alleway Jazz",
-        "creator": "Jenova 7",
-        "identifier": "DWK119",
-        "source": "https://archive.org/details/DWK119",
-        "url": "https://archive.org/download/DWK119/Jenova_7_-_18_-_Alleyway_Jazz.mp3",
-        "duration": 251.34
-      },
-      {
-        "title": "Compostela",
-        "creator": "Menion",
-        "identifier": "lbn002Menion-OutOfSoundoutOfSilence",
-        "source": "https://archive.org/details/lbn002Menion-OutOfSoundoutOfSilence",
-        "url": "https://archive.org/download/lbn002Menion-OutOfSoundoutOfSilence/04lbn002_04_-_menion_-_compostela.mp3.mp3",
-        "duration": 348.0
-      },
-      {
-        "title": "05 - Vulgar Disease - Mictecac\u00edhuatl",
-        "creator": "Vulgar Disease",
-        "identifier": "TFR40-VulgarDisease-VertexGerm-DiaDeMuertos",
-        "source": "https://archive.org/details/TFR40-VulgarDisease-VertexGerm-DiaDeMuertos",
-        "url": "https://archive.org/download/TFR40-VulgarDisease-VertexGerm-DiaDeMuertos/05-VulgarDisease-Mictecachuatl.mp3",
-        "duration": 615.97
-      },
-      {
-        "title": "VI. Crematoria",
-        "creator": "Wormburner & Dopamine Larvae",
-        "identifier": "TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl",
-        "source": "https://archive.org/details/TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl",
-        "url": "https://archive.org/download/TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl/Vi.Crematoria.mp3",
-        "duration": 242.56
-      },
-      {
-        "title": "Gravity",
-        "creator": "miles tilmann",
-        "identifier": "exp038",
-        "source": "https://archive.org/details/exp038",
-        "url": "https://archive.org/download/exp038/miles_tilmann_-_melt_-_12_gravity.mp3",
-        "duration": 167.0
-      },
-      {
-        "title": "Dear Dad",
-        "creator": "Menion",
-        "identifier": "lbn002Menion-OutOfSoundoutOfSilence",
-        "source": "https://archive.org/details/lbn002Menion-OutOfSoundoutOfSilence",
-        "url": "https://archive.org/download/lbn002Menion-OutOfSoundoutOfSilence/03lbn002_03_-_menion_-_dearDad.mp3.mp3",
-        "duration": 349.42
-      },
-      {
-        "title": "Jinxed",
-        "creator": "Max Draztic",
-        "identifier": "DADA145",
-        "source": "https://archive.org/details/DADA145",
-        "url": "https://archive.org/download/DADA145/05MaxDrazticJinxed.mp3",
-        "duration": 233.09
-      },
-      {
-        "title": "\u00e1str\u00ed\u00f0a",
-        "creator": "Atlantic Drop",
-        "identifier": "AlbumInADayVol4",
-        "source": "https://archive.org/details/AlbumInADayVol4",
-        "url": "https://archive.org/download/AlbumInADayVol4/08AtlanticDrop-astrida.mp3",
-        "duration": 343.45
-      },
-      {
-        "title": "Costa Rica (Mr. Moods Sympathy Mix)",
-        "creator": "LR-60",
-        "identifier": "DWK029",
-        "source": "https://archive.org/details/DWK029",
-        "url": "https://archive.org/download/DWK029/07_-_LR-60_-_Costa_Rica_Mr_Moods_Sympathy_Mix.mp3",
-        "duration": 279.72
-      },
-      {
-        "title": "03_Eines_Morgens",
-        "creator": "Michael Ballus",
-        "identifier": "rfr020",
-        "source": "https://archive.org/details/rfr020",
-        "url": "https://archive.org/download/rfr020/rfr020_03_Eines_Morgens.mp3",
-        "duration": 360.23
-      },
-      {
-        "title": "03 Karmadebt",
-        "creator": "Nonima",
-        "identifier": "s27-050Nonima-Karmadebt",
-        "source": "https://archive.org/details/s27-050Nonima-Karmadebt",
-        "url": "https://archive.org/download/s27-050Nonima-Karmadebt/03Karmadebt.mp3",
-        "duration": 355.21
-      },
-      {
-        "title": "04 - Vertex Germ - Entierro Prehisp\u00e1nico",
-        "creator": "Vertex Germ",
-        "identifier": "TFR40-VulgarDisease-VertexGerm-DiaDeMuertos",
-        "source": "https://archive.org/details/TFR40-VulgarDisease-VertexGerm-DiaDeMuertos",
-        "url": "https://archive.org/download/TFR40-VulgarDisease-VertexGerm-DiaDeMuertos/04-VertexGerm-EntierroPrehispnico.mp3",
-        "duration": 493.28
-      },
-      {
-        "title": "Our Way (Braintrans)",
-        "creator": "Flame",
-        "identifier": "digx1_first_anniversary",
-        "source": "https://archive.org/details/digx1_first_anniversary",
-        "url": "https://archive.org/download/digx1_first_anniversary/digx1_31_flame_-_our_way_braintrans.mp3",
-        "duration": 244.99
-      },
-      {
-        "title": "Epiphany",
-        "creator": "Max Draztic",
-        "identifier": "DADA145",
-        "source": "https://archive.org/details/DADA145",
-        "url": "https://archive.org/download/DADA145/01MaxDrazticEpiphany.mp3",
-        "duration": 257.88
-      },
-      {
-        "title": "I. The Mourning Call",
-        "creator": "Wormburner & Dopamine Larvae",
-        "identifier": "TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl",
-        "source": "https://archive.org/details/TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl",
-        "url": "https://archive.org/download/TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl/I.TheMourningCall.mp3",
-        "duration": 317.1
-      },
-      {
-        "title": "Metal For Blue Sky Thinkers",
-        "creator": "Poodleplay Arkestra",
-        "identifier": "PoodleplayArkestra-TheoryOfColour",
-        "source": "https://archive.org/details/PoodleplayArkestra-TheoryOfColour",
-        "url": "https://archive.org/download/PoodleplayArkestra-TheoryOfColour/7-Metal_For_Blue_Sky_Thinkers.mp3",
-        "duration": 228.43
-      },
-      {
-        "title": "Harrison Crates",
-        "creator": "Tab & Anitek",
-        "identifier": "DWK315",
-        "source": "https://archive.org/details/DWK315",
-        "url": "https://archive.org/download/DWK315/13_-_Tab_and_Anitek_-_Harrison_Crates.mp3",
-        "duration": 186.54
-      },
-      {
-        "title": "WTLGD (SubtractiveLAD Lights Out Mix)",
-        "creator": "FusedMARc",
-        "identifier": "sute009",
-        "source": "https://archive.org/details/sute009",
-        "url": "https://archive.org/download/sute009/11_FusedMARc_-_WTLGD__SubtractiveLAD_Lights_Out_Mix.MP3",
-        "duration": 297.17
-      },
-      {
-        "title": "02 - Vertex Germ - Chichihuacuauhco",
-        "creator": "Vertex Germ",
-        "identifier": "TFR40-VulgarDisease-VertexGerm-DiaDeMuertos",
-        "source": "https://archive.org/details/TFR40-VulgarDisease-VertexGerm-DiaDeMuertos",
-        "url": "https://archive.org/download/TFR40-VulgarDisease-VertexGerm-DiaDeMuertos/02-VertexGerm-Chichihuacuauhco.mp3",
-        "duration": 346.86
-      },
-      {
-        "title": "Hands in air",
-        "creator": "Scraps Of Tape",
-        "identifier": "LostChildren025",
-        "source": "https://archive.org/details/LostChildren025",
-        "url": "https://archive.org/download/LostChildren025/02-ScrapsofTape-HandsinAir.mp3",
-        "duration": 229.12
-      },
-      {
-        "title": "tmp",
-        "creator": "Built From Sticks",
-        "identifier": "DDW001",
-        "source": "https://archive.org/details/DDW001",
-        "url": "https://archive.org/download/DDW001/11_-_Built_From_Sticks_-_Sunday_night.mp3",
-        "duration": 279.0
-      },
-      {
-        "title": "Slingshot Effect",
-        "creator": "Scot Solida",
-        "identifier": "EMC23001An_Hour_Of_EMCradio",
-        "source": "https://archive.org/details/EMC23001An_Hour_Of_EMCradio",
-        "url": "https://archive.org/download/EMC23001An_Hour_Of_EMCradio/018_Slingshot_Effect-Scot_Solida.mp3",
-        "duration": 421.61
-      },
-      {
-        "title": "Melt",
-        "creator": "miles tilmann",
-        "identifier": "exp038",
-        "source": "https://archive.org/details/exp038",
-        "url": "https://archive.org/download/exp038/miles_tilmann_-_melt_-_15_melt.mp3",
-        "duration": 640.0
-      },
-      {
-        "title": "05_dulce_recuerdo",
-        "creator": "Reflejo",
-        "identifier": "001records.com-02-_REFLEJO_Reflejo_21",
-        "source": "https://archive.org/details/001records.com-02-_REFLEJO_Reflejo_21",
-        "url": "https://archive.org/download/001records.com-02-_REFLEJO_Reflejo_21/05_dulce_recuerdo.mp3",
-        "duration": 185.25
-      },
-      {
-        "title": "In Suspend",
-        "creator": "Pan Psychic",
-        "identifier": "SSTAR04",
-        "source": "https://archive.org/details/SSTAR04",
-        "url": "https://archive.org/download/SSTAR04/05-Pan_Psychic_-_In_Suspend.mp3",
-        "duration": 422.0
-      },
-      {
-        "title": "The universes breath / \u0414\u044b\u0445\u0430\u043d\u0438\u0435 \u0432\u0441\u0435\u043b\u0435\u043d\u043d\u043e\u0439",
-        "creator": "Vadim Berkana",
-        "identifier": "mycelium_03",
-        "source": "https://archive.org/details/mycelium_03",
-        "url": "https://archive.org/download/mycelium_03/mycelium03_2.mp3",
-        "duration": 390.19
-      },
-      {
-        "title": "Goddam Unity",
-        "creator": "The Death Bazooka",
-        "identifier": "AlbumInADayVol4",
-        "source": "https://archive.org/details/AlbumInADayVol4",
-        "url": "https://archive.org/download/AlbumInADayVol4/05TheDeathBazooka-GoddamUnity.mp3",
-        "duration": 232.3
-      },
-      {
-        "title": "Moscow - Cassiopeia",
-        "creator": "Pan Psychic",
-        "identifier": "SSTAR04",
-        "source": "https://archive.org/details/SSTAR04",
-        "url": "https://archive.org/download/SSTAR04/06-Pan_Psychic_-_Msk-Ksp.mp3",
-        "duration": 362.0
-      },
-      {
-        "title": "You Were In My Dream",
-        "creator": "Candlegravity",
-        "identifier": "Vkrsnl037CandlegravityAMomentForMyself",
-        "source": "https://archive.org/details/Vkrsnl037CandlegravityAMomentForMyself",
-        "url": "https://archive.org/download/Vkrsnl037CandlegravityAMomentForMyself/Candlegravity-AMomentForMyself-06-YouWereInMyDream.mp3",
-        "duration": 407.0
-      },
-      {
-        "title": "Salmiakki",
-        "creator": "Rogue Spore",
-        "identifier": "AlbumInADayVol4",
-        "source": "https://archive.org/details/AlbumInADayVol4",
-        "url": "https://archive.org/download/AlbumInADayVol4/06RogueSpore-Salmiakki.mp3",
-        "duration": 143.24
-      },
-      {
-        "title": "I Remember",
-        "creator": "Candlegravity",
-        "identifier": "Vkrsnl037CandlegravityAMomentForMyself",
-        "source": "https://archive.org/details/Vkrsnl037CandlegravityAMomentForMyself",
-        "url": "https://archive.org/download/Vkrsnl037CandlegravityAMomentForMyself/Candlegravity-AMomentForMyself-03-IRemember.mp3",
-        "duration": 255.0
-      },
-      {
-        "title": "Icicles",
-        "creator": "The Pregnancy Steering Convention",
-        "identifier": "EMC23001An_Hour_Of_EMCradio",
-        "source": "https://archive.org/details/EMC23001An_Hour_Of_EMCradio",
-        "url": "https://archive.org/download/EMC23001An_Hour_Of_EMCradio/014_Icicles-The_Pregnancy_Steering_Convention.mp3",
-        "duration": 395.52
-      },
-      {
-        "title": "tmp",
-        "creator": "Built From Sticks",
-        "identifier": "DDW001",
-        "source": "https://archive.org/details/DDW001",
-        "url": "https://archive.org/download/DDW001/01_-_Built_From_Sticks_-_And_onwards_we_go.mp3",
-        "duration": 120.0
-      },
-      {
-        "title": "Thin",
-        "creator": "Phillip Wilkerson",
-        "identifier": "ca298_pw",
-        "source": "https://archive.org/details/ca298_pw",
-        "url": "https://archive.org/download/ca298_pw/03_Thin.mp3",
-        "duration": 455.58
-      },
-      {
-        "title": "Juno6 - Null Kelvin",
-        "creator": "Juno6",
-        "identifier": "1bit_013",
-        "source": "https://archive.org/details/1bit_013",
-        "url": "https://archive.org/download/1bit_013/1bit013_-_07_-_Juno6_-_Null_Kelvin.mp3",
-        "duration": 433.48
-      },
-      {
-        "title": "Yes I Am",
-        "creator": "pg.lost",
-        "identifier": "LostChildren025",
-        "source": "https://archive.org/details/LostChildren025",
-        "url": "https://archive.org/download/LostChildren025/04-pglost-YesIAm.mp3",
-        "duration": 359.17
-      },
-      {
-        "title": "Tier & Tie (IJO Smll Beating Remix)",
-        "creator": "FusedMARc",
-        "identifier": "sute009",
-        "source": "https://archive.org/details/sute009",
-        "url": "https://archive.org/download/sute009/08_FusedMARc_-_Tier_And_Tie__IJO_Smll_Beating_Remix.MP3",
-        "duration": 242.39
-      },
-      {
-        "title": "Is There Any Tea On This Spaceship",
-        "creator": "Dan Minoza",
-        "identifier": "AlbumInADayVol4",
-        "source": "https://archive.org/details/AlbumInADayVol4",
-        "url": "https://archive.org/download/AlbumInADayVol4/16DanMinoza-IsThereTeaOnThisSpaceship.mp3",
-        "duration": 350.53
-      },
-      {
-        "title": "O'Canada",
-        "creator": "Beware of Safety",
-        "identifier": "LostChildren025",
-        "source": "https://archive.org/details/LostChildren025",
-        "url": "https://archive.org/download/LostChildren025/06-BewareofSafety-OCanada.mp3",
-        "duration": 383.15
-      },
-      {
-        "title": "Les Quatre Cents Coups",
-        "creator": "Jenova 7",
-        "identifier": "DWK119",
-        "source": "https://archive.org/details/DWK119",
-        "url": "https://archive.org/download/DWK119/Jenova_7_-_13_-_Les_Quatre_Cents_Coups.mp3",
-        "duration": 177.39
-      },
-      {
-        "title": "Contraction",
-        "creator": "FusedMARc",
-        "identifier": "sute009",
-        "source": "https://archive.org/details/sute009",
-        "url": "https://archive.org/download/sute009/02_FusedMARc_-_Contraction.MP3",
-        "duration": 291.4
-      },
-      {
-        "title": "10_Sternenhimmel_(Bonus_S.E._Edit)",
-        "creator": "Michael Ballus",
-        "identifier": "rfr020",
-        "source": "https://archive.org/details/rfr020",
-        "url": "https://archive.org/download/rfr020/rfr020_10_Sternenhimmel_Bonus_S.E._Edit.mp3",
-        "duration": 360.26
-      },
-      {
-        "title": "Disclosure",
-        "creator": "Mr. Moods",
-        "identifier": "DWK029",
-        "source": "https://archive.org/details/DWK029",
-        "url": "https://archive.org/download/DWK029/05_-_Mr_Moods_-_Disclosure.mp3",
-        "duration": 217.44
-      },
-      {
-        "title": "Out With A Bang",
-        "creator": "Jenova 7",
-        "identifier": "DWK119",
-        "source": "https://archive.org/details/DWK119",
-        "url": "https://archive.org/download/DWK119/Jenova_7_-_20_-_Out_With_A_Bang.mp3",
-        "duration": 266.49
-      },
-      {
-        "title": "Will There Be My Soul",
-        "creator": "If Thousands",
-        "identifier": "0020songsfortheendoftheworld",
-        "source": "https://archive.org/details/0020songsfortheendoftheworld",
-        "url": "https://archive.org/download/0020songsfortheendoftheworld/17WillThereBeMySoul.mp3",
-        "duration": 324.02
-      },
-      {
-        "title": "Transfusion",
-        "creator": "Anitek",
-        "identifier": "DWK315",
-        "source": "https://archive.org/details/DWK315",
-        "url": "https://archive.org/download/DWK315/32_-_Anitek_-_Transfusion.mp3",
-        "duration": 191.03
-      },
-      {
-        "title": "Nicorola - Funkinsder",
-        "creator": "Nicorola",
-        "identifier": "1bit_013",
-        "source": "https://archive.org/details/1bit_013",
-        "url": "https://archive.org/download/1bit_013/1bit013_-_01_-_Nicorola_-_Funkinsder.mp3",
-        "duration": 223.5
-      },
-      {
-        "title": "Absence In Velvet",
-        "creator": "Jenova 7",
-        "identifier": "DWK119",
-        "source": "https://archive.org/details/DWK119",
-        "url": "https://archive.org/download/DWK119/Jenova_7_-_19_-_Absence_In_Velvet.mp3",
-        "duration": 148.99
-      },
-      {
-        "title": "Citadel",
-        "creator": "Max Draztic",
-        "identifier": "DADA145",
-        "source": "https://archive.org/details/DADA145",
-        "url": "https://archive.org/download/DADA145/03MaxDrazticCitadel.mp3",
-        "duration": 242.18
-      },
-      {
-        "title": "1-05 Drive",
-        "creator": "Pornophonik PK",
-        "identifier": "s27-027Sectioned",
-        "source": "https://archive.org/details/s27-027Sectioned",
-        "url": "https://archive.org/download/s27-027Sectioned/1-05Drive.mp3",
-        "duration": 297.13
-      },
-      {
-        "title": "02_lluvia_dinamica",
-        "creator": "Reflejo",
-        "identifier": "001records.com-02-_REFLEJO_Reflejo_21",
-        "source": "https://archive.org/details/001records.com-02-_REFLEJO_Reflejo_21",
-        "url": "https://archive.org/download/001records.com-02-_REFLEJO_Reflejo_21/02_lluvia_dinamica.mp3",
-        "duration": 273.44
-      },
-      {
-        "title": "Fools Gold",
-        "creator": "positivepixee",
-        "identifier": "EMC23001An_Hour_Of_EMCradio",
-        "source": "https://archive.org/details/EMC23001An_Hour_Of_EMCradio",
-        "url": "https://archive.org/download/EMC23001An_Hour_Of_EMCradio/013_Fools_Gold-positivepixee.mp3",
-        "duration": 266.59
-      },
-      {
-        "title": "03_madrugadas",
-        "creator": "Reflejo",
-        "identifier": "001records.com-02-_REFLEJO_Reflejo_21",
-        "source": "https://archive.org/details/001records.com-02-_REFLEJO_Reflejo_21",
-        "url": "https://archive.org/download/001records.com-02-_REFLEJO_Reflejo_21/03_madrugadas.mp3",
-        "duration": 228.3
-      },
-      {
-        "title": "Land of The Midnight Sun (Mr. Moods Quebec Mix)",
-        "creator": "The Slowdowns",
-        "identifier": "DWK029",
-        "source": "https://archive.org/details/DWK029",
-        "url": "https://archive.org/download/DWK029/11_-_The_Slowdowns_-_Land_Of_The_Midnight_Sun_Mr_Moods_Quebec_Mix.mp3",
-        "duration": 250.05
-      },
-      {
-        "title": "Track 1",
-        "creator": "California Stories Uncovered",
-        "identifier": "LostChildren025",
-        "source": "https://archive.org/details/LostChildren025",
-        "url": "https://archive.org/download/LostChildren025/10-CaliforniaStoriesUncovered-Track1.mp3",
-        "duration": 335.1
-      },
-      {
-        "title": "02_Rumpelfunkler",
-        "creator": "Michael Ballus",
-        "identifier": "rfr020",
-        "source": "https://archive.org/details/rfr020",
-        "url": "https://archive.org/download/rfr020/rfr020_02_Rumpelfunkler.mp3",
-        "duration": 360.23
-      },
-      {
-        "title": "Ozone Cloud",
-        "creator": "N\\\\A",
-        "identifier": "SSTAR04",
-        "source": "https://archive.org/details/SSTAR04",
-        "url": "https://archive.org/download/SSTAR04/08-Pan_Psychic_-_Ozone_Cloud.mp3",
-        "duration": 359.0
-      },
-      {
-        "title": "The Sunsets Can Be Beautiful - Even In Chicago",
-        "creator": "Rivulets",
-        "identifier": "0020songsfortheendoftheworld",
-        "source": "https://archive.org/details/0020songsfortheendoftheworld",
-        "url": "https://archive.org/download/0020songsfortheendoftheworld/14TheSunsetsCanBeBeautiful.mp3",
-        "duration": 360.05
-      },
-      {
-        "title": "Impetus",
-        "creator": "Phillip Wilkerson",
-        "identifier": "ca298_pw",
-        "source": "https://archive.org/details/ca298_pw",
-        "url": "https://archive.org/download/ca298_pw/01_Impetus.mp3",
-        "duration": 637.79
-      },
-      {
-        "title": "13 IWD",
-        "creator": "Nonima",
-        "identifier": "s27-050Nonima-Karmadebt",
-        "source": "https://archive.org/details/s27-050Nonima-Karmadebt",
-        "url": "https://archive.org/download/s27-050Nonima-Karmadebt/13Iwd.mp3",
-        "duration": 297.09
-      },
-      {
-        "title": "Flamethrower Mood (Mr. Moods Disturbing Mix)",
-        "creator": "2 Bone Giants",
-        "identifier": "DWK029",
-        "source": "https://archive.org/details/DWK029",
-        "url": "https://archive.org/download/DWK029/08_-_2_Bone_Giants_-_Flamethrower_Mood_Mr_Moods_Disturbing_Mix.mp3",
-        "duration": 234.71
-      },
-      {
-        "title": "Tier & Tie (IJO Amb Remix)",
-        "creator": "FusedMARc",
-        "identifier": "sute009",
-        "source": "https://archive.org/details/sute009",
-        "url": "https://archive.org/download/sute009/10_FusedMARc_-_Tier_And_Tie__IJO_Amb_Remix.MP3",
-        "duration": 224.69
-      },
-      {
-        "title": "Hot Weather",
-        "creator": "Cousin Silas",
-        "identifier": "AlbumInADayVol4",
-        "source": "https://archive.org/details/AlbumInADayVol4",
-        "url": "https://archive.org/download/AlbumInADayVol4/18CousinSilas-HotWeather.mp3",
-        "duration": 343.42
-      },
-      {
-        "title": "2-13 Sobre Mesa",
-        "creator": "M\u00f6sh",
-        "identifier": "s27-027Sectioned",
-        "source": "https://archive.org/details/s27-027Sectioned",
-        "url": "https://archive.org/download/s27-027Sectioned/2-13SobreMesa.mp3",
-        "duration": 264.17
-      },
-      {
-        "title": "Can We Do This Alnight",
-        "creator": "Techbot",
-        "identifier": "EMC23001An_Hour_Of_EMCradio",
-        "source": "https://archive.org/details/EMC23001An_Hour_Of_EMCradio",
-        "url": "https://archive.org/download/EMC23001An_Hour_Of_EMCradio/006_Can_We_Do_This_Alnight-Techbot.mp3",
-        "duration": 288.47
-      },
-      {
-        "title": "Detoxic Demilk",
-        "creator": "Kexie",
-        "identifier": "digx1_first_anniversary",
-        "source": "https://archive.org/details/digx1_first_anniversary",
-        "url": "https://archive.org/download/digx1_first_anniversary/digx1_13_kexie_-_detoxic_demilk.mp3",
-        "duration": 389.12
-      },
-      {
-        "title": "Daniel Stefanik - Has the Eagle Really been Landed?",
-        "creator": "Daniel Stefanik",
-        "identifier": "1bit_013",
-        "source": "https://archive.org/details/1bit_013",
-        "url": "https://archive.org/download/1bit_013/1bit013_-_04_-_Daniel_Stefanik_-_Has_the_Eagle_Really_been_Landed.mp3",
-        "duration": 467.9
-      },
-      {
-        "title": "Night Vision",
-        "creator": "Pan Psychic",
-        "identifier": "SSTAR04",
-        "source": "https://archive.org/details/SSTAR04",
-        "url": "https://archive.org/download/SSTAR04/04-Pan_Psychic_-_Night_Vision.mp3",
-        "duration": 519.0
-      },
-      {
-        "title": "Death Lies Close At Hand",
-        "creator": "Flare",
-        "identifier": "0020songsfortheendoftheworld",
-        "source": "https://archive.org/details/0020songsfortheendoftheworld",
-        "url": "https://archive.org/download/0020songsfortheendoftheworld/11DeathLiesCloseAtHand.mp3",
-        "duration": 164.57
-      },
-      {
-        "title": "01 Swarm Prediction",
-        "creator": "Nonima",
-        "identifier": "s27-050Nonima-Karmadebt",
-        "source": "https://archive.org/details/s27-050Nonima-Karmadebt",
-        "url": "https://archive.org/download/s27-050Nonima-Karmadebt/01SwarmPrediction.mp3",
-        "duration": 217.08
-      },
-      {
-        "title": "07 - Vertex Germ - Quenonamican",
-        "creator": "Vertex Germ",
-        "identifier": "TFR40-VulgarDisease-VertexGerm-DiaDeMuertos",
-        "source": "https://archive.org/details/TFR40-VulgarDisease-VertexGerm-DiaDeMuertos",
-        "url": "https://archive.org/download/TFR40-VulgarDisease-VertexGerm-DiaDeMuertos/07-VertexGerm-Quenonamican.mp3",
-        "duration": 399.5
-      },
-      {
-        "title": "Trava u doma (Pan Psychic remix)",
-        "creator": "Pan Psychic",
-        "identifier": "SSTAR04",
-        "source": "https://archive.org/details/SSTAR04",
-        "url": "https://archive.org/download/SSTAR04/11-Pan_Psychic_-_Trava_u_doma.mp3",
+        "title": "Indisputable Fact",
+        "creator": "Adeptus",
+        "identifier": "ca196_a",
+        "source": "https://archive.org/details/ca196_a",
+        "url": "https://archive.org/download/ca196_a/02_indisputable_fact.mp3",
+        "duration": 258.58
+      },
+      {
+        "title": "Eleven Eleven Three",
+        "creator": "Minus Pilots & Kenneth Kirschner",
+        "identifier": "tube034",
+        "source": "https://archive.org/details/tube034",
+        "url": "https://archive.org/download/tube034/tube034-04-minus_pilots_and_kenneth_kirschner_-_eleven_eleven_three.mp3",
+        "duration": 690.94
+      },
+      {
+        "title": "the distance between",
+        "creator": "jbible",
+        "identifier": "exp005",
+        "source": "https://archive.org/details/exp005",
+        "url": "https://archive.org/download/exp005/jbible_-_journey_of_enoch_-_07_-_the_distance_between.mp3",
+        "duration": 378.12
+      },
+      {
+        "title": "memories iv - dreams",
+        "creator": "ansiform",
+        "identifier": "ansi032",
+        "source": "https://archive.org/details/ansi032",
+        "url": "https://archive.org/download/ansi032/ansi032d-memories-dreams.mp3",
+        "duration": 260.1
+      },
+      {
+        "title": "1",
+        "creator": "Alex Vorodeyev",
+        "identifier": "ca217_av",
+        "source": "https://archive.org/details/ca217_av",
+        "url": "https://archive.org/download/ca217_av/01_1.mp3",
+        "duration": 245.03
+      },
+      {
+        "title": "03_Answeringthecall",
+        "creator": "Various Artists",
+        "identifier": "voyager_ep_612",
+        "source": "https://archive.org/details/voyager_ep_612",
+        "url": "https://archive.org/download/voyager_ep_612/03_Answeringthecall.mp3",
         "duration": 320.0
       },
       {
-        "title": "Maleficant",
-        "creator": "Anitek",
-        "identifier": "DWK315",
-        "source": "https://archive.org/details/DWK315",
-        "url": "https://archive.org/download/DWK315/25_-_Anitek_-_Maleficant.mp3",
-        "duration": 149.37
+        "title": "untitled 03",
+        "creator": "Noi",
+        "identifier": "ac038",
+        "source": "https://archive.org/details/ac038",
+        "url": "https://archive.org/download/ac038/03_noi_rand_untitled_03.mp3",
+        "duration": 600.0
       },
       {
-        "title": "A Summer Without You",
-        "creator": "Destroyalldreamers",
-        "identifier": "LostChildren025",
-        "source": "https://archive.org/details/LostChildren025",
-        "url": "https://archive.org/download/LostChildren025/09-Destroyalldreamers-ASummerWithoutYou.mp3",
-        "duration": 258.82
+        "title": "untitled 04",
+        "creator": "Noi",
+        "identifier": "ac038",
+        "source": "https://archive.org/details/ac038",
+        "url": "https://archive.org/download/ac038/04_noi_rand_untitled_04.mp3",
+        "duration": 600.0
       },
       {
-        "title": "The universes breath / \u0414\u044b\u0445\u0430\u043d\u0438\u0435 \u0432\u0441\u0435\u043b\u0435\u043d\u043d\u043e\u0439",
-        "creator": "Vadim Berkana",
-        "identifier": "mycelium_03",
-        "source": "https://archive.org/details/mycelium_03",
-        "url": "https://archive.org/download/mycelium_03/mycelium03_8.mp3",
-        "duration": 167.1
+        "title": "Part IV (Final)",
+        "creator": "EugeneKha",
+        "identifier": "Echoes_Of_A_Far_Melody",
+        "source": "https://archive.org/details/Echoes_Of_A_Far_Melody",
+        "url": "https://archive.org/download/Echoes_Of_A_Far_Melody/05_Echoes_Of_A_Far_Melody_Part_4.mp3",
+        "duration": 768.81
       },
       {
-        "title": "HoldingAgain",
-        "creator": "Anitek",
-        "identifier": "DWK315",
-        "source": "https://archive.org/details/DWK315",
-        "url": "https://archive.org/download/DWK315/12_-_Anitek_-_HoldingAgain.mp3",
-        "duration": 135.55
+        "title": "Fluid Earth (Live)",
+        "creator": "Ishq",
+        "identifier": "ishq",
+        "source": "https://archive.org/details/ishq",
+        "url": "https://archive.org/download/ishq/Ishq-Fluid_Earth.mp3",
+        "duration": 1213.95
+      },
+      {
+        "title": "The Day (with an urban flair)",
+        "creator": "[MIX009] immer.Chic",
+        "identifier": "MIX009",
+        "source": "https://archive.org/details/MIX009",
+        "url": "https://archive.org/download/MIX009/1.immer.Chic_-_The_Day_with_an_urban_flair.mp3",
+        "duration": 397.11
+      },
+      {
+        "title": "Firefox",
+        "creator": "Frank Molder",
+        "identifier": "1bit_020",
+        "source": "https://archive.org/details/1bit_020",
+        "url": "https://archive.org/download/1bit_020/1bit020_-_01_-_Frank_Molder_-_Firefox.mp3",
+        "duration": 366.75
+      },
+      {
+        "title": "Encase/Enclose Me",
+        "creator": "Aidan Baker",
+        "identifier": "pan009",
+        "source": "https://archive.org/details/pan009",
+        "url": "https://archive.org/download/pan009/pan009-aidan_baker-2-encase_enclose_me.mp3",
+        "duration": 504.68
+      },
+      {
+        "title": "Awakened",
+        "creator": "the silence industry",
+        "identifier": "ekleipsi59",
+        "source": "https://archive.org/details/ekleipsi59",
+        "url": "https://archive.org/download/ekleipsi59/02.mp3",
+        "duration": 345.97
+      },
+      {
+        "title": "2",
+        "creator": "David Reed / Royce Icon",
+        "identifier": "ca219_dr",
+        "source": "https://archive.org/details/ca219_dr",
+        "url": "https://archive.org/download/ca219_dr/02_2.mp3",
+        "duration": 1277.42
+      },
+      {
+        "title": "Spindle",
+        "creator": "Jon Vaughn, Carrie Gates & Scant Intone",
+        "identifier": "pan020",
+        "source": "https://archive.org/details/pan020",
+        "url": "https://archive.org/download/pan020/pan020-vaughn_gates_intone-1-spindle.mp3",
+        "duration": 391.31
+      },
+      {
+        "title": "Zeus vs Piazolla",
+        "creator": "Benfay",
+        "identifier": "raam007",
+        "source": "https://archive.org/details/raam007",
+        "url": "https://archive.org/download/raam007/raam007_04_benfay_-_zeus_vs_piazzolla.mp3",
+        "duration": 418.64
+      },
+      {
+        "title": "Motel Architecture",
+        "creator": "Cousin Silas",
+        "identifier": "cousin_silas_bl2",
+        "source": "https://archive.org/details/cousin_silas_bl2",
+        "url": "https://archive.org/download/cousin_silas_bl2/cousin_silas_bl2_07_Motel_Architecture.mp3",
+        "duration": 336.45
+      },
+      {
+        "title": "Forest of the merged dreams",
+        "creator": "the Prayer",
+        "identifier": "ekleipsi59",
+        "source": "https://archive.org/details/ekleipsi59",
+        "url": "https://archive.org/download/ekleipsi59/09.mp3",
+        "duration": 273.32
+      },
+      {
+        "title": "Sidi Ifni_Francois_Emmanuel_Fodere",
+        "creator": "Francois-Emmanuel Fodere",
+        "identifier": "maison11",
+        "source": "https://archive.org/details/maison11",
+        "url": "https://archive.org/download/maison11/04_Sidi_Ifni_Francois_Emmanuel_Fodere.mp3",
+        "duration": 791.86
+      },
+      {
+        "title": "Rhea vs Ben",
+        "creator": "Benfay",
+        "identifier": "raam007",
+        "source": "https://archive.org/details/raam007",
+        "url": "https://archive.org/download/raam007/raam007_06_benfay_-_rhea_vs_ben.mp3",
+        "duration": 400.64
+      },
+      {
+        "title": "untitled 01",
+        "creator": "Noi",
+        "identifier": "ac038",
+        "source": "https://archive.org/details/ac038",
+        "url": "https://archive.org/download/ac038/01_noi_rand_untitled_01.mp3",
+        "duration": 600.0
+      },
+      {
+        "title": "trans siberian",
+        "creator": "nest",
+        "identifier": "ser013",
+        "source": "https://archive.org/details/ser013",
+        "url": "https://archive.org/download/ser013/ser013_06_nest_-_trans_siberian.mp3",
+        "duration": 273.32
+      },
+      {
+        "title": "Orange (aka Karmic Orange)",
+        "creator": "Mystified (Thomas Park)",
+        "identifier": "ambientcollective003",
+        "source": "https://archive.org/details/ambientcollective003",
+        "url": "https://archive.org/download/ambientcollective003/10.mystified-orange.mp3",
+        "duration": 308.81
+      },
+      {
+        "title": "B. Hope Still",
+        "creator": "Mystified",
+        "identifier": "442-net7-07may",
+        "source": "https://archive.org/details/442-net7-07may",
+        "url": "https://archive.org/download/442-net7-07may/B-Hope-Still.mp3",
+        "duration": 298.58
+      },
+      {
+        "title": "Wipfelwiege",
+        "creator": "Lomov",
+        "identifier": "apl028",
+        "source": "https://archive.org/details/apl028",
+        "url": "https://archive.org/download/apl028/apl028-08-lomov_-_wipfelwiege.mp3",
+        "duration": 437.33
+      },
+      {
+        "title": "once blue",
+        "creator": "sense",
+        "identifier": "mia050",
+        "source": "https://archive.org/details/mia050",
+        "url": "https://archive.org/download/mia050/mia50d_sense_-_once_blue.mp3",
+        "duration": 403.51
+      },
+      {
+        "title": "Old Machines (D6019)",
+        "creator": "East Island",
+        "identifier": "EarLand3",
+        "source": "https://archive.org/details/EarLand3",
+        "url": "https://archive.org/download/EarLand3/04OldMachines_D6019.mp3",
+        "duration": 346.53
+      },
+      {
+        "title": "In the mist",
+        "creator": "Kukkiva Kunnas",
+        "identifier": "WM046",
+        "source": "https://archive.org/details/WM046",
+        "url": "https://archive.org/download/WM046/WM046-02IntheMist.mp3",
+        "duration": 282.36
+      },
+      {
+        "title": "Pathfinder",
+        "creator": "I.V.Lab",
+        "identifier": "ffs62",
+        "source": "https://archive.org/details/ffs62",
+        "url": "https://archive.org/download/ffs62/ffs62_ivlab_05_pathfinder.mp3",
+        "duration": 449.23
+      },
+      {
+        "title": "Blue Racer",
+        "creator": "Coax",
+        "identifier": "sfp04",
+        "source": "https://archive.org/details/sfp04",
+        "url": "https://archive.org/download/sfp04/coax-02-blue_racer.mp3",
+        "duration": 320.05
+      },
+      {
+        "title": "Process Of Subliminal Decay",
+        "creator": "Cousin Silas",
+        "identifier": "cousinsilas_ballard_landscapes",
+        "source": "https://archive.org/details/cousinsilas_ballard_landscapes",
+        "url": "https://archive.org/download/cousinsilas_ballard_landscapes/cousinsilas_ballard_landscapes_11_Process_Of_Subliminal_Decay.mp3",
+        "duration": 272.13
+      },
+      {
+        "title": "The Sands Of Shepperton",
+        "creator": "Cousin Silas",
+        "identifier": "cousin_silas_bl2",
+        "source": "https://archive.org/details/cousin_silas_bl2",
+        "url": "https://archive.org/download/cousin_silas_bl2/cousin_silas_bl2_01_The_Sands_Of_Shepperton.mp3",
+        "duration": 306.2
+      },
+      {
+        "title": "Reversing The Path (Edit)",
+        "creator": "Apollon",
+        "identifier": "metabelief",
+        "source": "https://archive.org/details/metabelief",
+        "url": "https://archive.org/download/metabelief/metabelief_11_Reversing_The_Path.mp3",
+        "duration": 392.16
+      },
+      {
+        "title": "Not Your Toy",
+        "creator": "Reii",
+        "identifier": "foot026",
+        "source": "https://archive.org/details/foot026",
+        "url": "https://archive.org/download/foot026/foot026_02-reii-not_your_toy.mp3",
+        "duration": 322.19
+      },
+      {
+        "title": "Empty Airport",
+        "creator": "Cousin Silas",
+        "identifier": "cousinsilas_ballard_landscapes",
+        "source": "https://archive.org/details/cousinsilas_ballard_landscapes",
+        "url": "https://archive.org/download/cousinsilas_ballard_landscapes/cousinsilas_ballard_landscapes_01_Empty_Airport.mp3",
+        "duration": 245.2
+      },
+      {
+        "title": "Dawn - Utah Beach",
+        "creator": "Cousin Silas",
+        "identifier": "cousin_silas_bl2",
+        "source": "https://archive.org/details/cousin_silas_bl2",
+        "url": "https://archive.org/download/cousin_silas_bl2/cousin_silas_bl2_04_Dawn_Utah_Beach.mp3",
+        "duration": 339.61
+      },
+      {
+        "title": "A Distant Valley",
+        "creator": "I.V.Lab",
+        "identifier": "ffs62",
+        "source": "https://archive.org/details/ffs62",
+        "url": "https://archive.org/download/ffs62/ffs62_ivlab_08_a_distant_valley.mp3",
+        "duration": 271.36
+      },
+      {
+        "title": "They Answer With Clouds",
+        "creator": "Apollon",
+        "identifier": "metabelief",
+        "source": "https://archive.org/details/metabelief",
+        "url": "https://archive.org/download/metabelief/metabelief_09_They_Answer_With_Clouds.mp3",
+        "duration": 326.47
+      },
+      {
+        "title": "Part II",
+        "creator": "EugeneKha",
+        "identifier": "Echoes_Of_A_Far_Melody",
+        "source": "https://archive.org/details/Echoes_Of_A_Far_Melody",
+        "url": "https://archive.org/download/Echoes_Of_A_Far_Melody/03_Echoes_Of_A_Far_Melody_Part_2.mp3",
+        "duration": 265.61
+      },
+      {
+        "title": "Telepathy",
+        "creator": "Yosoyunotrotu",
+        "identifier": "audcst066Yosoyunotrotu-Supranaturalis",
+        "source": "https://archive.org/details/audcst066Yosoyunotrotu-Supranaturalis",
+        "url": "https://archive.org/download/audcst066Yosoyunotrotu-Supranaturalis/04-Yosoyunotrotu-Telepathy.mp3",
+        "duration": 250.0
+      },
+      {
+        "title": "Drowning In The Image Of My Own Reflection",
+        "creator": "ApollyoN",
+        "identifier": "1-005L",
+        "source": "https://archive.org/details/1-005L",
+        "url": "https://archive.org/download/1-005L/05-drowning_in_the_image_of_my_own_reflection.mp3",
+        "duration": 736.44
+      },
+      {
+        "title": "Vergangenheit Traum",
+        "creator": "Black Heart Of Mine",
+        "identifier": "ekleipsi59",
+        "source": "https://archive.org/details/ekleipsi59",
+        "url": "https://archive.org/download/ekleipsi59/07.mp3",
+        "duration": 344.37
+      },
+      {
+        "title": "02_XenophobeFB_SpaceSirensfromAlphaCentauri",
+        "creator": "Various Artists",
+        "identifier": "voyager_ep_612",
+        "source": "https://archive.org/details/voyager_ep_612",
+        "url": "https://archive.org/download/voyager_ep_612/02_XenophobeFB_SpaceSirensfromAlphaCentauri.mp3",
+        "duration": 308.0
+      },
+      {
+        "title": "Loom",
+        "creator": "Jon Vaughn, Carrie Gates & Scant Intone",
+        "identifier": "pan020",
+        "source": "https://archive.org/details/pan020",
+        "url": "https://archive.org/download/pan020/pan020-vaughn_gates_intone-2-loom.mp3",
+        "duration": 653.0
+      },
+      {
+        "title": "claptrap 324",
+        "creator": "Lezet / litmus0001",
+        "identifier": "ca210_ll",
+        "source": "https://archive.org/details/ca210_ll",
+        "url": "https://archive.org/download/ca210_ll/06_claptrap_324.mp3",
+        "duration": 259.09
+      },
+      {
+        "title": "An Island In Your Mind",
+        "creator": "Navarro",
+        "identifier": "arch007",
+        "source": "https://archive.org/details/arch007",
+        "url": "https://archive.org/download/arch007/ARCH007_2-_Navarro_-_An_Island_In_Your_Mind.mp3",
+        "duration": 288.17
+      },
+      {
+        "title": "Full Tilt Traveler (live mix)",
+        "creator": "Mental Health Consumer",
+        "identifier": "ca247_mhc",
+        "source": "https://archive.org/details/ca247_mhc",
+        "url": "https://archive.org/download/ca247_mhc/05_Full_Tilt_Traveler__live_mix.MP3",
+        "duration": 331.82
+      },
+      {
+        "title": "Bhakti (Live)",
+        "creator": "Ishq",
+        "identifier": "ishq",
+        "source": "https://archive.org/details/ishq",
+        "url": "https://archive.org/download/ishq/Ishq-Bhakti.mp3",
+        "duration": 890.3
+      },
+      {
+        "title": "In a While",
+        "creator": "Aaron Ximm",
+        "identifier": "wh074",
+        "source": "https://archive.org/details/wh074",
+        "url": "https://archive.org/download/wh074/wh074_12_aaron_ximm_in_a_while.mp3",
+        "duration": 733.95
+      },
+      {
+        "title": "Mirleft_Francois_Emmanuel_Fodere",
+        "creator": "Francois-Emmanuel Fodere",
+        "identifier": "maison11",
+        "source": "https://archive.org/details/maison11",
+        "url": "https://archive.org/download/maison11/03_Mirleft_Francois_Emmanuel_Fodere.mp3",
+        "duration": 425.72
+      },
+      {
+        "title": "Tafraoute_Francois_Emmanuel_Fodere",
+        "creator": "Francois-Emmanuel Fodere",
+        "identifier": "maison11",
+        "source": "https://archive.org/details/maison11",
+        "url": "https://archive.org/download/maison11/02_Tafraoute_Francois_Emmanuel_Fodere.mp3",
+        "duration": 1212.56
+      },
+      {
+        "title": "On the fly",
+        "creator": "Kukkiva Kunnas",
+        "identifier": "WM046",
+        "source": "https://archive.org/details/WM046",
+        "url": "https://archive.org/download/WM046/WM046-05OnTheFly.mp3",
+        "duration": 544.25
+      },
+      {
+        "title": "1-2",
+        "creator": "Preslav Literary School",
+        "identifier": "ca150_pls",
+        "source": "https://archive.org/details/ca150_pls",
+        "url": "https://archive.org/download/ca150_pls/02_1_2.mp3",
+        "duration": 574.05
+      },
+      {
+        "title": "European Populism",
+        "creator": "Nosens",
+        "identifier": "siro406Nosens-Fragments",
+        "source": "https://archive.org/details/siro406Nosens-Fragments",
+        "url": "https://archive.org/download/siro406Nosens-Fragments/01-Nosens-EuropeanPopulism.mp3",
+        "duration": 314.0
+      },
+      {
+        "title": "Violet",
+        "creator": "Paolo Veneziani",
+        "identifier": "od072",
+        "source": "https://archive.org/details/od072",
+        "url": "https://archive.org/download/od072/od072_A07_Paolo_Veneziani_-_Violet.mp3",
+        "duration": 425.06
+      },
+      {
+        "title": "it only hurts when i think about it",
+        "creator": "Unknown",
+        "identifier": "ansi025",
+        "source": "https://archive.org/details/ansi025",
+        "url": "https://archive.org/download/ansi025/ansi025-itonlyhurtswhenithinkaboutit.mp3",
+        "duration": 279.19
+      },
+      {
+        "title": "pour",
+        "creator": "solitaire albread",
+        "identifier": "mia050",
+        "source": "https://archive.org/details/mia050",
+        "url": "https://archive.org/download/mia050/mia50g_solitaire_albread_-_pour.mp3",
+        "duration": 498.3
+      },
+      {
+        "title": "The Neon Demon",
+        "creator": "Alex Mason",
+        "identifier": "enrmp461_alex_mason_-_albion",
+        "source": "https://archive.org/details/enrmp461_alex_mason_-_albion",
+        "url": "https://archive.org/download/enrmp461_alex_mason_-_albion/01_alex_mason_-_the_neon_demon.mp3",
+        "duration": 332.2
+      },
+      {
+        "title": "Evermore",
+        "creator": "Coax",
+        "identifier": "sfp04",
+        "source": "https://archive.org/details/sfp04",
+        "url": "https://archive.org/download/sfp04/coax-12-evermore.mp3",
+        "duration": 304.07
+      },
+      {
+        "title": "Reincarnation",
+        "creator": "Coax",
+        "identifier": "sfp04",
+        "source": "https://archive.org/details/sfp04",
+        "url": "https://archive.org/download/sfp04/coax-07-reincarnation.mp3",
+        "duration": 360.05
+      },
+      {
+        "title": "left with only fragments",
+        "creator": "jbible",
+        "identifier": "exp005",
+        "source": "https://archive.org/details/exp005",
+        "url": "https://archive.org/download/exp005/jbible_-_journey_of_enoch_-_12_-_left_with_only_fragments.mp3",
+        "duration": 396.25
+      },
+      {
+        "title": "SFRJ (reduced to ashes mix)",
+        "creator": "Lezet / litmus0001",
+        "identifier": "ca210_ll",
+        "source": "https://archive.org/details/ca210_ll",
+        "url": "https://archive.org/download/ca210_ll/07_SFRJ__reduced_to_ashes_mix.mp3",
+        "duration": 262.09
+      },
+      {
+        "title": "Fourteen Ten Four",
+        "creator": "Minus Pilots & Kenneth Kirschner",
+        "identifier": "tube034",
+        "source": "https://archive.org/details/tube034",
+        "url": "https://archive.org/download/tube034/tube034-02-minus_pilots_and_kenneth_kirschner_-_fourteen_ten_four.mp3",
+        "duration": 388.1
+      },
+      {
+        "title": "Stellar Legacy",
+        "creator": "Nosens",
+        "identifier": "siro406Nosens-Fragments",
+        "source": "https://archive.org/details/siro406Nosens-Fragments",
+        "url": "https://archive.org/download/siro406Nosens-Fragments/04-Nosens-StellarLegacy.mp3",
+        "duration": 299.0
+      },
+      {
+        "title": "2008 Toyota Corolla",
+        "creator": "2003 Toyota Corolla",
+        "identifier": "2003-toyota-corolla",
+        "source": "https://archive.org/details/2003-toyota-corolla",
+        "url": "https://archive.org/download/2003-toyota-corolla/2003%20Toyota%20Corolla%20-%202003%20Toyota%20Corolla%20-%2006%202008%20Toyota%20Corolla.mp3",
+        "duration": 465.89
+      },
+      {
+        "title": "charlotte",
+        "creator": "nest",
+        "identifier": "ser013",
+        "source": "https://archive.org/details/ser013",
+        "url": "https://archive.org/download/ser013/ser013_04_nest_-_charlotte.mp3",
+        "duration": 284.05
+      },
+      {
+        "title": "passage through the gate of mothers sorrow",
+        "creator": "jbible",
+        "identifier": "exp005",
+        "source": "https://archive.org/details/exp005",
+        "url": "https://archive.org/download/exp005/jbible_-_journey_of_enoch_-_09_-_passage_through_the_gate_of_mothers_sorrow.mp3",
+        "duration": 960.44
+      },
+      {
+        "title": "Submarine Pens",
+        "creator": "Cousin Silas",
+        "identifier": "cousinsilas_ballard_landscapes",
+        "source": "https://archive.org/details/cousinsilas_ballard_landscapes",
+        "url": "https://archive.org/download/cousinsilas_ballard_landscapes/cousinsilas_ballard_landscapes_06_Submarine_Pens.mp3",
+        "duration": 258.57
+      },
+      {
+        "title": "Centrifugal Emotions",
+        "creator": "Paolo Veneziani",
+        "identifier": "od072",
+        "source": "https://archive.org/details/od072",
+        "url": "https://archive.org/download/od072/od072_B03_Paolo_Veneziani_-_Centrifugal_Emotions.mp3",
+        "duration": 331.26
+      },
+      {
+        "title": "What Isn't Real Again",
+        "creator": "Blaming Waves",
+        "identifier": "siro739BlamingWaves-PostBrownCursesLastsForLong",
+        "source": "https://archive.org/details/siro739BlamingWaves-PostBrownCursesLastsForLong",
+        "url": "https://archive.org/download/siro739BlamingWaves-PostBrownCursesLastsForLong/05-BlamingWaves-WhatIsntRealAgain.mp3",
+        "duration": 292.0
+      },
+      {
+        "title": "R.E.S.T.",
+        "creator": "Mental Health Consumer",
+        "identifier": "ca247_mhc",
+        "source": "https://archive.org/details/ca247_mhc",
+        "url": "https://archive.org/download/ca247_mhc/08_R_E_S_T.MP3",
+        "duration": 505.65
+      },
+      {
+        "title": "The Past Is The Only Dead Thing That Smells Sweet",
+        "creator": "ApollyoN",
+        "identifier": "1-005L",
+        "source": "https://archive.org/details/1-005L",
+        "url": "https://archive.org/download/1-005L/02-the_past_is_the_only_dead_thing_that_smells_sweet.mp3",
+        "duration": 582.32
+      },
+      {
+        "title": "Meister Eckhart Tribute",
+        "creator": "Massimo Croce and tyynyliina",
+        "identifier": "ca368_mct",
+        "source": "https://archive.org/details/ca368_mct",
+        "url": "https://archive.org/download/ca368_mct/01_Meister_Eckhart_Tribute.mp3",
+        "duration": 1466.07
+      },
+      {
+        "title": "04 - Shanuq",
+        "creator": "Humberto Luis Schenone",
+        "identifier": "ca258_hls",
+        "source": "https://archive.org/details/ca258_hls",
+        "url": "https://archive.org/download/ca258_hls/04_Shanuq.mp3",
+        "duration": 296.64
+      },
+      {
+        "title": "distress amount",
+        "creator": "xhale",
+        "identifier": "mia050",
+        "source": "https://archive.org/details/mia050",
+        "url": "https://archive.org/download/mia050/mia50f_xhale_-_distress_amount.mp3",
+        "duration": 422.45
+      },
+      {
+        "title": "Arktinen Y\u00f6t\u00e4",
+        "creator": "Violeta P\u00e4iv\u00e4nkakkara",
+        "identifier": "VioletaPivnkakkara-Kuu2012lgn017",
+        "source": "https://archive.org/details/VioletaPivnkakkara-Kuu2012lgn017",
+        "url": "https://archive.org/download/VioletaPivnkakkara-Kuu2012lgn017/05ArktinenYt.mp3",
+        "duration": 370.0
+      },
+      {
+        "title": "Uuoonnonn",
+        "creator": "Yukiga Futte Uresii",
+        "identifier": "Unounoou",
+        "source": "https://archive.org/details/Unounoou",
+        "url": "https://archive.org/download/Unounoou/03_Uuoonnonn.mp3",
+        "duration": 1514.0
+      },
+      {
+        "title": "after the battle at crisis furia",
+        "creator": "jbible",
+        "identifier": "exp005",
+        "source": "https://archive.org/details/exp005",
+        "url": "https://archive.org/download/exp005/jbible_-_journey_of_enoch_-_04_-_after_the_battle_at_crisis_furia.mp3",
+        "duration": 274.91
+      },
+      {
+        "title": "In Light",
+        "creator": "Apollon",
+        "identifier": "metabelief",
+        "source": "https://archive.org/details/metabelief",
+        "url": "https://archive.org/download/metabelief/metabelief_01_In_Light.mp3",
+        "duration": 344.67
+      },
+      {
+        "title": "C\u00e9l\u00e9bration \u00e0 une Nouvelle Vie",
+        "creator": "Chaz Knapp",
+        "identifier": "ChazKnapp-VieCommeUnParasiteFaisantLaFte",
+        "source": "https://archive.org/details/ChazKnapp-VieCommeUnParasiteFaisantLaFte",
+        "url": "https://archive.org/download/ChazKnapp-VieCommeUnParasiteFaisantLaFte/ChazKnapp5.mp3",
+        "duration": 333.28
+      },
+      {
+        "title": "long ambient drone #1",
+        "creator": "Remora",
+        "identifier": "009Remoraambientdronesforoneguitar",
+        "source": "https://archive.org/details/009Remoraambientdronesforoneguitar",
+        "url": "https://archive.org/download/009Remoraambientdronesforoneguitar/1-01Track01.mp3",
+        "duration": 1180.47
+      },
+      {
+        "title": "Black - 5",
+        "creator": "Philippe Chavaroche (Anaboat)",
+        "identifier": "ambientcollective003",
+        "source": "https://archive.org/details/ambientcollective003",
+        "url": "https://archive.org/download/ambientcollective003/07.anaboat-black.mp3",
+        "duration": 300.03
+      },
+      {
+        "title": "Sunt Lacrima e Rerum",
+        "creator": "ApollyoN",
+        "identifier": "1-005L",
+        "source": "https://archive.org/details/1-005L",
+        "url": "https://archive.org/download/1-005L/07-sunt_lacrima_e_rerum.mp3",
+        "duration": 567.9
+      },
+      {
+        "title": "New Kind",
+        "creator": "Adeptus",
+        "identifier": "ca196_a",
+        "source": "https://archive.org/details/ca196_a",
+        "url": "https://archive.org/download/ca196_a/03_new_kind.mp3",
+        "duration": 405.65
+      },
+      {
+        "title": "windless",
+        "creator": "Loscil",
+        "identifier": "one023",
+        "source": "https://archive.org/details/one023",
+        "url": "https://archive.org/download/one023/one023_10-loscil_-_stases_-_windless.mp3",
+        "duration": 526.42
+      },
+      {
+        "title": "Pi",
+        "creator": "Reii",
+        "identifier": "foot023",
+        "source": "https://archive.org/details/foot023",
+        "url": "https://archive.org/download/foot023/foot023_03-reii-pi.mp3",
+        "duration": 416.21
+      },
+      {
+        "title": "Dolmen",
+        "creator": "Lomov",
+        "identifier": "apl028",
+        "source": "https://archive.org/details/apl028",
+        "url": "https://archive.org/download/apl028/apl028-06-lomov_-_dolmen.mp3",
+        "duration": 663.72
+      },
+      {
+        "title": "Pulse Session (Extract)",
+        "creator": "Paolo Veneziani",
+        "identifier": "od072",
+        "source": "https://archive.org/details/od072",
+        "url": "https://archive.org/download/od072/od072_A06_Paolo_Veneziani_-_Pulse_Session_Extract.mp3",
+        "duration": 748.46
+      },
+      {
+        "title": "Kometenschweif",
+        "creator": "Frank Molder",
+        "identifier": "1bit_020",
+        "source": "https://archive.org/details/1bit_020",
+        "url": "https://archive.org/download/1bit_020/1bit020_-_03_-_Frank_Molder_-_Kometenschweif.mp3",
+        "duration": 395.96
+      },
+      {
+        "title": "07 Transient Pool",
+        "creator": "Benjamin Dauer",
+        "identifier": "fbl015BenjaminDauer-SaturationEvent",
+        "source": "https://archive.org/details/fbl015BenjaminDauer-SaturationEvent",
+        "url": "https://archive.org/download/fbl015BenjaminDauer-SaturationEvent/07TransientPool.mp3",
+        "duration": 341.24
+      },
+      {
+        "title": "1-4",
+        "creator": "Preslav Literary School",
+        "identifier": "ca150_pls",
+        "source": "https://archive.org/details/ca150_pls",
+        "url": "https://archive.org/download/ca150_pls/04_1_4.mp3",
+        "duration": 370.27
+      },
+      {
+        "title": "Thirteen Three Two",
+        "creator": "Minus Pilots & Kenneth Kirschner",
+        "identifier": "tube034",
+        "source": "https://archive.org/details/tube034",
+        "url": "https://archive.org/download/tube034/tube034-05-minus_pilots_and_kenneth_kirschner_-_thirteen_three_two.mp3",
+        "duration": 292.1
+      },
+      {
+        "title": "1",
+        "creator": "David Reed / Royce Icon",
+        "identifier": "ca219_dr",
+        "source": "https://archive.org/details/ca219_dr",
+        "url": "https://archive.org/download/ca219_dr/01_1.mp3",
+        "duration": 1252.91
+      },
+      {
+        "title": "Silver",
+        "creator": "Geoff Silvercord",
+        "identifier": "ambientcollective003",
+        "source": "https://archive.org/details/ambientcollective003",
+        "url": "https://archive.org/download/ambientcollective003/03.silvercord-silver.mp3",
+        "duration": 589.64
+      },
+      {
+        "title": "Crown of Expression II",
+        "creator": "Blaming Waves",
+        "identifier": "siro739BlamingWaves-PostBrownCursesLastsForLong",
+        "source": "https://archive.org/details/siro739BlamingWaves-PostBrownCursesLastsForLong",
+        "url": "https://archive.org/download/siro739BlamingWaves-PostBrownCursesLastsForLong/04-BlamingWaves-CrownOfExpressionIi.mp3",
+        "duration": 302.0
+      },
+      {
+        "title": "short ambient drone #6",
+        "creator": "Remora",
+        "identifier": "009Remoraambientdronesforoneguitar",
+        "source": "https://archive.org/details/009Remoraambientdronesforoneguitar",
+        "url": "https://archive.org/download/009Remoraambientdronesforoneguitar/2-06Track06.mp3",
+        "duration": 367.91
+      },
+      {
+        "title": "short ambient drone #5",
+        "creator": "Remora",
+        "identifier": "009Remoraambientdronesforoneguitar",
+        "source": "https://archive.org/details/009Remoraambientdronesforoneguitar",
+        "url": "https://archive.org/download/009Remoraambientdronesforoneguitar/2-05Track05.mp3",
+        "duration": 329.61
+      },
+      {
+        "title": "Sateenkaari",
+        "creator": "Violeta P\u00e4iv\u00e4nkakkara",
+        "identifier": "VioletaPivnkakkara-Kuu2012lgn017",
+        "source": "https://archive.org/details/VioletaPivnkakkara-Kuu2012lgn017",
+        "url": "https://archive.org/download/VioletaPivnkakkara-Kuu2012lgn017/01Sateenkaari.mp3",
+        "duration": 244.0
+      },
+      {
+        "title": "Raymon Dotson",
+        "creator": "Arturo en el Barco",
+        "identifier": "os041",
+        "source": "https://archive.org/details/os041",
+        "url": "https://archive.org/download/os041/os041-04_-_Arturo_en_el_Barco_-_Raymond_Dotson.mp3",
+        "duration": 293.89
+      },
+      {
+        "title": "Question d'un Vide",
+        "creator": "Chaz Knapp",
+        "identifier": "ChazKnapp-VieCommeUnParasiteFaisantLaFte",
+        "source": "https://archive.org/details/ChazKnapp-VieCommeUnParasiteFaisantLaFte",
+        "url": "https://archive.org/download/ChazKnapp-VieCommeUnParasiteFaisantLaFte/ChazKnapp6.mp3",
+        "duration": 614.62
+      },
+      {
+        "title": "Hochwaldregen",
+        "creator": "Lomov",
+        "identifier": "apl028",
+        "source": "https://archive.org/details/apl028",
+        "url": "https://archive.org/download/apl028/apl028-03-lomov_-_hochwaldregen.mp3",
+        "duration": 596.14
+      },
+      {
+        "title": "Eyes Are Dark &",
+        "creator": "Aidan Baker",
+        "identifier": "pan009",
+        "source": "https://archive.org/details/pan009",
+        "url": "https://archive.org/download/pan009/pan009-aidan_baker-1-eyes_are_dark_and.mp3",
+        "duration": 529.5
+      },
+      {
+        "title": "I had the pear dream again",
+        "creator": "Century of Airoplanes",
+        "identifier": "WM039",
+        "source": "https://archive.org/details/WM039",
+        "url": "https://archive.org/download/WM039/WM039-04peardream.mp3",
+        "duration": 356.96
+      },
+      {
+        "title": "Priestesses of Demeter (A Song for Elizabeth Veldon)",
+        "creator": "Sean Derrick Cooper Marquardt",
+        "identifier": "siro371SeanDerrickCooperMarquardtUge-Split",
+        "source": "https://archive.org/details/siro371SeanDerrickCooperMarquardtUge-Split",
+        "url": "https://archive.org/download/siro371SeanDerrickCooperMarquardtUge-Split/01-SeanDerrickCooperMarquadt-PriestessesOfDemeteraSongForElizabethVeldon.mp3",
+        "duration": 309.0
+      },
+      {
+        "title": "La n\u00e9buleuse autophage",
+        "creator": "Helyptronics",
+        "identifier": "siro723Helyptronics-LaNbuleuseAutophage",
+        "source": "https://archive.org/details/siro723Helyptronics-LaNbuleuseAutophage",
+        "url": "https://archive.org/download/siro723Helyptronics-LaNbuleuseAutophage/01-Helyptronics-LaNbuleuseAutophage.mp3",
+        "duration": 1710.0
+      },
+      {
+        "title": "Hungover With The Stench Of Self Loathing",
+        "creator": "ApollyoN",
+        "identifier": "1-005L",
+        "source": "https://archive.org/details/1-005L",
+        "url": "https://archive.org/download/1-005L/06-hungover_with_the_stench_of_self_loathing.mp3",
+        "duration": 586.99
+      },
+      {
+        "title": "Anti Romantique",
+        "creator": "Reii",
+        "identifier": "foot023",
+        "source": "https://archive.org/details/foot023",
+        "url": "https://archive.org/download/foot023/foot023_04-reii-anti_romantique.mp3",
+        "duration": 301.61
+      },
+      {
+        "title": "05 Orbits in Conversation",
+        "creator": "Benjamin Dauer",
+        "identifier": "fbl015BenjaminDauer-SaturationEvent",
+        "source": "https://archive.org/details/fbl015BenjaminDauer-SaturationEvent",
+        "url": "https://archive.org/download/fbl015BenjaminDauer-SaturationEvent/05OrbitsInConversation.mp3",
+        "duration": 279.94
+      },
+      {
+        "title": "Land and Sea",
+        "creator": "Nasienie",
+        "identifier": "wh157",
+        "source": "https://archive.org/details/wh157",
+        "url": "https://archive.org/download/wh157/wh157_Nasienie_01_Land-and-Sea.mp3",
+        "duration": 291.47
+      },
+      {
+        "title": "2009 Toyota Corolla",
+        "creator": "2003 Toyota Corolla",
+        "identifier": "2003-toyota-corolla",
+        "source": "https://archive.org/details/2003-toyota-corolla",
+        "url": "https://archive.org/download/2003-toyota-corolla/2003%20Toyota%20Corolla%20-%202003%20Toyota%20Corolla%20-%2007%202009%20Toyota%20Corolla.mp3",
+        "duration": 848.36
+      },
+      {
+        "title": "I Wish Too, To Be Absorbed",
+        "creator": "Aidan Baker",
+        "identifier": "pan009",
+        "source": "https://archive.org/details/pan009",
+        "url": "https://archive.org/download/pan009/pan009-aidan_baker-3-i_wish_too_to_be_absorbed.mp3",
+        "duration": 796.55
+      },
+      {
+        "title": "Nuuoonnuo",
+        "creator": "Yukiga Futte Uresii",
+        "identifier": "Unounoou",
+        "source": "https://archive.org/details/Unounoou",
+        "url": "https://archive.org/download/Unounoou/02_Nuuoonnuo.mp3",
+        "duration": 1123.0
       },
       {
         "title": "Steel Styons",
         "creator": "My Glass Beside Yours",
         "identifier": "0020songsfortheendoftheworld",
         "source": "https://archive.org/details/0020songsfortheendoftheworld",
-        "url": "https://archive.org/download/0020songsfortheendoftheworld/08SteelStyons.mp3",
-        "duration": 181.06
+        "url": "https://archive.org/download/0020songsfortheendoftheworld/08SteelStyons_vbr.mp3",
+        "duration": 811.0
       },
       {
-        "title": "Pony",
-        "creator": "Max Draztic",
-        "identifier": "DADA145",
-        "source": "https://archive.org/details/DADA145",
-        "url": "https://archive.org/download/DADA145/02MaxDrazticPony.mp3",
-        "duration": 165.64
+        "title": "An Island In Your Mind (Soultek Remix)",
+        "creator": "Navarro",
+        "identifier": "arch007",
+        "source": "https://archive.org/details/arch007",
+        "url": "https://archive.org/download/arch007/ARCH007_5-_Navarro_-_An_Island_In_Your_Mind_Soultek_Dubbed_Out_Trip_Remix.mp3",
+        "duration": 578.47
       },
       {
-        "title": "V. Last Day on Earth",
-        "creator": "Wormburner & Dopamine Larvae",
-        "identifier": "TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl",
-        "source": "https://archive.org/details/TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl",
-        "url": "https://archive.org/download/TFR108-WormburnerDopamineLarvaeGASCHAMBERvolI-PlagueControl/V.LastDayOnEarth.mp3",
-        "duration": 251.11
+        "title": "resurgence",
+        "creator": "Loscil",
+        "identifier": "one023",
+        "source": "https://archive.org/details/one023",
+        "url": "https://archive.org/download/one023/one023_07-loscil_-_stases_-_resurgence.mp3",
+        "duration": 243.02
       },
       {
-        "title": "Drive",
-        "creator": "Jenova 7",
-        "identifier": "DWK119",
-        "source": "https://archive.org/details/DWK119",
-        "url": "https://archive.org/download/DWK119/Jenova_7_-_11_-_Drive.mp3",
-        "duration": 200.72
+        "title": "Beth Dorris",
+        "creator": "Arturo en el Barco",
+        "identifier": "os041",
+        "source": "https://archive.org/details/os041",
+        "url": "https://archive.org/download/os041/os041-01_-_Arturo_en_el_Barco_-_Beth_Dorris.mp3",
+        "duration": 248.52
       },
       {
-        "title": "Mosquito",
-        "creator": "Poodleplay Arkestra",
-        "identifier": "PoodleplayArkestra-TheoryOfColour",
-        "source": "https://archive.org/details/PoodleplayArkestra-TheoryOfColour",
-        "url": "https://archive.org/download/PoodleplayArkestra-TheoryOfColour/5-Mosquito.mp3",
-        "duration": 212.26
+        "title": "Traumphase",
+        "creator": "Frank Molder",
+        "identifier": "1bit_020",
+        "source": "https://archive.org/details/1bit_020",
+        "url": "https://archive.org/download/1bit_020/1bit020_-_05_-_Frank_Molder_-_Traumphase.mp3",
+        "duration": 476.1
       },
       {
-        "title": "08_Nordlicht",
-        "creator": "Michael Ballus",
-        "identifier": "rfr020",
-        "source": "https://archive.org/details/rfr020",
-        "url": "https://archive.org/download/rfr020/rfr020_08_Nordlicht.mp3",
-        "duration": 360.26
+        "title": "06 Falling Apart II",
+        "creator": "Benjamin Dauer",
+        "identifier": "fbl015BenjaminDauer-SaturationEvent",
+        "source": "https://archive.org/details/fbl015BenjaminDauer-SaturationEvent",
+        "url": "https://archive.org/download/fbl015BenjaminDauer-SaturationEvent/06FallingApartIi.mp3",
+        "duration": 411.18
       },
       {
-        "title": "Coda Dove",
-        "creator": "bLURiX",
-        "identifier": "digx1_first_anniversary",
-        "source": "https://archive.org/details/digx1_first_anniversary",
-        "url": "https://archive.org/download/digx1_first_anniversary/digx1_04_blurix_-_coda_dove.mp3",
-        "duration": 348.07
+        "title": "orange",
+        "creator": "helioce",
+        "identifier": "mia050",
+        "source": "https://archive.org/details/mia050",
+        "url": "https://archive.org/download/mia050/mia50e_helioce_-_orange.mp3",
+        "duration": 439.3
       },
       {
-        "title": "Easier",
-        "creator": "FusedMARc",
-        "identifier": "sute009",
-        "source": "https://archive.org/details/sute009",
-        "url": "https://archive.org/download/sute009/01_FusedMARc_-_Easier__WTLGD.MP3",
-        "duration": 352.1
+        "title": "Aquarium (Broesel Remix)",
+        "creator": "Marco Lucchi",
+        "identifier": "wh074",
+        "source": "https://archive.org/details/wh074",
+        "url": "https://archive.org/download/wh074/wh074_02_marco_lucchi_aquarium_broesel_remix.mp3",
+        "duration": 278.36
       },
       {
-        "title": "06_Landstrasse_im_Winter",
-        "creator": "Michael Ballus",
-        "identifier": "rfr020",
-        "source": "https://archive.org/details/rfr020",
-        "url": "https://archive.org/download/rfr020/rfr020_06_Landstrasse_im_Winter.mp3",
-        "duration": 360.26
+        "title": "Zither McPheerson",
+        "creator": "Century of Airoplanes",
+        "identifier": "WM039",
+        "source": "https://archive.org/details/WM039",
+        "url": "https://archive.org/download/WM039/WM039-09zithermcpheerson.mp3",
+        "duration": 294.09
       },
       {
-        "title": "The universes breath / \u0414\u044b\u0445\u0430\u043d\u0438\u0435 \u0432\u0441\u0435\u043b\u0435\u043d\u043d\u043e\u0439",
-        "creator": "Vadim Berkana",
-        "identifier": "mycelium_03",
-        "source": "https://archive.org/details/mycelium_03",
-        "url": "https://archive.org/download/mycelium_03/mycelium03_1.mp3",
-        "duration": 174.55
+        "title": "As Conceptual As...",
+        "creator": "Joxfield ProjeX",
+        "identifier": "ca241_jpx",
+        "source": "https://archive.org/details/ca241_jpx",
+        "url": "https://archive.org/download/ca241_jpx/13_As_Conceptual_As.mp3",
+        "duration": 270.64
       },
       {
-        "title": "Deep Insanity (Mr. Moods Moving Mix)",
-        "creator": "Merging Moods",
-        "identifier": "DWK029",
-        "source": "https://archive.org/details/DWK029",
-        "url": "https://archive.org/download/DWK029/13_-_Merging_Moods_-_Deep_Insanity_Mr_Moods_Moving_Mix.mp3",
-        "duration": 282.8
+        "title": "untitled 02",
+        "creator": "Noi",
+        "identifier": "ac038",
+        "source": "https://archive.org/details/ac038",
+        "url": "https://archive.org/download/ac038/02_noi_rand_untitled_02.mp3",
+        "duration": 600.0
       },
       {
-        "title": "747",
-        "creator": "miles tilmann",
-        "identifier": "exp038",
-        "source": "https://archive.org/details/exp038",
-        "url": "https://archive.org/download/exp038/miles_tilmann_-_melt_-_06_747.mp3",
-        "duration": 327.0
+        "title": "Poseidon vs Enescu",
+        "creator": "Benfay",
+        "identifier": "raam007",
+        "source": "https://archive.org/details/raam007",
+        "url": "https://archive.org/download/raam007/raam007_02_benfay_-_poseidon_vs_enescu.mp3",
+        "duration": 411.81
       },
       {
-        "title": "So Far",
-        "creator": "Anitek",
-        "identifier": "DWK315",
-        "source": "https://archive.org/details/DWK315",
-        "url": "https://archive.org/download/DWK315/02_-_Anitek_-_So_Far.mp3",
-        "duration": 173.37
+        "title": "Triage (live mix)",
+        "creator": "Mental Health Consumer",
+        "identifier": "ca247_mhc",
+        "source": "https://archive.org/details/ca247_mhc",
+        "url": "https://archive.org/download/ca247_mhc/07_Triage__live_mix.MP3",
+        "duration": 266.13
       },
       {
-        "title": "Aliham",
-        "creator": "Yan Ots",
-        "identifier": "digx1_first_anniversary",
-        "source": "https://archive.org/details/digx1_first_anniversary",
-        "url": "https://archive.org/download/digx1_first_anniversary/digx1_12_yan_ots_-_aliham.mp3",
-        "duration": 357.71
+        "title": "memories ii - diary",
+        "creator": "ansiform",
+        "identifier": "ansi032",
+        "source": "https://archive.org/details/ansi032",
+        "url": "https://archive.org/download/ansi032/ansi032b-memories-diary.mp3",
+        "duration": 310.17
       },
       {
-        "title": "Frost and Electricity",
-        "creator": "miles tilmann",
-        "identifier": "exp038",
-        "source": "https://archive.org/details/exp038",
-        "url": "https://archive.org/download/exp038/miles_tilmann_-_melt_-_04_frost_and_electricity.mp3",
-        "duration": 533.0
+        "title": "6",
+        "creator": "Alex Vorodeyev",
+        "identifier": "ca217_av",
+        "source": "https://archive.org/details/ca217_av",
+        "url": "https://archive.org/download/ca217_av/06_6.mp3",
+        "duration": 390.03
       },
       {
-        "title": "14 Mundane (feat. theAudiologist)",
-        "creator": "Nonima",
-        "identifier": "s27-050Nonima-Karmadebt",
-        "source": "https://archive.org/details/s27-050Nonima-Karmadebt",
-        "url": "https://archive.org/download/s27-050Nonima-Karmadebt/14Mundanefeat.Theaudiologist.mp3",
-        "duration": 378.18
+        "title": "Kyle Parker",
+        "creator": "Arturo en el Barco",
+        "identifier": "os041",
+        "source": "https://archive.org/details/os041",
+        "url": "https://archive.org/download/os041/os041-03_-_Arturo_en_el_Barco_-_Kyle_Parker.mp3",
+        "duration": 314.16
       },
       {
-        "title": "If You Only Knew the Rain",
-        "creator": "Balmorhea",
-        "identifier": "LostChildren025",
-        "source": "https://archive.org/details/LostChildren025",
-        "url": "https://archive.org/download/LostChildren025/08-Balmorhea-IfYouOnlyKnewtheRain.mp3",
-        "duration": 295.17
+        "title": "Bilocation",
+        "creator": "Yosoyunotrotu",
+        "identifier": "audcst066Yosoyunotrotu-Supranaturalis",
+        "source": "https://archive.org/details/audcst066Yosoyunotrotu-Supranaturalis",
+        "url": "https://archive.org/download/audcst066Yosoyunotrotu-Supranaturalis/07-Yosoyunotrotu-Bilocation.mp3",
+        "duration": 467.0
       },
       {
-        "title": "The Day That Never Came",
-        "creator": "SineRider",
-        "identifier": "AlbumInADayVol4",
-        "source": "https://archive.org/details/AlbumInADayVol4",
-        "url": "https://archive.org/download/AlbumInADayVol4/09SineRider-TheDayThatNeverCame.mp3",
-        "duration": 160.56
+        "title": "Humanity The Teenager",
+        "creator": "Adeptus",
+        "identifier": "ca196_a",
+        "source": "https://archive.org/details/ca196_a",
+        "url": "https://archive.org/download/ca196_a/01_humanity_the_teenager.mp3",
+        "duration": 1001.7
       },
       {
-        "title": "WTLGD (Digitonal Slumber Mix)",
-        "creator": "FusedMARc",
-        "identifier": "sute009",
-        "source": "https://archive.org/details/sute009",
-        "url": "https://archive.org/download/sute009/07_FusedMARC_-_WTLGD__Digitonal_Slumber_Mix.MP3",
-        "duration": 295.57
+        "title": "Twin Lakes",
+        "creator": "Paolo Veneziani",
+        "identifier": "od072",
+        "source": "https://archive.org/details/od072",
+        "url": "https://archive.org/download/od072/od072_A05_Paolo_Veneziani_-_Twin_Lakes.mp3",
+        "duration": 336.22
       },
       {
-        "title": "Sympethizer",
-        "creator": "Tab & Anitek",
-        "identifier": "DWK315",
-        "source": "https://archive.org/details/DWK315",
-        "url": "https://archive.org/download/DWK315/20_-_Tab_and_Anitek_-_Sympethizer.mp3",
-        "duration": 158.62
+        "title": "Rabbits (Methuselah)",
+        "creator": "Edward J. Powley",
+        "identifier": "Generative_I",
+        "source": "https://archive.org/details/Generative_I",
+        "url": "https://archive.org/download/Generative_I/02-rabbits.mp3",
+        "duration": 399.64
       },
       {
-        "title": "808 Marley on LSD-909",
-        "creator": "Izmar",
-        "identifier": "digx1_first_anniversary",
-        "source": "https://archive.org/details/digx1_first_anniversary",
-        "url": "https://archive.org/download/digx1_first_anniversary/digx1_02_izmar_-_808_marley_on_lsd-909.mp3",
-        "duration": 450.3
+        "title": "1-3",
+        "creator": "Preslav Literary School",
+        "identifier": "ca150_pls",
+        "source": "https://archive.org/details/ca150_pls",
+        "url": "https://archive.org/download/ca150_pls/03_1_3.mp3",
+        "duration": 425.88
       },
       {
-        "title": "tmp",
-        "creator": "Built From Sticks",
-        "identifier": "DDW001",
-        "source": "https://archive.org/details/DDW001",
-        "url": "https://archive.org/download/DDW001/10_-_Built_From_Sticks_-_A_tentative_joy.mp3",
-        "duration": 257.0
+        "title": "A. Transition Paper",
+        "creator": "Mystified",
+        "identifier": "442-net7-07may",
+        "source": "https://archive.org/details/442-net7-07may",
+        "url": "https://archive.org/download/442-net7-07may/A-Transition-Paper.mp3",
+        "duration": 304.98
       },
       {
-        "title": "08 Cyber Tree (Nonimx Of Pollux)",
-        "creator": "Nonima",
-        "identifier": "s27-050Nonima-Karmadebt",
-        "source": "https://archive.org/details/s27-050Nonima-Karmadebt",
-        "url": "https://archive.org/download/s27-050Nonima-Karmadebt/08CyberTreenonimxOfPollux.mp3",
-        "duration": 524.67
+        "title": "Sadly brain",
+        "creator": "East Island",
+        "identifier": "EarLand3",
+        "source": "https://archive.org/details/EarLand3",
+        "url": "https://archive.org/download/EarLand3/03SadlyBrain_vbr.mp3",
+        "duration": 911.0
       },
       {
-        "title": "1-13 10 Tonnes Darker",
-        "creator": "Ventolyn & Becotyde",
-        "identifier": "s27-027Sectioned",
-        "source": "https://archive.org/details/s27-027Sectioned",
-        "url": "https://archive.org/download/s27-027Sectioned/1-1310TonnesDarker.mp3",
-        "duration": 285.93
+        "title": "Naturel",
+        "creator": "Navarro",
+        "identifier": "arch007",
+        "source": "https://archive.org/details/arch007",
+        "url": "https://archive.org/download/arch007/ARCH007_4-_Navarro_-_Naturel.mp3",
+        "duration": 339.54
       },
       {
-        "title": "07_espejo",
-        "creator": "Reflejo",
-        "identifier": "001records.com-02-_REFLEJO_Reflejo_21",
-        "source": "https://archive.org/details/001records.com-02-_REFLEJO_Reflejo_21",
-        "url": "https://archive.org/download/001records.com-02-_REFLEJO_Reflejo_21/07_espejo.mp3",
-        "duration": 290.23
+        "title": "Hidden Realm",
+        "creator": "I.V.Lab",
+        "identifier": "ffs62",
+        "source": "https://archive.org/details/ffs62",
+        "url": "https://archive.org/download/ffs62/ffs62_ivlab_03_hidden_realm.mp3",
+        "duration": 269.62
       },
       {
-        "title": "Jutra 2007",
-        "creator": "Oprosti",
-        "identifier": "digx1_first_anniversary",
-        "source": "https://archive.org/details/digx1_first_anniversary",
-        "url": "https://archive.org/download/digx1_first_anniversary/digx1_08_oprosti_-_jutra_2007.mp3",
-        "duration": 246.52
+        "title": "Death Lies Close At Hand",
+        "creator": "Flare",
+        "identifier": "0020songsfortheendoftheworld",
+        "source": "https://archive.org/details/0020songsfortheendoftheworld",
+        "url": "https://archive.org/download/0020songsfortheendoftheworld/11DeathLiesCloseAtHand_vbr.mp3",
+        "duration": 751.0
       },
       {
-        "title": "Colazione su saturno",
-        "creator": "Menion",
-        "identifier": "lbn002Menion-OutOfSoundoutOfSilence",
-        "source": "https://archive.org/details/lbn002Menion-OutOfSoundoutOfSilence",
-        "url": "https://archive.org/download/lbn002Menion-OutOfSoundoutOfSilence/01lbn002_01_-_menion_-_colazioneSuSaturno.mp3.mp3",
-        "duration": 345.49
+        "title": "2",
+        "creator": "Alex Vorodeyev",
+        "identifier": "ca217_av",
+        "source": "https://archive.org/details/ca217_av",
+        "url": "https://archive.org/download/ca217_av/02_2.mp3",
+        "duration": 325.04
       },
       {
-        "title": "2-01 Love Scum",
-        "creator": "Adviruz",
-        "identifier": "s27-027Sectioned",
-        "source": "https://archive.org/details/s27-027Sectioned",
-        "url": "https://archive.org/download/s27-027Sectioned/2-01LoveScum.mp3",
-        "duration": 249.57
+        "title": "Sky and Sand",
+        "creator": "Steve Layton",
+        "identifier": "wh074",
+        "source": "https://archive.org/details/wh074",
+        "url": "https://archive.org/download/wh074/wh074_05_steve_layton_sky_and_sand.mp3",
+        "duration": 304.46
       },
       {
-        "title": "Summer Breeze",
-        "creator": "The Lovely Moon",
-        "identifier": "AlbumInADayVol4",
-        "source": "https://archive.org/details/AlbumInADayVol4",
-        "url": "https://archive.org/download/AlbumInADayVol4/03TheLovelyMoon-SummerBreeze.mp3",
-        "duration": 390.31
+        "title": "The Gosper Gun (worth $50 of anyone's money!)",
+        "creator": "Edward J. Powley",
+        "identifier": "Generative_I",
+        "source": "https://archive.org/details/Generative_I",
+        "url": "https://archive.org/download/Generative_I/05-gospergun.mp3",
+        "duration": 255.05
+      },
+      {
+        "title": "Doppelganger",
+        "creator": "Yosoyunotrotu",
+        "identifier": "audcst066Yosoyunotrotu-Supranaturalis",
+        "source": "https://archive.org/details/audcst066Yosoyunotrotu-Supranaturalis",
+        "url": "https://archive.org/download/audcst066Yosoyunotrotu-Supranaturalis/03-Yosoyunotrotu-Doppelganger.mp3",
+        "duration": 250.0
       },
       {
         "title": "Fall",
         "creator": "Jessica Bailiff",
         "identifier": "0020songsfortheendoftheworld",
         "source": "https://archive.org/details/0020songsfortheendoftheworld",
-        "url": "https://archive.org/download/0020songsfortheendoftheworld/01Fall.mp3",
-        "duration": 236.83
+        "url": "https://archive.org/download/0020songsfortheendoftheworld/01Fall_vbr.mp3",
+        "duration": 1428.0
       },
       {
-        "title": "07_Morgenstern",
-        "creator": "Michael Ballus",
-        "identifier": "rfr020",
-        "source": "https://archive.org/details/rfr020",
-        "url": "https://archive.org/download/rfr020/rfr020_07_Morgenstern.mp3",
-        "duration": 360.26
+        "title": "Final Fire",
+        "creator": "Vlor",
+        "identifier": "0020songsfortheendoftheworld",
+        "source": "https://archive.org/details/0020songsfortheendoftheworld",
+        "url": "https://archive.org/download/0020songsfortheendoftheworld/13FinalFire_vbr.mp3",
+        "duration": 662.0
       },
       {
-        "title": "WTLGD (Lights Yagya Remix).MP3",
-        "creator": "FusedMARc",
-        "identifier": "sute009",
-        "source": "https://archive.org/details/sute009",
-        "url": "https://archive.org/download/sute009/06_FusedMARc_-_WTLGD__Lights_Yagya_Remix.MP3",
-        "duration": 310.19
+        "title": "cotom",
+        "creator": "Loscil",
+        "identifier": "one023",
+        "source": "https://archive.org/details/one023",
+        "url": "https://archive.org/download/one023/one023_01-loscil_-_stases_-_cotom.mp3",
+        "duration": 444.84
       },
       {
-        "title": "Cacophony",
-        "creator": "Blaster78",
-        "identifier": "EMC23001An_Hour_Of_EMCradio",
-        "source": "https://archive.org/details/EMC23001An_Hour_Of_EMCradio",
-        "url": "https://archive.org/download/EMC23001An_Hour_Of_EMCradio/007_Cacophony-Blaster78.mp3",
-        "duration": 211.39
+        "title": "Fire Salamander (Live)",
+        "creator": "Ishq",
+        "identifier": "ishq",
+        "source": "https://archive.org/details/ishq",
+        "url": "https://archive.org/download/ishq/Ishq-Fire_Salamander.mp3",
+        "duration": 917.5
+      },
+      {
+        "title": "01_Voyagers_TheGoldenRecord",
+        "creator": "Various Artists",
+        "identifier": "voyager_ep_612",
+        "source": "https://archive.org/details/voyager_ep_612",
+        "url": "https://archive.org/download/voyager_ep_612/01_Voyagers_TheGoldenRecord.mp3",
+        "duration": 317.0
+      },
+      {
+        "title": "1-1",
+        "creator": "Preslav Literary School",
+        "identifier": "ca150_pls",
+        "source": "https://archive.org/details/ca150_pls",
+        "url": "https://archive.org/download/ca150_pls/01_1_1.mp3",
+        "duration": 356.19
+      },
+      {
+        "title": "Part I",
+        "creator": "EugeneKha",
+        "identifier": "Echoes_Of_A_Far_Melody",
+        "source": "https://archive.org/details/Echoes_Of_A_Far_Melody",
+        "url": "https://archive.org/download/Echoes_Of_A_Far_Melody/02_Echoes_Of_A_Far_Melody_Part_1.mp3",
+        "duration": 628.9
+      },
+      {
+        "title": "cad goddeu",
+        "creator": "nest",
+        "identifier": "ser013",
+        "source": "https://archive.org/details/ser013",
+        "url": "https://archive.org/download/ser013/ser013_05_nest_-_cad_goddeu.mp3",
+        "duration": 256.43
+      },
+      {
+        "title": "09 - Laughing Together II",
+        "creator": "Humberto Luis Schenone",
+        "identifier": "ca258_hls",
+        "source": "https://archive.org/details/ca258_hls",
+        "url": "https://archive.org/download/ca258_hls/09_Laughing_Together_II.mp3",
+        "duration": 273.46
+      },
+      {
+        "title": "annoyance 6 (glacial tektonik mix)",
+        "creator": "Lezet / litmus0001",
+        "identifier": "ca210_ll",
+        "source": "https://archive.org/details/ca210_ll",
+        "url": "https://archive.org/download/ca210_ll/09_annoyance_6__glacial_tektonik_mix.mp3",
+        "duration": 466.08
+      },
+      {
+        "title": "Escape from the Dying Star",
+        "creator": "Laho",
+        "identifier": "ekleipsi59",
+        "source": "https://archive.org/details/ekleipsi59",
+        "url": "https://archive.org/download/ekleipsi59/05.mp3",
+        "duration": 265.43
+      },
+      {
+        "title": "brown",
+        "creator": "andy c / the glimmer room",
+        "identifier": "ambientcollective003",
+        "source": "https://archive.org/details/ambientcollective003",
+        "url": "https://archive.org/download/ambientcollective003/06.andyc-brown.mp3",
+        "duration": 314.1
+      },
+      {
+        "title": "Love And Bullets For Bobby & Jack",
+        "creator": "Cousin Silas",
+        "identifier": "cousin_silas_bl2",
+        "source": "https://archive.org/details/cousin_silas_bl2",
+        "url": "https://archive.org/download/cousin_silas_bl2/cousin_silas_bl2_06_Love_And_Bullets_For_Bobby_and_Jack.mp3",
+        "duration": 250.45
+      },
+      {
+        "title": "Manhole 66",
+        "creator": "Cousin Silas",
+        "identifier": "cousinsilas_ballard_landscapes",
+        "source": "https://archive.org/details/cousinsilas_ballard_landscapes",
+        "url": "https://archive.org/download/cousinsilas_ballard_landscapes/cousinsilas_ballard_landscapes_03_Manhole_66.mp3",
+        "duration": 278.92
+      },
+      {
+        "title": "Mort d'une Veuve Solitaire",
+        "creator": "Chaz Knapp",
+        "identifier": "ChazKnapp-VieCommeUnParasiteFaisantLaFte",
+        "source": "https://archive.org/details/ChazKnapp-VieCommeUnParasiteFaisantLaFte",
+        "url": "https://archive.org/download/ChazKnapp-VieCommeUnParasiteFaisantLaFte/ChazKnapp2.mp3",
+        "duration": 257.63
+      },
+      {
+        "title": "The most difficult lecture in the history of television",
+        "creator": "Century of Airoplanes",
+        "identifier": "WM039",
+        "source": "https://archive.org/details/WM039",
+        "url": "https://archive.org/download/WM039/WM039-10difficultlecture.mp3",
+        "duration": 250.85
+      },
+      {
+        "title": "2007 Toyota Corolla",
+        "creator": "2003 Toyota Corolla",
+        "identifier": "2003-toyota-corolla",
+        "source": "https://archive.org/details/2003-toyota-corolla",
+        "url": "https://archive.org/download/2003-toyota-corolla/2003%20Toyota%20Corolla%20-%202003%20Toyota%20Corolla%20-%2005%202007%20Toyota%20Corolla.mp3",
+        "duration": 761.88
+      },
+      {
+        "title": "Maelstrom",
+        "creator": "[MIX009] immer.Chic",
+        "identifier": "MIX009",
+        "source": "https://archive.org/details/MIX009",
+        "url": "https://archive.org/download/MIX009/2.immer.Chic_-_Maelstrom.mp3",
+        "duration": 588.9
+      },
+      {
+        "title": "01 Borderland of Sleep",
+        "creator": "Benjamin Dauer",
+        "identifier": "fbl015BenjaminDauer-SaturationEvent",
+        "source": "https://archive.org/details/fbl015BenjaminDauer-SaturationEvent",
+        "url": "https://archive.org/download/fbl015BenjaminDauer-SaturationEvent/01BorderlandOfSleep.mp3",
+        "duration": 343.79
+      },
+      {
+        "title": "You like Woody Allen",
+        "creator": "Century of Airoplanes",
+        "identifier": "WM039",
+        "source": "https://archive.org/details/WM039",
+        "url": "https://archive.org/download/WM039/WM039-01woodyallen.mp3",
+        "duration": 371.02
+      },
+      {
+        "title": "R-Pentomino",
+        "creator": "Edward J. Powley",
+        "identifier": "Generative_I",
+        "source": "https://archive.org/details/Generative_I",
+        "url": "https://archive.org/download/Generative_I/04-rpentomino.mp3",
+        "duration": 330.44
+      },
+      {
+        "title": "Locked Up",
+        "creator": "Alex Mason",
+        "identifier": "enrmp461_alex_mason_-_albion",
+        "source": "https://archive.org/details/enrmp461_alex_mason_-_albion",
+        "url": "https://archive.org/download/enrmp461_alex_mason_-_albion/05_alex_mason_-_locked_up.mp3",
+        "duration": 329.3
+      },
+      {
+        "title": "The Deep Edge",
+        "creator": "East Island",
+        "identifier": "EarLand3",
+        "source": "https://archive.org/details/EarLand3",
+        "url": "https://archive.org/download/EarLand3/06TheDeepEdge.mp3",
+        "duration": 499.39
+      },
+      {
+        "title": "Nostromo",
+        "creator": "Alex Mason",
+        "identifier": "enrmp461_alex_mason_-_albion",
+        "source": "https://archive.org/details/enrmp461_alex_mason_-_albion",
+        "url": "https://archive.org/download/enrmp461_alex_mason_-_albion/09_alex_mason_-_nostromo.mp3",
+        "duration": 254.88
+      },
+      {
+        "title": "claptrap7 (emptiness mix)",
+        "creator": "Lezet / litmus0001",
+        "identifier": "ca210_ll",
+        "source": "https://archive.org/details/ca210_ll",
+        "url": "https://archive.org/download/ca210_ll/08_claptrap_7__emptiness_mix.mp3",
+        "duration": 301.61
+      },
+      {
+        "title": "Naked Lights",
+        "creator": "Pollux",
+        "identifier": "siro771Pollux-NakedLights",
+        "source": "https://archive.org/details/siro771Pollux-NakedLights",
+        "url": "https://archive.org/download/siro771Pollux-NakedLights/01-Pollux-NakedLights.mp3",
+        "duration": 1036.0
+      },
+      {
+        "title": "Dreams",
+        "creator": "[MIX009] immer.Chic",
+        "identifier": "MIX009",
+        "source": "https://archive.org/details/MIX009",
+        "url": "https://archive.org/download/MIX009/3.immer.Chic_-_Dreams.mp3",
+        "duration": 387.76
+      },
+      {
+        "title": "Demeter vs Satie",
+        "creator": "Benfay",
+        "identifier": "raam007",
+        "source": "https://archive.org/details/raam007",
+        "url": "https://archive.org/download/raam007/raam007_03_benfay_-_demeter_vs_satie.mp3",
+        "duration": 378.28
+      },
+      {
+        "title": "05 - Heq",
+        "creator": "Humberto Luis Schenone",
+        "identifier": "ca258_hls",
+        "source": "https://archive.org/details/ca258_hls",
+        "url": "https://archive.org/download/ca258_hls/05_Heq.mp3",
+        "duration": 686.9
+      },
+      {
+        "title": "Taroudannt_Francois_Emmanuel_Fodere",
+        "creator": "Francois-Emmanuel Fodere",
+        "identifier": "maison11",
+        "source": "https://archive.org/details/maison11",
+        "url": "https://archive.org/download/maison11/01_Taroudannt_Francois_Emmanuel_Fodere.mp3",
+        "duration": 429.33
+      },
+      {
+        "title": "Seven Skies For Agemo",
+        "creator": "Apollon",
+        "identifier": "metabelief",
+        "source": "https://archive.org/details/metabelief",
+        "url": "https://archive.org/download/metabelief/metabelief_02_Seven_Skies_For_Agemo.mp3",
+        "duration": 362.15
+      },
+      {
+        "title": "This Guilty Delusion (live mix)",
+        "creator": "Mental Health Consumer",
+        "identifier": "ca247_mhc",
+        "source": "https://archive.org/details/ca247_mhc",
+        "url": "https://archive.org/download/ca247_mhc/06_This_Guilty_Delusion__live_mix.MP3",
+        "duration": 366.59
+      },
+      {
+        "title": "Split",
+        "creator": "u\u042fGe",
+        "identifier": "siro371SeanDerrickCooperMarquardtUge-Split",
+        "source": "https://archive.org/details/siro371SeanDerrickCooperMarquardtUge-Split",
+        "url": "https://archive.org/download/siro371SeanDerrickCooperMarquardtUge-Split/02-Uge-Split.mp3",
+        "duration": 282.0
+      },
+      {
+        "title": "Forgotten Tale",
+        "creator": "I.V.Lab",
+        "identifier": "ffs62",
+        "source": "https://archive.org/details/ffs62",
+        "url": "https://archive.org/download/ffs62/ffs62_ivlab_04_forgotten_tale.mp3",
+        "duration": 313.23
+      },
+      {
+        "title": "faint liquid",
+        "creator": "Loscil",
+        "identifier": "one023",
+        "source": "https://archive.org/details/one023",
+        "url": "https://archive.org/download/one023/one023_11-loscil_-_stases_-_faint_liquid.mp3",
+        "duration": 259.58
+      },
+      {
+        "title": "Oonoon",
+        "creator": "Yukiga Futte Uresii",
+        "identifier": "Unounoou",
+        "source": "https://archive.org/details/Unounoou",
+        "url": "https://archive.org/download/Unounoou/01_Oonoon.mp3",
+        "duration": 1806.0
+      },
+      {
+        "title": "kyoto",
+        "creator": "nest",
+        "identifier": "ser013",
+        "source": "https://archive.org/details/ser013",
+        "url": "https://archive.org/download/ser013/ser013_02_nest_-_kyoto.mp3",
+        "duration": 326.54
+      },
+      {
+        "title": "Amusing solo",
+        "creator": "Kukkiva Kunnas",
+        "identifier": "WM046",
+        "source": "https://archive.org/details/WM046",
+        "url": "https://archive.org/download/WM046/WM046-08AmusingSolo.mp3",
+        "duration": 382.72
+      },
+      {
+        "title": "Provides",
+        "creator": "East Island",
+        "identifier": "EarLand3",
+        "source": "https://archive.org/details/EarLand3",
+        "url": "https://archive.org/download/EarLand3/02Provides.mp3",
+        "duration": 388.43
+      },
+      {
+        "title": "04_Singularity",
+        "creator": "Various Artists",
+        "identifier": "voyager_ep_612",
+        "source": "https://archive.org/details/voyager_ep_612",
+        "url": "https://archive.org/download/voyager_ep_612/04_Singularity.mp3",
+        "duration": 274.0
+      },
+      {
+        "title": "2003 Toyota Corolla",
+        "creator": "2003 Toyota Corolla",
+        "identifier": "2003-toyota-corolla",
+        "source": "https://archive.org/details/2003-toyota-corolla",
+        "url": "https://archive.org/download/2003-toyota-corolla/2003%20Toyota%20Corolla%20-%202003%20Toyota%20Corolla%20-%2001%202003%20Toyota%20Corolla.mp3",
+        "duration": 426.03
+      },
+      {
+        "title": "9&6",
+        "creator": "Navarro",
+        "identifier": "arch007",
+        "source": "https://archive.org/details/arch007",
+        "url": "https://archive.org/download/arch007/ARCH007_3-_Navarro_-_9et6.mp3",
+        "duration": 320.85
+      },
+      {
+        "title": "March Four",
+        "creator": "Blaming Waves",
+        "identifier": "siro739BlamingWaves-PostBrownCursesLastsForLong",
+        "source": "https://archive.org/details/siro739BlamingWaves-PostBrownCursesLastsForLong",
+        "url": "https://archive.org/download/siro739BlamingWaves-PostBrownCursesLastsForLong/01-BlamingWaves-MarchFour.mp3",
+        "duration": 339.0
+      },
+      {
+        "title": "if it were ice you wouldn't know",
+        "creator": "ansiform",
+        "identifier": "ansi044",
+        "source": "https://archive.org/details/ansi044",
+        "url": "https://archive.org/download/ansi044/ansi044-ifitwereiceyouwouldntknow.mp3",
+        "duration": 302.13
+      },
+      {
+        "title": "Sommersumpf",
+        "creator": "Lomov",
+        "identifier": "apl028",
+        "source": "https://archive.org/details/apl028",
+        "url": "https://archive.org/download/apl028/apl028-02-lomov_-_sommersumpf.mp3",
+        "duration": 505.86
+      },
+      {
+        "title": "Stairs",
+        "creator": "Reii",
+        "identifier": "foot026",
+        "source": "https://archive.org/details/foot026",
+        "url": "https://archive.org/download/foot026/foot026_03-reii-stairs.mp3",
+        "duration": 250.48
+      },
+      {
+        "title": "Limini",
+        "creator": "Urkuma",
+        "identifier": "wh074",
+        "source": "https://archive.org/details/wh074",
+        "url": "https://archive.org/download/wh074/wh074_10_urkuma_limini.mp3",
+        "duration": 256.05
+      },
+      {
+        "title": "14",
+        "creator": "Alex Vorodeyev",
+        "identifier": "ca217_av",
+        "source": "https://archive.org/details/ca217_av",
+        "url": "https://archive.org/download/ca217_av/14_14.mp3",
+        "duration": 335.05
+      },
+      {
+        "title": "Haende hoch",
+        "creator": "Frank Molder",
+        "identifier": "1bit_020",
+        "source": "https://archive.org/details/1bit_020",
+        "url": "https://archive.org/download/1bit_020/1bit020_-_04_-_Frank_Molder_-_Haende_hoch.mp3",
+        "duration": 265.24
+      },
+      {
+        "title": "Candy Tucker",
+        "creator": "Arturo en el Barco",
+        "identifier": "os041",
+        "source": "https://archive.org/details/os041",
+        "url": "https://archive.org/download/os041/os041-02_-_Arturo_en_el_Barco_-_Candy_Tucker.mp3",
+        "duration": 268.08
+      },
+      {
+        "title": "Out Of Body Experience",
+        "creator": "Yosoyunotrotu",
+        "identifier": "audcst066Yosoyunotrotu-Supranaturalis",
+        "source": "https://archive.org/details/audcst066Yosoyunotrotu-Supranaturalis",
+        "url": "https://archive.org/download/audcst066Yosoyunotrotu-Supranaturalis/05-Yosoyunotrotu-OutOfBodyExperience.mp3",
+        "duration": 292.0
+      },
+      {
+        "title": "Le fait de Couler du Navire",
+        "creator": "Chaz Knapp",
+        "identifier": "ChazKnapp-VieCommeUnParasiteFaisantLaFte",
+        "source": "https://archive.org/details/ChazKnapp-VieCommeUnParasiteFaisantLaFte",
+        "url": "https://archive.org/download/ChazKnapp-VieCommeUnParasiteFaisantLaFte/ChazKnapp3.mp3",
+        "duration": 279.21
+      },
+      {
+        "title": "Part III",
+        "creator": "EugeneKha",
+        "identifier": "Echoes_Of_A_Far_Melody",
+        "source": "https://archive.org/details/Echoes_Of_A_Far_Melody",
+        "url": "https://archive.org/download/Echoes_Of_A_Far_Melody/04_Echoes_Of_A_Far_Melody_Part_3.mp3",
+        "duration": 520.54
+      },
+      {
+        "title": "Thousands and thousands",
+        "creator": "Kukkiva Kunnas",
+        "identifier": "WM046",
+        "source": "https://archive.org/details/WM046",
+        "url": "https://archive.org/download/WM046/WM046-03ThousandsandThousands.mp3",
+        "duration": 423.68
+      },
+      {
+        "title": "Sil",
+        "creator": "Coax",
+        "identifier": "sfp04",
+        "source": "https://archive.org/details/sfp04",
+        "url": "https://archive.org/download/sfp04/coax-05-sil.mp3",
+        "duration": 305.37
+      },
+      {
+        "title": "short ambient drone #13",
+        "creator": "Remora",
+        "identifier": "009Remoraambientdronesforoneguitar",
+        "source": "https://archive.org/details/009Remoraambientdronesforoneguitar",
+        "url": "https://archive.org/download/009Remoraambientdronesforoneguitar/2-13Track13.mp3",
+        "duration": 332.57
       }
     ]
   },

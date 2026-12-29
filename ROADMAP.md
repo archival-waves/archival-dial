@@ -122,9 +122,9 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
   * *Dial Tagline:* Delta slide guitars, mountain fiddles, and open-reel folk.
   * *On-Air Promo:* *"No studio polish, no second takes—just delta slide guitars, mountain fiddles, work songs, and front-porch harmonies preserved on open-reel tape."*
 * **Underground Ambient & Netlabel Drift** *(Prototype CH 02)*
-  * *Sources:* `collection:netlabels` (ambient, drone, dub techno, downtempo, experimental)
-  * *Dial Tagline:* Deep-space synth washes, dub chords, and early-web netlabels.
-  * *On-Air Promo:* *"Turn down the noise of modern life. Deep-space synth washes, hypnotic dub chords, and subterranean netlabel transmissions from the independent corners of the early web."*
+  * *Sources:* `collection:netlabels` (pure ambient, drone, dark ambient, space music, and soundscapes—strictly excluding beat-driven club/IDM/dub-techno/downtempo and harsh-noise tags)
+  * *Dial Tagline:* Deep-space synth washes, slow drones, and early-web ambient netlabels.
+  * *On-Air Promo:* *"Turn down the noise of modern life. Deep-space synth washes, slow meditative drones, and subterranean ambient netlabel transmissions from the independent corners of the early web."*
 * **Tracker.MOD // Demoscene & Chiptune FM**
   * *Sources:* `collection:netlabels` + Amiga/DOS tracker, keygen, and chiptune MP3 archives
   * *Dial Tagline:* Amiga trackers, demoscene anthems, and 8-bit silicon soul.
@@ -256,6 +256,13 @@ Every station includes its target Internet Archive sources, a short **Dial Tagli
   * *Sources:* `collection:aadamjacobs`, `collection:etree` (90s alt/indie/punk tapers), `collection:fmradioarchive` (1990s BBC Peel Sessions & college FM live broadcasts), `collection:airchecks` (1990s college/alt-rock FM airchecks), `collection:collegeradio` (DLARC subcollections such as `wrmc-middlebury` and `auburn-university-radio`, pending audio audit), and `collection:folksoundomy` / `collection:opensource_audio` / `collection:freemusicarchive` (DIY 1990s punk, grunge, emo, and post-hardcore cassette demos & zine comps).
   * *Editorial Gap Filled:* Treats the 1990s (now 30+ years archival) as its own vintage radio era—keeping 60s–80s channels era-cohesive while capturing 90s basement shows, college-radio airchecks, and DIY tape-trade demos (and optionally widening `CH 03`/`CH 04`/`CH 15` where natural).
   * *Curation Note (DLARC `collegeradio`):* Much of `collection:collegeradio` is spoken-word interviews, oral histories, and station IDs rather than full music airchecks—inspect sample tracks, durations, and formats in `wrmc-middlebury` and `auburn-university-radio` before mixing them into music-focused stations.
+* **Netlabel Electronica: Dub Techno, IDM, Downtempo & Ambient** · *Target Band: Electronic, Club & Cassette Underground (`shuffled`)*
+  * *Sources:* `collection:netlabels` (dub techno, IDM, downtempo, trip-hop, electro, minimal techno, and beat-driven early-web electronica, e.g. 1Bit Wonder, Dusted Wax Kingdom, Kahvi, Section 27, Thinner—excluding harsh noise / `-collection:tornfleshrecords`).
+  * *Editorial Gap Filled:* Now that `CH 23` (*Underground Ambient & Netlabel Drift*) is strictly focused on pure beatless ambient and drone, this candidate captures the rich uptempo/beat-driven early-web netlabel electronica, dub techno, IDM, and downtempo catalog that was intentionally filtered out of `CH 23`—filling the general underground electronic slot between `CH 23` (ambient) and Wave 3's *90s Rave, UK Pirate FM & Club Mixtapes*.
+* **Midnight Metal & Tape-Trader FM** · *Target Band: Electronic, Club & Cassette Underground or Live Stages, Mixshow Tapes & Rescued Vinyl (`shuffled`)*
+  * *Sources:* `collection:airchecks` (1980s–90s LA 105.5 KNAC & Z-Rock metal FM airchecks, 70 items), `collection:autopsyreport` (*The Autopsy Report Metal Radio Show*, 232 items), `collection:radioshowarchive` (live metal broadcasts & metal radio shows), `collection:irish-metal-archive` (1980s–2000s Irish underground metal demos & comps, 266 items), `collection:cassettetapes` metal demos, `collection:etree` / `collection:aadamjacobs` live metal sets (271 items), and curated `collection:netlabels` / `collection:folksoundomy` (doom, stoner, sludge, thrash, heavy/speed metal).
+  * *Editorial Gap Filled:* Brings late-night metal radio, 80s/90s cassette tape-trading demos, and underground doom/thrash/heavy metal to the dial—a classic late-night FM format currently absent across all 30 stations.
+  * *Curation Note:* Exclude `-collection:discography-archive` (raw `.zip`/`.rar` blog bundles with `0` playable MP3s), `-collection:tornfleshrecords`, `-collection:deemphasize`, and `-collection:podcasts`, and anchor on archival radio/demo/live pools rather than broad `opensource_audio` retail album rips.
 * **Silver Screen & Spy Jazz: Film Scores, Stage & Library LPs** · *Target Band: Ephemera, Oddities & Soundscapes (`shuffled`)*
   * *Sources:* `collection:unlockedrecordings` and `collection:vinyl_recycledrecords` (classic Hollywood & European film scores, 1960s–70s spy-jazz & lounge soundtracks, Broadway cast albums, and vintage production library music).
   * *Editorial Gap Filled:* Adds cinema, stage, and library-music programming distinct from `CH 29`'s retail/mall Muzak cassettes.

@@ -440,3 +440,9 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Add `tejano`, `tex-mex`, and `conjunto` clauses to `CH 08` (*Cantina & Cordillera*) Slice 1.
     - Selectively wire `collection:vinyl_folk-dancer_records` (389 LPs, genre-filtered to exclude comedy/pop) into `CH 12` (*Continental Shellac*) and `CH 10` (*Gramophone East*).
     - Evaluate adding Rajasthani Manganiar recordings (`IndiaCulture` / `dni.ncaa.*`, 94 items) to `CH 10` (*Gramophone East*), adjusting `max_sec` if including 30–45 min cassette sides.
+
+- [ ] **P3-12 · Prototype Wave 4 *Midnight Metal & Tape-Trader FM* channel** (`Curation`)
+  - **Context:** Archive.org probe confirmed deep unrestricted metal holdings across dedicated archival pools (`collection:irish-metal-archive` 266, `collection:autopsyreport` 232, `collection:airchecks` KNAC/Z-Rock 70, `radioshowarchive` 2,895, `etree`/`aadamjacobs` live metal 271, plus thousands of thrash, doom/stoner/sludge, black, and demo-tape items).
+  - **Acceptance Criteria:**
+    - Author balanced multi-query slices in `stations.json` combining 80s/90s metal FM airchecks & radio shows, underground demo cassettes (`irish-metal-archive`, `cassettetapes`), live/doom/stoner sets (`etree`, `aadamjacobs`, curated `netlabels`), and classic thrash/heavy/speed metal.
+    - Exclude `-collection:discography-archive` (unplayable zip bundles), `-collection:tornfleshrecords`, `-collection:deemphasize`, and `-collection:podcasts`, and verify clean 29h schedule output with `build_channels.py --verify`.

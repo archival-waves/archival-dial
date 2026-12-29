@@ -641,19 +641,39 @@
     "name": "Underground Ambient & Netlabel Drift",
     "category": "Electronic, Club & Cassette Underground",
     "short_category": "Underground",
-    "tagline": "Deep-space synth washes, dub chords, and early-web netlabels.",
-    "description": "Turn down the noise of modern life. Deep-space synth washes, hypnotic dub chords, and subterranean netlabel transmissions from the independent corners of the early web.",
+    "tagline": "Deep-space synth washes, slow drones, and early-web ambient netlabels.",
+    "description": "Turn down the noise of modern life. Deep-space synth washes, slow meditative drones, and subterranean ambient netlabel transmissions from the independent corners of the early web.",
     "playback_mode": "shuffled",
-    "query": "collection:netlabels AND (subject:\"ambient\" OR subject:\"drone\" OR subject:\"dub techno\" OR subject:\"downtempo\") AND -subject:\"punk\" AND -subject:\"grindcore\" AND -title:\"Christmas\" AND -subject:\"Christmas\" AND -identifier:silber057-*",
+    "query": "collection:netlabels AND (subject:\"ambient\" OR subject:\"drone\" OR subject:\"dark ambient\" OR subject:\"space music\" OR subject:\"soundscape\") AND -identifier:silber057-* AND -identifier:ca297_tsg",
+    "exclude_subjects": [
+      "techno", "house", "trance", "electro", "electronica", "idm",
+      "breakbeat", "drum and bass", "dnb", "jungle", "hip-hop", "hip hop",
+      "trip-hop", "trip hop", "rap", "dubstep", "glitch", "downtempo",
+      "acid", "indietronica", "indietronic", "synthpop", "darkwave",
+      "neofolk", "psy-electronic", "funk", "jazz", "industrial", "noise",
+      "harsh noise", "power electronics", "punk", "metal", "grindcore",
+      "rock", "pop", "dance", "club", "chiptune", "beats", "breakcore",
+      "hardcore", "remix", "folk", "folktronic", "dub", "Christmas"
+    ],
+    "exclude_collections": [
+      "tornfleshrecords",
+      "dustedwax"
+    ],
+    "exclude_titles": [
+      "remix",
+      "Christmas"
+    ],
     "identifiers": [],
-    "max_items": 25,
+    "max_items": 65,
     "max_tracks_per_item": 2,
+    "max_items_per_creator": 1,
+    "max_backfill_tracks_per_item": 4,
     "rotation": {
       "pool_multiplier": 6
     },
     "target_duration_sec": 104400,
-    "min_sec": 120,
-    "max_sec": 1800
+    "min_sec": 240,
+    "max_sec": 2400
   },
   {
     "id": "tracker_demoscene",
