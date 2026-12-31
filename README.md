@@ -41,7 +41,7 @@ Archival Dial separates **offline station curation** from **deterministic client
 
 | Band | Stations |
 | :--- | :--- |
-| **Live Stages, Mixshow Tapes & Rescued Vinyl** | `CH 01` Front Row Live (Live Music Archive) · `CH 02` Backroom Acoustic & Club Tapes · `CH 03` Transatlantic Sessions: BBC & Classic FM Live · `CH 04` Empty Bottle & Basement Tape: Underground Club Live · `CH 05` Boombox & Cipher: 80s/90s Hip-Hop Radio Archive |
+| **Live Stages, Mixshow Tapes & Rescued Vinyl** | `CH 01` Front Row Live (Live Music Archive) · `CH 02` Backroom Acoustic & Club Tapes · `CH 03` Transatlantic Sessions: BBC & Classic FM Live · `CH 04` Empty Bottle & Basement Tape: Underground Club Live · `CH 05` Boombox & Cipher: 80s–00s Hip-Hop, Mixtapes & Beats |
 | **World Band** | `CH 06` Trópico & Salsa: Classic Latin Shellac, Vinyl & Regional · `CH 07` Kingston to London: Ska, Rocksteady, Dub & Sound System · `CH 08` Radio Sans Frontières: Highlife, Rumba & Sahara · `CH 09` Gramophone East & Silk Road: Asia, Arabic, Persian & Turkish · `CH 10` Continental Shellac: Chanson, Klezmer, Rebetiko & European Folk |
 | **Public Radio, Airchecks & History** | `CH 11` Public Radio & Freeform FM: Voices, Arts & Community · `CH 12` Terrestrial Time Capsule: 1960s–90s AM/FM Airchecks · `CH 13` History As It Happened: Newsreels, WWII & Presidential Tapes |
 | **Golden Age Radio Theater** | `CH 14` Late Night Noir & Mystery · `CH 15` Atomic Age Sci-Fi & Midnight Horror · `CH 16` Golden Age Comedy & Variety · `CH 17` Saddle & Frontier: OTR Westerns & Adventure |

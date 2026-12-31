@@ -149,22 +149,66 @@
   {
     "id": "boombox_cipher",
     "code": "CH 05",
-    "name": "Boombox & Cipher: 80s/90s Hip-Hop Radio Archive",
+    "name": "Boombox & Cipher: 80s–00s Hip-Hop, Mixtapes & Beats",
     "category": "Live Stages, Mixshow Tapes & Rescued Vinyl",
     "short_category": "Live & Vinyl",
-    "tagline": "Uncut 80s/90s FM mixshows, dubs, and 2 AM freestyles.",
-    "description": "Press record on your dual-deck boombox before the tape flips! Uncut 80s and 90s mixshows, legendary 2 AM studio freestyles, and white-label promos recorded straight off college, pirate, and city FM airwaves!",
+    "tagline": "80s–00s FM mixshows, 90s regional tapes, boom-bap & beat tapes.",
+    "description": "Press record on your dual-deck boombox before the tape flips! Uncut 80s and 90s FM mixshows, 2 AM freestyles, East Coast boom-bap, West Coast G-funk, Memphis and Houston underground cassettes, and early-2000s instrumental beat tapes!",
     "playback_mode": "shuffled",
-    "query": "collection:hiphopradioarchive",
+    "queries": [
+      {
+        "query": "collection:hiphopradioarchive",
+        "max_items": 12
+      },
+      {
+        "query": "collection:airchecks AND (subject:\"hip hop\" OR subject:\"hip-hop\" OR title:\"hip hop\" OR title:\"hip-hop\" OR title:\"Rap Attack\" OR title:\"Red Alert\" OR title:\"Marley Marl\" OR title:\"Wake Up Show\" OR title:\"Hip Hop Shop\") AND -date:[2006 TO 2029] AND -title:2006* AND -title:2007* AND -title:2008* AND -title:2009* AND -title:201* AND -title:202* AND -creator:\"Clearing the Static\" AND -title:\"CTS Extra\"",
+        "max_items": 4
+      },
+      {
+        "query": "(collection:cassettetapes OR collection:folksoundomy) AND (title:\"J Dilla\" OR title:\"Jay Dee\" OR title:\"Madlib\" OR title:\"Quasimoto\" OR title:\"MF DOOM\" OR title:\"Madvillain\" OR title:\"Nujabes\" OR title:\"Stones Throw\" OR title:\"9th Wonder\" OR title:\"Pete Rock\" OR title:\"DJ Premier\" OR title:\"RJD2\" OR creator:\"Blockhead\" OR subject:\"boom bap\" OR title:\"boom bap\" OR title:\"hip hop instrumental\" OR title:\"hip-hop instrumental\" OR title:\"beat tape\") AND -collection:podcasts AND -collection:discography-archive AND -collection:netlabels AND -identifier:acidplanet-* AND -title:\"Type Beat\" AND -creator:\"AEI Music*\" AND -date:[2010 TO 2029] AND -title:201* AND -title:202*",
+        "max_items": 10
+      },
+      {
+        "query": "collection:hiphopmixtapes AND -collection:dj-screw-discography AND (date:[1990 TO 2005] OR title:\"90s\" OR subject:\"boom bap\" OR title:\"boom bap\" OR title:\"Golden Era\" OR title:\"DJ Clue\" OR title:\"Mister Cee\" OR title:\"Funkmaster Flex\" OR title:\"Kid Capri\" OR title:\"Tony Touch\" OR title:\"Doo Wop\") AND -title:\"West Coast\" AND -subject:\"West Coast\" AND -subject:\"Memphis\" AND -title:\"Memphis\" AND -date:[2006 TO 2029] AND -title:2006* AND -title:2007* AND -title:2008* AND -title:2009* AND -title:201* AND -title:202*",
+        "max_items": 8
+      },
+      {
+        "query": "(collection:hiphopmixtapes OR collection:cassettetapes OR collection:folksoundomy) AND (title:\"G-Funk\" OR subject:\"G-Funk\" OR title:\"West Coast\" OR subject:\"West Coast\" OR title:\"Death Row\" OR subject:\"Death Row\" OR title:\"Wake Up Show\" OR title:\"Bay Area\") AND date:[1990 TO 2002] AND -collection:podcasts AND -collection:netlabels AND -title:\"Trap\"",
+        "max_items": 5
+      },
+      {
+        "query": "(collection:hiphopmixtapes OR collection:cassettetapes OR collection:folksoundomy) AND (subject:\"memphis rap\" OR subject:\"Memphis\" OR title:\"Memphis\" OR title:\"Tommy Wright\" OR title:\"DJ Paul\" OR title:\"DJ Squeeky\" OR title:\"Three 6\" OR title:\"Three Six\") AND date:[1990 TO 2002] AND -collection:podcasts AND -collection:netlabels AND -title:\"EDM\"",
+        "max_items": 3
+      },
+      {
+        "query": "collection:dj-screw-discography AND date:[1990 TO 2000]",
+        "max_items": 2
+      }
+    ],
+    "exclude_titles": [
+      "Type Beat",
+      "Christmas",
+      "Holiday",
+      "Limp Bizkit",
+      "EDM Mixtape",
+      "y2mate",
+      "yt1s"
+    ],
+    "exclude_subjects": [
+      "podcast",
+      "podcasts",
+      "edm",
+      "electro swing"
+    ],
     "identifiers": [],
-    "max_items": 25,
-    "max_tracks_per_item": 2,
+    "max_tracks_per_item": 3,
     "max_items_per_creator": 2,
+    "max_subject_count": 15,
     "rotation": {
       "pool_multiplier": 6
     },
     "target_duration_sec": 104400,
-    "min_sec": 180,
+    "min_sec": 90,
     "max_sec": 7200
   },
   {

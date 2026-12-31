@@ -6830,45 +6830,45 @@
   {
     "id": "boombox_cipher",
     "code": "CH 05",
-    "name": "Boombox & Cipher: 80s/90s Hip-Hop Radio Archive",
+    "name": "Boombox & Cipher: 80s–00s Hip-Hop, Mixtapes & Beats",
     "category": "Live Stages, Mixshow Tapes & Rescued Vinyl",
     "shortCategory": "Live & Vinyl",
-    "tagline": "Uncut 80s/90s FM mixshows, dubs, and 2 AM freestyles.",
-    "description": "Press record on your dual-deck boombox before the tape flips! Uncut 80s and 90s mixshows, legendary 2 AM studio freestyles, and white-label promos recorded straight off college, pirate, and city FM airwaves!",
+    "tagline": "80s–00s FM mixshows, 90s regional tapes, boom-bap & beat tapes.",
+    "description": "Press record on your dual-deck boombox before the tape flips! Uncut 80s and 90s FM mixshows, 2 AM freestyles, East Coast boom-bap, West Coast G-funk, Memphis and Houston underground cassettes, and early-2000s instrumental beat tapes!",
     "playbackMode": "shuffled",
-    "totalDuration": 104115.25,
+    "totalDuration": 104472.55,
     "tracks": [
       {
-        "title": "UK Fresh 86, Part 5",
-        "creator": "Mike Allen",
-        "identifier": "CapitalRap-UKFresh86",
-        "source": "https://archive.org/details/CapitalRap-UKFresh86",
-        "url": "https://archive.org/download/CapitalRap-UKFresh86/UK%20Fresh%2086%2C%20Part%205.mp3",
-        "duration": 2834.0
+        "title": "Frankie Crocker 107.5 WBLS 10th & 15th Sept 1983 TDK D90",
+        "creator": "Frankie Crocker",
+        "identifier": "FrankieCrocker-WBLS--Sept1983",
+        "source": "https://archive.org/details/FrankieCrocker-WBLS--Sept1983",
+        "url": "https://archive.org/download/FrankieCrocker-WBLS--Sept1983/Frankie%20Crocker%20107.5%20WBLS%2010th%20%26%2015th%20Sept%201983%20TDK%20D90.mp3",
+        "duration": 4697.0
       },
       {
-        "title": "The Stretch Armstrong and Bobbito Show - July 7, 1994 - Side A",
+        "title": "The Stretch Armstrong and Bobbito Show - July 7, 1994 - Side C",
         "creator": "Stretch Armstrong & Bobbito Garcia",
         "identifier": "TheStretchArmstrongAndBobbitoShow-19940707",
         "source": "https://archive.org/details/TheStretchArmstrongAndBobbitoShow-19940707",
-        "url": "https://archive.org/download/TheStretchArmstrongAndBobbitoShow-19940707/The%20Stretch%20Armstrong%20and%20Bobbito%20Show%20-%20July%207%2C%201994%20-%20Side%20A.mp3",
-        "duration": 3597.0
+        "url": "https://archive.org/download/TheStretchArmstrongAndBobbitoShow-19940707/The%20Stretch%20Armstrong%20and%20Bobbito%20Show%20-%20July%207%2C%201994%20-%20Side%20C.mp3",
+        "duration": 3404.0
       },
       {
-        "title": "Q102 Hip-Hop Review - May 15, 1994 - Side B",
-        "creator": "Q102",
-        "identifier": "Q102HipHopReview-19940515",
-        "source": "https://archive.org/details/Q102HipHopReview-19940515",
-        "url": "https://archive.org/download/Q102HipHopReview-19940515/Q102%20Hip-Hop%20Review%20-%20May%2015%2C%201994%20-%20Side%20B.mp3",
-        "duration": 2814.0
+        "title": "Curls",
+        "creator": "MF Doom",
+        "identifier": "MF-Doom-2004-05-27",
+        "source": "https://archive.org/details/MF-Doom-2004-05-27",
+        "url": "https://archive.org/download/MF-Doom-2004-05-27/04%20-%20Curls.mp3",
+        "duration": 98.0
       },
       {
-        "title": "Raw Deal - 1992-01-23 - Side A",
-        "creator": "103.3 WPRB Princeton",
-        "identifier": "RawDeal-19920123",
-        "source": "https://archive.org/details/RawDeal-19920123",
-        "url": "https://archive.org/download/RawDeal-19920123/Raw%20Deal%20-%201992-01-23%20-%20Side%20A.mp3",
-        "duration": 2598.0
+        "title": "1-11. SURVIVE ANOTHER DAY feat. Gonzoe, Slip Capone (Disc 1) (West Coast Edition)",
+        "creator": "KURUPT",
+        "identifier": "2-09-i-wanna-disc-2-east-coast-edition-kurupt_202305",
+        "source": "https://archive.org/details/2-09-i-wanna-disc-2-east-coast-edition-kurupt_202305",
+        "url": "https://archive.org/download/2-09-i-wanna-disc-2-east-coast-edition-kurupt_202305/1-11_%20SURVIVE%20ANOTHER%20DAY%20feat_%20Gonzoe%2C%20Slip%20Capone%20%28Disc%201%29%20%28West%20Coast%20Edition%29%20-%20KURUPT.mp3",
+        "duration": 287.74
       },
       {
         "title": "Club Krush - 1988-12-31 - Side E",
@@ -6879,84 +6879,60 @@
         "duration": 2802.0
       },
       {
-        "title": "RAP ATTACK 1988--Side B",
-        "creator": "WBLS",
-        "identifier": "RapAttack-1988",
-        "source": "https://archive.org/details/RapAttack-1988",
-        "url": "https://archive.org/download/RapAttack-1988/RAP%20ATTACK%201988--Side%20B.mp3",
-        "duration": 2783.11
+        "title": "DJ Mike 2600 - [2001] - C'mon Man... Can't You Just Play Some Hip Hop - Side A",
+        "creator": "DJ Mike 2600",
+        "identifier": "DJMike2600-CmonMan...CantYouJustPlaySomeHipHop",
+        "source": "https://archive.org/details/DJMike2600-CmonMan...CantYouJustPlaySomeHipHop",
+        "url": "https://archive.org/download/DJMike2600-CmonMan...CantYouJustPlaySomeHipHop/DJ%20Mike%202600%20-%20%5B2001%5D%20-%20C%27mon%20Man...%20Can%27t%20You%20Just%20Play%20Some%20Hip%20Hop%20-%20Side%20A.mp3",
+        "duration": 1810.0
       },
       {
-        "title": "RAP ATTACK 1988--Side A",
-        "creator": "WBLS",
-        "identifier": "RapAttack-1988",
-        "source": "https://archive.org/details/RapAttack-1988",
-        "url": "https://archive.org/download/RapAttack-1988/RAP%20ATTACK%201988--Side%20A.mp3",
-        "duration": 2762.76
+        "title": "Devil Shit",
+        "creator": "Criminal Mafia",
+        "identifier": "criminal-mafia-crucifixion-2",
+        "source": "https://archive.org/details/criminal-mafia-crucifixion-2",
+        "url": "https://archive.org/download/criminal-mafia-crucifixion-2/Criminal%20Mafia%20-%20The%20Crucifixion%202%20%281996%29/12.%20Criminal%20Mafia%20-%20Devil%20Shit.mp3",
+        "duration": 186.54
       },
       {
-        "title": "Mr Magic Rap Attack with Mr Magic & Marley Marl - 5 Sept 1988 [REMASTERED]",
-        "creator": "WBLS",
-        "identifier": "RapAttack-19880905",
-        "source": "https://archive.org/details/RapAttack-19880905",
-        "url": "https://archive.org/download/RapAttack-19880905/Mr%20Magic%20Rap%20Attack%20with%20Mr%20Magic%20%26%20Marley%20Marl%20-%205%20Sept%201988%20%5BREMASTERED%5D.mp3",
-        "duration": 4611.98
+        "title": "Game Rage (Duck Hunt Dog)",
+        "creator": "Soul Starr",
+        "identifier": "LegendInItzOwnTime...beatTape",
+        "source": "https://archive.org/details/LegendInItzOwnTime...beatTape",
+        "url": "https://archive.org/download/LegendInItzOwnTime...beatTape/GameRageduckHuntDog.mp3",
+        "duration": 98.35
       },
       {
-        "title": "Raw Deal - 19910627 - Side A",
-        "creator": "103.3 WPRB Princeton",
-        "identifier": "RawDeal-19910627",
-        "source": "https://archive.org/details/RawDeal-19910627",
-        "url": "https://archive.org/download/RawDeal-19910627/RawDeal-19910627-SideA.mp3",
-        "duration": 2766.0
+        "title": "People Places & Things",
+        "creator": "MF Doom",
+        "identifier": "MF-Doom-2004-05-27",
+        "source": "https://archive.org/details/MF-Doom-2004-05-27",
+        "url": "https://archive.org/download/MF-Doom-2004-05-27/07%20-%20People%20Places%20%26%20Things.mp3",
+        "duration": 103.0
       },
       {
-        "title": "The Operating Room (Dr. Dre) - Feb 10 1987",
-        "creator": "Dr. Dre",
-        "identifier": "TheOperatingRoom-DrDre-Feb101987",
-        "source": "https://archive.org/details/TheOperatingRoom-DrDre-Feb101987",
-        "url": "https://archive.org/download/TheOperatingRoom-DrDre-Feb101987/01%20-%20The%20Operating%20Room%20%28Dr.%20Dre%29%20-%20Feb%2010%201987.mp3",
-        "duration": 194.23
-      },
-      {
-        "title": "The Stretch Armstrong and Bobbito Show - January 16, 1997 - Side A",
+        "title": "The Stretch Armstrong and Bobbito Show - January 16, 1997 - Side C",
         "creator": "Stretch Armstrong and Bobbito Garcia",
         "identifier": "TheStretchArmstrongAndBobbitoShow-19970116",
         "source": "https://archive.org/details/TheStretchArmstrongAndBobbitoShow-19970116",
-        "url": "https://archive.org/download/TheStretchArmstrongAndBobbitoShow-19970116/The%20Stretch%20Armstrong%20and%20Bobbito%20Show%20-%20January%2016%2C%201997%20-%20Side%20A.mp3",
-        "duration": 3110.0
+        "url": "https://archive.org/download/TheStretchArmstrongAndBobbitoShow-19970116/The%20Stretch%20Armstrong%20and%20Bobbito%20Show%20-%20January%2016%2C%201997%20-%20Side%20C.mp3",
+        "duration": 1810.0
       },
       {
-        "title": "Raw Deal - 1992-01-23 - Side B",
-        "creator": "103.3 WPRB Princeton",
-        "identifier": "RawDeal-19920123",
-        "source": "https://archive.org/details/RawDeal-19920123",
-        "url": "https://archive.org/download/RawDeal-19920123/Raw%20Deal%20-%201992-01-23%20-%20Side%20B.mp3",
-        "duration": 2819.0
+        "title": "Livin' Ass Out",
+        "creator": "Al Kapone",
+        "identifier": "12-death-trap",
+        "source": "https://archive.org/details/12-death-trap",
+        "url": "https://archive.org/download/12-death-trap/05%20Livin%27%20Ass%20Out.mp3",
+        "duration": 207.75
       },
       {
-        "title": "Future Flavas Hot 97 (04.12.96)",
-        "creator": "Marley Marl/Pete Rock",
-        "identifier": "FutureFlavas-19961204",
-        "source": "https://archive.org/details/FutureFlavas-19961204",
-        "url": "https://archive.org/download/FutureFlavas-19961204/Marley%20Marl%20%26%20Pete%20Rock%20-%20Future%20Flavas%20Hot%2097%20%2804.12.96%29.mp3",
-        "duration": 5544.41
-      },
-      {
-        "title": "The Operating Room (Dr. Dre) - Feb 10 1987",
-        "creator": "Dr. Dre",
-        "identifier": "TheOperatingRoom-DrDre-Feb101987",
-        "source": "https://archive.org/details/TheOperatingRoom-DrDre-Feb101987",
-        "url": "https://archive.org/download/TheOperatingRoom-DrDre-Feb101987/06%20-%20The%20Operating%20Room%20%28Dr.%20Dre%29%20-%20Feb%2010%201987.mp3",
-        "duration": 584.03
-      },
-      {
-        "title": "WPRB - 103.3 Princeton - Club Crush - February 8, 1990 - side 2",
-        "creator": "Unknown",
-        "identifier": "WPRB103.3PrincetonClubCrushFebruary81990Side3",
-        "source": "https://archive.org/details/WPRB103.3PrincetonClubCrushFebruary81990Side3",
-        "url": "https://archive.org/download/WPRB103.3PrincetonClubCrushFebruary81990Side3/WPRB%20-%20103.3%20Princeton%20-%20Club%20Crush%20-%20February%208%2C%201990%20-%20side%202.mp3",
-        "duration": 2745.0
+        "title": "UK Fresh 86, Part 5",
+        "creator": "Mike Allen",
+        "identifier": "CapitalRap-UKFresh86",
+        "source": "https://archive.org/details/CapitalRap-UKFresh86",
+        "url": "https://archive.org/download/CapitalRap-UKFresh86/UK%20Fresh%2086%2C%20Part%205.mp3",
+        "duration": 2834.0
       },
       {
         "title": "Raw Deal - 19910627 - Side C",
@@ -6967,12 +6943,116 @@
         "duration": 2821.0
       },
       {
-        "title": "Club Krush - Raw Deal - 1991-06-13 - Side C",
+        "title": "all eyez on me",
+        "creator": "2pac",
+        "identifier": "2Pac_-_Chopped_And_Screwed_-_Volume_1_2002",
+        "source": "https://archive.org/details/2Pac_-_Chopped_And_Screwed_-_Volume_1_2002",
+        "url": "https://archive.org/download/2Pac_-_Chopped_And_Screwed_-_Volume_1_2002/02-2pac-all_eyez_on_me-atx.mp3",
+        "duration": 361.23
+      },
+      {
+        "title": "Choices The Moment Of Truth",
+        "creator": "Al Kapone",
+        "identifier": "12-death-trap",
+        "source": "https://archive.org/details/12-death-trap",
+        "url": "https://archive.org/download/12-death-trap/14%20Choices%20The%20Moment%20Of%20Truth.mp3",
+        "duration": 192.55
+      },
+      {
+        "title": "DJ Mike 2600 - [2001] - C'mon Man... Can't You Just Play Some Hip Hop - Side B",
+        "creator": "DJ Mike 2600",
+        "identifier": "DJMike2600-CmonMan...CantYouJustPlaySomeHipHop",
+        "source": "https://archive.org/details/DJMike2600-CmonMan...CantYouJustPlaySomeHipHop",
+        "url": "https://archive.org/download/DJMike2600-CmonMan...CantYouJustPlaySomeHipHop/DJ%20Mike%202600%20-%20%5B2001%5D%20-%20C%27mon%20Man...%20Can%27t%20You%20Just%20Play%20Some%20Hip%20Hop%20-%20Side%20B.mp3",
+        "duration": 1784.0
+      },
+      {
+        "title": "Black Trump (Instrumental)",
+        "creator": "Cocoa Brovaz",
+        "identifier": "black-trump-radio",
+        "source": "https://archive.org/details/black-trump-radio",
+        "url": "https://archive.org/download/black-trump-radio/Black%20Trump%20%28Instrumental%29.mp3",
+        "duration": 182.36
+      },
+      {
+        "title": "Runnin' Around Another",
+        "creator": "MF DOOM",
+        "identifier": "doom2009",
+        "source": "https://archive.org/details/doom2009",
+        "url": "https://archive.org/download/doom2009/35%20DOOM%20-%20Running%20Around%20Another.mp3",
+        "duration": 118.05
+      },
+      {
+        "title": "Dead Prez",
+        "creator": "Tony Touch",
+        "identifier": "Tony_Touch_-_Power_Cypha_Pt._3",
+        "source": "https://archive.org/details/Tony_Touch_-_Power_Cypha_Pt._3",
+        "url": "https://archive.org/download/Tony_Touch_-_Power_Cypha_Pt._3/Power%20Cypha%20Pt.%203%20%28Disc%202%29/04%20Dead%20Prez.mp3",
+        "duration": 192.26
+      },
+      {
+        "title": "Geto Madness",
+        "creator": "South Circle",
+        "identifier": "south-circle-anotha-day-anotha-balla",
+        "source": "https://archive.org/details/south-circle-anotha-day-anotha-balla",
+        "url": "https://archive.org/download/south-circle-anotha-day-anotha-balla/02%20-%20Geto%20Madness.mp3",
+        "duration": 200.65
+      },
+      {
+        "title": "hit em up",
+        "creator": "2pac",
+        "identifier": "2Pac_-_Chopped_And_Screwed_-_Volume_1_2002",
+        "source": "https://archive.org/details/2Pac_-_Chopped_And_Screwed_-_Volume_1_2002",
+        "url": "https://archive.org/download/2Pac_-_Chopped_And_Screwed_-_Volume_1_2002/07-2pac-hit_em_up-atx.mp3",
+        "duration": 352.66
+      },
+      {
+        "title": "[Mix] H.A.N.",
+        "creator": "Shawty Pimp",
+        "identifier": "13-makin-heavy-profits",
+        "source": "https://archive.org/details/13-makin-heavy-profits",
+        "url": "https://archive.org/download/13-makin-heavy-profits/07%20%5BMix%5D%20H.A.N..mp3",
+        "duration": 243.38
+      },
+      {
+        "title": "Mama Shoulda Had An Abortion",
+        "creator": "Alley Cats",
+        "identifier": "08-loves-for-real",
+        "source": "https://archive.org/details/08-loves-for-real",
+        "url": "https://archive.org/download/08-loves-for-real/05%20Mama%20Shoulda%20Had%20An%20Abortion.mp3",
+        "duration": 285.55
+      },
+      {
+        "title": "KMOJ-FM Minneapolis January 1988 Hip-Hop Shop 1",
         "creator": "Unknown",
-        "identifier": "ClubKrushrawDeal-1991-06-13",
-        "source": "https://archive.org/details/ClubKrushrawDeal-1991-06-13",
-        "url": "https://archive.org/download/ClubKrushrawDeal-1991-06-13/ClubKrush-RawDeal-1991-06-13-SideC.mp3",
-        "duration": 2686.0
+        "identifier": "KMOJFMMinneapolisJanuary1988HipHopShop1",
+        "source": "https://archive.org/details/KMOJFMMinneapolisJanuary1988HipHopShop1",
+        "url": "https://archive.org/download/KMOJFMMinneapolisJanuary1988HipHopShop1/KMOJ-FM%20Minneapolis%20January%201988%20Hip-Hop%20Shop%201.mp3",
+        "duration": 2861.71
+      },
+      {
+        "title": "The Matrix",
+        "creator": "Black Milk Ft. Pharoahe Monch, DJ Premier, Sean Price",
+        "identifier": "VA-DJ_Premier-Time_4_Change-Bootleg-2008-FTD",
+        "source": "https://archive.org/details/VA-DJ_Premier-Time_4_Change-Bootleg-2008-FTD",
+        "url": "https://archive.org/download/VA-DJ_Premier-Time_4_Change-Bootleg-2008-FTD/Track_19%20%281%29.mp3",
+        "duration": 265.98
+      },
+      {
+        "title": "KMOJ-FM Minneapolis February 1988 Hip-Hop Shop 3",
+        "creator": "Unknown",
+        "identifier": "KMOJFMMinneapolisFebruary1988HipHopShop4",
+        "source": "https://archive.org/details/KMOJFMMinneapolisFebruary1988HipHopShop4",
+        "url": "https://archive.org/download/KMOJFMMinneapolisFebruary1988HipHopShop4/KMOJ-FM%20Minneapolis%20February%201988%20Hip-Hop%20Shop%203.mp3",
+        "duration": 2833.11
+      },
+      {
+        "title": "The Stretch Armstrong and Bobbito Show - January 16, 1997 - Side A",
+        "creator": "Stretch Armstrong and Bobbito Garcia",
+        "identifier": "TheStretchArmstrongAndBobbitoShow-19970116",
+        "source": "https://archive.org/details/TheStretchArmstrongAndBobbitoShow-19970116",
+        "url": "https://archive.org/download/TheStretchArmstrongAndBobbitoShow-19970116/The%20Stretch%20Armstrong%20and%20Bobbito%20Show%20-%20January%2016%2C%201997%20-%20Side%20A.mp3",
+        "duration": 3110.0
       },
       {
         "title": "UK Fresh 86, Part 4",
@@ -6983,36 +7063,52 @@
         "duration": 2829.0
       },
       {
-        "title": "The Chuck Chillout Show (KISS FM) - April 29, 1988",
-        "creator": "DJ Chuck Chillout",
-        "identifier": "ChuckChilloutShow-19880429",
-        "source": "https://archive.org/details/ChuckChilloutShow-19880429",
-        "url": "https://archive.org/download/ChuckChilloutShow-19880429/03%20-%20The%20Chuck%20Chillout%20Show%20%28KISS%20FM%29%20-%20April%2029%2C%201988.mp3",
-        "duration": 1128.02
+        "title": "Club Krush - Raw Deal - 1991-06-13 - Side D",
+        "creator": "Unknown",
+        "identifier": "ClubKrushrawDeal-1991-06-13",
+        "source": "https://archive.org/details/ClubKrushrawDeal-1991-06-13",
+        "url": "https://archive.org/download/ClubKrushrawDeal-1991-06-13/ClubKrush-RawDeal-1991-06-13-SideD.mp3",
+        "duration": 2819.0
       },
       {
-        "title": "UndaGround Sound Mix Show 1994 - DJ Samps - WXDU 88.7 - Side B",
-        "creator": "DJ Samps",
-        "identifier": "UndaGroundSoundMixShow1994",
-        "source": "https://archive.org/details/UndaGroundSoundMixShow1994",
-        "url": "https://archive.org/download/UndaGroundSoundMixShow1994/UndaGround%20Sound%20Mix%20Show%201994%20-%20DJ%20Samps%20-%20WXDU%2088.7%20-%20Side%20B.mp3",
-        "duration": 2803.0
+        "title": "Comin Like A Real Nigga",
+        "creator": "Shawty Pimp",
+        "identifier": "13-makin-heavy-profits",
+        "source": "https://archive.org/details/13-makin-heavy-profits",
+        "url": "https://archive.org/download/13-makin-heavy-profits/10%20Comin%20Like%20A%20Real%20Nigga.mp3",
+        "duration": 148.27
       },
       {
-        "title": "Q102 Hip-Hop Review - May 15, 1994 - Side A",
-        "creator": "Q102",
-        "identifier": "Q102HipHopReview-19940515",
-        "source": "https://archive.org/details/Q102HipHopReview-19940515",
-        "url": "https://archive.org/download/Q102HipHopReview-19940515/Q102%20Hip-Hop%20Review%20-%20May%2015%2C%201994%20-%20Side%20A.mp3",
-        "duration": 2813.0
+        "title": "Destiny (Intro)",
+        "creator": "Soul Starr",
+        "identifier": "LegendInItzOwnTime...beatTape",
+        "source": "https://archive.org/details/LegendInItzOwnTime...beatTape",
+        "url": "https://archive.org/download/LegendInItzOwnTime...beatTape/Destinyintro.mp3",
+        "duration": 113.19
       },
       {
-        "title": "Frankie Crocker 107.5 WBLS 10th & 15th Sept 1983 TDK D90",
-        "creator": "Frankie Crocker",
-        "identifier": "FrankieCrocker-WBLS--Sept1983",
-        "source": "https://archive.org/details/FrankieCrocker-WBLS--Sept1983",
-        "url": "https://archive.org/download/FrankieCrocker-WBLS--Sept1983/Frankie%20Crocker%20107.5%20WBLS%2010th%20%26%2015th%20Sept%201983%20TDK%20D90.mp3",
-        "duration": 4697.0
+        "title": "09. Fundamentals Of Ripgut Cannibalism (Outro)",
+        "creator": "BROTHA LYNCH HUNG / 187_NOTOR1OUS_NME",
+        "identifier": "brotha-lynch-hung-24-deep",
+        "source": "https://archive.org/details/brotha-lynch-hung-24-deep",
+        "url": "https://archive.org/download/brotha-lynch-hung-24-deep/09.%20Fundamentals%20Of%20Ripgut%20Cannibalism%20%28Outro%29.mp3",
+        "duration": 125.96
+      },
+      {
+        "title": "Id Rather Be",
+        "creator": "Soul Starr",
+        "identifier": "LegendInItzOwnTime...beatTape",
+        "source": "https://archive.org/details/LegendInItzOwnTime...beatTape",
+        "url": "https://archive.org/download/LegendInItzOwnTime...beatTape/IdRatherBe.mp3",
+        "duration": 178.47
+      },
+      {
+        "title": "Laze - The Year in Rap 1993 - Side B",
+        "creator": "Laze",
+        "identifier": "TheYearInRap1993",
+        "source": "https://archive.org/details/TheYearInRap1993",
+        "url": "https://archive.org/download/TheYearInRap1993/Laze%20-%20The%20Year%20in%20Rap%201993%20-%20Side%20B.mp3",
+        "duration": 2798.0
       },
       {
         "title": "Club Krush - Raw Deal - 1991-06-13 - Side A",
@@ -7023,36 +7119,124 @@
         "duration": 2818.0
       },
       {
-        "title": "The Chuck Chillout Show (KISS FM) - April 29, 1988",
-        "creator": "DJ Chuck Chillout",
-        "identifier": "ChuckChilloutShow-19880429",
-        "source": "https://archive.org/details/ChuckChilloutShow-19880429",
-        "url": "https://archive.org/download/ChuckChilloutShow-19880429/05%20-%20The%20Chuck%20Chillout%20Show%20%28KISS%20FM%29%20-%20April%2029%2C%201988.mp3",
-        "duration": 1979.33
+        "title": "Biochemical Equation (feat. RZA)",
+        "creator": "MF DOOM",
+        "identifier": "doom2009",
+        "source": "https://archive.org/details/doom2009",
+        "url": "https://archive.org/download/doom2009/13%20-%20Think%20Differently%20-%20Biochemical%20Equation%20%28feat%20RZA%20%20MF%20Doom%20%29.mp3",
+        "duration": 238.68
       },
       {
-        "title": "Club Krush - 1988-12-31 - Side B",
-        "creator": "WPRB",
-        "identifier": "ClubCrush19881231",
-        "source": "https://archive.org/details/ClubCrush19881231",
-        "url": "https://archive.org/download/ClubCrush19881231/ClubKrush-1988-12-31-SideB.mp3",
-        "duration": 2802.0
+        "title": "Blahzay Blahzay",
+        "creator": "Tony Touch",
+        "identifier": "Tony_Touch_-_Power_Cypha_Pt._3",
+        "source": "https://archive.org/details/Tony_Touch_-_Power_Cypha_Pt._3",
+        "url": "https://archive.org/download/Tony_Touch_-_Power_Cypha_Pt._3/Power%20Cypha%20Pt.%203%20%28Disc%202%29/24%20Blahzay%20Blahzay.mp3",
+        "duration": 130.09
       },
       {
-        "title": "The Stretch Armstrong and Bobbito Show - January 16, 1997 - Side B",
+        "title": "Aggravated Rasta (feat. Klondike Kat)",
+        "creator": "Street Military",
+        "identifier": "20200530_20200530_1520",
+        "source": "https://archive.org/details/20200530_20200530_1520",
+        "url": "https://archive.org/download/20200530_20200530_1520/08.%20Street%20Military%20-%20Aggravated%20Rasta%20%28feat.%20Klondike%20Kat%29.mp3",
+        "duration": 232.23
+      },
+      {
+        "title": "Black Lacker",
+        "creator": "Big Mike",
+        "identifier": "DJScrewChapter027PlotsSchemes1997",
+        "source": "https://archive.org/details/DJScrewChapter027PlotsSchemes1997",
+        "url": "https://archive.org/download/DJScrewChapter027PlotsSchemes1997/203.%20Big%20Mike%20-%20Black%20Lacker.mp3",
+        "duration": 337.21
+      },
+      {
+        "title": "Murderer",
+        "creator": "Playa G",
+        "identifier": "playa-g-pimp-shit",
+        "source": "https://archive.org/details/playa-g-pimp-shit",
+        "url": "https://archive.org/download/playa-g-pimp-shit/Playa%20G%20-%20Pimp%20Shit%20%281996%29/01.%20Playa%20G%20-%20Murderer.mp3",
+        "duration": 305.35
+      },
+      {
+        "title": "Raw Deal - 19910627 - Side A",
+        "creator": "103.3 WPRB Princeton",
+        "identifier": "RawDeal-19910627",
+        "source": "https://archive.org/details/RawDeal-19910627",
+        "url": "https://archive.org/download/RawDeal-19910627/RawDeal-19910627-SideA.mp3",
+        "duration": 2766.0
+      },
+      {
+        "title": "Intro",
+        "creator": "Shawty Pimp",
+        "identifier": "13-makin-heavy-profits",
+        "source": "https://archive.org/details/13-makin-heavy-profits",
+        "url": "https://archive.org/download/13-makin-heavy-profits/01%20Intro.mp3",
+        "duration": 184.69
+      },
+      {
+        "title": "Hoodlum",
+        "creator": "DJ Clue",
+        "identifier": "VA-DJ_Clue-Clue_Manatti-The_Clue_World_Order-1997-4HM",
+        "source": "https://archive.org/details/VA-DJ_Clue-Clue_Manatti-The_Clue_World_Order-1997-4HM",
+        "url": "https://archive.org/download/VA-DJ_Clue-Clue_Manatti-The_Clue_World_Order-1997-4HM/05-dj_clue-hoodlum-4hm.mp3",
+        "duration": 241.51
+      },
+      {
+        "title": "Stretch and Bobbito - 1996-08-15 - Side B",
         "creator": "Stretch Armstrong and Bobbito Garcia",
-        "identifier": "TheStretchArmstrongAndBobbitoShow-19970116",
-        "source": "https://archive.org/details/TheStretchArmstrongAndBobbitoShow-19970116",
-        "url": "https://archive.org/download/TheStretchArmstrongAndBobbitoShow-19970116/The%20Stretch%20Armstrong%20and%20Bobbito%20Show%20-%20January%2016%2C%201997%20-%20Side%20B.mp3",
-        "duration": 3108.0
+        "identifier": "StretchAndBobbito-19960815",
+        "source": "https://archive.org/details/StretchAndBobbito-19960815",
+        "url": "https://archive.org/download/StretchAndBobbito-19960815/Stretch%20and%20Bobbito%20-%201996-08-15%20-%20Side%20B.mp3",
+        "duration": 3432.0
       },
       {
-        "title": "Diggin in the Crates - 2000-12-07 - side 3 - raw",
-        "creator": "91.5 WMWC",
-        "identifier": "DigginInTheCrates-20001207",
-        "source": "https://archive.org/details/DigginInTheCrates-20001207",
-        "url": "https://archive.org/download/DigginInTheCrates-20001207/Diggin%20in%20the%20Crates%20-%202000-12-07%20-%20side%203%20-%20raw.mp3",
-        "duration": 2648.0
+        "title": "Nothin's Gonna Stop Me",
+        "creator": "Go Getters",
+        "identifier": "the-go-getters-world-record-holders-bootleg",
+        "source": "https://archive.org/details/the-go-getters-world-record-holders-bootleg",
+        "url": "https://archive.org/download/the-go-getters-world-record-holders-bootleg/09-go_getters-nothins_gonna_stop_me-prm.mp3",
+        "duration": 162.23
+      },
+      {
+        "title": "01. Thought They Knew (Intro)",
+        "creator": "BROTHA LYNCH HUNG / 187_NOTOR1OUS_NME",
+        "identifier": "brotha-lynch-hung-24-deep",
+        "source": "https://archive.org/details/brotha-lynch-hung-24-deep",
+        "url": "https://archive.org/download/brotha-lynch-hung-24-deep/01.%20Thought%20They%20Knew%20%28Intro%29.mp3",
+        "duration": 114.08
+      },
+      {
+        "title": "How Many Niggas Wanna Ride Tonight",
+        "creator": "Richie Rich",
+        "identifier": "DJScrewChapter027PlotsSchemes1997",
+        "source": "https://archive.org/details/DJScrewChapter027PlotsSchemes1997",
+        "url": "https://archive.org/download/DJScrewChapter027PlotsSchemes1997/204.%20Richie%20Rich%20-%20How%20Many%20Niggas%20Wanna%20Ride%20Tonight.mp3",
+        "duration": 332.3
+      },
+      {
+        "title": "Fuck The Trunk (feat. Lil` Milt)",
+        "creator": "Playa G",
+        "identifier": "playa-g-pimp-shit",
+        "source": "https://archive.org/details/playa-g-pimp-shit",
+        "url": "https://archive.org/download/playa-g-pimp-shit/Playa%20G%20-%20Pimp%20Shit%20%281996%29/03.%20Playa%20G%20-%20Fuck%20The%20Trunk%20%28feat.%20Lil%60%20Milt%29.mp3",
+        "duration": 311.51
+      },
+      {
+        "title": "tommy wright iii-intro-bbz",
+        "creator": "Tommy Wright III",
+        "identifier": "tommy-wright-iii-memphis-massacre",
+        "source": "https://archive.org/details/tommy-wright-iii-memphis-massacre",
+        "url": "https://archive.org/download/tommy-wright-iii-memphis-massacre/01-tommy_wright_iii-intro-bbz.mp3",
+        "duration": 102.85
+      },
+      {
+        "title": "Hi Power (feat. Daz Dillinger, Rage & RBX)",
+        "creator": "Dr. Dre",
+        "identifier": "20200530_20200530_1520",
+        "source": "https://archive.org/details/20200530_20200530_1520",
+        "url": "https://archive.org/download/20200530_20200530_1520/02.%20Dr.%20Dre%20-%20Hi%20Power%20%28feat.%20Daz%20Dillinger%2C%20Rage%20%26%20RBX%29.mp3",
+        "duration": 406.26
       },
       {
         "title": "The Stretch Armstrong and Bobbito Show - July 7, 1994 - Side D",
@@ -7063,28 +7247,260 @@
         "duration": 3266.0
       },
       {
-        "title": "KSOL - 9 O'Clock Beat - 1989",
-        "creator": "Marcos Gutierrez",
-        "identifier": "KSOL9OClockBeat1989",
-        "source": "https://archive.org/details/KSOL9OClockBeat1989",
-        "url": "https://archive.org/download/KSOL9OClockBeat1989/KSOL%20-%209%20O%27Clock%20Beat%20-%201989.mp3",
-        "duration": 2213.0
+        "title": "Hey AZ",
+        "creator": "DJ Clue",
+        "identifier": "VA-DJ_Clue-Clue_Manatti-The_Clue_World_Order-1997-4HM",
+        "source": "https://archive.org/details/VA-DJ_Clue-Clue_Manatti-The_Clue_World_Order-1997-4HM",
+        "url": "https://archive.org/download/VA-DJ_Clue-Clue_Manatti-The_Clue_World_Order-1997-4HM/01-dj_clue-hey_az-4hm.mp3",
+        "duration": 264.42
       },
       {
-        "title": "Best Of 1995 (Dec 95)",
-        "creator": "Funkmaster Flex",
-        "identifier": "FunkmasterFlex-BestOf1995-199512",
-        "source": "https://archive.org/details/FunkmasterFlex-BestOf1995-199512",
-        "url": "https://archive.org/download/FunkmasterFlex-BestOf1995-199512/Funkmaster%20Flex%20-%20Best%20Of%201995%20%28Dec%2095%29.mp3",
-        "duration": 4319.79
+        "title": "Peep Into My Mask",
+        "creator": "Criminal Mafia",
+        "identifier": "criminal-mafia-crucifixion-2",
+        "source": "https://archive.org/details/criminal-mafia-crucifixion-2",
+        "url": "https://archive.org/download/criminal-mafia-crucifixion-2/Criminal%20Mafia%20-%20The%20Crucifixion%202%20%281996%29/08.%20Criminal%20Mafia%20-%20Peep%20Into%20My%20Mask.mp3",
+        "duration": 242.16
       },
       {
-        "title": "Mike Allen Feb 1985",
+        "title": "Another Lyrical Drive By",
+        "creator": "Al Kapone",
+        "identifier": "12-death-trap",
+        "source": "https://archive.org/details/12-death-trap",
+        "url": "https://archive.org/download/12-death-trap/01%20Another%20Lyrical%20Drive%20By.mp3",
+        "duration": 240.07
+      },
+      {
+        "title": "Livin' In A Distance",
+        "creator": "Alley Cats",
+        "identifier": "08-loves-for-real",
+        "source": "https://archive.org/details/08-loves-for-real",
+        "url": "https://archive.org/download/08-loves-for-real/04%20Livin%27%20In%20A%20Distance.mp3",
+        "duration": 195.55
+      },
+      {
+        "title": "The Stretch Armstrong and Bobbito Show - July 7, 1994 - Side A",
+        "creator": "Stretch Armstrong & Bobbito Garcia",
+        "identifier": "TheStretchArmstrongAndBobbitoShow-19940707",
+        "source": "https://archive.org/details/TheStretchArmstrongAndBobbitoShow-19940707",
+        "url": "https://archive.org/download/TheStretchArmstrongAndBobbitoShow-19940707/The%20Stretch%20Armstrong%20and%20Bobbito%20Show%20-%20July%207%2C%201994%20-%20Side%20A.mp3",
+        "duration": 3597.0
+      },
+      {
+        "title": "08. Walkin' 2 My Funeral",
+        "creator": "BROTHA LYNCH HUNG / 187_NOTOR1OUS_NME",
+        "identifier": "brotha-lynch-hung-24-deep",
+        "source": "https://archive.org/details/brotha-lynch-hung-24-deep",
+        "url": "https://archive.org/download/brotha-lynch-hung-24-deep/08.%20Walkin%27%202%20My%20Funeral.mp3",
+        "duration": 239.62
+      },
+      {
+        "title": "Playa G - Livin` In Memphis",
+        "creator": "Playa G",
+        "identifier": "playa-g-pimp-shit",
+        "source": "https://archive.org/details/playa-g-pimp-shit",
+        "url": "https://archive.org/download/playa-g-pimp-shit/Playa%20G%20-%20Pimp%20Shit%20%281996%29/11.%20Playa%20G%20-%20Livin%60%20In%20Memphis.mp3",
+        "duration": 286.41
+      },
+      {
+        "title": "Red Alert 19850810 KISS",
+        "creator": "Kool DJ Red Alert",
+        "identifier": "RedAlert-19850810",
+        "source": "https://archive.org/details/RedAlert-19850810",
+        "url": "https://archive.org/download/RedAlert-19850810/Red_Alert_19850810_KISS.mp3",
+        "duration": 2750.0
+      },
+      {
+        "title": "As Live As It Gets",
+        "creator": "Royce Da 5'9\", Dj Premier, & Statik Selektah",
+        "identifier": "Royce_Da_59_and_Statik_Selektah_-_The_Bar_Exam_Hosted_By_DJ_Premier_chesbomb",
+        "source": "https://archive.org/details/Royce_Da_59_and_Statik_Selektah_-_The_Bar_Exam_Hosted_By_DJ_Premier_chesbomb",
+        "url": "https://archive.org/download/Royce_Da_59_and_Statik_Selektah_-_The_Bar_Exam_Hosted_By_DJ_Premier_chesbomb/09%20As%20Live%20As%20It%20Gets.mp3",
+        "duration": 103.42
+      },
+      {
+        "title": "Da Superfriendz (feat. Vast Aire)",
+        "creator": "MF DOOM",
+        "identifier": "doom2009",
+        "source": "https://archive.org/details/doom2009",
+        "url": "https://archive.org/download/doom2009/36%20DOOM%20-%20Da%20Superfriendz%20%28Feat.%20Vast%20Aire%29.mp3",
+        "duration": 188.11
+      },
+      {
+        "title": "tommy wright iii-shoot them muthafuckas-bbz",
+        "creator": "Tommy Wright III",
+        "identifier": "tommy-wright-iii-memphis-massacre",
+        "source": "https://archive.org/details/tommy-wright-iii-memphis-massacre",
+        "url": "https://archive.org/download/tommy-wright-iii-memphis-massacre/03-tommy_wright_iii-shoot_them_muthafuckas-bbz.mp3",
+        "duration": 374.19
+      },
+      {
+        "title": "Neva Take Me Alive",
+        "creator": "South Circle",
+        "identifier": "south-circle-anotha-day-anotha-balla",
+        "source": "https://archive.org/details/south-circle-anotha-day-anotha-balla",
+        "url": "https://archive.org/download/south-circle-anotha-day-anotha-balla/11%20-%20Neva%20Take%20Me%20Alive.mp3",
+        "duration": 225.34
+      },
+      {
+        "title": "The Cats Got Your Trunk",
+        "creator": "Alley Cats",
+        "identifier": "08-loves-for-real",
+        "source": "https://archive.org/details/08-loves-for-real",
+        "url": "https://archive.org/download/08-loves-for-real/01%20The%20Cats%20Got%20Your%20Trunk.mp3",
+        "duration": 250.38
+      },
+      {
+        "title": "UK Fresh 86, Part 1",
         "creator": "Mike Allen",
-        "identifier": "MikeAllen-Feb1985",
-        "source": "https://archive.org/details/MikeAllen-Feb1985",
-        "url": "https://archive.org/download/MikeAllen-Feb1985/Mike%20Allen%20-%20Feb%201985%20%5B1%5D.mp3",
-        "duration": 2600.72
+        "identifier": "CapitalRap-UKFresh86",
+        "source": "https://archive.org/details/CapitalRap-UKFresh86",
+        "url": "https://archive.org/download/CapitalRap-UKFresh86/UK%20Fresh%2086%2C%20Part%201.mp3",
+        "duration": 2840.0
+      },
+      {
+        "title": "Doomsday",
+        "creator": "MF Doom",
+        "identifier": "MF-Doom-2004-05-27",
+        "source": "https://archive.org/details/MF-Doom-2004-05-27",
+        "url": "https://archive.org/download/MF-Doom-2004-05-27/10%20-%20Doomsday.mp3",
+        "duration": 205.0
+      },
+      {
+        "title": "Stretch and Bobbito - 1996-08-15 - Side A",
+        "creator": "Stretch Armstrong and Bobbito Garcia",
+        "identifier": "StretchAndBobbito-19960815",
+        "source": "https://archive.org/details/StretchAndBobbito-19960815",
+        "url": "https://archive.org/download/StretchAndBobbito-19960815/Stretch%20and%20Bobbito%20-%201996-08-15%20-%20Side%20A.mp3",
+        "duration": 3429.0
+      },
+      {
+        "title": "Club Krush - 1988-12-31 - Side G",
+        "creator": "WPRB",
+        "identifier": "ClubCrush19881231",
+        "source": "https://archive.org/details/ClubCrush19881231",
+        "url": "https://archive.org/download/ClubCrush19881231/ClubKrush-1988-12-31-SideG.mp3",
+        "duration": 693.0
+      },
+      {
+        "title": "Outro Tony Touch",
+        "creator": "Tony Touch",
+        "identifier": "Tony_Touch_-_Power_Cypha_Pt._3",
+        "source": "https://archive.org/details/Tony_Touch_-_Power_Cypha_Pt._3",
+        "url": "https://archive.org/download/Tony_Touch_-_Power_Cypha_Pt._3/Power%20Cypha%20Pt.%203%20%28Disc%202%29/25%20Outro%20Tony%20Touch.mp3",
+        "duration": 114.78
+      },
+      {
+        "title": "No One Going To Love",
+        "creator": "SOS Band",
+        "identifier": "DJScrewChapter027PlotsSchemes1997",
+        "source": "https://archive.org/details/DJScrewChapter027PlotsSchemes1997",
+        "url": "https://archive.org/download/DJScrewChapter027PlotsSchemes1997/206.%20SOS%20Band%20-%20No%20One%20Going%20To%20Love.mp3",
+        "duration": 519.05
+      },
+      {
+        "title": "Just Another Day (Unrealeased)",
+        "creator": "Lloyd Banks",
+        "identifier": "VA-DJ_Clue_And_Desert_Storm_Present-The_Mixtape_After_Tomorrow_-2004-mf-",
+        "source": "https://archive.org/details/VA-DJ_Clue_And_Desert_Storm_Present-The_Mixtape_After_Tomorrow_-2004-mf-",
+        "url": "https://archive.org/download/VA-DJ_Clue_And_Desert_Storm_Present-The_Mixtape_After_Tomorrow_-2004-mf-/19-lloyd_banks-just_another_day_%28unrealeased%29-whoa.mp3",
+        "duration": 208.22
+      },
+      {
+        "title": "IllaJabes 4Eva (Dilla and Nujabes)",
+        "creator": "Soul Starr",
+        "identifier": "SoulStarr-inspirationtributeToNujabes",
+        "source": "https://archive.org/details/SoulStarr-inspirationtributeToNujabes",
+        "url": "https://archive.org/download/SoulStarr-inspirationtributeToNujabes/Illajabes4evadillaAndNujabes.mp3",
+        "duration": 161.31
+      },
+      {
+        "title": "Don`t Let This Be Your Death Wish",
+        "creator": "Criminal Mafia",
+        "identifier": "criminal-mafia-crucifixion-2",
+        "source": "https://archive.org/details/criminal-mafia-crucifixion-2",
+        "url": "https://archive.org/download/criminal-mafia-crucifixion-2/Criminal%20Mafia%20-%20The%20Crucifixion%202%20%281996%29/13.%20Criminal%20Mafia%20-%20Don%60t%20Let%20This%20Be%20Your%20Death%20Wish.mp3",
+        "duration": 266.53
+      },
+      {
+        "title": "dj cold blooded remix of smil",
+        "creator": "2pac",
+        "identifier": "2Pac_-_Chopped_And_Screwed_-_Volume_1_2002",
+        "source": "https://archive.org/details/2Pac_-_Chopped_And_Screwed_-_Volume_1_2002",
+        "url": "https://archive.org/download/2Pac_-_Chopped_And_Screwed_-_Volume_1_2002/14-2pac-dj_cold_blooded_remix_of_smile-atx.mp3",
+        "duration": 325.65
+      },
+      {
+        "title": "tommy wright iii-shoot to kill-bbz",
+        "creator": "Tommy Wright III",
+        "identifier": "tommy-wright-iii-memphis-massacre",
+        "source": "https://archive.org/details/tommy-wright-iii-memphis-massacre",
+        "url": "https://archive.org/download/tommy-wright-iii-memphis-massacre/02-tommy_wright_iii-shoot_to_kill-bbz.mp3",
+        "duration": 312.75
+      },
+      {
+        "title": "AYtee_world play Afro hip-hop instrumental via instrumentals.com.ng",
+        "creator": "instrumentals.com.ng",
+        "identifier": "ayteeworldplayafrohiphopinstrumentalviainstrumentals.com.ng",
+        "source": "https://archive.org/details/ayteeworldplayafrohiphopinstrumentalviainstrumentals.com.ng",
+        "url": "https://archive.org/download/ayteeworldplayafrohiphopinstrumentalviainstrumentals.com.ng/AYtee_world%20play%20Afro%20hip-hop%20instrumental%20via%20instrumentals.com.ng.mp3",
+        "duration": 223.59
+      },
+      {
+        "title": "Laze - The Year in Rap 1993 - Side A",
+        "creator": "Laze",
+        "identifier": "TheYearInRap1993",
+        "source": "https://archive.org/details/TheYearInRap1993",
+        "url": "https://archive.org/download/TheYearInRap1993/Laze%20-%20The%20Year%20in%20Rap%201993%20-%20Side%20A.mp3",
+        "duration": 2684.0
+      },
+      {
+        "title": "KMOJ-FM Minneapolis August 1988 Hip-Hop Shop 2",
+        "creator": "Unknown",
+        "identifier": "KMOJFMMinneapolisFebruary1988HipHopShop4",
+        "source": "https://archive.org/details/KMOJFMMinneapolisFebruary1988HipHopShop4",
+        "url": "https://archive.org/download/KMOJFMMinneapolisFebruary1988HipHopShop4/KMOJ-FM%20Minneapolis%20August%201988%20Hip-Hop%20Shop%202.mp3",
+        "duration": 2863.67
+      },
+      {
+        "title": "Show Sum Love (Feb,26th)",
+        "creator": "Soul Starr",
+        "identifier": "SoulStarr-inspirationtributeToNujabes",
+        "source": "https://archive.org/details/SoulStarr-inspirationtributeToNujabes",
+        "url": "https://archive.org/download/SoulStarr-inspirationtributeToNujabes/ShowSumLovefeb26th.mp3",
+        "duration": 187.22
+      },
+      {
+        "title": "On 10 in A Benz",
+        "creator": "Go Getters",
+        "identifier": "the-go-getters-world-record-holders-bootleg",
+        "source": "https://archive.org/details/the-go-getters-world-record-holders-bootleg",
+        "url": "https://archive.org/download/the-go-getters-world-record-holders-bootleg/10-go_getters-on_10_in_a_benz-prm.mp3",
+        "duration": 255.09
+      },
+      {
+        "title": "All I Need",
+        "creator": "Go Getters",
+        "identifier": "the-go-getters-world-record-holders-bootleg",
+        "source": "https://archive.org/details/the-go-getters-world-record-holders-bootleg",
+        "url": "https://archive.org/download/the-go-getters-world-record-holders-bootleg/01-go_getters-all_i_need-prm.mp3",
+        "duration": 209.64
+      },
+      {
+        "title": "Million",
+        "creator": "Sheek",
+        "identifier": "VA-DJ_Clue_And_Desert_Storm_Present-The_Mixtape_After_Tomorrow_-2004-mf-",
+        "source": "https://archive.org/details/VA-DJ_Clue_And_Desert_Storm_Present-The_Mixtape_After_Tomorrow_-2004-mf-",
+        "url": "https://archive.org/download/VA-DJ_Clue_And_Desert_Storm_Present-The_Mixtape_After_Tomorrow_-2004-mf-/10-sheek-million-whoa.mp3",
+        "duration": 151.04
+      },
+      {
+        "title": "Mr Magic Rap Attack with Mr Magic & Marley Marl - 5 Sept 1988 [REMASTERED]",
+        "creator": "WBLS",
+        "identifier": "RapAttack-19880905",
+        "source": "https://archive.org/details/RapAttack-19880905",
+        "url": "https://archive.org/download/RapAttack-19880905/Mr%20Magic%20Rap%20Attack%20with%20Mr%20Magic%20%26%20Marley%20Marl%20-%205%20Sept%201988%20%5BREMASTERED%5D.mp3",
+        "duration": 4611.98
       },
       {
         "title": "WKCR 29.11.90",
@@ -7095,36 +7511,124 @@
         "duration": 5250.98
       },
       {
-        "title": "WPRB - 103.3 Princeton - Club Crush - February 8, 1990 - side 1",
+        "title": "AudioTrack 01",
+        "creator": "no artist",
+        "identifier": "iuma-stones_throw",
+        "source": "https://archive.org/details/iuma-stones_throw",
+        "url": "https://archive.org/download/iuma-stones_throw/Stones_Throw_-_Perfect_World.mp3",
+        "duration": 243.65
+      },
+      {
+        "title": "Raw Deal - 19910627 - Side B",
+        "creator": "103.3 WPRB Princeton",
+        "identifier": "RawDeal-19910627",
+        "source": "https://archive.org/details/RawDeal-19910627",
+        "url": "https://archive.org/download/RawDeal-19910627/RawDeal-19910627-SideB.mp3",
+        "duration": 2741.0
+      },
+      {
+        "title": "The Stretch Armstrong and Bobbito Show - January 16, 1997 - Side B",
+        "creator": "Stretch Armstrong and Bobbito Garcia",
+        "identifier": "TheStretchArmstrongAndBobbitoShow-19970116",
+        "source": "https://archive.org/details/TheStretchArmstrongAndBobbitoShow-19970116",
+        "url": "https://archive.org/download/TheStretchArmstrongAndBobbitoShow-19970116/The%20Stretch%20Armstrong%20and%20Bobbito%20Show%20-%20January%2016%2C%201997%20-%20Side%20B.mp3",
+        "duration": 3108.0
+      },
+      {
+        "title": "Club Krush - 1988-12-31 - Side B",
+        "creator": "WPRB",
+        "identifier": "ClubCrush19881231",
+        "source": "https://archive.org/details/ClubCrush19881231",
+        "url": "https://archive.org/download/ClubCrush19881231/ClubKrush-1988-12-31-SideB.mp3",
+        "duration": 2802.0
+      },
+      {
+        "title": "Flower (Mellow)",
+        "creator": "Soul Starr",
+        "identifier": "SoulStarr-inspirationtributeToNujabes",
+        "source": "https://archive.org/details/SoulStarr-inspirationtributeToNujabes",
+        "url": "https://archive.org/download/SoulStarr-inspirationtributeToNujabes/Flowermellow.mp3",
+        "duration": 157.94
+      },
+      {
+        "title": "Tell You Why Im Hot",
+        "creator": "Royce Da 5'9\", Dj Premier, & Statik Selektah",
+        "identifier": "Royce_Da_59_and_Statik_Selektah_-_The_Bar_Exam_Hosted_By_DJ_Premier_chesbomb",
+        "source": "https://archive.org/details/Royce_Da_59_and_Statik_Selektah_-_The_Bar_Exam_Hosted_By_DJ_Premier_chesbomb",
+        "url": "https://archive.org/download/Royce_Da_59_and_Statik_Selektah_-_The_Bar_Exam_Hosted_By_DJ_Premier_chesbomb/16%20Tell%20You%20Why%20Im%20Hot.mp3",
+        "duration": 183.2
+      },
+      {
+        "title": "2-03. GAME (Disc 2) (East Coast Edition)",
+        "creator": "KURUPT",
+        "identifier": "2-09-i-wanna-disc-2-east-coast-edition-kurupt_202305",
+        "source": "https://archive.org/details/2-09-i-wanna-disc-2-east-coast-edition-kurupt_202305",
+        "url": "https://archive.org/download/2-09-i-wanna-disc-2-east-coast-edition-kurupt_202305/2-03_%20GAME%20%28Disc%202%29%20%28East%20Coast%20Edition%29%20-%20KURUPT.mp3",
+        "duration": 367.2
+      },
+      {
+        "title": "Mental Murder",
+        "creator": "South Circle",
+        "identifier": "south-circle-anotha-day-anotha-balla",
+        "source": "https://archive.org/details/south-circle-anotha-day-anotha-balla",
+        "url": "https://archive.org/download/south-circle-anotha-day-anotha-balla/12%20-%20Mental%20Murder.mp3",
+        "duration": 271.97
+      },
+      {
+        "title": "Flipmode Wars",
+        "creator": "Busta Rhymes",
+        "identifier": "VA-DJ_Clue_And_Desert_Storm_Present-The_Mixtape_After_Tomorrow_-2004-mf-",
+        "source": "https://archive.org/details/VA-DJ_Clue_And_Desert_Storm_Present-The_Mixtape_After_Tomorrow_-2004-mf-",
+        "url": "https://archive.org/download/VA-DJ_Clue_And_Desert_Storm_Present-The_Mixtape_After_Tomorrow_-2004-mf-/04-busta_rhymes-flipmode_wars-whoa.mp3",
+        "duration": 134.87
+      },
+      {
+        "title": "Beasts Of The East",
+        "creator": "DJ Clue",
+        "identifier": "VA-DJ_Clue-Clue_Manatti-The_Clue_World_Order-1997-4HM",
+        "source": "https://archive.org/details/VA-DJ_Clue-Clue_Manatti-The_Clue_World_Order-1997-4HM",
+        "url": "https://archive.org/download/VA-DJ_Clue-Clue_Manatti-The_Clue_World_Order-1997-4HM/08-dj_clue-beasts_of_the_east-4hm.mp3",
+        "duration": 329.44
+      },
+      {
+        "title": "Stones Throw - She Walks Away",
         "creator": "Unknown",
-        "identifier": "WPRB103.3PrincetonClubCrushFebruary81990Side3",
-        "source": "https://archive.org/details/WPRB103.3PrincetonClubCrushFebruary81990Side3",
-        "url": "https://archive.org/download/WPRB103.3PrincetonClubCrushFebruary81990Side3/WPRB%20-%20103.3%20Princeton%20-%20Club%20Crush%20-%20February%208%2C%201990%20-%20side%201.mp3",
-        "duration": 2575.0
+        "identifier": "iuma-stones_throw",
+        "source": "https://archive.org/details/iuma-stones_throw",
+        "url": "https://archive.org/download/iuma-stones_throw/Stones_Throw_-_She_Walks_Away.mp3",
+        "duration": 186.88
       },
       {
-        "title": "Kiss FM Nov 92 (side b)",
-        "creator": "Red Alert",
-        "identifier": "RedAlertShow-199211",
-        "source": "https://archive.org/details/RedAlertShow-199211",
-        "url": "https://archive.org/download/RedAlertShow-199211/Red%20Alert%20-%20Kiss%20FM%20Nov%2092%20%28side%20b%29.mp3",
-        "duration": 2797.43
+        "title": "Ima Let You Tell It ft Kid Vishis",
+        "creator": "Royce Da 5'9\", Dj Premier, & Statik Selektah",
+        "identifier": "Royce_Da_59_and_Statik_Selektah_-_The_Bar_Exam_Hosted_By_DJ_Premier_chesbomb",
+        "source": "https://archive.org/details/Royce_Da_59_and_Statik_Selektah_-_The_Bar_Exam_Hosted_By_DJ_Premier_chesbomb",
+        "url": "https://archive.org/download/Royce_Da_59_and_Statik_Selektah_-_The_Bar_Exam_Hosted_By_DJ_Premier_chesbomb/14%20Ima%20Let%20You%20Tell%20It%20ft%20Kid%20Vishis.mp3",
+        "duration": 212.53
       },
       {
-        "title": "Diggin in the Crates - 2000-12-07 - side 2 - raw",
-        "creator": "91.5 WMWC",
-        "identifier": "DigginInTheCrates-20001207",
-        "source": "https://archive.org/details/DigginInTheCrates-20001207",
-        "url": "https://archive.org/download/DigginInTheCrates-20001207/Diggin%20in%20the%20Crates%20-%202000-12-07%20-%20side%202%20-%20raw.mp3",
-        "duration": 2622.0
+        "title": "The Cash (Album)",
+        "creator": "Cocoa Brovaz",
+        "identifier": "black-trump-radio",
+        "source": "https://archive.org/details/black-trump-radio",
+        "url": "https://archive.org/download/black-trump-radio/The%20Cash%20%28Album%29.mp3",
+        "duration": 235.44
       },
       {
-        "title": "Kiss FM Nov 92 (side a)",
-        "creator": "Red Alert",
-        "identifier": "RedAlertShow-199211",
-        "source": "https://archive.org/details/RedAlertShow-199211",
-        "url": "https://archive.org/download/RedAlertShow-199211/Red%20Alert%20-%20Kiss%20FM%20Nov%2092%20%28side%20a%29.mp3",
-        "duration": 2772.46
+        "title": "2-02. LIGHT SHIT UP (Disc 2) (East Coast Edition)",
+        "creator": "KURUPT",
+        "identifier": "2-09-i-wanna-disc-2-east-coast-edition-kurupt_202305",
+        "source": "https://archive.org/details/2-09-i-wanna-disc-2-east-coast-edition-kurupt_202305",
+        "url": "https://archive.org/download/2-09-i-wanna-disc-2-east-coast-edition-kurupt_202305/2-02_%20LIGHT%20SHIT%20UP%20%28Disc%202%29%20%28East%20Coast%20Edition%29%20-%20KURUPT.mp3",
+        "duration": 285.75
+      },
+      {
+        "title": "So Funky",
+        "creator": "Yo-Yo",
+        "identifier": "20200530_20200530_1520",
+        "source": "https://archive.org/details/20200530_20200530_1520",
+        "url": "https://archive.org/download/20200530_20200530_1520/16.%20Yo-Yo%20-%20So%20Funky.mp3",
+        "duration": 207.76
       }
     ]
   },
@@ -7137,15 +7641,15 @@
     "tagline": "Son, bolero, salsa, cumbia, merengue, mariachi, ranchera & vallenato.",
     "description": "Warm tropical nights, crackling shellac, and brass that cuts right through the humidity! From Havana dancehalls and Buenos Aires tangos to 1950s–90s salsa, Colombian cumbia and vallenato, Dominican merengue, Jalisco mariachi, and Andean strings.",
     "playbackMode": "shuffled",
-    "totalDuration": 70357.93,
+    "totalDuration": 70351.55,
     "tracks": [
       {
-        "title": "Orchestra Argentin Canaro-El Tigre Millan-1934",
-        "creator": "Orchestra Argentin Canaro",
-        "identifier": "OrchestraArgentinCanaro-ElTigreMillan",
-        "source": "https://archive.org/details/OrchestraArgentinCanaro-ElTigreMillan",
-        "url": "https://archive.org/download/OrchestraArgentinCanaro-ElTigreMillan/Orchestra_Argentin_Canaro-El_Tigre_Millan-1934.mp3",
-        "duration": 196.0
+        "title": "Recado Bossa Nova Pt. 1",
+        "creator": "Zoot Sims And His Orchestra",
+        "identifier": "lp_new-beat-bossa-nova-means-the-samba-swings_zoot-sims-and-his-orchestra",
+        "source": "https://archive.org/details/lp_new-beat-bossa-nova-means-the-samba-swings_zoot-sims-and-his-orchestra",
+        "url": "https://archive.org/download/lp_new-beat-bossa-nova-means-the-samba-swings_zoot-sims-and-his-orchestra/disc1/01.01.%20Recado%20Bossa%20Nova%20Pt.%201.mp3",
+        "duration": 158.33
       },
       {
         "title": "Amargo amor",
@@ -7324,12 +7828,12 @@
         "duration": 158.0
       },
       {
-        "title": "Cancion; Mambo",
-        "creator": "Machito",
-        "identifier": "lp_afro-cuban-jazz-suite_machito",
-        "source": "https://archive.org/details/lp_afro-cuban-jazz-suite_machito",
-        "url": "https://archive.org/download/lp_afro-cuban-jazz-suite_machito/disc1/01.01.%20Cancion%3B%20Mambo.mp3",
-        "duration": 536.0
+        "title": "Lucky Cha Cha",
+        "creator": "Perez Prado And His Orchestra; Pepito Pavon Orchestra",
+        "identifier": "lp_cha-cha-festival_perez-prado-and-his-orchestra-pepito-pavon",
+        "source": "https://archive.org/details/lp_cha-cha-festival_perez-prado-and-his-orchestra-pepito-pavon",
+        "url": "https://archive.org/download/lp_cha-cha-festival_perez-prado-and-his-orchestra-pepito-pavon/disc1/01.01.%20Lucky%20Cha%20Cha.mp3",
+        "duration": 161.04
       },
       {
         "title": "Causality",
@@ -7604,12 +8108,12 @@
         "duration": 203.66
       },
       {
-        "title": "Cancion De Bernardito = Bernie's Tune",
-        "creator": "Zoot Sims And His Orchestra",
-        "identifier": "lp_new-beat-bossa-nova-means-the-samba-swings_zoot-sims-and-his-orchestra_0",
-        "source": "https://archive.org/details/lp_new-beat-bossa-nova-means-the-samba-swings_zoot-sims-and-his-orchestra_0",
-        "url": "https://archive.org/download/lp_new-beat-bossa-nova-means-the-samba-swings_zoot-sims-and-his-orchestra_0/disc1/01.01.%20Cancion%20De%20Bernardito%20%3D%20Bernie%27s%20Tune.mp3",
-        "duration": 184.44
+        "title": "Cancion; Mambo",
+        "creator": "Machito",
+        "identifier": "lp_afro-cuban-jazz-suite_machito",
+        "source": "https://archive.org/details/lp_afro-cuban-jazz-suite_machito",
+        "url": "https://archive.org/download/lp_afro-cuban-jazz-suite_machito/disc1/01.01.%20Cancion%3B%20Mambo.mp3",
+        "duration": 536.0
       },
       {
         "title": "06 Mi sueño eres tu (“Nacho” Urbina)",
@@ -8388,12 +8892,12 @@
         "duration": 202.06
       },
       {
-        "title": "Cuba Va!",
-        "creator": "Grupo De Experimentación Sonora Del ICAIC",
-        "identifier": "lp_cuba-va-songs-of-the-new-generation-of-rev_grupo-de-experimentacion-sonora-del-icaic",
-        "source": "https://archive.org/details/lp_cuba-va-songs-of-the-new-generation-of-rev_grupo-de-experimentacion-sonora-del-icaic",
-        "url": "https://archive.org/download/lp_cuba-va-songs-of-the-new-generation-of-rev_grupo-de-experimentacion-sonora-del-icaic/disc1/01.01.%20Cuba%20Va%21.mp3",
-        "duration": 185.93
+        "title": "Yo Sabia",
+        "creator": "Argueso And His Orchestra; Damiron Y Chapuseaux; Ramón Márquez & His Orchestra",
+        "identifier": "lp_cha-cha-cha_argueso-and-his-orchestra-damiron-y-chapus",
+        "source": "https://archive.org/details/lp_cha-cha-cha_argueso-and-his-orchestra-damiron-y-chapus",
+        "url": "https://archive.org/download/lp_cha-cha-cha_argueso-and-his-orchestra-damiron-y-chapus/disc1/01.01.%20Yo%20Sabia.mp3",
+        "duration": 178.94
       },
       {
         "title": "07 Nostalgias de mi amor",
@@ -8476,12 +8980,12 @@
         "duration": 162.06
       },
       {
-        "title": "Yo Sabia",
-        "creator": "Argueso And His Orchestra; Damiron Y Chapuseaux; Ramón Márquez & His Orchestra",
-        "identifier": "lp_cha-cha-cha_argueso-and-his-orchestra-damiron-y-chapus",
-        "source": "https://archive.org/details/lp_cha-cha-cha_argueso-and-his-orchestra-damiron-y-chapus",
-        "url": "https://archive.org/download/lp_cha-cha-cha_argueso-and-his-orchestra-damiron-y-chapus/disc1/01.01.%20Yo%20Sabia.mp3",
-        "duration": 178.94
+        "title": "Mi Corazón Te Llama",
+        "creator": "Unknown",
+        "identifier": "MiSonMontuno",
+        "source": "https://archive.org/details/MiSonMontuno",
+        "url": "https://archive.org/download/MiSonMontuno/Mi%20Coraz%C3%B3n%20Te%20Llama.mp3",
+        "duration": 185.0
       },
       {
         "title": "Giro - Mi forma de sentir",
@@ -8676,20 +9180,20 @@
         "duration": 160.35
       },
       {
-        "title": "Buey Viejo",
-        "creator": "Unknown",
-        "identifier": "MiSonMontuno",
-        "source": "https://archive.org/details/MiSonMontuno",
-        "url": "https://archive.org/download/MiSonMontuno/Buey%20Viejo.mp3",
-        "duration": 180.0
+        "title": "Song To Legba And Yemaya",
+        "creator": "Various",
+        "identifier": "lp_cult-music-of-cuba_various",
+        "source": "https://archive.org/details/lp_cult-music-of-cuba_various",
+        "url": "https://archive.org/download/lp_cult-music-of-cuba_various/disc1/01.01.%20Song%20To%20Legba%20And%20Yemaya.mp3",
+        "duration": 189.62
       },
       {
-        "title": "Ya Ta-Ta-Ya Ta Ta (Ya Ta Ta-Ta-Ta)",
-        "creator": "The Corporation",
-        "identifier": "lp_a-sound-contemporary-musical-investment_the-corporation",
-        "source": "https://archive.org/details/lp_a-sound-contemporary-musical-investment_the-corporation",
-        "url": "https://archive.org/download/lp_a-sound-contemporary-musical-investment_the-corporation/disc1/01.01.%20Ya%20Ta-Ta-Ya%20Ta%20Ta%20%28Ya%20Ta%20Ta-Ta-Ta%29.mp3",
-        "duration": 144.14
+        "title": "Cancion De Bernardito = Bernie's Tune",
+        "creator": "Zoot Sims And His Orchestra",
+        "identifier": "lp_new-beat-bossa-nova-means-the-samba-swings_zoot-sims-and-his-orchestra_0",
+        "source": "https://archive.org/details/lp_new-beat-bossa-nova-means-the-samba-swings_zoot-sims-and-his-orchestra_0",
+        "url": "https://archive.org/download/lp_new-beat-bossa-nova-means-the-samba-swings_zoot-sims-and-his-orchestra_0/disc1/01.01.%20Cancion%20De%20Bernardito%20%3D%20Bernie%27s%20Tune.mp3",
+        "duration": 184.44
       },
       {
         "title": "Amor eterno",
@@ -9412,12 +9916,12 @@
         "duration": 225.52
       },
       {
-        "title": "Lucky Cha Cha",
-        "creator": "Perez Prado And His Orchestra; Pepito Pavon Orchestra",
-        "identifier": "lp_cha-cha-festival_perez-prado-and-his-orchestra-pepito-pavon",
-        "source": "https://archive.org/details/lp_cha-cha-festival_perez-prado-and-his-orchestra-pepito-pavon",
-        "url": "https://archive.org/download/lp_cha-cha-festival_perez-prado-and-his-orchestra-pepito-pavon/disc1/01.01.%20Lucky%20Cha%20Cha.mp3",
-        "duration": 161.04
+        "title": "Campesino",
+        "creator": "Gilberto And His Musicabana Orchestra",
+        "identifier": "lp_cha-cha-cha_gilberto-and-his-musicabana-orchestra",
+        "source": "https://archive.org/details/lp_cha-cha-cha_gilberto-and-his-musicabana-orchestra",
+        "url": "https://archive.org/download/lp_cha-cha-cha_gilberto-and-his-musicabana-orchestra/disc1/01.01.%20Campesino.mp3",
+        "duration": 200.14
       },
       {
         "title": "Este Amor Que Mata - Maelo Ruiz",
@@ -9428,12 +9932,12 @@
         "duration": 289.67
       },
       {
-        "title": "Campesino",
-        "creator": "Gilberto And His Musicabana Orchestra",
-        "identifier": "lp_cha-cha-cha_gilberto-and-his-musicabana-orchestra",
-        "source": "https://archive.org/details/lp_cha-cha-cha_gilberto-and-his-musicabana-orchestra",
-        "url": "https://archive.org/download/lp_cha-cha-cha_gilberto-and-his-musicabana-orchestra/disc1/01.01.%20Campesino.mp3",
-        "duration": 200.14
+        "title": "Cuba Va!",
+        "creator": "Grupo De Experimentación Sonora Del ICAIC",
+        "identifier": "lp_cuba-va-songs-of-the-new-generation-of-rev_grupo-de-experimentacion-sonora-del-icaic",
+        "source": "https://archive.org/details/lp_cuba-va-songs-of-the-new-generation-of-rev_grupo-de-experimentacion-sonora-del-icaic",
+        "url": "https://archive.org/download/lp_cuba-va-songs-of-the-new-generation-of-rev_grupo-de-experimentacion-sonora-del-icaic/disc1/01.01.%20Cuba%20Va%21.mp3",
+        "duration": 185.93
       },
       {
         "title": "Tu Y Tus Frutos",
@@ -9636,12 +10140,12 @@
         "duration": 225.79
       },
       {
-        "title": "Recado Bossa Nova Pt. 1",
-        "creator": "Zoot Sims And His Orchestra",
-        "identifier": "lp_new-beat-bossa-nova-means-the-samba-swings_zoot-sims-and-his-orchestra",
-        "source": "https://archive.org/details/lp_new-beat-bossa-nova-means-the-samba-swings_zoot-sims-and-his-orchestra",
-        "url": "https://archive.org/download/lp_new-beat-bossa-nova-means-the-samba-swings_zoot-sims-and-his-orchestra/disc1/01.01.%20Recado%20Bossa%20Nova%20Pt.%201.mp3",
-        "duration": 158.33
+        "title": "Ya Ta-Ta-Ya Ta Ta (Ya Ta Ta-Ta-Ta)",
+        "creator": "The Corporation",
+        "identifier": "lp_a-sound-contemporary-musical-investment_the-corporation",
+        "source": "https://archive.org/details/lp_a-sound-contemporary-musical-investment_the-corporation",
+        "url": "https://archive.org/download/lp_a-sound-contemporary-musical-investment_the-corporation/disc1/01.01.%20Ya%20Ta-Ta-Ya%20Ta%20Ta%20%28Ya%20Ta%20Ta-Ta-Ta%29.mp3",
+        "duration": 144.14
       },
       {
         "title": "Donde estas",
@@ -9876,12 +10380,12 @@
         "duration": 193.08
       },
       {
-        "title": "Mi Corazón Te Llama",
+        "title": "Buey Viejo",
         "creator": "Unknown",
         "identifier": "MiSonMontuno",
         "source": "https://archive.org/details/MiSonMontuno",
-        "url": "https://archive.org/download/MiSonMontuno/Mi%20Coraz%C3%B3n%20Te%20Llama.mp3",
-        "duration": 185.0
+        "url": "https://archive.org/download/MiSonMontuno/Buey%20Viejo.mp3",
+        "duration": 180.0
       },
       {
         "title": "04 falso fue tu amor",
@@ -23399,7 +23903,7 @@
     "tagline": "1920s–80s honky-tonk, western swing, outlaw FM, Opry & Hayride.",
     "description": "Sawdust on the dancefloor and steel guitars crying through the jukebox! Classic 1920s–1980s honky-tonk, western swing, outlaw-era country FM broadcasts, hillbilly 78s, and authentic Grand Ole Opry, WLS Barn Dance, and Louisiana Hayride radio transcriptions.",
     "playbackMode": "shuffled",
-    "totalDuration": 104129.57,
+    "totalDuration": 104821.65,
     "tracks": [
       {
         "title": "23 Sleepy-Eyed Boy",
@@ -23466,12 +23970,12 @@
         "duration": 339.0
       },
       {
-        "title": "Cry One More Time",
-        "creator": "Gram Parsons",
-        "identifier": "gramparsonswiththefallenangelslive1973",
-        "source": "https://archive.org/details/gramparsonswiththefallenangelslive1973",
-        "url": "https://archive.org/download/gramparsonswiththefallenangelslive1973/06.Cry%20One%20More%20Time.mp3",
-        "duration": 492.59
+        "title": "Woman Left Alone",
+        "creator": "WPLJ",
+        "identifier": "kris-kristofferson-rita-coolidge-nyc-wplj-72",
+        "source": "https://archive.org/details/kris-kristofferson-rita-coolidge-nyc-wplj-72",
+        "url": "https://archive.org/download/kris-kristofferson-rita-coolidge-nyc-wplj-72/13.%20Woman%20Left%20Alone.mp3",
+        "duration": 263.0
       },
       {
         "title": "I Want To Walk In Again Blues",
@@ -23562,12 +24066,12 @@
         "duration": 261.75
       },
       {
-        "title": "Smile at Me Again",
-        "creator": "WPLJ",
-        "identifier": "kris-kristofferson-rita-coolidge-nyc-wplj-72",
-        "source": "https://archive.org/details/kris-kristofferson-rita-coolidge-nyc-wplj-72",
-        "url": "https://archive.org/download/kris-kristofferson-rita-coolidge-nyc-wplj-72/07.%20Smile%20at%20Me%20Again.mp3",
-        "duration": 162.0
+        "title": "Spanish Johnny",
+        "creator": "WBAI",
+        "identifier": "emmylou-harris-david-bromberg-wbai-ny-1970",
+        "source": "https://archive.org/details/emmylou-harris-david-bromberg-wbai-ny-1970",
+        "url": "https://archive.org/download/emmylou-harris-david-bromberg-wbai-ny-1970/4.%20Spanish%20Johnny.mp3",
+        "duration": 223.0
       },
       {
         "title": "The New Soft Shoe",
@@ -23594,12 +24098,12 @@
         "duration": 3218.18
       },
       {
-        "title": "The New Soft Shoe",
-        "creator": "Gram Parsons",
-        "identifier": "gramparsonswiththefallenangelslive1973",
-        "source": "https://archive.org/details/gramparsonswiththefallenangelslive1973",
-        "url": "https://archive.org/download/gramparsonswiththefallenangelslive1973/05.The%20New%20Soft%20Shoe.mp3",
-        "duration": 547.29
+        "title": "Smile at Me Again",
+        "creator": "WPLJ",
+        "identifier": "kris-kristofferson-rita-coolidge-nyc-wplj-72",
+        "source": "https://archive.org/details/kris-kristofferson-rita-coolidge-nyc-wplj-72",
+        "url": "https://archive.org/download/kris-kristofferson-rita-coolidge-nyc-wplj-72/07.%20Smile%20at%20Me%20Again.mp3",
+        "duration": 162.0
       },
       {
         "title": "Flyin' Heels Two-Step",
@@ -23826,12 +24330,12 @@
         "duration": 1681.21
       },
       {
-        "title": "Jesus Was A Capricorn",
-        "creator": "WPLJ",
-        "identifier": "kris-kristofferson-rita-coolidge-nyc-wplj-72",
-        "source": "https://archive.org/details/kris-kristofferson-rita-coolidge-nyc-wplj-72",
-        "url": "https://archive.org/download/kris-kristofferson-rita-coolidge-nyc-wplj-72/04.%20Jesus%20Was%20A%20Capricorn.mp3",
-        "duration": 138.0
+        "title": "Tecumseh Valley",
+        "creator": "WBAI",
+        "identifier": "emmylou-harris-david-bromberg-wbai-ny-1970",
+        "source": "https://archive.org/details/emmylou-harris-david-bromberg-wbai-ny-1970",
+        "url": "https://archive.org/download/emmylou-harris-david-bromberg-wbai-ny-1970/1.%20Tecumseh%20Valley.mp3",
+        "duration": 280.0
       },
       {
         "title": "Big Mouth Blues",
@@ -23978,12 +24482,12 @@
         "duration": 3201.34
       },
       {
-        "title": "Woman Left Alone",
-        "creator": "WPLJ",
-        "identifier": "kris-kristofferson-rita-coolidge-nyc-wplj-72",
-        "source": "https://archive.org/details/kris-kristofferson-rita-coolidge-nyc-wplj-72",
-        "url": "https://archive.org/download/kris-kristofferson-rita-coolidge-nyc-wplj-72/13.%20Woman%20Left%20Alone.mp3",
-        "duration": 263.0
+        "title": "I Don't Wanna Play House",
+        "creator": "WBAI",
+        "identifier": "emmylou-harris-david-bromberg-wbai-ny-1970",
+        "source": "https://archive.org/details/emmylou-harris-david-bromberg-wbai-ny-1970",
+        "url": "https://archive.org/download/emmylou-harris-david-bromberg-wbai-ny-1970/9.%20I%20Don%27t%20Wanna%20Play%20House.mp3",
+        "duration": 136.0
       },
       {
         "title": "1. Train Forty Five; 2. Whitehouse Blues",
@@ -23994,12 +24498,12 @@
         "duration": 251.0
       },
       {
-        "title": "That's All It Took",
-        "creator": "Gram Parsons",
-        "identifier": "gramparsonswiththefallenangelslive1973",
-        "source": "https://archive.org/details/gramparsonswiththefallenangelslive1973",
-        "url": "https://archive.org/download/gramparsonswiththefallenangelslive1973/08.That%27s%20All%20It%20Took.mp3",
-        "duration": 201.59
+        "title": "Same Old Song",
+        "creator": "WPLJ",
+        "identifier": "kris-kristofferson-rita-coolidge-nyc-wplj-72",
+        "source": "https://archive.org/details/kris-kristofferson-rita-coolidge-nyc-wplj-72",
+        "url": "https://archive.org/download/kris-kristofferson-rita-coolidge-nyc-wplj-72/05.%20Same%20Old%20Song.mp3",
+        "duration": 201.0
       },
       {
         "title": "010 - Grand Ole Opry 03-02-40",
@@ -24026,12 +24530,12 @@
         "duration": 218.41
       },
       {
-        "title": "Same Old Song",
-        "creator": "WPLJ",
-        "identifier": "kris-kristofferson-rita-coolidge-nyc-wplj-72",
-        "source": "https://archive.org/details/kris-kristofferson-rita-coolidge-nyc-wplj-72",
-        "url": "https://archive.org/download/kris-kristofferson-rita-coolidge-nyc-wplj-72/05.%20Same%20Old%20Song.mp3",
-        "duration": 201.0
+        "title": "Wreck On The Highway",
+        "creator": "WBAI",
+        "identifier": "emmylou-harris-david-bromberg-wbai-ny-1970",
+        "source": "https://archive.org/details/emmylou-harris-david-bromberg-wbai-ny-1970",
+        "url": "https://archive.org/download/emmylou-harris-david-bromberg-wbai-ny-1970/3.%20Wreck%20On%20The%20Highway.mp3",
+        "duration": 154.0
       },
       {
         "title": "ACC Hour2 Rec40Pb75",
@@ -24074,12 +24578,12 @@
         "duration": 429.0
       },
       {
-        "title": "Wreck On The Highway",
-        "creator": "WBAI",
-        "identifier": "emmylou-harris-david-bromberg-wbai-ny-1970",
-        "source": "https://archive.org/details/emmylou-harris-david-bromberg-wbai-ny-1970",
-        "url": "https://archive.org/download/emmylou-harris-david-bromberg-wbai-ny-1970/3.%20Wreck%20On%20The%20Highway.mp3",
-        "duration": 154.0
+        "title": "04. Crazy",
+        "creator": "Willie Nelson & The Family",
+        "identifier": "willie-nelson-1975-kbpi-ebbets-fields-denver-co",
+        "source": "https://archive.org/details/willie-nelson-1975-kbpi-ebbets-fields-denver-co",
+        "url": "https://archive.org/download/willie-nelson-1975-kbpi-ebbets-fields-denver-co/04.%20Crazy.mp3",
+        "duration": 109.98
       },
       {
         "title": "First Song - Ida Red",
@@ -24122,12 +24626,12 @@
         "duration": 2694.4
       },
       {
-        "title": "Tecumseh Valley",
-        "creator": "WBAI",
-        "identifier": "emmylou-harris-david-bromberg-wbai-ny-1970",
-        "source": "https://archive.org/details/emmylou-harris-david-bromberg-wbai-ny-1970",
-        "url": "https://archive.org/download/emmylou-harris-david-bromberg-wbai-ny-1970/1.%20Tecumseh%20Valley.mp3",
-        "duration": 280.0
+        "title": "03. Funny How Time Slips Away",
+        "creator": "Willie Nelson & The Family",
+        "identifier": "willie-nelson-1975-kbpi-ebbets-fields-denver-co",
+        "source": "https://archive.org/details/willie-nelson-1975-kbpi-ebbets-fields-denver-co",
+        "url": "https://archive.org/download/willie-nelson-1975-kbpi-ebbets-fields-denver-co/03.%20Funny%20How%20Time%20Slips%20Away.mp3",
+        "duration": 166.4
       },
       {
         "title": "A Year of Time",
@@ -24146,20 +24650,20 @@
         "duration": 130.13
       },
       {
-        "title": "Spanish Johnny",
-        "creator": "WBAI",
-        "identifier": "emmylou-harris-david-bromberg-wbai-ny-1970",
-        "source": "https://archive.org/details/emmylou-harris-david-bromberg-wbai-ny-1970",
-        "url": "https://archive.org/download/emmylou-harris-david-bromberg-wbai-ny-1970/4.%20Spanish%20Johnny.mp3",
-        "duration": 223.0
+        "title": "24. I Gotta Get Drunk",
+        "creator": "Willie Nelson & The Family",
+        "identifier": "willie-nelson-1975-kbpi-ebbets-fields-denver-co",
+        "source": "https://archive.org/details/willie-nelson-1975-kbpi-ebbets-fields-denver-co",
+        "url": "https://archive.org/download/willie-nelson-1975-kbpi-ebbets-fields-denver-co/24.%20I%20Gotta%20Get%20Drunk.mp3",
+        "duration": 131.66
       },
       {
-        "title": "Six Days On The Road",
-        "creator": "Gram Parsons",
-        "identifier": "gramparsonswiththefallenangelslive1973",
-        "source": "https://archive.org/details/gramparsonswiththefallenangelslive1973",
-        "url": "https://archive.org/download/gramparsonswiththefallenangelslive1973/11.Six%20Days%20On%20The%20Road.mp3",
-        "duration": 227.84
+        "title": "Jesus Was A Capricorn",
+        "creator": "WPLJ",
+        "identifier": "kris-kristofferson-rita-coolidge-nyc-wplj-72",
+        "source": "https://archive.org/details/kris-kristofferson-rita-coolidge-nyc-wplj-72",
+        "url": "https://archive.org/download/kris-kristofferson-rita-coolidge-nyc-wplj-72/04.%20Jesus%20Was%20A%20Capricorn.mp3",
+        "duration": 138.0
       },
       {
         "title": "La Vie En Rose (restored)",
@@ -24234,12 +24738,12 @@
         "duration": 3475.04
       },
       {
-        "title": "I Don't Wanna Play House",
-        "creator": "WBAI",
-        "identifier": "emmylou-harris-david-bromberg-wbai-ny-1970",
-        "source": "https://archive.org/details/emmylou-harris-david-bromberg-wbai-ny-1970",
-        "url": "https://archive.org/download/emmylou-harris-david-bromberg-wbai-ny-1970/9.%20I%20Don%27t%20Wanna%20Play%20House.mp3",
-        "duration": 136.0
+        "title": "22. The Red Headed Stranger",
+        "creator": "Willie Nelson & The Family",
+        "identifier": "willie-nelson-1975-kbpi-ebbets-fields-denver-co",
+        "source": "https://archive.org/details/willie-nelson-1975-kbpi-ebbets-fields-denver-co",
+        "url": "https://archive.org/download/willie-nelson-1975-kbpi-ebbets-fields-denver-co/22.%20The%20Red%20Headed%20Stranger.mp3",
+        "duration": 243.02
       },
       {
         "title": "5. The Bottomless Lake",
@@ -24288,6 +24792,14 @@
         "source": "https://archive.org/details/78_high-geared-daddy_webb-pierce-and-his-southern-valley-boys-webb-pierce_gbia0005169a",
         "url": "https://archive.org/download/78_high-geared-daddy_webb-pierce-and-his-southern-valley-boys-webb-pierce_gbia0005169a/High%20Geared%20Daddy%20-%20Webb%20Pierce%20and%20His%20Southern%20Valley%20Boys.mp3",
         "duration": 163.0
+      },
+      {
+        "title": "Grand Ole Opry 500218 116 1st Aunt Jemima's Plaster. Guest, Hank Williams {AFRS} (192-44)",
+        "creator": "500218 0116 First Song - Molly Entandro",
+        "identifier": "e3b3cda3-27ae-44e3-9631-e66ea12ce950",
+        "source": "https://archive.org/details/e3b3cda3-27ae-44e3-9631-e66ea12ce950",
+        "url": "https://archive.org/download/e3b3cda3-27ae-44e3-9631-e66ea12ce950/7017170ecfba461409498a17b7ce4189c4f0579413b4a5e0f38e1856cfb4e420.mp3",
+        "duration": 1510.33
       }
     ]
   },
