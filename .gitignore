@@ -18,3 +18,7 @@ Thumbs.db
 /*.jpeg
 UI_ANNOTATIONS.md
 
+# Local agent rules & skills
+AGENTS.md
+.agents/
+
