@@ -1260,6 +1260,7 @@ def resolve_station_identifiers(
     week_key=None,
     cache_dir=CACHE_DIR,
     reserve_out=None,
+    slice_by_id=None,
 ):
     if week_key is None:
         week_key = get_iso_week_key()
@@ -1273,7 +1274,7 @@ def resolve_station_identifiers(
     ordered = []
     reserve_seen = set()
 
-    def _add_ids(candidates, limit=None):
+    def _add_ids(candidates, limit=None, slice_label=None):
         added = 0
         for found_id in candidates:
             low = found_id.lower()
@@ -1281,11 +1282,13 @@ def resolve_station_identifiers(
                 continue
             seen.add(low)
             ordered.append(found_id)
+            if slice_by_id is not None and slice_label is not None:
+                slice_by_id[low] = slice_label
             added += 1
             if limit is not None and added >= limit:
                 break
 
-    def _add_reserves(candidates, limit):
+    def _add_reserves(candidates, limit, slice_label=None):
         if reserve_out is None or limit <= 0:
             return
         added = 0
@@ -1295,6 +1298,8 @@ def resolve_station_identifiers(
                 continue
             reserve_seen.add(low)
             reserve_out.append(found_id)
+            if slice_by_id is not None and slice_label is not None and low not in slice_by_id:
+                slice_by_id[low] = slice_label
             added += 1
             if added >= limit:
                 break
@@ -1316,9 +1321,9 @@ def resolve_station_identifiers(
                 seed_key=f"{station['id']}:pinned",
                 stride=pinned_stride,
             )
-            _add_ids(chosen_pinned)
+            _add_ids(chosen_pinned, slice_label="pinned")
         else:
-            _add_ids(pinned_candidates)
+            _add_ids(pinned_candidates, slice_label="pinned")
 
     query_entries = (
         station["queries"]
@@ -1396,17 +1401,18 @@ def resolve_station_identifiers(
                 if ckey:
                     creator_by_id[low] = ckey
 
+        slice_label = f"q{q_idx}"
         rotated = select_rotated_slice(
             filtered,
             limit=target_items,
             week_key=week_key,
-            seed_key=f"{station['id']}:q{q_idx}",
+            seed_key=f"{station['id']}:{slice_label}",
             stride=pool_multiplier,
             creator_by_id=creator_by_id if max_per_creator is not None else None,
             max_per_creator=max_per_creator,
             creator_counts=creator_counts if max_per_creator is not None else None,
         )
-        _add_ids(rotated, limit=target_items)
+        _add_ids(rotated, limit=target_items, slice_label=slice_label)
 
         if reserve_out is not None:
             reserve_limit = min(target_items, MAX_RESERVE_PER_SLICE)
@@ -1416,13 +1422,13 @@ def resolve_station_identifiers(
                     remaining_candidates,
                     limit=reserve_limit,
                     week_key=week_key,
-                    seed_key=f"{station['id']}:q{q_idx}:reserve",
+                    seed_key=f"{station['id']}:{slice_label}:reserve",
                     stride=pool_multiplier,
                     creator_by_id=creator_by_id if max_per_creator is not None else None,
                     max_per_creator=max_per_creator,
                     creator_counts=creator_counts.copy() if max_per_creator is not None else None,
                 )
-                _add_reserves(reserve_slice, limit=reserve_limit)
+                _add_reserves(reserve_slice, limit=reserve_limit, slice_label=slice_label)
 
     return ordered
 
@@ -1765,6 +1771,8 @@ def format_curation_report(
         if st_stat:
             if st_stat.get("zero_track_items"):
                 notes.append(f"0-track={st_stat['zero_track_items']}")
+            if st_stat.get("deduped_items"):
+                notes.append(f"deduped={st_stat['deduped_items']}")
             if st_stat.get("refilled_items"):
                 notes.append(f"refilled={st_stat['refilled_items']}")
             if st_stat.get("filtered_items"):
@@ -1778,6 +1786,21 @@ def format_curation_report(
             f"{ch['code']:<6} {st_id:<26} {len(tracks):>6} {len(unique_ids):>5} "
             f"{hours:>5.1f}h {target_str:>6} {max_subj_str:>7}  {', '.join(notes)}"
         )
+
+        slice_map = st_stat.get("slice_by_id") if st_stat else None
+        if slice_map and len(st_cfg.get("queries") or ()) > 1:
+            slice_dur = Counter()
+            slice_tracks = Counter()
+            for tr in tracks:
+                lbl = slice_map.get(str(tr.get("identifier", "")).lower(), "other")
+                slice_dur[lbl] += float(tr.get("duration", 0.0))
+                slice_tracks[lbl] += 1
+            if slice_tracks:
+                parts = [
+                    f"{lbl}={slice_dur[lbl] / 3600.0:.1f}h({slice_tracks[lbl]})"
+                    for lbl in sorted(slice_tracks)
+                ]
+                lines.append(f"       slices: {', '.join(parts)}")
 
     dupes = sorted(
         ((ident, codes) for ident, codes in id_to_stations.items() if len(codes) > 1),
@@ -1859,6 +1882,46 @@ def _count_playable_station_items(station, ids, metadata_by_id, blocklist):
     return playable
 
 
+def _deduplicate_cross_station_identifiers(stations, station_identifiers, station_reserves):
+    """Claims each Archive.org identifier for the first station in dial order, stripping duplicates from later stations."""
+    claimed = set()
+    deduped_counts = Counter()
+
+    for st in stations:
+        st_id = st["id"]
+        primary = station_identifiers.get(st_id, [])
+        kept_primary = []
+        for ident in primary:
+            low = ident.lower()
+            if low in claimed:
+                deduped_counts[st_id] += 1
+                continue
+            claimed.add(low)
+            kept_primary.append(ident)
+        station_identifiers[st_id] = kept_primary
+
+        reserves = station_reserves.get(st_id)
+        if reserves:
+            station_reserves[st_id] = deque(
+                ident for ident in reserves if ident.lower() not in claimed
+            )
+
+    return claimed, deduped_counts
+
+
+def _append_report_summary(summary_path, report_text):
+    raw_path = str(summary_path).strip() if summary_path is not None else ""
+    if not raw_path:
+        return
+    path = Path(raw_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    safe_report = report_text.strip().replace("```", "` ` `")
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write("\n### Archival Dial Curation Report\n\n```text\n")
+        fh.write(safe_report)
+        fh.write("\n```\n")
+
+
 def build_manifest(
     stations_path=STATIONS_PATH,
     blocklist_path=BLOCKLIST_PATH,
@@ -1867,6 +1930,7 @@ def build_manifest(
     fallback_url=None,
     week_key=None,
     report=False,
+    summary_file=None,
 ):
     started_at = time.monotonic()
     week_key = week_key or get_iso_week_key()
@@ -1884,11 +1948,20 @@ def build_manifest(
     station_identifiers = {}
     station_reserves = {}
     station_primary_targets = {}
+    station_slice_maps = {}
 
     def _resolve_with_reserves(st):
         reserves = []
-        primary = resolve_station_identifiers(st, blocklist, week_key, cache_dir, reserve_out=reserves)
-        return primary, reserves
+        slice_map = {}
+        primary = resolve_station_identifiers(
+            st,
+            blocklist,
+            week_key,
+            cache_dir,
+            reserve_out=reserves,
+            slice_by_id=slice_map,
+        )
+        return primary, reserves, slice_map
 
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         future_to_station = {
@@ -1898,15 +1971,24 @@ def build_manifest(
         for future in as_completed(future_to_station):
             st_id = future_to_station[future]
             try:
-                primary, reserves = future.result()
+                primary, reserves, slice_map = future.result()
                 station_identifiers[st_id] = primary
                 station_reserves[st_id] = deque(reserves)
                 station_primary_targets[st_id] = len(primary)
+                station_slice_maps[st_id] = slice_map
             except NETWORK_FETCH_ERRORS as exc:
                 print(f"Search failed for station {st_id} ({type(exc).__name__}): {exc}")
                 station_identifiers[st_id] = []
                 station_reserves[st_id] = deque()
                 station_primary_targets[st_id] = 0
+                station_slice_maps[st_id] = {}
+
+    # Phase 1b: Claim items dial-wide so the same Archive.org item doesn't air on two stations
+    claimed_ids, deduped_counts = _deduplicate_cross_station_identifiers(
+        stations,
+        station_identifiers,
+        station_reserves,
+    )
 
     # Phase 2: Fetch deduplicated item metadata with bounded concurrency + disk cache
     metadata_by_id = {}
@@ -1917,7 +1999,7 @@ def build_manifest(
     ]
     cache_hits, network_fetches = _fetch_metadata_batch(initial_ids, metadata_by_id, cache_dir)
 
-    # Phase 2b: Bounded refill for stations whose primary items yielded 0 playable MP3s
+    # Phase 2b: Bounded refill for stations whose primary items yielded 0 playable MP3s or were deduped
     refilled_counts = Counter()
     for _round in range(MAX_REFILL_ROUNDS):
         round_promoted = []
@@ -1939,6 +2021,10 @@ def build_manifest(
             promoted_here = 0
             while reserves and promoted_here < deficit:
                 cand = reserves.popleft()
+                low = cand.lower()
+                if low in claimed_ids:
+                    continue
+                claimed_ids.add(low)
                 station_identifiers[st_id].append(cand)
                 round_promoted.append(cand)
                 promoted_here += 1
@@ -1957,7 +2043,7 @@ def build_manifest(
     station_stats = {}
     for st in stations:
         ids = station_identifiers.get(st["id"], [])
-        st_stat = {}
+        st_stat = {"slice_by_id": station_slice_maps.get(st["id"], {})}
         tracks = assemble_station_tracks(
             st,
             ids,
@@ -1966,6 +2052,8 @@ def build_manifest(
             week_key=week_key,
             stats=st_stat,
         )
+        if deduped_counts.get(st["id"]):
+            st_stat["deduped_items"] = deduped_counts[st["id"]]
         if refilled_counts.get(st["id"]):
             st_stat["refilled_items"] = refilled_counts[st["id"]]
         station_stats[st["id"]] = st_stat
@@ -2008,16 +2096,18 @@ def build_manifest(
         f"Built {len(channels)}/{len(stations)} stations (week={week_key}) -> {output_path} "
         f"in {elapsed:.1f}s (metadata: {cache_hits} cached, {network_fetches} fetched{fallback_note})"
     )
-    if report:
-        print(
-            format_curation_report(
-                channels,
-                stations,
-                metadata_by_id=metadata_by_id,
-                station_stats=station_stats,
-                cache_dir=cache_dir,
-            )
+    if report or summary_file:
+        report_text = format_curation_report(
+            channels,
+            stations,
+            metadata_by_id=metadata_by_id,
+            station_stats=station_stats,
+            cache_dir=cache_dir,
         )
+        if report:
+            print(report_text)
+        if summary_file:
+            _append_report_summary(summary_file, report_text)
 
 
 def main(argv=None):
@@ -2031,6 +2121,11 @@ def main(argv=None):
         "--report",
         action="store_true",
         help="Print curation diagnostics (cycle lengths, 0-track drops, tag-spam, cross-station duplicates).",
+    )
+    parser.add_argument(
+        "--summary-file",
+        default=None,
+        help="Optional Markdown file path (e.g. $GITHUB_STEP_SUMMARY) to append the curation report.",
     )
     parser.add_argument(
         "--check-urls",
@@ -2077,8 +2172,12 @@ def main(argv=None):
         )
         total_tracks = sum(len(ch["tracks"]) for ch in data)
         print(f"Verified {len(data)} stations ({total_tracks} tracks) in {args.output}")
-        if args.report:
-            print(format_curation_report(data, stations))
+        if args.report or args.summary_file:
+            report_text = format_curation_report(data, stations)
+            if args.report:
+                print(report_text)
+            if args.summary_file:
+                _append_report_summary(args.summary_file, report_text)
         if args.check_urls:
             failures = check_manifest_urls(data, sample_per_station=1)
             if failures:
@@ -2093,6 +2192,7 @@ def main(argv=None):
         fallback_url=args.fallback_url,
         week_key=args.week,
         report=args.report,
+        summary_file=args.summary_file,
     )
 
 

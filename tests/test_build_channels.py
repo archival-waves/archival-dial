@@ -1360,6 +1360,104 @@ class TestManifestVerificationAndSync(unittest.TestCase):
             self.assertNotIn("dead_item_1", identifiers)
             self.assertTrue("good_reserve_1" in identifiers or "good_reserve_2" in identifiers)
 
+    def test_cross_station_dedup_per_slice_report_and_summary_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            stations_path = tmp_dir / "stations.json"
+            blocklist_path = tmp_dir / "blocklist.json"
+            manifest_path = tmp_dir / "channels.json"
+            summary_path = tmp_dir / "step_summary.md"
+            cache_dir = tmp_dir / "cache"
+
+            bc.write_json_atomic(
+                blocklist_path,
+                {"identifiers": [], "title_keywords": [], "file_patterns": []},
+            )
+            bc.write_json_atomic(
+                stations_path,
+                [
+                    {
+                        "id": "station_one",
+                        "code": "CH 01",
+                        "name": "Station One",
+                        "category": "Band",
+                        "short_category": "Band",
+                        "tagline": "Tag",
+                        "description": "Desc",
+                        "playback_mode": "shuffled",
+                        "queries": [
+                            {"query": "slice_a", "max_items": 1},
+                            {"query": "slice_b", "max_items": 1},
+                        ],
+                        "identifiers": [],
+                        "max_tracks_per_item": 1,
+                        "rotation": {"pool_multiplier": 1},
+                        "min_sec": 60,
+                        "max_sec": 600,
+                    },
+                    {
+                        "id": "station_two",
+                        "code": "CH 02",
+                        "name": "Station Two",
+                        "category": "Band",
+                        "short_category": "Band",
+                        "tagline": "Tag",
+                        "description": "Desc",
+                        "playback_mode": "shuffled",
+                        "query": "slice_c",
+                        "identifiers": [],
+                        "max_items": 1,
+                        "max_tracks_per_item": 1,
+                        "rotation": {"pool_multiplier": 1},
+                        "min_sec": 60,
+                        "max_sec": 600,
+                    },
+                ],
+            )
+
+            def fake_search(q, rows=20, include_creators=False):
+                if "slice_a" in q:
+                    return ["shared_item"]
+                if "slice_b" in q:
+                    return ["unique_b"]
+                return ["shared_item", "unique_c"]
+
+            def fake_fetch_meta(identifier, _cache_dir=None):
+                return (
+                    {
+                        "metadata": {"creator": f"Artist {identifier}", "subject": ["jazz"]},
+                        "files": [{"name": f"{identifier}.mp3", "length": "360", "title": identifier}],
+                    },
+                    True,
+                )
+
+            with (
+                mock.patch.object(bc, "search_archive", side_effect=fake_search),
+                mock.patch.object(bc, "fetch_item_metadata", side_effect=fake_fetch_meta),
+            ):
+                bc.build_manifest(
+                    stations_path=stations_path,
+                    blocklist_path=blocklist_path,
+                    output_path=manifest_path,
+                    cache_dir=cache_dir,
+                    week_key="2026-W53",
+                    summary_file=summary_path,
+                )
+
+            with open(manifest_path, encoding="utf-8") as fh:
+                manifest = json.load(fh)
+            ch1_ids = {t["identifier"] for t in manifest[0]["tracks"]}
+            ch2_ids = {t["identifier"] for t in manifest[1]["tracks"]}
+            self.assertEqual(ch1_ids, {"shared_item", "unique_b"})
+            # station_two loses shared_item to station_one and refills unique_c from reserves
+            self.assertEqual(ch2_ids, {"unique_c"})
+
+            summary_text = summary_path.read_text(encoding="utf-8")
+            self.assertIn("### Archival Dial Curation Report", summary_text)
+            self.assertIn("slices: q0=0.1h(1), q1=0.1h(1)", summary_text)
+            self.assertIn("deduped=1", summary_text)
+            self.assertIn("0 cross-station duplicate items", summary_text)
+
 
 if __name__ == "__main__":
     unittest.main()

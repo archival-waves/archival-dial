@@ -90,6 +90,10 @@
       {
         "query": "collection:fmradioarchive AND (title:\"King Biscuit\" OR title:\"WNEW\" OR title:\"KSAN\" OR title:\"WLIR\" OR title:\"KBFH\" OR title:\"WBCN\" OR creator:\"WBCN\" OR title:\"WMMR\" OR title:\"WXRT\" OR title:\"WMMS\" OR title:\"WPLJ\" OR title:\"KMET\" OR title:\"KFOG\" OR title:\"WHFS\" OR title:\"Westwood One\" OR title:\"Superstar Concert\" OR title:\"Record Plant\" OR title:\"Ultrasonic\" OR title:\"Sigma Sound\" OR title:\"Ebbetts Field\" OR title:\"Capitol Theatre\" OR title:\"Winterland\") AND -title:\"aircheck\" AND -subject:\"aircheck\" AND -title:\"interview\"",
         "max_items": 6
+      },
+      {
+        "query": "(collection:airchecks OR collection:radioprograms OR collection:etree) AND (title:\"Peel Session\" OR title:\"BBC Radio 1\" OR title:\"Paris Theatre\" OR title:\"King Biscuit\" OR title:\"In Concert\") AND -subject:\"podcast\" AND -title:\"interview\"",
+        "max_items": 6
       }
     ],
     "identifiers": [],
@@ -324,27 +328,27 @@
     "queries": [
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"India\" OR subject:\"Hindustani\" OR subject:\"Carnatic\" OR subject:\"raga\")",
-        "max_items": 12
+        "max_items": 18
       },
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:vinyl_folk-dancer_records) AND (subject:\"Japan\" OR subject:\"Japanese\" OR subject:\"China\" OR subject:\"Chinese\") AND -subject:\"comedy\"",
-        "max_items": 12
+        "max_items": 18
       },
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:vinyl_folk-dancer_records) AND (subject:\"gamelan\" OR subject:\"Indonesia\" OR subject:\"Indonesian\" OR subject:\"Bali\" OR subject:\"Javanese\" OR subject:\"Sumatra\" OR subject:\"Thailand\" OR subject:\"Thai\" OR subject:\"Vietnam\" OR subject:\"Vietnamese\" OR subject:\"Philippines\" OR subject:\"Filipino\" OR subject:\"Burma\" OR subject:\"Cambodia\" OR subject:\"Malaysia\" OR title:\"gamelan\" OR title:\"kroncong\") AND -subject:\"musette\" AND -subject:\"comedy\"",
-        "max_items": 11
+        "max_items": 16
       },
       {
         "query": "identifier:dni.ncaa.* AND (title:\"Manganiar\" OR description:\"Manganiar\" OR subject:\"Rajasthan\" OR title:\"Rajasthan\")",
-        "max_items": 3
+        "max_items": 4
       },
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Arabic\" OR subject:\"Arab\" OR subject:\"Egypt\" OR subject:\"Egyptian\" OR subject:\"Lebanon\" OR subject:\"Lebanese\" OR subject:\"Syria\" OR subject:\"maqam\" OR (subject:\"oud\" AND (subject:\"Arabic\" OR subject:\"Middle East\"))) AND -subject:\"Dutch\" AND -subject:\"Nederlands\"",
-        "max_items": 12
+        "max_items": 18
       },
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Turkish\" OR subject:\"Istanbul\" OR subject:\"Anatolian\" OR subject:\"Iranian\" OR subject:\"Iran\" OR subject:\"santur\" OR subject:\"radif\" OR subject:\"Armenia\" OR subject:\"Armenian\" OR subject:\"Azerbaijan\" OR subject:\"Uzbek\" OR subject:\"Kazakh\" OR subject:\"Mongolian\" OR subject:\"shashmaqam\") AND -subject:\"classical\"",
-        "max_items": 14
+        "max_items": 18
       }
     ],
     "exclude_subjects": [
@@ -392,6 +396,7 @@
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
+    "max_backfill_tracks_per_item": 6,
     "target_duration_sec": 104400,
     "min_sec": 90,
     "max_sec": 3000
@@ -408,23 +413,24 @@
     "queries": [
       {
         "query": "collection:mayrent OR ((collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"klezmer\" OR subject:\"Yiddish\" OR title:\"klezmer\"))",
-        "max_items": 12
+        "max_items": 22
       },
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:vinyl_folk-dancer_records) AND (subject:\"chanson\" OR subject:\"musette\" OR subject:\"Neapolitan\" OR subject:\"tarantella\" OR title:\"musette\" OR title:\"chanson\" OR title:\"tarantella\") AND -subject:\"classical\" AND -subject:\"opera\" AND -subject:\"comedy\" AND -title:\"Operatic\"",
-        "max_items": 11
+        "max_items": 20
       },
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:vinyl_folk-dancer_records) AND (subject:\"rebetiko\" OR subject:\"fado\" OR subject:\"flamenco\" OR subject:\"Greek\" OR subject:\"Portuguese\" OR title:\"fado\" OR title:\"flamenco\" OR title:\"rebetiko\") AND -subject:\"classical\" AND -subject:\"opera\" AND -subject:\"comedy\" AND -title:\"Scarlatti\"",
-        "max_items": 11
+        "max_items": 20
       },
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:vinyl_folk-dancer_records) AND (subject:\"Irish\" OR subject:\"Scottish\" OR subject:\"Celtic\" OR subject:\"Balkan\" OR subject:\"polka\" OR subject:\"Hungarian\") AND -subject:\"classical\" AND -subject:\"opera\" AND -subject:\"comedy\" AND -subject:\"cowboy\" AND -title:\"Cowboy\" AND -subject:\"hymn\" AND -subject:\"hymns\" AND -title:\"Hymn\" AND -subject:\"gospel\" AND -identifier:OperaticAndClassical78RpmTransferWavs",
-        "max_items": 11
+        "max_items": 20
       }
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
+    "max_backfill_tracks_per_item": 6,
     "target_duration_sec": 104400,
     "min_sec": 90,
     "max_sec": 600
@@ -654,6 +660,10 @@
       {
         "query": "collection:cylinder OR (collection:78rpm AND (subject:\"ragtime\" OR subject:\"vaudeville\" OR date:[1895 TO 1925]))",
         "max_items": 30
+      },
+      {
+        "query": "collection:oldtimeradio AND (subject:\"big band\" OR subject:\"swing\" OR title:\"Big Band\" OR title:\"Savoy\" OR title:\"Benny Goodman\" OR title:\"Duke Ellington\" OR title:\"Count Basie\" OR title:\"Glenn Miller\" OR title:\"Artie Shaw\" OR title:\"Tommy Dorsey\") AND -subject:\"comedy\"",
+        "max_items": 10
       }
     ],
     "exclude_subjects": [
@@ -661,6 +671,7 @@
       "bluegrass",
       "opera",
       "classical",
+      "comedy",
       "Christmas"
     ],
     "exclude_titles": [
@@ -678,7 +689,7 @@
     },
     "target_duration_sec": 104400,
     "min_sec": 60,
-    "max_sec": 480
+    "max_sec": 3600
   },
   {
     "id": "backporch_folk_blues",
@@ -709,6 +720,10 @@
       {
         "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:opensource_audio) AND (creator:\"Alan Lomax\" OR creator:\"John Lomax\" OR creator:\"John A. Lomax\" OR title:\"Lomax\" OR subject:\"Lomax\" OR title:\"Archive of Folk Song\" OR title:\"Archive of American Folk Song\" OR title:\"Folk Music of the United States\" OR title:\"Prison Songs\" OR (subject:\"field recording\" AND (subject:\"appalachian\" OR subject:\"delta blues\" OR subject:\"country blues\" OR subject:\"work song\" OR subject:\"american folk\" OR subject:\"bluegrass\"))) AND -subject:\"podcast\" AND -subject:\"lecture\" AND -title:\"interview\" AND -subject:\"erotica\" AND -subject:\"Africa\" AND -title:\"Africa\" AND -subject:\"India\" AND -title:\"India\" AND -subject:\"Italy\" AND -title:\"Italy\" AND -subject:\"France\" AND -title:\"France\" AND -subject:\"Spain\" AND -title:\"Spain\" AND -title:\"Rumania\" AND -title:\"Scotland\" AND -title:\"England\" AND -title:\"Hawaiian\" AND -creator:\"Hawaiian Serenaders\"",
         "max_items": 12
+      },
+      {
+        "query": "collection:fmradioarchive AND (subject:\"blues\" OR title:\"Muddy Waters\" OR title:\"B.B. King\" OR title:\"John Lee Hooker\" OR title:\"Howlin Wolf\" OR title:\"Albert King\" OR title:\"Buddy Guy\" OR title:\"Doc Watson\" OR title:\"Taj Mahal\") AND -title:\"Moody Blues\" AND -creator:\"Moody Blues\" AND -title:\"interview\" AND -subject:\"interview\"",
+        "max_items": 8
       }
     ],
     "exclude_subjects": [
@@ -728,7 +743,7 @@
     "max_backfill_tracks_per_item": 4,
     "target_duration_sec": 104400,
     "min_sec": 90,
-    "max_sec": 900
+    "max_sec": 3600
   },
   {
     "id": "barn_dance_honky_tonk",
@@ -797,10 +812,15 @@
       {
         "query": "collection:unlockedrecordings AND (subject:\"classical\" OR subject:\"symphony\" OR subject:\"chamber music\" OR subject:\"opera\") AND -subject:\"Japan\" AND -title:\"Koto\"",
         "max_items": 18
+      },
+      {
+        "query": "(collection:oldtimeradio OR collection:fmradioarchive OR collection:radioprograms) AND (title:\"NBC Symphony\" OR title:\"Toscanini\" OR title:\"Metropolitan Opera\" OR title:\"New York Philharmonic\" OR title:\"Boston Symphony\" OR title:\"Philadelphia Orchestra\") AND -subject:\"comedy\"",
+        "max_items": 10
       }
     ],
     "exclude_subjects": [
-      "Christmas"
+      "Christmas",
+      "comedy"
     ],
     "exclude_titles": [
       "Christmas"
@@ -813,7 +833,7 @@
     },
     "target_duration_sec": 104400,
     "min_sec": 120,
-    "max_sec": 2400
+    "max_sec": 5400
   },
   {
     "id": "ambient_netlabels",
@@ -905,6 +925,7 @@
     "description": "Sixteen channels of pure silicon soul! Demoscene anthems, crispy chiptunes, and late-night bedroom electronica engineered in sixty-four kilobytes or less.",
     "playback_mode": "shuffled",
     "query": "(collection:netlabels OR collection:opensource_audio OR collection:computermusic) AND (subject:\"chiptune\" OR subject:\"8-bit\" OR subject:\"demoscene\" OR subject:\"tracker\" OR subject:\"keygen\" OR subject:\"amiga\") AND -title:\"Christmas\" AND -subject:\"Christmas\" AND -identifier:CANDY032",
+    "max_subject_count": 10,
     "identifiers": [],
     "max_items": 30,
     "max_tracks_per_item": 3,
@@ -1104,7 +1125,14 @@
       {
         "query": "(collection:unlockedrecordings OR collection:vinyl_recycledrecords) AND (subject:\"educational\" OR subject:\"instructional\" OR subject:\"spoken word\" OR subject:\"dictation\" OR subject:\"self-help\" OR subject:\"novelty\" OR subject:\"sound effects\") AND -creator:\"Shakespeare\" AND -subject:\"Shakespeare\" AND -creator:\"Homer\" AND -creator:\"T. S. Eliot\" AND -creator:\"Arthur Miller\" AND -identifier:lp_cruisin-1960 AND -identifier:lp_kinder-lieder*",
         "max_items": 30
+      },
+      {
+        "query": "(collection:oldtimeradio OR collection:radioprograms) AND (subject:\"Civil Defense\" OR title:\"Civil Defense\" OR subject:\"PSA\" OR title:\"PSA\" OR subject:\"educational\" OR title:\"Educational\" OR title:\"Public Service\" OR title:\"You Are There\" OR title:\"Pacific Story\" OR title:\"Democracy In America\") AND -subject:\"comedy\"",
+        "max_items": 14
       }
+    ],
+    "exclude_subjects": [
+      "comedy"
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,

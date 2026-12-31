@@ -460,6 +460,20 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Retain normalized `subject`, `date`, `language`, and truncated `description` in `.github/build_channels.py` cache; return rich search docs in `search_archive()` and add `max_subject_count`, `exclude_identifiers`, `exclude_creators`, track-level `exclude_titles`, bounded `0-track` candidate refill (up to 2 rounds from rotated reserve pools), and `--report` diagnostics.
     - Retire *The Unlocked Vault*, merge *1920s–40s Jazz* + *Wax Cylinder & Ragtime* into `CH 18` (*Shellac Jazz, Swing & Ragtime Parlor*), merge *Gramophone East* + *Maqam & Silk Road* into `CH 09`, tighten `CH 19` (*Crossroads*), `CH 22` (*Ambient*), `CH 25` (*Chrome Bias*), and `CH 26` (*The Vapor Vault*), rebuild `public/channels.json`, and pass unit tests + `--verify --report`.
 
+- [x] **P3-17 · CI curation dashboard (`--report` in `$GITHUB_STEP_SUMMARY`), per-slice balance, cross-station dedup & `CH 23` tag-spam cap** (`Pipeline / Curation`)
+  - **Context:** Tier 1 & Tier 2.1 added `--report` and `0-track` refill locally, revealing 8 remaining cross-station duplicates (`CH 04` ↔ `CH 25` WFMU, `CH 18` ↔ `CH 21` Caruso, `CH 14` ↔ `CH 15`/`CH 16` OTR) and 179–182-subject tag-spam items (`Necktar2017Volume7`/`8`) on `CH 23` (*Tracker.MOD*).
+  - **Acceptance Criteria:**
+    - Run `build_channels.py --report` in `.github/workflows/deploy.yml` and append the curation diagnostics table to `$GITHUB_STEP_SUMMARY` on weekly/push builds.
+    - Extend `--report` in `.github/build_channels.py` to break down track count and hours per sub-query slice on multi-query stations.
+    - Add an optional dial-wide cross-station deduplication pass so narrower/higher-priority stations claim shared items first without manual whack-a-mole.
+    - Add `max_subject_count: 10` to `CH 23` (*Tracker.MOD*) in `stations.json` to drop tag-spam compilations.
+
+- [x] **P3-18 · Broaden short shellac-heavy channels (`CH 09`, `CH 10`, `CH 19`) beyond 78rpm singles** (`Curation`)
+  - **Context:** Even with 100% `0-track` refill, 78rpm-heavy channels (`CH 10` *Continental Shellac* `4.7h`, `CH 19` *Crossroads* `5.8h`, `CH 09` *Gramophone East & Silk Road* `7.3h`) hit a duration ceiling because 78rpm items only hold 1–2 three-minute sides.
+  - **Acceptance Criteria:**
+    - Audit non-shellac archival pools (`collection:folksoundomy`, `collection:vinyl_recycledrecords`, `collection:cassettetapes`, `collection:fmradioarchive`, `collection:oldtimeradio` big-band remotes) protected by Tier 1 `max_subject_count` and structured exclusions.
+    - Deepen `CH 09`, `CH 10`, and `CH 19` (and optionally add 1930s–40s big-band radio remotes to `CH 18`) to reach 12–24h+ cycles without sacrificing sonic cohesion.
+
 - [ ] **P3-16 · Local offline audio-ML bleed auditor (`tools/audit_audio.py`, `discogs-effnet` + CLAP)** (`Curation / Tooling`)
   - **Context:** Supersedes the broad dial-wide catalog scope of `P3-07` with a high-ROI, zero-CI-cost local script targeting only the 4–6 tag-noisy music channels (`CH 26` *Vapor Vault*, `CH 25` *Chrome Bias*, `CH 22` *Ambient*, `CH 19` *Crossroads*, `CH 09` *Gramophone East*, `CH 08` *Radio Sans Frontières*).
   - **Acceptance Criteria:**
