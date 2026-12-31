@@ -454,6 +454,19 @@ Prioritized work items mapped to [ROADMAP.md](ROADMAP.md).
     - Fold `University of the Air` into `CH 13` (*Public Radio & Freeform FM*) and `CH 32` (*Short Fiction, Pulp & Poetics*), re-merge `Cantina & Cordillera` into `CH 07` (*Trópico & Salsa*), and merge `Atomic Age Sci-Fi` + `Midnight Horror` into `CH 17`.
     - Upgrade `CH 29` (*The Vapor Vault*) into a curated 3-slice late-night internet-culture channel (vaporwave/mallsoft/signalwave, synthwave/chillwave, Weatherscan/liminal—filtering out stems, sample packs, and breakcore), reframe `CH 32` around standalone short fiction & poetry, rename Bands 2 & 3, and rebuild/verify `public/channels.json`.
 
+- [x] **P3-15 · Tier 1 & Tier 2.1 curation pipeline upgrades (`subject` cache, tag-spam cap, per-station filters, `0-track` refill, `--report`) & 32 → 29 station consolidation** (`Pipeline / Curation`)
+  - **Context:** Post-consolidation bleed review showed `_slim_item_payload()` dropped `subject`/`date`/`language`/`description` at cache time, forcing all filtering into Lucene queries, and stations lost schedule hours whenever primary items yielded 0 playable MP3s (`CH 19` lost 16 items, `CH 06` lost 15). Meanwhile, `CH 06` (*The Unlocked Vault*, `4.9h`) caused 9 of 17 cross-station duplicates, `CH 11` (*Maqam & Silk Road*, `4.2h`) was the shortest/most fragile station, and `CH 20` + `CH 21` (`10.0h` + `7.6h`) overlapped sonically.
+  - **Acceptance Criteria:**
+    - Retain normalized `subject`, `date`, `language`, and truncated `description` in `.github/build_channels.py` cache; return rich search docs in `search_archive()` and add `max_subject_count`, `exclude_identifiers`, `exclude_creators`, track-level `exclude_titles`, bounded `0-track` candidate refill (up to 2 rounds from rotated reserve pools), and `--report` diagnostics.
+    - Retire *The Unlocked Vault*, merge *1920s–40s Jazz* + *Wax Cylinder & Ragtime* into `CH 18` (*Shellac Jazz, Swing & Ragtime Parlor*), merge *Gramophone East* + *Maqam & Silk Road* into `CH 09`, tighten `CH 19` (*Crossroads*), `CH 22` (*Ambient*), `CH 25` (*Chrome Bias*), and `CH 26` (*The Vapor Vault*), rebuild `public/channels.json`, and pass unit tests + `--verify --report`.
+
+- [ ] **P3-16 · Local offline audio-ML bleed auditor (`tools/audit_audio.py`, `discogs-effnet` + CLAP)** (`Curation / Tooling`)
+  - **Context:** Supersedes the broad dial-wide catalog scope of `P3-07` with a high-ROI, zero-CI-cost local script targeting only the 4–6 tag-noisy music channels (`CH 26` *Vapor Vault*, `CH 25` *Chrome Bias*, `CH 22` *Ambient*, `CH 19` *Crossroads*, `CH 09` *Gramophone East*, `CH 08` *Radio Sans Frontières*).
+  - **Acceptance Criteria:**
+    - Fetch a single 15–20s mid-track HTTP `Range` slice (~250 KB) per unique item on selected stations using `public/channels.json` + `.cache/archive_metadata/`.
+    - Score each clip locally on CPU with **Essentia `discogs-effnet` (`genre_discogs400`)** (400 Discogs genre probabilities + speech/voice heads) and optional **CLAP** (`laion/larger_clap_music_and_speech`) zero-shot station-vibe prompts.
+    - Output a ranked report of lowest-confidence / likely-bleed items (with top predicted genres & confidence scores) to feed owner-reviewed `exclude_identifiers` or `blocklist.json` updates—keeping $0 runtime and zero GitHub Actions dependencies.
+
 - [ ] **P3-12 · Prototype Wave 4 *Midnight Metal & Tape-Trader FM* channel** (`Curation`)
   - **Context:** Archive.org probe confirmed deep unrestricted metal holdings across dedicated archival pools (`collection:irish-metal-archive` 266, `collection:autopsyreport` 232, `collection:airchecks` KNAC/Z-Rock 70, `radioshowarchive` 2,895, `etree`/`aadamjacobs` live metal 271, plus thousands of thrash, doom/stoner/sludge, black, and demo-tape items).
   - **Acceptance Criteria:**

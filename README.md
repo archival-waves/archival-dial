@@ -5,7 +5,7 @@
 <h1 align="center">Archival Dial</h1>
 
 <p align="center">
-  <strong>24/7 Serverless Virtual Radio • 32 Stations Across 7 Bands • Powered by the Internet Archive</strong><br />
+  <strong>24/7 Serverless Virtual Radio • 29 Stations Across 7 Bands • Powered by the Internet Archive</strong><br />
   <a href="https://archival-waves.github.io/archival-dial/"><strong>Listen Live → archival-waves.github.io/archival-dial</strong></a>
 </p>
 
@@ -37,17 +37,17 @@ Archival Dial separates **offline station curation** from **deterministic client
 
 ---
 
-## Broadcast Bands & Station Lineup (32 Stations)
+## Broadcast Bands & Station Lineup (29 Stations)
 
 | Band | Stations |
 | :--- | :--- |
-| **Live Stages, Mixshow Tapes & Rescued Vinyl** | `CH 01` Front Row Live (Live Music Archive) · `CH 02` Backroom Acoustic & Club Tapes · `CH 03` Transatlantic Sessions: BBC & Classic FM Live · `CH 04` Empty Bottle & Basement Tape: Underground Club Live · `CH 05` Boombox & Cipher: 80s/90s Hip-Hop Radio Archive · `CH 06` The Unlocked Vault (Orphaned Pre-1972 LPs & 45s) |
-| **World Band** | `CH 07` Trópico & Salsa: Classic Latin Shellac, Vinyl & Regional · `CH 08` Kingston to London: Ska, Rocksteady, Dub & Sound System · `CH 09` Radio Sans Frontières: Highlife, Rumba & Sahara · `CH 10` Gramophone East: Raga, Kayō & Southeast Asia · `CH 11` Maqam & Silk Road: Arabic, Persian, Turkish & Central Asian · `CH 12` Continental Shellac: Chanson, Klezmer, Rebetiko & European Folk |
-| **Public Radio, Airchecks & History** | `CH 13` Public Radio & Freeform FM: Voices, Arts & Community · `CH 14` Terrestrial Time Capsule: 1960s–90s AM/FM Airchecks · `CH 15` History As It Happened: Newsreels, WWII & Presidential Tapes |
-| **Golden Age Radio Theater** | `CH 16` Late Night Noir & Mystery · `CH 17` Atomic Age Sci-Fi & Midnight Horror · `CH 18` Golden Age Comedy & Variety · `CH 19` Saddle & Frontier: OTR Westerns & Adventure |
-| **Jazz, Soul, Roots & Classical** | `CH 20` 1920s–40s Jazz, Swing & Ballroom Shellac · `CH 21` Wax Cylinder & Ragtime Parlor (1895–1925) · `CH 22` Crossroads: Blues, Folk, Gospel & Field Tapes · `CH 23` Barn Dance & Honky-Tonk: Vintage Country & Western Swing · `CH 24` Symphony Hall & Gramophone Opera |
-| **Electronic, Club & Tape Underground** | `CH 25` Underground Ambient & Netlabel Drift · `CH 26` Tracker.MOD // Demoscene & Chiptune FM · `CH 27` 90s Rave, UK Pirate FM & Club Mixtapes · `CH 28` Chrome Bias // Cassette Underground & WFMU Freeform · `CH 29` Dead Mall & Late-Night Signal // The Vapor Vault |
-| **Ephemera, Oddities & Soundscapes** | `CH 30` Attention Shoppers! (Retail & Mall Muzak) · `CH 31` Mid-Century Classroom, Industrial & Self-Help Vinyl · `CH 32` Short Fiction, Pulp & Poetics |
+| **Live Stages, Mixshow Tapes & Rescued Vinyl** | `CH 01` Front Row Live (Live Music Archive) · `CH 02` Backroom Acoustic & Club Tapes · `CH 03` Transatlantic Sessions: BBC & Classic FM Live · `CH 04` Empty Bottle & Basement Tape: Underground Club Live · `CH 05` Boombox & Cipher: 80s/90s Hip-Hop Radio Archive |
+| **World Band** | `CH 06` Trópico & Salsa: Classic Latin Shellac, Vinyl & Regional · `CH 07` Kingston to London: Ska, Rocksteady, Dub & Sound System · `CH 08` Radio Sans Frontières: Highlife, Rumba & Sahara · `CH 09` Gramophone East & Silk Road: Asia, Arabic, Persian & Turkish · `CH 10` Continental Shellac: Chanson, Klezmer, Rebetiko & European Folk |
+| **Public Radio, Airchecks & History** | `CH 11` Public Radio & Freeform FM: Voices, Arts & Community · `CH 12` Terrestrial Time Capsule: 1960s–90s AM/FM Airchecks · `CH 13` History As It Happened: Newsreels, WWII & Presidential Tapes |
+| **Golden Age Radio Theater** | `CH 14` Late Night Noir & Mystery · `CH 15` Atomic Age Sci-Fi & Midnight Horror · `CH 16` Golden Age Comedy & Variety · `CH 17` Saddle & Frontier: OTR Westerns & Adventure |
+| **Jazz, Soul, Roots & Classical** | `CH 18` Shellac Jazz, Swing & Ragtime Parlor (1895–1940s) · `CH 19` Crossroads: Blues, Folk, Gospel & Field Tapes · `CH 20` Barn Dance & Honky-Tonk: Vintage Country & Western Swing · `CH 21` Symphony Hall & Gramophone Opera |
+| **Electronic, Club & Tape Underground** | `CH 22` Underground Ambient & Netlabel Drift · `CH 23` Tracker.MOD // Demoscene & Chiptune FM · `CH 24` 90s Rave, UK Pirate FM & Club Mixtapes · `CH 25` Chrome Bias // Cassette Underground & WFMU Freeform · `CH 26` Dead Mall & Late-Night Signal // The Vapor Vault |
+| **Ephemera, Oddities & Soundscapes** | `CH 27` Attention Shoppers! (Retail & Mall Muzak) · `CH 28` Mid-Century Classroom, Industrial & Self-Help Vinyl · `CH 29` Short Fiction, Pulp & Poetics |
 
 You can deep-link directly to any station via URL hash (for example, [`#front_row_live`](https://archival-waves.github.io/archival-dial/#front_row_live), [`#boombox_cipher`](https://archival-waves.github.io/archival-dial/#boombox_cipher), or [`#noir_mystery`](https://archival-waves.github.io/archival-dial/#noir_mystery)) or copy a station link using the **`[ Share ]`** button in the Program Guide.
 
@@ -56,7 +56,7 @@ You can deep-link directly to any station via URL hash (for example, [`#front_ro
 ## Key Features
 
 - **Minimal Monospace Broadcast Interface:** Zero-asset 100% system monospace UI with **`Dark`**, **`Light`**, and **`System`** appearance themes (`popover="auto"` menu), custom `[AD]` brand mark, favicons, and PWA manifest (`manifest.webmanifest`).
-- **Compact Station Dial, Program Guide & Sticky Player Bar:** Browse all 32 stations across 7 bands (with station counts and a horizontally scrollable mobile band bar) via compact 2-line cards, paired with a sticky bottom Audio Player bar (`▶ Play / ■ Stop`, `◄ / ►` station surfing, `Mute`, desktop 10-segment `VOL` meter, and a single live progress bar for the active track), a 6-track 24-hour `Up Next` schedule, and a rolling 10-entry `Recently Aired` session history.
+- **Compact Station Dial, Program Guide & Sticky Player Bar:** Browse all 29 stations across 7 bands (with station counts and a horizontally scrollable mobile band bar) via compact 2-line cards, paired with a sticky bottom Audio Player bar (`▶ Play / ■ Stop`, `◄ / ►` station surfing, `Mute`, desktop 10-segment `VOL` meter, and a single live progress bar for the active track), a 6-track 24-hour `Up Next` schedule, and a rolling 10-entry `Recently Aired` session history.
 - **Strict Live Transport & Dual-Deck Gapless Playback:** Explicit **`▶ Play` / `■ Stop`** live-sync transport, static **`Mute`** toggle, 10-segment **`VOL`** control persisted in `localStorage`, and dual `<audio>` decks that pre-buffer upcoming programs ~18s ahead (`preload="none"` otherwise) for seamless static-free transitions on the same station.
 - **Mobile Wake Sync & Unattended Resilience:** Automatically re-syncs to live wall-clock time after device sleep or network drops (`visibilitychange`, `pageshow`, `online`), suspends background DOM tickers when hidden to save battery, and recovers gracefully if an Archive.org storage node times out.
 - **OS Lock-Screen, AirPlay & Headset Controls:** Media Session API integration populates track, creator, station metadata, and lock-screen artwork (`512×512`), updates the browser tab title dynamically while playing, supports AirPlay (`x-webkit-airplay="allow"`), and lets mobile lock screens, AirPods, and hardware media keys play/stop and surf stations (`Previous` / `Next`).
@@ -120,7 +120,7 @@ node --test tests/test_frontend_player.js
 │   ├── index.html              # Single-page broadcast shell, strict CSP & OpenGraph metadata
 │   ├── styles.css              # Minimal monospace Dark/Light/forced-colors token system
 │   ├── script.js               # Wall-clock sync, dual-deck preloading, Web Audio static & UI
-│   ├── channels.json           # Generated 32-station broadcast manifest
+│   ├── channels.json           # Generated 29-station broadcast manifest
 │   ├── manifest.webmanifest    # PWA web app manifest
 │   ├── favicon.svg             # Adaptive dark/light [AD] vector icon (plus .ico & PNG icons)
 │   └── og-image.png            # 1200×630 social preview card
@@ -129,7 +129,7 @@ node --test tests/test_frontend_player.js
 │   ├── test_frontend.py        # Static HTML/CSP/schema checks
 │   ├── test_frontend_player.js # Wall-clock sync, dual-deck & wake-recovery tests
 │   └── test_a11y_axe.py        # Automated Playwright + axe-core accessibility checks
-├── stations.json               # Declarative 32-station definitions, queries & promo copy
+├── stations.json               # Declarative 29-station definitions, queries & promo copy
 ├── blocklist.json              # Owner-reviewed blocklist for broken/unplayable items
 ├── ROADMAP.md                  # Product vision, station editorial briefs & phased milestones
 └── BACKLOG.md                  # Prioritized engineering & curation work items

@@ -79,6 +79,12 @@ CACHED_FILE_KEYS = (
     "private",
 )
 
+MAX_CACHED_DESCRIPTION_CHARS = 600
+TAG_SPAM_WARN_THRESHOLD = 12
+SHORT_CYCLE_WARN_RATIO = 0.70
+MAX_REFILL_ROUNDS = 2
+MAX_RESERVE_PER_SLICE = 16
+
 _rate_lock = threading.Lock()
 _last_request_ts = 0.0
 
@@ -659,6 +665,17 @@ def _validate_station_entry(st, idx, seen_ids, seen_codes):
     exclude_titles = _validate_string_list_field(
         st.get("exclude_titles"), "exclude_titles", st_id, disallow_quotes=True
     )
+    exclude_identifiers = _validate_string_list_field(
+        st.get("exclude_identifiers"), "exclude_identifiers", st_id, disallow_quotes=True
+    )
+    exclude_creators = _validate_string_list_field(
+        st.get("exclude_creators"), "exclude_creators", st_id, disallow_quotes=True
+    )
+    max_subject_count = st.get("max_subject_count")
+    if max_subject_count is not None:
+        max_subject_count = _validate_int_field(
+            max_subject_count, "max_subject_count", st_id, minimum=1
+        )
 
     if query and queries:
         raise ValueError(
@@ -722,6 +739,9 @@ def _validate_station_entry(st, idx, seen_ids, seen_codes):
         "exclude_subjects": exclude_subjects,
         "exclude_collections": exclude_collections,
         "exclude_titles": exclude_titles,
+        "exclude_identifiers": exclude_identifiers,
+        "exclude_creators": exclude_creators,
+        "max_subject_count": max_subject_count,
         "max_items": max_items,
         "max_tracks_per_item": max_tracks_per_item,
         "full_item_blocks": full_item_blocks,
@@ -782,9 +802,13 @@ def build_effective_query(query):
 
 
 def search_archive(query, rows=20, include_creators=False):
-    """Returns Archive.org identifiers (or (identifier, creator) dicts when include_creators=True)."""
+    """Returns Archive.org identifiers (or metadata dicts when include_creators=True)."""
     effective_query = build_effective_query(query)
-    fields = ["identifier", "creator"] if include_creators else ["identifier"]
+    fields = (
+        ["identifier", "creator", "title", "subject", "collection", "date"]
+        if include_creators
+        else ["identifier"]
+    )
     params = urllib.parse.urlencode(
         {
             "q": effective_query,
@@ -806,6 +830,10 @@ def search_archive(query, rows=20, include_creators=False):
                 results.append({
                     "identifier": ident.strip(),
                     "creator": doc.get("creator"),
+                    "title": doc.get("title"),
+                    "subject": doc.get("subject"),
+                    "collection": doc.get("collection"),
+                    "date": doc.get("date"),
                 })
         return results
     return [
@@ -813,6 +841,108 @@ def search_archive(query, rows=20, include_creators=False):
         for doc in docs
         if isinstance(doc.get("identifier"), str) and doc["identifier"].strip()
     ]
+
+
+def normalize_subjects(raw_subject):
+    """Normalizes Archive.org subject metadata (str or list[str]) into a clean list of unique tags."""
+    if raw_subject is None:
+        return []
+    raw_items = [raw_subject] if isinstance(raw_subject, str) else (raw_subject if isinstance(raw_subject, list) else [])
+    cleaned = []
+    seen = set()
+    for entry in raw_items:
+        if not isinstance(entry, str):
+            continue
+        parts = entry.split(";") if ";" in entry else [entry]
+        for part in parts:
+            tag = part.strip()
+            low = tag.lower()
+            if tag and low not in seen:
+                seen.add(low)
+                cleaned.append(tag)
+    return cleaned
+
+
+def _normalize_description(raw_desc):
+    if isinstance(raw_desc, list):
+        text = " ".join(str(x).strip() for x in raw_desc if str(x).strip())
+    elif isinstance(raw_desc, str):
+        text = raw_desc.strip()
+    else:
+        return None
+    if not text:
+        return None
+    return text[:MAX_CACHED_DESCRIPTION_CHARS]
+
+
+def _normalize_collections(raw_collections):
+    if isinstance(raw_collections, str):
+        val = raw_collections.strip().lower()
+        return {val} if val else set()
+    if isinstance(raw_collections, list):
+        return {str(c).strip().lower() for c in raw_collections if str(c).strip()}
+    return set()
+
+
+def _matches_identifier_pattern(identifier, patterns):
+    low_id = str(identifier or "").strip().lower()
+    for pat in patterns or ():
+        low_pat = str(pat).strip().lower()
+        if not low_pat:
+            continue
+        if "*" in low_pat or "?" in low_pat:
+            if fnmatch.fnmatch(low_id, low_pat):
+                return True
+        elif low_id == low_pat:
+            return True
+    return False
+
+
+def matches_station_item_filters(identifier, metadata, station):
+    """Returns (allowed: bool, reason: str | None) for post-search / post-fetch station filters."""
+    if _matches_identifier_pattern(identifier, station.get("exclude_identifiers")):
+        return False, "exclude_identifiers"
+
+    meta = metadata if isinstance(metadata, dict) else {}
+
+    exclude_creators = station.get("exclude_creators") or ()
+    if exclude_creators and meta.get("creator") is not None:
+        creator_str = normalize_creator(meta.get("creator")).lower()
+        for banned in exclude_creators:
+            if banned.lower() in creator_str:
+                return False, "exclude_creators"
+
+    exclude_collections = station.get("exclude_collections") or ()
+    if exclude_collections and meta.get("collection") is not None:
+        item_cols = _normalize_collections(meta.get("collection"))
+        if any(col.lower() in item_cols for col in exclude_collections):
+            return False, "exclude_collections"
+
+    exclude_titles = station.get("exclude_titles") or ()
+    if exclude_titles and meta.get("title"):
+        raw_title = meta.get("title")
+        title_str = (
+            " ".join(str(x) for x in raw_title) if isinstance(raw_title, list) else str(raw_title)
+        ).lower()
+        for banned in exclude_titles:
+            if banned.lower() in title_str:
+                return False, "exclude_titles"
+
+    subjects = normalize_subjects(meta.get("subject"))
+    max_subject_count = station.get("max_subject_count")
+    if max_subject_count is not None and len(subjects) > max_subject_count:
+        return False, "max_subject_count"
+
+    exclude_subjects = station.get("exclude_subjects") or ()
+    if exclude_subjects and subjects:
+        subj_lower = [s.lower() for s in subjects]
+        for banned in exclude_subjects:
+            banned_low = banned.lower()
+            pattern = re.compile(rf"(?<!\w){re.escape(banned_low)}(?!\w)")
+            if any(pattern.search(s) for s in subj_lower):
+                return False, "exclude_subjects"
+
+    return True, None
 
 
 def _cache_file_for_identifier(identifier, cache_dir):
@@ -827,6 +957,10 @@ def _slim_item_payload(data):
         "creator": raw_meta.get("creator"),
         "title": raw_meta.get("title"),
         "collection": raw_meta.get("collection"),
+        "subject": normalize_subjects(raw_meta.get("subject")),
+        "date": raw_meta.get("date") or raw_meta.get("year"),
+        "language": raw_meta.get("language"),
+        "description": _normalize_description(raw_meta.get("description")),
         "access-restricted-item": raw_meta.get("access-restricted-item"),
     }
     slim_files = []
@@ -1004,21 +1138,13 @@ def _is_item_restricted_or_blocked(identifier, metadata, blocklist):
     if str(metadata.get("access-restricted-item", "")).strip().lower() == "true":
         return True
 
-    raw_collections = metadata.get("collection", [])
-    if isinstance(raw_collections, str):
-        collections = {raw_collections.strip().lower()}
-    elif isinstance(raw_collections, list):
-        collections = {str(c).strip().lower() for c in raw_collections}
-    else:
-        collections = set()
-
-    if "samples_only" in collections:
+    if "samples_only" in _normalize_collections(metadata.get("collection")):
         return True
 
     return False
 
 
-def _is_track_blocked(filename, title, blocklist):
+def _is_track_blocked(filename, title, blocklist, exclude_titles=()):
     lower_name = filename.lower()
     for pat in blocklist["file_patterns_lower"]:
         if fnmatch.fnmatch(lower_name, pat) or pat in lower_name:
@@ -1029,10 +1155,15 @@ def _is_track_blocked(filename, title, blocklist):
         if kw in lower_title:
             return True
 
+    for banned in exclude_titles or ():
+        low_banned = str(banned).strip().lower()
+        if low_banned and (low_banned in lower_title or low_banned in lower_name):
+            return True
+
     return False
 
 
-def extract_item_tracks(identifier, data, min_sec, max_sec, blocklist):
+def extract_item_tracks(identifier, data, min_sec, max_sec, blocklist, exclude_titles=()):
     clean_id = str(identifier).strip()
     safe_id = urllib.parse.quote(clean_id, safe="")
     metadata = data.get("metadata") if isinstance(data.get("metadata"), dict) else {}
@@ -1081,7 +1212,7 @@ def extract_item_tracks(identifier, data, min_sec, max_sec, blocklist):
         raw_title = (f.get("title") or orig.get("title") or "").strip()
         title = raw_title if raw_title else clean_title_from_filename(name)
 
-        if _is_track_blocked(name, title, blocklist):
+        if _is_track_blocked(name, title, blocklist, exclude_titles=exclude_titles):
             continue
 
         raw_creator = (
@@ -1123,7 +1254,13 @@ def write_json_atomic(output_path, payload, mode=None):
         raise
 
 
-def resolve_station_identifiers(station, blocklist, week_key=None, cache_dir=CACHE_DIR):
+def resolve_station_identifiers(
+    station,
+    blocklist,
+    week_key=None,
+    cache_dir=CACHE_DIR,
+    reserve_out=None,
+):
     if week_key is None:
         week_key = get_iso_week_key()
 
@@ -1134,6 +1271,7 @@ def resolve_station_identifiers(station, blocklist, week_key=None, cache_dir=CAC
 
     seen = set()
     ordered = []
+    reserve_seen = set()
 
     def _add_ids(candidates, limit=None):
         added = 0
@@ -1145,6 +1283,20 @@ def resolve_station_identifiers(station, blocklist, week_key=None, cache_dir=CAC
             ordered.append(found_id)
             added += 1
             if limit is not None and added >= limit:
+                break
+
+    def _add_reserves(candidates, limit):
+        if reserve_out is None or limit <= 0:
+            return
+        added = 0
+        for found_id in candidates:
+            low = found_id.lower()
+            if low in seen or low in reserve_seen or low in blocklist["identifiers_lower"]:
+                continue
+            reserve_seen.add(low)
+            reserve_out.append(found_id)
+            added += 1
+            if added >= limit:
                 break
 
     # Sample pinned "Hall of Fame" identifiers with multi-week cooldown when a crate has multiple items
@@ -1191,11 +1343,16 @@ def resolve_station_identifiers(station, blocklist, week_key=None, cache_dir=CAC
     exclude_subjects = station.get("exclude_subjects") or ()
     exclude_collections = station.get("exclude_collections") or ()
     exclude_titles = station.get("exclude_titles") or ()
+    use_rich_search = (
+        max_per_creator is not None
+        or station.get("max_subject_count") is not None
+        or bool(station.get("exclude_creators"))
+    )
 
     for q_idx, q_entry in enumerate(query_entries):
         target_items = q_entry["max_items"]
         pool_rows = min(target_items * pool_multiplier, MAX_SEARCH_POOL_ROWS)
-        if max_per_creator is not None:
+        if max_per_creator is not None or station.get("max_subject_count") is not None:
             pool_rows = min(max(pool_rows, 80), MAX_SEARCH_POOL_ROWS)
         expanded_query = apply_query_exclusions(
             q_entry["query"],
@@ -1204,7 +1361,7 @@ def resolve_station_identifiers(station, blocklist, week_key=None, cache_dir=CAC
             exclude_titles=exclude_titles,
         )
         try:
-            if max_per_creator is not None:
+            if use_rich_search:
                 searched = search_archive(expanded_query, rows=pool_rows, include_creators=True)
             else:
                 searched = search_archive(expanded_query, rows=pool_rows)
@@ -1220,13 +1377,18 @@ def resolve_station_identifiers(station, blocklist, week_key=None, cache_dir=CAC
             if isinstance(entry, dict):
                 fid = str(entry.get("identifier", "")).strip()
                 raw_creator = entry.get("creator")
+                doc_meta = entry
             else:
                 fid = str(entry).strip()
                 raw_creator = None
+                doc_meta = {}
             if not fid:
                 continue
             low = fid.lower()
             if low in seen or low in blocklist["identifiers_lower"]:
+                continue
+            allowed, _reason = matches_station_item_filters(fid, doc_meta, station)
+            if not allowed:
                 continue
             filtered.append(fid)
             if max_per_creator is not None:
@@ -1245,6 +1407,22 @@ def resolve_station_identifiers(station, blocklist, week_key=None, cache_dir=CAC
             creator_counts=creator_counts if max_per_creator is not None else None,
         )
         _add_ids(rotated, limit=target_items)
+
+        if reserve_out is not None:
+            reserve_limit = min(target_items, MAX_RESERVE_PER_SLICE)
+            remaining_candidates = [fid for fid in filtered if fid.lower() not in seen]
+            if remaining_candidates:
+                reserve_slice = select_rotated_slice(
+                    remaining_candidates,
+                    limit=reserve_limit,
+                    week_key=week_key,
+                    seed_key=f"{station['id']}:q{q_idx}:reserve",
+                    stride=pool_multiplier,
+                    creator_by_id=creator_by_id if max_per_creator is not None else None,
+                    max_per_creator=max_per_creator,
+                    creator_counts=creator_counts.copy() if max_per_creator is not None else None,
+                )
+                _add_reserves(reserve_slice, limit=reserve_limit)
 
     return ordered
 
@@ -1335,7 +1513,7 @@ def fit_shuffled_tracks_to_target(tracks, target_duration_sec):
     return selected
 
 
-def assemble_station_tracks(station, ids, metadata_by_id, blocklist, week_key=None):
+def assemble_station_tracks(station, ids, metadata_by_id, blocklist, week_key=None, stats=None):
     if week_key is None:
         week_key = get_iso_week_key()
 
@@ -1344,16 +1522,25 @@ def assemble_station_tracks(station, ids, metadata_by_id, blocklist, week_key=No
     full_item_blocks = bool(station.get("full_item_blocks", False))
     max_block_sec = station.get("max_block_sec")
     target_duration_sec = station.get("target_duration_sec")
+    exclude_titles = station.get("exclude_titles") or ()
     backfill_cap = station.get("max_backfill_tracks_per_item")
     if backfill_cap is None:
         backfill_cap = max(max_tracks_per_item, DEFAULT_BACKFILL_TRACKS_PER_ITEM)
 
     item_blocks = []
     overflow_queues = []
+    zero_track_items = 0
+    filtered_items = Counter()
 
     for identifier in ids:
         data = metadata_by_id.get(identifier)
         if not data:
+            zero_track_items += 1
+            continue
+        meta = data.get("metadata") if isinstance(data.get("metadata"), dict) else {}
+        allowed, reason = matches_station_item_filters(identifier, meta, station)
+        if not allowed:
+            filtered_items[reason] += 1
             continue
         item_tracks = extract_item_tracks(
             identifier,
@@ -1361,8 +1548,10 @@ def assemble_station_tracks(station, ids, metadata_by_id, blocklist, week_key=No
             min_sec=station["min_sec"],
             max_sec=station["max_sec"],
             blocklist=blocklist,
+            exclude_titles=exclude_titles,
         )
         if not item_tracks:
+            zero_track_items += 1
             continue
 
         if mode == "sequential":
@@ -1382,6 +1571,11 @@ def assemble_station_tracks(station, ids, metadata_by_id, blocklist, week_key=No
             extra = item_tracks[max_tracks_per_item:backfill_cap]
             if extra:
                 overflow_queues.append(deque(extra))
+
+    if stats is not None:
+        stats["requested_items"] = len(ids)
+        stats["zero_track_items"] = zero_track_items
+        stats["filtered_items"] = dict(filtered_items)
 
     if mode == "sequential":
         # Deterministically rotate concert/show block order each week while keeping tracks inside each block sequential
@@ -1470,8 +1664,13 @@ def validate_manifest_data(data, stations, blocklist=None):
     return data
 
 
-def verify_manifest(manifest_path=OUTPUT_PATH, stations_path=STATIONS_PATH, blocklist_path=BLOCKLIST_PATH):
-    stations = load_and_validate_stations(stations_path)
+def verify_manifest(
+    manifest_path=OUTPUT_PATH,
+    stations_path=STATIONS_PATH,
+    blocklist_path=BLOCKLIST_PATH,
+    stations=None,
+):
+    resolved_stations = stations if stations is not None else load_and_validate_stations(stations_path)
     blocklist = load_and_validate_blocklist(blocklist_path) if blocklist_path is not None else None
     manifest_path = Path(manifest_path)
     if not manifest_path.exists() or manifest_path.stat().st_size == 0:
@@ -1480,59 +1679,145 @@ def verify_manifest(manifest_path=OUTPUT_PATH, stations_path=STATIONS_PATH, bloc
     with open(manifest_path, encoding="utf-8") as fh:
         data = json.load(fh)
 
-    return validate_manifest_data(data, stations, blocklist=blocklist)
+    return validate_manifest_data(data, resolved_stations, blocklist=blocklist)
 
 
-def build_manifest(
-    stations_path=STATIONS_PATH,
-    blocklist_path=BLOCKLIST_PATH,
-    output_path=OUTPUT_PATH,
+def _load_cached_metadata_map(identifiers, cache_dir=CACHE_DIR):
+    """Best-effort read of cached item metadata without issuing network requests."""
+    if not cache_dir or not Path(cache_dir).exists():
+        return {}
+    result = {}
+    for ident in identifiers:
+        cache_path = _cache_file_for_identifier(ident, Path(cache_dir))
+        if not cache_path.exists():
+            continue
+        try:
+            with open(cache_path, encoding="utf-8") as fh:
+                payload = json.load(fh)
+            if isinstance(payload, dict) and isinstance(payload.get("metadata"), dict):
+                result[ident] = payload
+        except (OSError, ValueError, TypeError):
+            continue
+    return result
+
+
+def format_curation_report(
+    channels,
+    stations,
+    metadata_by_id=None,
+    station_stats=None,
     cache_dir=CACHE_DIR,
-    fallback_url=None,
-    week_key=None,
 ):
-    started_at = time.monotonic()
-    week_key = week_key or get_iso_week_key()
-    parse_iso_week_index(week_key)
-    blocklist = load_and_validate_blocklist(blocklist_path)
-    stations = load_and_validate_stations(stations_path)
-    prune_expired_cache(cache_dir)
-    fallback_tracks_by_id = load_fallback_tracks(
-        output_path=output_path,
-        blocklist=blocklist,
-        fallback_url=fallback_url,
+    """Formats a human-readable curation diagnostics report for the built or verified manifest."""
+    station_by_id = {st["id"]: st for st in stations}
+    all_ids = sorted({
+        t["identifier"]
+        for ch in channels
+        for t in ch.get("tracks", [])
+        if t.get("identifier")
+    })
+    meta_map = dict(metadata_by_id) if metadata_by_id else _load_cached_metadata_map(all_ids, cache_dir)
+    stats_map = station_stats or {}
+
+    id_to_stations = {}
+    lines = [
+        "",
+        "=== Curation Diagnostics Report ===",
+        f"{'Code':<6} {'Station ID':<26} {'Tracks':>6} {'Items':>5} {'Hours':>6} {'Target':>6} {'MaxSubj':>7}  Notes",
+        "-" * 92,
+    ]
+
+    short_stations = []
+    high_tag_items = []
+
+    for ch in channels:
+        st_id = ch["id"]
+        st_cfg = station_by_id.get(st_id, {})
+        tracks = ch.get("tracks", [])
+        unique_ids = sorted({t["identifier"] for t in tracks if t.get("identifier")})
+        for ident in unique_ids:
+            id_to_stations.setdefault(ident, []).append(ch["code"])
+
+        hours = float(ch.get("totalDuration", 0.0)) / 3600.0
+        target_sec = st_cfg.get("target_duration_sec")
+        target_str = f"{target_sec / 3600.0:5.1f}h" if target_sec else "   n/a"
+
+        max_subj = 0
+        has_subj_data = False
+        for ident in unique_ids:
+            payload = meta_map.get(ident)
+            meta = payload.get("metadata", {}) if isinstance(payload, dict) else {}
+            if "subject" in meta:
+                has_subj_data = True
+                scount = len(normalize_subjects(meta.get("subject")))
+                if scount > max_subj:
+                    max_subj = scount
+                if scount >= TAG_SPAM_WARN_THRESHOLD:
+                    high_tag_items.append((ch["code"], ident, scount))
+
+        max_subj_str = str(max_subj) if has_subj_data else "-"
+        notes = []
+        if target_sec and hours < (target_sec / 3600.0) * SHORT_CYCLE_WARN_RATIO:
+            notes.append("SHORT")
+            short_stations.append((ch["code"], st_id, hours, target_sec / 3600.0))
+
+        st_stat = stats_map.get(st_id)
+        if st_stat:
+            if st_stat.get("zero_track_items"):
+                notes.append(f"0-track={st_stat['zero_track_items']}")
+            if st_stat.get("refilled_items"):
+                notes.append(f"refilled={st_stat['refilled_items']}")
+            if st_stat.get("filtered_items"):
+                filt_desc = ",".join(f"{k}:{v}" for k, v in sorted(st_stat["filtered_items"].items()))
+                notes.append(f"filtered({filt_desc})")
+
+        if has_subj_data and max_subj >= TAG_SPAM_WARN_THRESHOLD:
+            notes.append(f"tag-spam>={TAG_SPAM_WARN_THRESHOLD}")
+
+        lines.append(
+            f"{ch['code']:<6} {st_id:<26} {len(tracks):>6} {len(unique_ids):>5} "
+            f"{hours:>5.1f}h {target_str:>6} {max_subj_str:>7}  {', '.join(notes)}"
+        )
+
+    dupes = sorted(
+        ((ident, codes) for ident, codes in id_to_stations.items() if len(codes) > 1),
+        key=lambda item: (-len(item[1]), item[0]),
+    )
+    lines.append("")
+    lines.append(
+        f"Summary: {len(channels)} stations | {len(short_stations)} short (<{int(SHORT_CYCLE_WARN_RATIO * 100)}% target) "
+        f"| {len(dupes)} cross-station duplicate items | {len(high_tag_items)} high-tag items (>={TAG_SPAM_WARN_THRESHOLD} subjects)"
     )
 
-    # Phase 1: Resolve Archive.org item identifiers for each station in parallel
-    station_identifiers = {}
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        future_to_station = {
-            pool.submit(resolve_station_identifiers, st, blocklist, week_key, cache_dir): st["id"]
-            for st in stations
-        }
-        for future in as_completed(future_to_station):
-            st_id = future_to_station[future]
-            try:
-                station_identifiers[st_id] = future.result()
-            except NETWORK_FETCH_ERRORS as exc:
-                print(f"Search failed for station {st_id} ({type(exc).__name__}): {exc}")
-                station_identifiers[st_id] = []
+    if dupes:
+        lines.append("Cross-station duplicate identifiers:")
+        for ident, codes in dupes[:25]:
+            lines.append(f"  - {ident}: {', '.join(codes)}")
+        if len(dupes) > 25:
+            lines.append(f"  ... and {len(dupes) - 25} more")
 
-    # Phase 2: Fetch deduplicated item metadata with bounded concurrency + disk cache
-    unique_identifiers = sorted({
-        identifier
-        for ids in station_identifiers.values()
-        for identifier in ids
-    })
+    if high_tag_items:
+        lines.append(f"High-tag items (>={TAG_SPAM_WARN_THRESHOLD} subjects):")
+        for code, ident, scount in sorted(high_tag_items, key=lambda x: (-x[2], x[0]))[:20]:
+            lines.append(f"  - {code} {ident}: {scount} subjects")
+        if len(high_tag_items) > 20:
+            lines.append(f"  ... and {len(high_tag_items) - 20} more")
 
-    metadata_by_id = {}
+    return "\n".join(lines)
+
+
+def _fetch_metadata_batch(identifiers, metadata_by_id, cache_dir):
+    """Fetches deduplicated metadata for any identifiers not yet in metadata_by_id."""
+    to_fetch = sorted({ident for ident in identifiers if ident not in metadata_by_id})
+    if not to_fetch:
+        return 0, 0
+
     cache_hits = 0
     network_fetches = 0
-
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         future_to_id = {
             pool.submit(fetch_item_metadata, identifier, cache_dir): identifier
-            for identifier in unique_identifiers
+            for identifier in to_fetch
         }
         for future in as_completed(future_to_id):
             identifier = future_to_id[future]
@@ -1546,12 +1831,144 @@ def build_manifest(
             except NETWORK_FETCH_ERRORS as exc:
                 print(f"Skipping metadata for {identifier} ({type(exc).__name__}): {exc}")
 
+    return cache_hits, network_fetches
+
+
+def _count_playable_station_items(station, ids, metadata_by_id, blocklist):
+    """Counts how many identifiers in `ids` pass station filters and yield >=1 playable track."""
+    playable = 0
+    exclude_titles = station.get("exclude_titles") or ()
+    for identifier in ids:
+        data = metadata_by_id.get(identifier)
+        if not data:
+            continue
+        meta = data.get("metadata") if isinstance(data.get("metadata"), dict) else {}
+        allowed, _reason = matches_station_item_filters(identifier, meta, station)
+        if not allowed:
+            continue
+        tracks = extract_item_tracks(
+            identifier,
+            data,
+            min_sec=station["min_sec"],
+            max_sec=station["max_sec"],
+            blocklist=blocklist,
+            exclude_titles=exclude_titles,
+        )
+        if tracks:
+            playable += 1
+    return playable
+
+
+def build_manifest(
+    stations_path=STATIONS_PATH,
+    blocklist_path=BLOCKLIST_PATH,
+    output_path=OUTPUT_PATH,
+    cache_dir=CACHE_DIR,
+    fallback_url=None,
+    week_key=None,
+    report=False,
+):
+    started_at = time.monotonic()
+    week_key = week_key or get_iso_week_key()
+    parse_iso_week_index(week_key)
+    blocklist = load_and_validate_blocklist(blocklist_path)
+    stations = load_and_validate_stations(stations_path)
+    prune_expired_cache(cache_dir)
+    fallback_tracks_by_id = load_fallback_tracks(
+        output_path=output_path,
+        blocklist=blocklist,
+        fallback_url=fallback_url,
+    )
+
+    # Phase 1: Resolve primary + reserve Archive.org item identifiers per station in parallel
+    station_identifiers = {}
+    station_reserves = {}
+    station_primary_targets = {}
+
+    def _resolve_with_reserves(st):
+        reserves = []
+        primary = resolve_station_identifiers(st, blocklist, week_key, cache_dir, reserve_out=reserves)
+        return primary, reserves
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        future_to_station = {
+            pool.submit(_resolve_with_reserves, st): st["id"]
+            for st in stations
+        }
+        for future in as_completed(future_to_station):
+            st_id = future_to_station[future]
+            try:
+                primary, reserves = future.result()
+                station_identifiers[st_id] = primary
+                station_reserves[st_id] = deque(reserves)
+                station_primary_targets[st_id] = len(primary)
+            except NETWORK_FETCH_ERRORS as exc:
+                print(f"Search failed for station {st_id} ({type(exc).__name__}): {exc}")
+                station_identifiers[st_id] = []
+                station_reserves[st_id] = deque()
+                station_primary_targets[st_id] = 0
+
+    # Phase 2: Fetch deduplicated item metadata with bounded concurrency + disk cache
+    metadata_by_id = {}
+    initial_ids = [
+        identifier
+        for ids in station_identifiers.values()
+        for identifier in ids
+    ]
+    cache_hits, network_fetches = _fetch_metadata_batch(initial_ids, metadata_by_id, cache_dir)
+
+    # Phase 2b: Bounded refill for stations whose primary items yielded 0 playable MP3s
+    refilled_counts = Counter()
+    for _round in range(MAX_REFILL_ROUNDS):
+        round_promoted = []
+        for st in stations:
+            st_id = st["id"]
+            target_count = station_primary_targets.get(st_id, 0)
+            reserves = station_reserves.get(st_id)
+            if target_count <= 0 or not reserves:
+                continue
+            playable_now = _count_playable_station_items(
+                st,
+                station_identifiers[st_id],
+                metadata_by_id,
+                blocklist,
+            )
+            deficit = target_count - playable_now
+            if deficit <= 0:
+                continue
+            promoted_here = 0
+            while reserves and promoted_here < deficit:
+                cand = reserves.popleft()
+                station_identifiers[st_id].append(cand)
+                round_promoted.append(cand)
+                promoted_here += 1
+            if promoted_here:
+                refilled_counts[st_id] += promoted_here
+
+        if not round_promoted:
+            break
+        r_hits, r_fetches = _fetch_metadata_batch(round_promoted, metadata_by_id, cache_dir)
+        cache_hits += r_hits
+        network_fetches += r_fetches
+
     # Phase 3: Assemble deterministic station schedules in configured order
     channels = []
     fallback_count = 0
+    station_stats = {}
     for st in stations:
         ids = station_identifiers.get(st["id"], [])
-        tracks = assemble_station_tracks(st, ids, metadata_by_id, blocklist, week_key=week_key)
+        st_stat = {}
+        tracks = assemble_station_tracks(
+            st,
+            ids,
+            metadata_by_id,
+            blocklist,
+            week_key=week_key,
+            stats=st_stat,
+        )
+        if refilled_counts.get(st["id"]):
+            st_stat["refilled_items"] = refilled_counts[st["id"]]
+        station_stats[st["id"]] = st_stat
 
         if not tracks:
             prior_tracks = fallback_tracks_by_id.get(st["id"])
@@ -1591,6 +2008,16 @@ def build_manifest(
         f"Built {len(channels)}/{len(stations)} stations (week={week_key}) -> {output_path} "
         f"in {elapsed:.1f}s (metadata: {cache_hits} cached, {network_fetches} fetched{fallback_note})"
     )
+    if report:
+        print(
+            format_curation_report(
+                channels,
+                stations,
+                metadata_by_id=metadata_by_id,
+                station_stats=station_stats,
+                cache_dir=cache_dir,
+            )
+        )
 
 
 def main(argv=None):
@@ -1599,6 +2026,11 @@ def main(argv=None):
         "--verify",
         action="store_true",
         help="Verify existing manifest schema and Archive.org URLs without crawling.",
+    )
+    parser.add_argument(
+        "--report",
+        action="store_true",
+        help="Print curation diagnostics (cycle lengths, 0-track drops, tag-spam, cross-station duplicates).",
     )
     parser.add_argument(
         "--check-urls",
@@ -1636,13 +2068,17 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     if args.verify:
+        stations = load_and_validate_stations(args.stations)
         data = verify_manifest(
             manifest_path=args.output,
             stations_path=args.stations,
             blocklist_path=args.blocklist,
+            stations=stations,
         )
         total_tracks = sum(len(ch["tracks"]) for ch in data)
         print(f"Verified {len(data)} stations ({total_tracks} tracks) in {args.output}")
+        if args.report:
+            print(format_curation_report(data, stations))
         if args.check_urls:
             failures = check_manifest_urls(data, sample_per_station=1)
             if failures:
@@ -1656,6 +2092,7 @@ def main(argv=None):
         output_path=args.output,
         fallback_url=args.fallback_url,
         week_key=args.week,
+        report=args.report,
     )
 
 

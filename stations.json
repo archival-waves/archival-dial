@@ -164,28 +164,8 @@
     "max_sec": 7200
   },
   {
-    "id": "unlocked_vault",
-    "code": "CH 06",
-    "name": "The Unlocked Vault (Orphaned Pre-1972 LPs & 45s)",
-    "category": "Live Stages, Mixshow Tapes & Rescued Vinyl",
-    "short_category": "Live & Vinyl",
-    "tagline": "Out-of-print pre-1972 45s and private-press vinyl gems.",
-    "description": "Locked in dusty record-store basements for half a century and rescued from oblivion! Out-of-print 45s, private-press curiosities, and forgotten vinyl treasures you won't find on any algorithm—spinning free once again!",
-    "playback_mode": "shuffled",
-    "query": "collection:unlockedrecordings AND (subject:\"lounge\" OR subject:\"exotica\" OR subject:\"soul\" OR subject:\"garage\" OR subject:\"rock\" OR subject:\"jazz\" OR subject:\"pop\") AND -subject:\"Christmas\" AND -title:\"Christmas\" AND -subject:\"classical\" AND -subject:\"opera\" AND -identifier:lp_kinder-lieder*",
-    "identifiers": [],
-    "max_items": 85,
-    "max_tracks_per_item": 2,
-    "rotation": {
-      "pool_multiplier": 6
-    },
-    "target_duration_sec": 104400,
-    "min_sec": 90,
-    "max_sec": 600
-  },
-  {
     "id": "tropico_shellac",
-    "code": "CH 07",
+    "code": "CH 06",
     "name": "Trópico & Salsa: Classic Latin Shellac, Vinyl & Regional",
     "category": "World Band",
     "short_category": "World",
@@ -241,7 +221,7 @@
   },
   {
     "id": "kingston_to_london",
-    "code": "CH 08",
+    "code": "CH 07",
     "name": "Kingston to London: Ska, Rocksteady, Dub & Sound System",
     "category": "World Band",
     "short_category": "World",
@@ -297,7 +277,7 @@
   },
   {
     "id": "radio_sans_frontieres",
-    "code": "CH 09",
+    "code": "CH 08",
     "name": "Radio Sans Frontières: Highlife, Rumba & Sahara",
     "category": "World Band",
     "short_category": "World",
@@ -334,30 +314,81 @@
   },
   {
     "id": "gramophone_east",
-    "code": "CH 10",
-    "name": "Gramophone East: Raga, Kayō & Southeast Asia",
+    "code": "CH 09",
+    "name": "Gramophone East & Silk Road: Asia, Arabic, Persian & Turkish",
     "category": "World Band",
     "short_category": "World",
-    "tagline": "Classical ragas, Shōwa Tokyo swing, and Balinese gamelan 78s.",
-    "description": "From morning ragas pressed on vintage Calcutta shellac to neon-lit Shōwa Tokyo swing and shimmering Javanese gamelan—journey across South, East, and Southeast Asia's richest recorded heritage without leaving your armchair.",
+    "tagline": "Ragas, Shōwa Tokyo swing, gamelan, Arabic oud & Silk Road 78s.",
+    "description": "From morning ragas pressed on vintage Calcutta shellac and neon-lit Shōwa Tokyo swing to Balinese gamelan, Cairo tarab, Anatolian 78s, Persian santur, and Silk Road strings—journey across Asia and the Middle East's richest recorded heritage.",
     "playback_mode": "shuffled",
     "queries": [
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"India\" OR subject:\"Hindustani\" OR subject:\"Carnatic\" OR subject:\"raga\") AND -creator:\"www.VintageSense.com\" AND -identifier:*VintageSense* AND -title:\"Persian Market\" AND -identifier:AKetelbyFestival*",
-        "max_items": 14
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"India\" OR subject:\"Hindustani\" OR subject:\"Carnatic\" OR subject:\"raga\")",
+        "max_items": 12
       },
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:vinyl_folk-dancer_records) AND (subject:\"Japan\" OR subject:\"Japanese\" OR subject:\"China\" OR subject:\"Chinese\") AND -subject:\"comedy\" AND -title:\"Persian Market\" AND -identifier:AKetelbyFestival* AND -creator:\"Scriabin\" AND -identifier:columbia-c-128-n-19075-hq",
-        "max_items": 14
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:vinyl_folk-dancer_records) AND (subject:\"Japan\" OR subject:\"Japanese\" OR subject:\"China\" OR subject:\"Chinese\") AND -subject:\"comedy\"",
+        "max_items": 12
       },
       {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:vinyl_folk-dancer_records) AND (subject:\"gamelan\" OR subject:\"Indonesia\" OR subject:\"Indonesian\" OR subject:\"Bali\" OR subject:\"Javanese\" OR subject:\"Sumatra\" OR subject:\"Thailand\" OR subject:\"Thai\" OR subject:\"Vietnam\" OR subject:\"Vietnamese\" OR subject:\"Philippines\" OR subject:\"Filipino\" OR subject:\"Burma\" OR subject:\"Cambodia\" OR subject:\"Malaysia\" OR title:\"gamelan\" OR title:\"kroncong\") AND -subject:\"musette\" AND -subject:\"comedy\" AND -subject:\"Quran\" AND -subject:\"Bible\" AND -title:\"Persian Market\" AND -identifier:eumesmoaquinarede_bol_20130809",
-        "max_items": 13
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings OR collection:vinyl_folk-dancer_records) AND (subject:\"gamelan\" OR subject:\"Indonesia\" OR subject:\"Indonesian\" OR subject:\"Bali\" OR subject:\"Javanese\" OR subject:\"Sumatra\" OR subject:\"Thailand\" OR subject:\"Thai\" OR subject:\"Vietnam\" OR subject:\"Vietnamese\" OR subject:\"Philippines\" OR subject:\"Filipino\" OR subject:\"Burma\" OR subject:\"Cambodia\" OR subject:\"Malaysia\" OR title:\"gamelan\" OR title:\"kroncong\") AND -subject:\"musette\" AND -subject:\"comedy\"",
+        "max_items": 11
       },
       {
         "query": "identifier:dni.ncaa.* AND (title:\"Manganiar\" OR description:\"Manganiar\" OR subject:\"Rajasthan\" OR title:\"Rajasthan\")",
-        "max_items": 4
+        "max_items": 3
+      },
+      {
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Arabic\" OR subject:\"Arab\" OR subject:\"Egypt\" OR subject:\"Egyptian\" OR subject:\"Lebanon\" OR subject:\"Lebanese\" OR subject:\"Syria\" OR subject:\"maqam\" OR (subject:\"oud\" AND (subject:\"Arabic\" OR subject:\"Middle East\"))) AND -subject:\"Dutch\" AND -subject:\"Nederlands\"",
+        "max_items": 12
+      },
+      {
+        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Turkish\" OR subject:\"Istanbul\" OR subject:\"Anatolian\" OR subject:\"Iranian\" OR subject:\"Iran\" OR subject:\"santur\" OR subject:\"radif\" OR subject:\"Armenia\" OR subject:\"Armenian\" OR subject:\"Azerbaijan\" OR subject:\"Uzbek\" OR subject:\"Kazakh\" OR subject:\"Mongolian\" OR subject:\"shashmaqam\") AND -subject:\"classical\"",
+        "max_items": 14
       }
+    ],
+    "exclude_subjects": [
+      "Quran",
+      "Islam",
+      "Bible",
+      "language",
+      "lecture",
+      "news",
+      "archaeology"
+    ],
+    "exclude_titles": [
+      "Persian Market",
+      "Persian Garden",
+      "Persian Rosebud",
+      "Persian Rug",
+      "Persian Moon",
+      "Persian Rose",
+      "Persian Slaves",
+      "Persian Lamb",
+      "Turkish March",
+      "Turkey in the Straw",
+      "Austin Artists",
+      "Conversa-Phone",
+      "Colloquial Persian",
+      "Hungarian Dance",
+      "Himno"
+    ],
+    "exclude_creators": [
+      "www.VintageSense.com",
+      "Scriabin",
+      "Mozart",
+      "Mary Lou Williams",
+      "Jack Teagarden"
+    ],
+    "exclude_identifiers": [
+      "*VintageSense*",
+      "AKetelbyFestival*",
+      "columbia-c-128-n-19075-hq",
+      "eumesmoaquinarede_bol_20130809",
+      "78T-LIST-*",
+      "sheik-karana-*",
+      "50-languages-*",
+      "*Uprising*"
     ],
     "identifiers": [],
     "max_tracks_per_item": 2,
@@ -366,41 +397,8 @@
     "max_sec": 3000
   },
   {
-    "id": "maqam_silk_road",
-    "code": "CH 11",
-    "name": "Maqam & Silk Road: Arabic, Persian, Turkish & Central Asian",
-    "category": "World Band",
-    "short_category": "World",
-    "tagline": "Classical Arabic oud, Anatolian shellac, Persian radif & Silk Road strings.",
-    "description": "Caravans of sound from Cairo and Istanbul to Tehran and Samarkand! Classical Arabic tarab, vintage Turkish 78s, Persian santur improvisations, and Caucasus-to-Silk-Road archival recordings spinning through the night.",
-    "playback_mode": "shuffled",
-    "queries": [
-      {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Arabic\" OR subject:\"Arab\" OR subject:\"Egypt\" OR subject:\"Egyptian\" OR subject:\"Lebanon\" OR subject:\"Lebanese\" OR subject:\"Syria\" OR subject:\"maqam\" OR (subject:\"oud\" AND (subject:\"Arabic\" OR subject:\"Middle East\"))) AND -identifier:78T-LIST-* AND -identifier:sheik-karana-* AND -subject:\"Dutch\" AND -subject:\"Nederlands\" AND -title:\"Austin Artists\" AND -subject:\"Quran\" AND -subject:\"Islam\" AND -subject:\"language\"",
-        "max_items": 22
-      },
-      {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Turkish\" OR subject:\"Istanbul\" OR subject:\"Anatolian\") AND -creator:\"Mozart\" AND -title:\"Mozart\" AND -title:\"Turkish March\" AND -title:\"Turkey in the Straw\" AND -subject:\"classical\"",
-        "max_items": 22
-      },
-      {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Iranian\" OR subject:\"Iran\" OR subject:\"santur\" OR subject:\"radif\" OR title:\"santur\" OR (subject:\"Persian\" AND -subject:\"jazz\" AND -subject:\"ragtime\" AND -subject:\"popular\")) AND -title:\"Newsflash\" AND -title:\"Uprising\" AND -identifier:*Uprising* AND -identifier:sheik-karana-* AND -title:\"Persian Market\" AND -title:\"Persian Garden\" AND -title:\"Persian Rosebud\" AND -title:\"Persian Rug\" AND -title:\"Persian Moon\" AND -title:\"Persian Rose\" AND -title:\"Persian Slaves\" AND -title:\"Persian Lamb\" AND -title:\"Conversa-Phone\" AND -identifier:AKetelbyFestival* AND -creator:\"Mary Lou Williams\" AND -creator:\"Jack Teagarden\" AND -title:\"Austin Artists\" AND -title:\"Colloquial Persian\" AND -identifier:50-languages-* AND -title:\"Lectures\" AND -subject:\"lecture\" AND -subject:\"language\" AND -subject:\"archaeology\" AND -subject:\"news\" AND -subject:\"Quran\" AND -subject:\"classical\"",
-        "max_items": 20
-      },
-      {
-        "query": "(collection:78rpm OR collection:georgeblood OR collection:unlockedrecordings) AND (subject:\"Armenia\" OR subject:\"Armenian\" OR subject:\"Azerbaijan\" OR subject:\"Caucasus\" OR subject:\"Caucasian\" OR subject:\"Uzbek\" OR subject:\"Kazakh\" OR subject:\"Kyrgyz\" OR subject:\"Tajik\" OR subject:\"Mongolia\" OR subject:\"Mongolian\" OR subject:\"Central Asia\" OR subject:\"shashmaqam\") AND -subject:\"classical\" AND -creator:\"Mary Lou Williams\" AND -title:\"Hungarian Dance\" AND -title:\"Marşı\" AND -title:\"Himno\" AND -title:\"Georgia Camp Meeting\"",
-        "max_items": 20
-      }
-    ],
-    "identifiers": [],
-    "max_tracks_per_item": 2,
-    "target_duration_sec": 104400,
-    "min_sec": 90,
-    "max_sec": 1200
-  },
-  {
     "id": "continental_shellac",
-    "code": "CH 12",
+    "code": "CH 10",
     "name": "Continental Shellac: Chanson, Klezmer, Rebetiko & European Folk",
     "category": "World Band",
     "short_category": "World",
@@ -433,7 +431,7 @@
   },
   {
     "id": "public_radio_chronicles",
-    "code": "CH 13",
+    "code": "CH 11",
     "name": "Public Radio & Freeform FM: Voices, Arts & Community",
     "category": "Public Radio, Airchecks & History",
     "short_category": "Public & History",
@@ -486,7 +484,7 @@
   },
   {
     "id": "terrestrial_airchecks",
-    "code": "CH 14",
+    "code": "CH 12",
     "name": "Terrestrial Time Capsule: 1960s–90s AM/FM Airchecks",
     "category": "Public Radio, Airchecks & History",
     "short_category": "Public & History",
@@ -515,7 +513,7 @@
   },
   {
     "id": "history_as_it_happened",
-    "code": "CH 15",
+    "code": "CH 13",
     "name": "History As It Happened: Newsreels, WWII & Presidential Tapes",
     "category": "Public Radio, Airchecks & History",
     "short_category": "Public & History",
@@ -553,7 +551,7 @@
   },
   {
     "id": "noir_mystery",
-    "code": "CH 16",
+    "code": "CH 14",
     "name": "Late Night Noir & Mystery",
     "category": "Golden Age Radio Theater",
     "short_category": "Radio Drama",
@@ -573,7 +571,7 @@
   },
   {
     "id": "atomic_age_scifi",
-    "code": "CH 17",
+    "code": "CH 15",
     "name": "Atomic Age Sci-Fi & Midnight Horror",
     "category": "Golden Age Radio Theater",
     "short_category": "Radio Drama",
@@ -601,7 +599,7 @@
   },
   {
     "id": "golden_age_comedy",
-    "code": "CH 18",
+    "code": "CH 16",
     "name": "Golden Age Comedy & Variety",
     "category": "Golden Age Radio Theater",
     "short_category": "Radio Drama",
@@ -621,7 +619,7 @@
   },
   {
     "id": "saddle_and_frontier",
-    "code": "CH 19",
+    "code": "CH 17",
     "name": "Saddle & Frontier: OTR Westerns & Adventure",
     "category": "Golden Age Radio Theater",
     "short_category": "Radio Drama",
@@ -641,47 +639,50 @@
   },
   {
     "id": "1930s_jazz",
-    "code": "CH 20",
-    "name": "1920s–40s Jazz, Swing & Ballroom Shellac",
+    "code": "CH 18",
+    "name": "Shellac Jazz, Swing & Ragtime Parlor (1895–1940s)",
     "category": "Jazz, Soul, Roots & Classical",
     "short_category": "Roots & Jazz",
-    "tagline": "Red-hot 78rpm horns, smoky vocals, and ballroom swing.",
-    "description": "Dropped onto a fresh steel needle at seventy-eight revolutions per minute! Red-hot horns, velvet vocals, and Harlem ballroom swing just the way it leaped out of a walnut console.",
+    "tagline": "Red-hot 78rpm jazz, ballroom swing, ragtime pianos & Edison cylinders.",
+    "description": "From Edison wax cylinders and ragtime parlors to red-hot 78rpm horns, smoky vocals, and Harlem ballroom swing! Half a century of acoustic and early-electric shellac spinning straight off a fresh steel needle.",
     "playback_mode": "shuffled",
-    "query": "(collection:78rpm OR collection:georgeblood) AND (subject:\"jazz\" OR subject:\"swing\" OR subject:\"big band\" OR subject:\"fox trot\") AND -identifier:HillbillyCountryBluegrass78s AND -subject:\"hillbilly\" AND -subject:\"bluegrass\" AND -subject:\"Christmas\"",
+    "queries": [
+      {
+        "query": "(collection:78rpm OR collection:georgeblood) AND (subject:\"jazz\" OR subject:\"swing\" OR subject:\"big band\" OR subject:\"fox trot\")",
+        "max_items": 45
+      },
+      {
+        "query": "collection:cylinder OR (collection:78rpm AND (subject:\"ragtime\" OR subject:\"vaudeville\" OR date:[1895 TO 1925]))",
+        "max_items": 30
+      }
+    ],
+    "exclude_subjects": [
+      "hillbilly",
+      "bluegrass",
+      "opera",
+      "classical",
+      "Christmas"
+    ],
+    "exclude_titles": [
+      "Christmas"
+    ],
+    "exclude_identifiers": [
+      "HillbillyCountryBluegrass78s",
+      "mattinata1903",
+      "Berkes_Bela_Hungarian_Folksong_Medley"
+    ],
     "identifiers": [],
-    "max_items": 35,
-    "max_tracks_per_item": 2,
-    "rotation": {
-      "pool_multiplier": 6
-    },
-    "target_duration_sec": 104400,
-    "min_sec": 90,
-    "max_sec": 480
-  },
-  {
-    "id": "wax_cylinder_parlor",
-    "code": "CH 21",
-    "name": "Wax Cylinder & Ragtime Parlor (1895–1925)",
-    "category": "Jazz, Soul, Roots & Classical",
-    "short_category": "Roots & Jazz",
-    "tagline": "Edison cylinders, ragtime pianos, and acoustic-horn pioneers.",
-    "description": "Wind up the mainspring and travel back over a century to the dawn of recorded sound! Ragtime pianos, marching brass, and voices captured through an acoustic horn before microphones existed.",
-    "playback_mode": "shuffled",
-    "query": "(collection:cylinder OR (collection:78rpm AND (subject:\"ragtime\" OR subject:\"vaudeville\" OR date:[1895 TO 1925]))) AND -title:\"Christmas\" AND -subject:\"Christmas\"",
-    "identifiers": [],
-    "max_items": 45,
     "max_tracks_per_item": 2,
     "rotation": {
       "pool_multiplier": 6
     },
     "target_duration_sec": 104400,
     "min_sec": 60,
-    "max_sec": 420
+    "max_sec": 480
   },
   {
     "id": "backporch_folk_blues",
-    "code": "CH 22",
+    "code": "CH 19",
     "name": "Crossroads: Blues, Folk, Gospel & Field Tapes",
     "category": "Jazz, Soul, Roots & Classical",
     "short_category": "Roots & Jazz",
@@ -710,6 +711,18 @@
         "max_items": 12
       }
     ],
+    "exclude_subjects": [
+      "Indonesia",
+      "Indonesian",
+      "gamelan",
+      "flamenco",
+      "Spain",
+      "Spanish"
+    ],
+    "exclude_identifiers": [
+      "lp_music-of-indonesia*",
+      "lp_flamenco*"
+    ],
     "identifiers": [],
     "max_tracks_per_item": 2,
     "max_backfill_tracks_per_item": 4,
@@ -719,7 +732,7 @@
   },
   {
     "id": "barn_dance_honky_tonk",
-    "code": "CH 23",
+    "code": "CH 20",
     "name": "Barn Dance & Honky-Tonk: Vintage Country & Western Swing",
     "category": "Jazz, Soul, Roots & Classical",
     "short_category": "Roots & Jazz",
@@ -765,7 +778,7 @@
   },
   {
     "id": "symphony_hall",
-    "code": "CH 24",
+    "code": "CH 21",
     "name": "Symphony Hall & Gramophone Opera",
     "category": "Jazz, Soul, Roots & Classical",
     "short_category": "Roots & Jazz",
@@ -804,7 +817,7 @@
   },
   {
     "id": "ambient_netlabels",
-    "code": "CH 25",
+    "code": "CH 22",
     "name": "Underground Ambient & Netlabel Drift",
     "category": "Electronic, Club & Tape Underground",
     "short_category": "Underground",
@@ -869,6 +882,7 @@
       "remix",
       "Christmas"
     ],
+    "max_subject_count": 10,
     "identifiers": [],
     "max_items": 65,
     "max_tracks_per_item": 2,
@@ -883,7 +897,7 @@
   },
   {
     "id": "tracker_demoscene",
-    "code": "CH 26",
+    "code": "CH 23",
     "name": "Tracker.MOD // Demoscene & Chiptune FM",
     "category": "Electronic, Club & Tape Underground",
     "short_category": "Underground",
@@ -903,7 +917,7 @@
   },
   {
     "id": "rave_pirate_fm",
-    "code": "CH 27",
+    "code": "CH 24",
     "name": "90s Rave, UK Pirate FM & Club Mixtapes",
     "category": "Electronic, Club & Tape Underground",
     "short_category": "Underground",
@@ -936,7 +950,7 @@
   },
   {
     "id": "chrome_bias_underground",
-    "code": "CH 28",
+    "code": "CH 25",
     "name": "Chrome Bias // Cassette Underground & WFMU Freeform",
     "category": "Electronic, Club & Tape Underground",
     "short_category": "Underground",
@@ -953,6 +967,15 @@
         "max_items": 15
       }
     ],
+    "exclude_subjects": [
+      "podcast",
+      "spoken word",
+      "Christmas"
+    ],
+    "exclude_identifiers": [
+      "Live_at_WFMU_on_Duanes_Show_*"
+    ],
+    "max_subject_count": 10,
     "identifiers": [
       "scabcassettearchive"
     ],
@@ -963,7 +986,7 @@
   },
   {
     "id": "vapor_vault",
-    "code": "CH 29",
+    "code": "CH 26",
     "name": "Dead Mall & Late-Night Signal // The Vapor Vault",
     "category": "Electronic, Club & Tape Underground",
     "short_category": "Underground",
@@ -984,11 +1007,11 @@
         "max_items": 16
       },
       {
-        "query": "(collection:vaporwave OR collection:netlabels OR collection:audio_music) AND (subject:\"synthwave\" OR subject:\"outrun\" OR subject:\"retrowave\" OR subject:\"chillwave\" OR subject:\"dreamwave\") AND -collection:tornfleshrecords",
-        "max_items": 10
+        "query": "collection:vaporwave AND (subject:\"synthwave\" OR subject:\"outrun\" OR subject:\"retrowave\" OR subject:\"chillwave\" OR subject:\"dreamwave\")",
+        "max_items": 12
       },
       {
-        "query": "title:\"Weatherscan\" OR title:\"Weather Channel Music\" OR title:\"Local on the 8s\" OR title:\"Weather Channel Presents\" OR ((collection:vaporwave OR collection:netlabels) AND (subject:\"frutiger aero\" OR subject:\"liminal\" OR title:\"liminal\"))",
+        "query": "title:\"Weatherscan\" OR title:\"Weather Channel Music\" OR title:\"Local on the 8s\" OR title:\"Weather Channel Presents\" OR (collection:vaporwave AND (subject:\"frutiger aero\" OR subject:\"liminal\" OR title:\"liminal\"))",
         "max_items": 5
       }
     ],
@@ -997,8 +1020,25 @@
       "noise",
       "harsh noise",
       "grindcore",
+      "dark ambient",
+      "drone",
+      "experimental",
+      "industrial",
+      "metal",
+      "black metal",
+      "dungeon synth",
+      "comedy",
+      "meme",
+      "spoken word",
+      "nsfw",
+      "chiptune",
       "podcast",
       "sample pack"
+    ],
+    "exclude_collections": [
+      "tornfleshrecords",
+      "mnmnrecords",
+      "deep-lake-records"
     ],
     "exclude_titles": [
       "stems",
@@ -1010,11 +1050,22 @@
       "playboy",
       "orgy"
     ],
+    "exclude_identifiers": [
+      "Necktar2017Volume7",
+      "meet-n-fuck-the-album-wnxjd7",
+      "the-complete-manual-of-suicide-wkyynn",
+      "corpse01-mdl-wjy768",
+      "take-care-caretaker-wxrmb9",
+      "xxxxxxxxx-p8jjnb",
+      "deluxe-sex-pyjvbd",
+      "ghosts-in-long-halls-wxmdrr"
+    ],
+    "max_subject_count": 10,
     "max_items_per_creator": 2
   },
   {
     "id": "attention_shoppers",
-    "code": "CH 30",
+    "code": "CH 27",
     "name": "Attention Shoppers! (Retail & Mall Muzak)",
     "category": "Ephemera, Oddities & Soundscapes",
     "short_category": "Ephemera",
@@ -1042,7 +1093,7 @@
   },
   {
     "id": "midcentury_classroom",
-    "code": "CH 31",
+    "code": "CH 28",
     "name": "Mid-Century Classroom, Industrial & Self-Help Vinyl",
     "category": "Ephemera, Oddities & Soundscapes",
     "short_category": "Ephemera",
@@ -1063,7 +1114,7 @@
   },
   {
     "id": "disembodied_poetics",
-    "code": "CH 32",
+    "code": "CH 29",
     "name": "Short Fiction, Pulp & Poetics",
     "category": "Ephemera, Oddities & Soundscapes",
     "short_category": "Ephemera",

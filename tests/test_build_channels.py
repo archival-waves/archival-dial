@@ -1127,6 +1127,239 @@ class TestManifestVerificationAndSync(unittest.TestCase):
             with self.assertRaises(ValueError):
                 bc.load_and_validate_stations(stations_path)
 
+    def test_slim_item_payload_retains_normalized_subjects_date_language_and_description(self):
+        raw = {
+            "metadata": {
+                "creator": "Artist",
+                "title": "Album",
+                "collection": ["vaporwave", "audio_music"],
+                "subject": ["vaporwave; mallsoft", "Mallsoft", "signalwave", "  "],
+                "date": "2018-05-01",
+                "language": "eng",
+                "description": "x" * 1000,
+            },
+            "files": [{"name": "01.mp3", "length": "120"}],
+        }
+        slim = bc._slim_item_payload(raw)
+        meta = slim["metadata"]
+        self.assertEqual(meta["subject"], ["vaporwave", "mallsoft", "signalwave"])
+        self.assertEqual(meta["date"], "2018-05-01")
+        self.assertEqual(meta["language"], "eng")
+        self.assertEqual(len(meta["description"]), bc.MAX_CACHED_DESCRIPTION_CHARS)
+
+    def test_station_item_filters_validation_pre_slice_and_track_level_exclusions(self):
+        base_station = {
+            "id": "vapor_test",
+            "code": "CH 01",
+            "name": "Vapor Test",
+            "category": "Band",
+            "short_category": "Band",
+            "tagline": "Tag",
+            "description": "Desc",
+            "playback_mode": "shuffled",
+            "identifiers": [],
+            "query": "collection:vaporwave",
+            "min_sec": 60,
+            "max_sec": 600,
+            "max_items": 2,
+            "max_tracks_per_item": 2,
+        }
+        for bad_patch in (
+            {"max_subject_count": True},
+            {"max_subject_count": 0},
+            {"exclude_identifiers": "bad_str"},
+            {"exclude_identifiers": ['bad"id']},
+            {"exclude_creators": ["bad\\creator"]},
+        ):
+            with self.subTest(patch=bad_patch), tempfile.TemporaryDirectory() as tmp:
+                stations_path = Path(tmp) / "stations.json"
+                bc.write_json_atomic(stations_path, [dict(base_station, **bad_patch)])
+                with self.assertRaises(ValueError):
+                    bc.load_and_validate_stations(stations_path)
+
+        station = {
+            "id": "vapor_test",
+            "identifiers": [],
+            "query": "collection:vaporwave",
+            "queries": [],
+            "max_items": 2,
+            "max_tracks_per_item": 3,
+            "min_sec": 60.0,
+            "max_sec": 600.0,
+            "playback_mode": "shuffled",
+            "max_subject_count": 3,
+            "exclude_identifiers": ["bad_prefix_*", "exact_bad"],
+            "exclude_creators": ["Music Minus One"],
+            "exclude_subjects": ["noise"],
+            "exclude_titles": ["stems", "sample pack"],
+            "rotation": {"pool_multiplier": 1},
+        }
+
+        def fake_search(_q, rows=20, include_creators=False):
+            self.assertTrue(include_creators)
+            return [
+                {"identifier": "tag_spam", "creator": "A", "subject": ["a", "b", "c", "d"]},
+                {"identifier": "bad_prefix_123", "creator": "B", "subject": ["vaporwave"]},
+                {"identifier": "banned_creator", "creator": "Music Minus One Band", "subject": ["vaporwave"]},
+                {"identifier": "clean_1", "creator": "Good Artist 1", "subject": ["vaporwave", "mallsoft"]},
+                {"identifier": "clean_2", "creator": "Good Artist 2", "subject": ["synthwave"]},
+            ]
+
+        with mock.patch.object(bc, "search_archive", side_effect=fake_search):
+            resolved = bc.resolve_station_identifiers(station, EMPTY_BLOCKLIST, week_key="2026-W52")
+        self.assertEqual(resolved, ["clean_1", "clean_2"])
+
+        metadata_by_id = {
+            "clean_1": {
+                "metadata": {"creator": "Good Artist 1", "subject": ["vaporwave", "mallsoft"]},
+                "files": [
+                    {"name": "01_sunset_mall.mp3", "length": "180", "title": "Sunset Mall"},
+                    {"name": "02_drum_stems.mp3", "length": "180", "title": "Bonus Stems"},
+                    {"name": "03_sample_pack_loop.mp3", "length": "180", "title": "Synth Sample Pack"},
+                ],
+            },
+            "clean_2": {
+                "metadata": {"creator": "Good Artist 2", "subject": ["a", "b", "c", "d"]},
+                "files": [{"name": "01_ok.mp3", "length": "180", "title": "Too Many Tags Post-Fetch"}],
+            },
+        }
+        stats = {}
+        tracks = bc.assemble_station_tracks(
+            station,
+            ["clean_1", "clean_2"],
+            metadata_by_id,
+            EMPTY_BLOCKLIST,
+            week_key="2026-W52",
+            stats=stats,
+        )
+        self.assertEqual([t["title"] for t in tracks], ["Sunset Mall"])
+        self.assertEqual(stats["filtered_items"], {"max_subject_count": 1})
+
+        # Word-boundary subject matching avoids false positives like "dub" in "dublin" or "rap" in "therapy"
+        word_boundary_station = {"exclude_subjects": ["dub", "rap"]}
+        self.assertEqual(
+            bc.matches_station_item_filters("ok1", {"subject": ["Dublin Folk", "Sound Therapy"]}, word_boundary_station),
+            (True, None),
+        )
+        self.assertEqual(
+            bc.matches_station_item_filters("no1", {"subject": ["Deep Dub Techno"]}, word_boundary_station),
+            (False, "exclude_subjects"),
+        )
+
+    def test_format_curation_report_flags_short_dupes_and_tag_spam(self):
+        stations = [
+            {"id": "ch_a", "code": "CH 01", "target_duration_sec": 36000.0},
+            {"id": "ch_b", "code": "CH 02", "target_duration_sec": 3600.0},
+        ]
+        channels = [
+            {
+                "id": "ch_a",
+                "code": "CH 01",
+                "totalDuration": 3600.0,
+                "tracks": [{"identifier": "shared_item", "duration": 3600.0}],
+            },
+            {
+                "id": "ch_b",
+                "code": "CH 02",
+                "totalDuration": 3600.0,
+                "tracks": [
+                    {"identifier": "shared_item", "duration": 1800.0},
+                    {"identifier": "spam_item", "duration": 1800.0},
+                ],
+            },
+        ]
+        meta = {
+            "shared_item": {"metadata": {"subject": ["jazz"]}},
+            "spam_item": {"metadata": {"subject": [f"tag{i}" for i in range(15)]}},
+        }
+        report = bc.format_curation_report(
+            channels,
+            stations,
+            metadata_by_id=meta,
+            station_stats={
+                "ch_a": {
+                    "zero_track_items": 3,
+                    "refilled_items": 2,
+                    "filtered_items": {"max_subject_count": 2},
+                }
+            },
+        )
+        self.assertIn("SHORT", report)
+        self.assertIn("0-track=3", report)
+        self.assertIn("refilled=2", report)
+        self.assertIn("filtered(max_subject_count:2)", report)
+        self.assertIn("shared_item: CH 01, CH 02", report)
+        self.assertIn("CH 02 spam_item: 15 subjects", report)
+
+    def test_build_manifest_refills_zero_track_items_from_reserve_pool(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            stations_path = tmp_dir / "stations.json"
+            blocklist_path = tmp_dir / "blocklist.json"
+            manifest_path = tmp_dir / "channels.json"
+            cache_dir = tmp_dir / "cache"
+
+            bc.write_json_atomic(
+                blocklist_path,
+                {"identifiers": [], "title_keywords": [], "file_patterns": []},
+            )
+            bc.write_json_atomic(
+                stations_path,
+                [
+                    {
+                        "id": "refill_station",
+                        "code": "CH 01",
+                        "name": "Refill Station",
+                        "category": "Band",
+                        "short_category": "Band",
+                        "tagline": "Tagline",
+                        "description": "Description",
+                        "playback_mode": "shuffled",
+                        "query": "collection:test",
+                        "identifiers": [],
+                        "max_items": 2,
+                        "max_tracks_per_item": 1,
+                        "rotation": {"pool_multiplier": 1},
+                        "min_sec": 60,
+                        "max_sec": 600,
+                    }
+                ],
+            )
+
+            def fake_search(_q, rows=20, include_creators=False):
+                return ["dead_item_1", "good_item_1", "good_reserve_1", "good_reserve_2"]
+
+            def fake_fetch_meta(identifier, _cache_dir=None):
+                if identifier == "dead_item_1":
+                    return ({"metadata": {"creator": "Empty"}, "files": []}, True)
+                return (
+                    {
+                        "metadata": {"creator": f"Artist {identifier}"},
+                        "files": [{"name": f"{identifier}.mp3", "length": "180", "title": identifier}],
+                    },
+                    True,
+                )
+
+            with (
+                mock.patch.object(bc, "search_archive", side_effect=fake_search),
+                mock.patch.object(bc, "fetch_item_metadata", side_effect=fake_fetch_meta),
+            ):
+                bc.build_manifest(
+                    stations_path=stations_path,
+                    blocklist_path=blocklist_path,
+                    output_path=manifest_path,
+                    cache_dir=cache_dir,
+                    week_key="2026-W53",
+                )
+
+            with open(manifest_path, encoding="utf-8") as fh:
+                manifest = json.load(fh)
+            identifiers = {t["identifier"] for t in manifest[0]["tracks"]}
+            self.assertEqual(len(identifiers), 2)
+            self.assertIn("good_item_1", identifiers)
+            self.assertNotIn("dead_item_1", identifiers)
+            self.assertTrue("good_reserve_1" in identifiers or "good_reserve_2" in identifiers)
+
 
 if __name__ == "__main__":
     unittest.main()
